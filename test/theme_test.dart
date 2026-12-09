@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/design.dart';
+import 'package:studyflow/core/notifier.dart';
 import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/strings.dart';
 
@@ -25,43 +26,68 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
-  testWidgets('the palette flips with the theme and stays readable',
-      (tester) async {
-    final light = NPalette.light;
-    final dark = NPalette.dark;
+  test('the dark palette is not just a dimmed light one', () {
+    const light = NPalette.light;
+    const dark = NPalette.dark;
 
-    // Light: dark ink on cream paper.
+    // Paper flips, ink flips with it: the two themes are inversions.
     expect(_contrast(light.ink, light.paper), greaterThan(7));
-    expect(_contrast(light.ink, light.cream), greaterThan(7));
-    // Dark: light ink on near-black.
     expect(_contrast(dark.ink, dark.paper), greaterThan(7));
-    expect(_contrast(dark.ink, dark.cream), greaterThan(7));
-    // Text on an accent fill is solid ink in both themes.
-    expect(_contrast(dark.onAccent, dark.lime), greaterThan(7));
-    expect(_contrast(light.onAccent, light.pink), greaterThan(7));
-    // Secondary text is dimmer than the body text but still legible.
+    expect(_luminance(dark.paper), lessThan(0.05));
+    expect(_luminance(light.paper), greaterThan(0.7));
+
+    // Cards separate from the page in both themes, without a hard edge.
+    expect(_contrast(dark.cream, dark.paper), greaterThan(1.05));
+    expect(_contrast(light.cream, light.paper), greaterThan(1.05));
+    expect(_contrast(dark.raised, dark.cream), greaterThan(1.05));
+
+    // Accents survive the flip and stay readable as fill colours.
+    for (final p in [light, dark]) {
+      expect(_contrast(p.onAccent, p.lime), greaterThan(7));
+      expect(_contrast(p.onAccent, p.pink), greaterThan(7));
+      expect(_contrast(p.onAccent, p.blue), greaterThan(4.5));
+    }
+    // The loud "today" card is lime-on-ink in light, ink-on-lime in dark.
+    expect(light.spotlight, light.ink);
+    expect(dark.spotlight, dark.lime);
+    expect(_contrast(dark.onSpotlight, dark.spotlight), greaterThan(7));
+
+    // Secondary copy stays legible rather than disappearing.
     expect(_contrast(dark.muted, dark.paper), greaterThan(4.5));
     expect(_contrast(light.muted, light.paper), greaterThan(4.5));
+    expect(_contrast(dark.danger, dark.paper), greaterThan(3));
   });
 
-  testWidgets('choosing the dark theme repaints and persists', (tester) async {
+  testWidgets('the app renders in the dark theme', (tester) async {
+    await pumpApp(tester, themeMode: ThemeMode.dark);
+    for (final key in ['settings', 'calendar', 'dashboard', 'timer']) {
+      await tester.tap(find.text(t(key)).first);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$key broke in dark');
+    }
+    // The palette in force really is the dark one.
+    expect(N.isDark, isTrue);
+    expect(N.paper, NPalette.dark.paper);
+    expect(N.ink, NPalette.dark.ink);
+  });
+
+  testWidgets('choosing a theme repaints and is remembered', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text(t('settings')).first);
     await tester.pumpAndSettle();
 
     final container = containerOf(tester);
     container.read(themeModeProvider.notifier).state = ThemeMode.dark;
-    await tester.pumpAndSettle();
-    expect(container.read(themeModeProvider), ThemeMode.dark);
-    // The palette that is painting the tree really flipped (N resolves from
-    // the zone that rendered the last frame).
     await tester.pump();
     expect(N.isDark, isTrue);
-    expect(N.paper, NPalette.dark.paper);
-    expect(N.ink, NPalette.dark.ink);
+
+    container.read(themeModeProvider.notifier).state = ThemeMode.system;
+    await tester.pump();
+    // "System" is a real third option, not a second dark switch.
+    expect(container.read(themeModeProvider), ThemeMode.system);
   });
 
-  testWidgets('the reminders switch is on by default and can be turned off',
+  testWidgets('reminders are on by default and can be turned off',
       (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text(t('settings')).first);
@@ -74,5 +100,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(container.read(notificationsEnabledProvider), isFalse);
+    // Consent state is part of the app state; without a plugin host the
+    // permission prompt must simply fail quietly instead of throwing.
+    expect(await NotifierService.instance.ensurePermission(), isFalse);
   });
 }

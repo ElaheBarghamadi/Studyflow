@@ -20,6 +20,9 @@ enum NotifKind {
   taskDue,
 }
 
+/// Lets widget tests prove the reminder pipeline without an OS plugin host.
+bool notifierAvailable() => NotifierService.instance.isAvailable;
+
 /// Local reminders: scheduled, cancelling and the Android channel setup.
 ///
 /// Deliberately one small service with a synchronous façade. Widget tests run
@@ -44,6 +47,10 @@ class NotifierService {
 
   bool get isSupported =>
       !Platform.isWindows && (Platform.isAndroid || Platform.isIOS);
+
+  /// True when a real notification host is present (false in widget tests and
+  /// when the platform has no plugin implementation).
+  bool get isAvailable => _inited && isSupported;
 
   bool get enabled => _enabled;
   set enabled(bool v) => _enabled = v;

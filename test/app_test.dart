@@ -21,6 +21,11 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
+      // Let the real-time timers the plan-sync provider created run out, so
+      // flutter_test's pending-timer check stays honest.
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
       await tearDownApp(tester);
     });
   }
@@ -366,7 +371,7 @@ void main() {
     await pumpApp(tester);
     await open(tester, 'settings');
 
-    await tester.tap(find.text('English'));
+    await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
 
     // The choice is stored so it survives a restart.
