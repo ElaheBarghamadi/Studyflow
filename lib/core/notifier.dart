@@ -74,7 +74,7 @@ class NotifierService {
       );
 
   Future<void> init() async {
-    if (_inited) return;
+    if (_inited || !isSupported) return;
     try {
       tzdata.initializeTimeZones();
       tz.setLocalLocation(tz.getLocation(_localZoneName()));
@@ -119,7 +119,6 @@ class NotifierService {
               AndroidFlutterLocalNotificationsPlugin
             >();
         await android?.requestNotificationsPermission();
-        await android?.requestExactAlarmsPermission();
       } else {
         final ios = _plugin
             .resolvePlatformSpecificImplementation<

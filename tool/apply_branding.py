@@ -174,11 +174,11 @@ def patch_manifest() -> None:
         return
     xml = manifest.read_text()
     xml = xml.replace('android:label="studyflow"', 'android:label="StudyFlow"')
+    # Only what the reminders actually use: no exact-alarm permission (they are
+    # scheduled inexactly, which needs no OS grant and no store review).
     perms = [
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED",
-        "android.permission.SCHEDULE_EXACT_ALARM",
-        "android.permission.USE_EXACT_ALARM",
     ]
     missing = [p for p in perms if p not in xml]
     if missing:
@@ -213,32 +213,62 @@ def patch_manifest() -> None:
 
 
 def patch_gradle() -> None:
-    """flutter_local_notifications needs core-library desugaring (Java 17) and
-    a compileSdk of at least 37."""
+    """flutter_local_notifications needs core-library desugaring and a newer
+    compileSdk than Flutter's default. Patched into the generated project
+    (android/ is not in the repository)."""
     app = ROOT / "android" / "app" / "build.gradle.kts"
-    if not app.exists():
+    kotlin_dsl = app.exists()
+    if not kotlin_dsl:
         app = ROOT / "android" / "app" / "build.gradle"
     if not app.exists():
         return
     text = app.read_text()
-    if "coreLibraryDesugaringEnabled" in text or "isCoreLibraryDesugaringEnabled" in text:
+    if "coreLibraryDesugaring" in text:
         return
-    text = text.replace("compileSdk = flutter.compileSdkVersion", "compileSdk = 37")
-    text = text.replace("compileSdkVersion flutter.compileSdkVersion", "compileSdkVersion 37")
-    text = text.replace("        targetSdk = flutter.targetSdkVersion",
-                        "        targetSdk = 36")
-    text = text.replace("        multiDexEnabled true",
-                        "        multiDexEnabled true")
-    if "compileOptions {" in text:
+
+    text = text.replace(
+        "compileSdk = flutter.compileSdkVersion", "compileSdk = 37"
+    ).replace(
+        "compileSdkVersion flutter.compileSdkVersion", "compileSdkVersion 37"
+    )
+
+    if kotlin_dsl:
         text = text.replace(
-            "compileOptions {",
-            "compileOptions {\n        isCoreLibraryDesugaringEnabled = true\n"
-            "        coreLibraryDesugaringEnabled true",
+            "    compileOptions {\n        sourceCompatibility",
+            "    compileOptions {\n"
+            "        isCoreLibraryDesugaringEnabled = true\n"
+            "        sourceCompatibility",
             1,
         )
-    if "coreLibraryDesugaring" not in text:
+        text = text.replace(
+            "    defaultConfig {",
+            "    defaultConfig {\n        multiDexEnabled = true",
+            1,
+        )
+        if "dependencies {" in text:
+            text = text.replace(
+                "dependencies {",
+                "dependencies {\n"
+                '    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")',
+                1,
+            )
+        else:
+            text += (
+                "\ndependencies {\n"
+                '    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n'
+                "}\n"
+            )
+    else:
+        text = text.replace(
+            "compileOptions {",
+            "compileOptions {\n        coreLibraryDesugaringEnabled true",
+            1,
+        )
+        text = text.replace(
+            "defaultConfig {", "defaultConfig {\n        multiDexEnabled true", 1
+        )
         text += (
-            "\n\ndependencies {\n"
+            "\ndependencies {\n"
             "    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n"
             "}\n"
         )
