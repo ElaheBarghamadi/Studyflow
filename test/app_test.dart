@@ -119,7 +119,7 @@ void main() {
 
     await tester.tap(find.text(t('start')));
     await tester.pump();
-    await tester.tap(find.text(t('pomodoro')));
+    await tester.tap(find.text(t('pomodoro')).last);
     await tester.pump();
     // Still in stopwatch mode: the clock label is the stopwatch badge.
     expect(find.text(t('stopwatch')), findsWidgets);

@@ -235,7 +235,7 @@ class DashboardPage extends ConsumerWidget {
                       ),
                     ]),
               ),
-              Icon(Icons.arrow_back_ios_new, color: N.ink, size: 18),
+              const Icon(Icons.arrow_back_ios_new, color: N.ink, size: 18),
             ]),
           )
         else

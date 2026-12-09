@@ -176,7 +176,7 @@ class AnalyticsPage extends ConsumerWidget {
           if (perSubject.isEmpty)
             NBox(
               color: N.white,
-              child: Center(child: Text('—', style: N.hero)),
+              child: const Center(child: Text('—', style: N.hero)),
             ),
           for (final e in perSubject.entries)
             Padding(
