@@ -1,0 +1,27 @@
+name: fmt
+on:
+  workflow_dispatch:
+  push: {branches: ['arena/**']}
+permissions:
+  contents: write
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: flutter create . --platforms=android,windows --project-name studyflow
+      - run: rm -f test/widget_test.dart
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format lib test
+      - run: flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
+      - run: flutter test -r expanded > .ci/test.txt 2>&1 || true
+      - run: |
+          git config user.name "fmt-bot"
+          git config user.email "fmt-bot@users.noreply.github.com"
+          git add -A lib test .ci
+          git commit -m "ci: formatted code + analyze/test output" || true
+          git push
