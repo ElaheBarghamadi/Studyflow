@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'strings.dart';
 
-typedef FormField_ = ({String key, String label, bool number});
+typedef FormSpec = ({String key, String label, bool number});
 
 /// Shows a small form. Returns the trimmed values, or null when cancelled.
 Future<Map<String, String>?> formDialog(
   BuildContext context,
   String title,
-  List<FormField_> fields, {
+  List<FormSpec> fields, {
   Map<String, String> initial = const {},
 }) {
   final s = S.of(context);
   final ctrls = {
-    for (final f in fields) f.key: TextEditingController(text: initial[f.key] ?? ''),
+    for (final f in fields)
+      f.key: TextEditingController(text: initial[f.key] ?? ''),
   };
   return showDialog<Map<String, String>>(
     context: context,
@@ -36,22 +37,28 @@ Future<Map<String, String>?> formDialog(
                             ? TextInputType.multiline
                             : TextInputType.text,
                     maxLines: f.key == 'body' ? 5 : 1,
-                    textInputAction:
-                        f == fields.last ? TextInputAction.done : TextInputAction.next,
+                    textInputAction: f == fields.last
+                        ? TextInputAction.done
+                        : TextInputAction.next,
                     decoration: InputDecoration(labelText: f.label),
                     validator: (v) {
                       final text = (v ?? '').trim();
                       // Only the first field (the name/title) is mandatory.
-                      if (f == fields.first && text.isEmpty) return s.t('required');
-                      if (f.number && text.isNotEmpty && double.tryParse(text) == null) {
+                      if (f == fields.first && text.isEmpty)
+                        return s.t('required');
+                      if (f.number &&
+                          text.isNotEmpty &&
+                          double.tryParse(text) == null) {
                         return s.t('invalidNumber');
                       }
                       return null;
                     },
                     onFieldSubmitted: (_) {
-                      if (f == fields.last && formKey.currentState!.validate()) {
+                      if (f == fields.last &&
+                          formKey.currentState!.validate()) {
                         Navigator.pop(ctx, {
-                          for (final e in ctrls.entries) e.key: e.value.text.trim(),
+                          for (final e in ctrls.entries)
+                            e.key: e.value.text.trim(),
                         });
                       }
                     },
@@ -61,10 +68,13 @@ Future<Map<String, String>?> formDialog(
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.t('cancel'))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: Text(s.t('cancel'))),
           FilledButton(
             onPressed: () {
-              if (!formKey.currentState!.validate()) return;
+              if (!formKey.currentState!.validate()) {
+                return;
+              }
               Navigator.pop(ctx, {
                 for (final e in ctrls.entries) e.key: e.value.text.trim(),
               });
@@ -98,8 +108,11 @@ Future<bool> confirm(
       title: Text(title),
       content: Text(message),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(s.t('cancel'))),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(okLabel)),
+        TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(s.t('cancel'))),
+        FilledButton(
+            onPressed: () => Navigator.pop(ctx, true), child: Text(okLabel)),
       ],
     ),
   );
@@ -109,7 +122,9 @@ Future<bool> confirm(
 Future<bool> confirmDelete(BuildContext context) {
   final s = S.of(context);
   return confirm(context,
-      title: s.t('delete'), message: s.t('confirmDelete'), okLabel: s.t('delete'));
+      title: s.t('delete'),
+      message: s.t('confirmDelete'),
+      okLabel: s.t('delete'));
 }
 
 class EmptyState extends StatelessWidget {

@@ -14,7 +14,8 @@ class TimerPage extends ConsumerStatefulWidget {
   ConsumerState<TimerPage> createState() => _TimerPageState();
 }
 
-class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserver {
+class _TimerPageState extends ConsumerState<TimerPage>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -67,12 +68,18 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
             children: [
               SegmentedButton<TimerMode>(
                 segments: [
-                  ButtonSegment(value: TimerMode.stopwatch, label: Text(s.t('stopwatch'))),
-                  ButtonSegment(value: TimerMode.countdown, label: Text(s.t('countdown'))),
-                  ButtonSegment(value: TimerMode.pomodoro, label: Text(s.t('pomodoro'))),
+                  ButtonSegment(
+                      value: TimerMode.stopwatch,
+                      label: Text(s.t('stopwatch'))),
+                  ButtonSegment(
+                      value: TimerMode.countdown,
+                      label: Text(s.t('countdown'))),
+                  ButtonSegment(
+                      value: TimerMode.pomodoro, label: Text(s.t('pomodoro'))),
                 ],
                 selected: {st.mode},
-                onSelectionChanged: st.isIdle ? (v) => c.setMode(v.first) : null,
+                onSelectionChanged:
+                    st.isIdle ? (v) => c.setMode(v.first) : null,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int?>(
@@ -98,7 +105,8 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
               ],
               const SizedBox(height: 32),
               if (label().isNotEmpty)
-                Center(child: Text(label(), style: theme.textTheme.titleMedium)),
+                Center(
+                    child: Text(label(), style: theme.textTheme.titleMedium)),
               StreamBuilder<int>(
                 // Purely a repaint clock; the real value comes from timestamps.
                 stream: Stream<int>.periodic(const Duration(milliseconds: 250),
@@ -120,34 +128,39 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
                 },
               ),
               const SizedBox(height: 32),
-              Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [
-                if (st.isRunning)
-                  FilledButton.tonalIcon(
-                      onPressed: c.pause,
-                      icon: const Icon(Icons.pause),
-                      label: Text(s.t('pause')))
-                else
-                  FilledButton.icon(
-                      onPressed: c.start,
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(st.isPaused ? s.t('resume') : s.t('start'))),
-                if (!st.isIdle)
-                  OutlinedButton.icon(
-                      onPressed: c.stop,
-                      icon: const Icon(Icons.stop),
-                      label: Text(s.t('stop'))),
-                if (!st.isIdle)
-                  TextButton.icon(
-                      onPressed: () async {
-                        final ok = await confirm(context,
-                            title: s.t('cancelTimer'),
-                            message: s.t('discardTimer'),
-                            okLabel: s.t('cancelTimer'));
-                        if (ok) await c.discard();
-                      },
-                      icon: const Icon(Icons.close),
-                      label: Text(s.t('cancelTimer'))),
-              ]),
+              Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    if (st.isRunning)
+                      FilledButton.tonalIcon(
+                          onPressed: c.pause,
+                          icon: const Icon(Icons.pause),
+                          label: Text(s.t('pause')))
+                    else
+                      FilledButton.icon(
+                          onPressed: c.start,
+                          icon: const Icon(Icons.play_arrow),
+                          label:
+                              Text(st.isPaused ? s.t('resume') : s.t('start'))),
+                    if (!st.isIdle)
+                      OutlinedButton.icon(
+                          onPressed: c.stop,
+                          icon: const Icon(Icons.stop),
+                          label: Text(s.t('stop'))),
+                    if (!st.isIdle)
+                      TextButton.icon(
+                          onPressed: () async {
+                            final ok = await confirm(context,
+                                title: s.t('cancelTimer'),
+                                message: s.t('discardTimer'),
+                                okLabel: s.t('cancelTimer'));
+                            if (ok) await c.discard();
+                          },
+                          icon: const Icon(Icons.close),
+                          label: Text(s.t('cancelTimer'))),
+                  ]),
             ],
           ),
         ),

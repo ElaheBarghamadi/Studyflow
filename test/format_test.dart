@@ -44,12 +44,14 @@ void main() {
     });
 
     test('same day is zero regardless of the time', () {
-      expect(daysBetween(DateTime(2026, 5, 10, 8), DateTime(2026, 5, 10, 22)), 0);
+      expect(
+          daysBetween(DateTime(2026, 5, 10, 8), DateTime(2026, 5, 10, 22)), 0);
     });
 
     test('survives a DST change (23-hour day)', () {
       // Europe/Berlin switches to summer time on 2026-03-29.
-      expect(daysBetween(DateTime(2026, 3, 28, 23), DateTime(2026, 3, 29, 1)), 1);
+      expect(
+          daysBetween(DateTime(2026, 3, 28, 23), DateTime(2026, 3, 29, 1)), 1);
     });
   });
 
@@ -68,10 +70,29 @@ void main() {
       final en = S(const Locale('en'));
       // Any key that exists only in one map surfaces as the raw key.
       for (final key in [
-        'dashboard', 'subjects', 'timer', 'planner', 'exams', 'analytics',
-        'settings', 'notes', 'add', 'cancel', 'delete', 'save', 'start',
-        'pause', 'resume', 'stop', 'focus', 'shortBreak', 'longBreak',
-        'importError', 'invalidNumber', 'required', 'confirmDelete',
+        'dashboard',
+        'subjects',
+        'timer',
+        'planner',
+        'exams',
+        'analytics',
+        'settings',
+        'notes',
+        'add',
+        'cancel',
+        'delete',
+        'save',
+        'start',
+        'pause',
+        'resume',
+        'stop',
+        'focus',
+        'shortBreak',
+        'longBreak',
+        'importError',
+        'invalidNumber',
+        'required',
+        'confirmDelete',
       ]) {
         expect(fa.t(key), isNot(key), reason: 'missing fa: $key');
         expect(en.t(key), isNot(key), reason: 'missing en: $key');

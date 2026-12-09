@@ -5,7 +5,14 @@ import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 
-const _palette = [0xFF2F80ED, 0xFF27AE60, 0xFFF2994A, 0xFF9B51E0, 0xFFEB5757, 0xFF00A3A3];
+const _palette = [
+  0xFF2F80ED,
+  0xFF27AE60,
+  0xFFF2994A,
+  0xFF9B51E0,
+  0xFFEB5757,
+  0xFF00A3A3
+];
 
 class SubjectsPage extends ConsumerWidget {
   const SubjectsPage({super.key});
@@ -53,7 +60,9 @@ class SubjectsPage extends ConsumerWidget {
                       icon: const Icon(Icons.delete_outline),
                       tooltip: s.t('delete'),
                       onPressed: () async {
-                        if (!await confirmDelete(context)) return;
+                        if (!await confirmDelete(context)) {
+                          return;
+                        }
                         await ref.read(repoProvider).deleteSubject(x.id);
                       },
                     ),

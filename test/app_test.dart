@@ -20,7 +20,8 @@ void main() {
         TextDirection.rtl);
   });
 
-  testWidgets('every tab is reachable from the navigation rail', (tester) async {
+  testWidgets('every tab is reachable from the navigation rail',
+      (tester) async {
     await pumpApp(tester);
 
     for (final (icon, key) in [
@@ -35,7 +36,8 @@ void main() {
       await tester.tap(find.byIcon(icon).first);
       await tester.pumpAndSettle();
       // The selected destination's page (with its app bar) is shown.
-      expect(find.text(t(key)), findsWidgets, reason: '$key page should render');
+      expect(find.text(t(key)), findsWidgets,
+          reason: '$key page should render');
       expect(find.byType(Scaffold), findsWidgets);
     }
 

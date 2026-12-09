@@ -23,7 +23,9 @@ class NotesPage extends ConsumerWidget {
         child: const Icon(Icons.add),
         onPressed: () async {
           final r = await formDialog(context, s.t('addNote'), fields);
-          if (r == null || r['title']!.trim().isEmpty) return;
+          if (r == null || r['title']!.trim().isEmpty) {
+            return;
+          }
           await repo.addNote(r['title']!.trim(), r['body']!);
         },
       ),
@@ -38,29 +40,39 @@ class NotesPage extends ConsumerWidget {
                     title: Text(n.title),
                     subtitle: n.body.isEmpty
                         ? null
-                        : Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        : Text(n.body,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
                     onTap: () async {
                       final r = await formDialog(context, s.t('notes'), fields,
                           initial: {'title': n.title, 'body': n.body});
-                      if (r == null || r['title']!.trim().isEmpty) return;
-                      await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
+                      if (r == null || r['title']!.trim().isEmpty) {
+                        return;
+                      }
+                      await repo.updateNote(
+                          n.id, r['title']!.trim(), r['body']!);
                     },
                     trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                       IconButton(
                         icon: const Icon(Icons.edit_outlined),
                         tooltip: s.t('save'),
                         onPressed: () async {
-                          final r = await formDialog(context, s.t('notes'), fields,
+                          final r = await formDialog(
+                              context, s.t('notes'), fields,
                               initial: {'title': n.title, 'body': n.body});
-                          if (r == null || r['title']!.trim().isEmpty) return;
-                          await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
+                          if (r == null || r['title']!.trim().isEmpty) {
+                            return;
+                          }
+                          await repo.updateNote(
+                              n.id, r['title']!.trim(), r['body']!);
                         },
                       ),
                       IconButton(
                         icon: const Icon(Icons.delete_outline),
                         tooltip: s.t('delete'),
                         onPressed: () async {
-                          if (!await confirmDelete(context)) return;
+                          if (!await confirmDelete(context)) {
+                            return;
+                          }
                           await repo.deleteNote(n.id);
                         },
                       ),

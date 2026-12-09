@@ -26,10 +26,12 @@ const List<_Tab> _tabs = [
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(routes: [
     ShellRoute(
-      builder: (c, state, child) => AppShell(location: state.uri.path, child: child),
+      builder: (c, state, child) =>
+          AppShell(location: state.uri.path, child: child),
       routes: [
         for (final t in _tabs)
-          GoRoute(path: t.$2, pageBuilder: (c, s) => NoTransitionPage(child: t.$4)),
+          GoRoute(
+              path: t.$2, pageBuilder: (c, s) => NoTransitionPage(child: t.$4)),
       ],
     ),
   ]);
@@ -49,8 +51,8 @@ class AppShell extends StatelessWidget {
     final idx = () {
       final exact = _tabs.indexWhere((t) => t.$2 == location);
       if (exact >= 0) return exact;
-      final nested = _tabs.indexWhere(
-          (t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
+      final nested = _tabs
+          .indexWhere((t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
       return nested < 0 ? 0 : nested;
     }();
     void go(int i) => context.go(_tabs[i].$2);
@@ -64,7 +66,8 @@ class AppShell extends StatelessWidget {
             onDestinationSelected: go,
             destinations: [
               for (final t in _tabs)
-                NavigationRailDestination(icon: Icon(t.$3), label: Text(s.t(t.$1))),
+                NavigationRailDestination(
+                    icon: Icon(t.$3), label: Text(s.t(t.$1))),
             ],
           ),
           const VerticalDivider(width: 1),

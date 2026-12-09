@@ -13,7 +13,9 @@ class Repo {
       .watch();
   Future<void> addSubject(String name, int color, int weeklyGoal) =>
       db.into(db.subjects).insert(SubjectsCompanion.insert(
-          name: name, colorValue: Value(color), weeklyGoalMinutes: Value(weeklyGoal)));
+          name: name,
+          colorValue: Value(color),
+          weeklyGoalMinutes: Value(weeklyGoal)));
   Future<void> deleteSubject(int id) =>
       (db.delete(db.subjects)..where((s) => s.id.equals(id))).go();
 
@@ -45,17 +47,19 @@ class Repo {
           (t) => OrderingTerm.asc(t.dueDate),
         ]))
       .watch();
-  Future<void> addTask(String title, DateTime? due) =>
-      db.into(db.tasks).insert(TasksCompanion.insert(title: title, dueDate: Value(due)));
-  Future<void> toggleTask(Task t) => (db.update(db.tasks)..where((x) => x.id.equals(t.id)))
-      .write(TasksCompanion(done: Value(!t.done)));
+  Future<void> addTask(String title, DateTime? due) => db
+      .into(db.tasks)
+      .insert(TasksCompanion.insert(title: title, dueDate: Value(due)));
+  Future<void> toggleTask(Task t) =>
+      (db.update(db.tasks)..where((x) => x.id.equals(t.id)))
+          .write(TasksCompanion(done: Value(!t.done)));
   Future<void> deleteTask(int id) =>
       (db.delete(db.tasks)..where((t) => t.id.equals(id))).go();
 
   // Exams
-  Stream<List<Exam>> watchExams() => (db.select(db.exams)
-        ..orderBy([(e) => OrderingTerm.asc(e.examDate)]))
-      .watch();
+  Stream<List<Exam>> watchExams() =>
+      (db.select(db.exams)..orderBy([(e) => OrderingTerm.asc(e.examDate)]))
+          .watch();
   Future<void> addExam(String title, DateTime date) => db
       .into(db.exams)
       .insert(ExamsCompanion.insert(title: title, examDate: date));
@@ -66,29 +70,39 @@ class Repo {
       (db.delete(db.exams)..where((e) => e.id.equals(id))).go();
 
   // Notes
-  Stream<List<Note>> watchNotes() => (db.select(db.notes)
-        ..orderBy([(n) => OrderingTerm.desc(n.updatedAt)]))
-      .watch();
+  Stream<List<Note>> watchNotes() =>
+      (db.select(db.notes)..orderBy([(n) => OrderingTerm.desc(n.updatedAt)]))
+          .watch();
   Future<void> addNote(String title, String body) => db
       .into(db.notes)
       .insert(NotesCompanion.insert(title: title, body: Value(body)));
   Future<void> updateNote(int id, String title, String body) =>
       (db.update(db.notes)..where((n) => n.id.equals(id))).write(NotesCompanion(
-          title: Value(title), body: Value(body), updatedAt: Value(DateTime.now())));
+          title: Value(title),
+          body: Value(body),
+          updatedAt: Value(DateTime.now())));
   Future<void> deleteNote(int id) =>
       (db.delete(db.notes)..where((n) => n.id.equals(id))).go();
 
   // Backup (JSON, no file-picker dependency so it works on every platform)
   Future<String> exportJson() async => jsonEncode({
         'version': 1,
-        'subjects': [for (final r in await db.select(db.subjects).get()) r.toJson()],
-        'topics': [for (final r in await db.select(db.topics).get()) r.toJson()],
-        'sessions': [for (final r in await db.select(db.studySessions).get()) r.toJson()],
+        'subjects': [
+          for (final r in await db.select(db.subjects).get()) r.toJson()
+        ],
+        'topics': [
+          for (final r in await db.select(db.topics).get()) r.toJson()
+        ],
+        'sessions': [
+          for (final r in await db.select(db.studySessions).get()) r.toJson()
+        ],
         'exams': [for (final r in await db.select(db.exams).get()) r.toJson()],
         'tasks': [for (final r in await db.select(db.tasks).get()) r.toJson()],
         'notes': [for (final r in await db.select(db.notes).get()) r.toJson()],
         'goals': [for (final r in await db.select(db.goals).get()) r.toJson()],
-        'settings': [for (final r in await db.select(db.appSettings).get()) r.toJson()],
+        'settings': [
+          for (final r in await db.select(db.appSettings).get()) r.toJson()
+        ],
       });
 
   /// Merges a backup into the database (same ids are overwritten).
@@ -104,8 +118,10 @@ class Repo {
     if (decoded is! Map || decoded['version'] != 1) {
       throw const FormatException('bad backup');
     }
+    // Typed up front: `decoded` is not promoted inside the closure below.
+    final Map<dynamic, dynamic> doc = decoded;
     List<Map<String, dynamic>> rows(String k) => [
-          for (final e in (decoded[k] as List? ?? const []))
+          for (final e in (doc[k] as List? ?? const []))
             Map<String, dynamic>.from(e as Map),
         ];
 
@@ -163,11 +179,11 @@ class Repo {
   }
 
   // Settings
-  Future<String?> getSetting(String key) async => (await (db.select(db.appSettings)
-            ..where((t) => t.key.equals(key)))
-          .getSingleOrNull())
-      ?.value;
-  Future<void> setSetting(String key, String value) => db
-      .into(db.appSettings)
-      .insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));
+  Future<String?> getSetting(String key) async =>
+      (await (db.select(db.appSettings)..where((t) => t.key.equals(key)))
+              .getSingleOrNull())
+          ?.value;
+  Future<void> setSetting(String key, String value) =>
+      db.into(db.appSettings).insertOnConflictUpdate(
+          AppSettingsCompanion.insert(key: key, value: value));
 }

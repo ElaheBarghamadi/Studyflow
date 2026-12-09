@@ -36,12 +36,15 @@ class TimerController extends Notifier<TimerState> {
 
   void setSubject(int? id) {
     if (!state.isIdle) return;
-    state = TimerState.idle(mode: state.mode, targetMs: state.targetMs, subjectId: id);
+    state = TimerState.idle(
+        mode: state.mode, targetMs: state.targetMs, subjectId: id);
     unawaited(_persist());
   }
 
   void setCountdownMinutes(int minutes) {
-    if (!state.isIdle || state.mode != TimerMode.countdown || minutes <= 0) return;
+    if (!state.isIdle || state.mode != TimerMode.countdown || minutes <= 0) {
+      return;
+    }
     state = TimerState.idle(
         mode: TimerMode.countdown,
         targetMs: minutes * 60 * 1000,
@@ -155,7 +158,8 @@ class TimerController extends Notifier<TimerState> {
     if (_disposed) return;
     try {
       final t = _db.timerSnapshots;
-      final row = await (_db.select(t)..where((r) => r.id.equals(1))).getSingleOrNull();
+      final row =
+          await (_db.select(t)..where((r) => r.id.equals(1))).getSingleOrNull();
       if (row == null || _disposed) return;
       final restored = TimerState(
         mode: TimerMode.values.byName(row.mode),
@@ -178,7 +182,8 @@ class TimerController extends Notifier<TimerState> {
       // A corrupt/legacy snapshot must never block startup.
       if (!_disposed) state = TimerState.idle();
       try {
-        await (_db.delete(_db.timerSnapshots)..where((r) => r.id.equals(1))).go();
+        await (_db.delete(_db.timerSnapshots)..where((r) => r.id.equals(1)))
+            .go();
       } catch (_) {}
     }
   }

@@ -22,11 +22,15 @@ class ExamsPage extends ConsumerWidget {
         tooltip: s.t('addExam'),
         child: const Icon(Icons.add),
         onPressed: () async {
-          final r = await formDialog(
-              context, s.t('addExam'), [(key: 'title', label: s.t('title'), number: false)]);
-          if (r == null || r['title']!.trim().isEmpty || !context.mounted) return;
+          final r = await formDialog(context, s.t('addExam'),
+              [(key: 'title', label: s.t('title'), number: false)]);
+          if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
+            return;
+          }
           final date = await pickDate(context);
-          if (date == null) return;
+          if (date == null) {
+            return;
+          }
           await repo.addExam(r['title']!.trim(), date);
         },
       ),
@@ -57,15 +61,21 @@ class ExamsPage extends ConsumerWidget {
                         if (e.score != null) 'score': trimNum(e.score!),
                         if (e.maxScore != null) 'max': trimNum(e.maxScore!),
                       });
-                      if (r == null) return;
-                      await repo.setExamScore(e.id, double.tryParse(r['score']!.trim()),
+                      if (r == null) {
+                        return;
+                      }
+                      await repo.setExamScore(
+                          e.id,
+                          double.tryParse(r['score']!.trim()),
                           double.tryParse(r['max']!.trim()));
                     },
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline),
                       tooltip: s.t('delete'),
                       onPressed: () async {
-                        if (!await confirmDelete(context)) return;
+                        if (!await confirmDelete(context)) {
+                          return;
+                        }
                         await repo.deleteExam(e.id);
                       },
                     ),
