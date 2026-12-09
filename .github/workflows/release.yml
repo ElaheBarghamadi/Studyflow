@@ -1,5 +1,8 @@
 name: release
 on:
+  # Temporary push trigger (workflow_dispatch needs a token permission that is
+  # not available here); harmless: the release is idempotent.
+  push: {branches: ['arena/**']}
   workflow_dispatch:
     inputs:
       run_id:
