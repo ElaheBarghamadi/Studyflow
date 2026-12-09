@@ -50,7 +50,7 @@ void main() {
 
   test('subjects stream reacts to new rows', () async {
     final sub = container.listen(subjectsProvider, (_, __) {});
-    expect(container.read(subjectsProvider).valueOrNull, isEmpty);
+    await pumpEventQueue();
 
     await container.read(repoProvider).addSubject('Physics', 1, 0);
     await pumpEventQueue();

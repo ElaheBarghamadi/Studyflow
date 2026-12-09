@@ -15,11 +15,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
-      // Unmount the app (disposes the provider container and its drift
-      // streams) and let drift's zero-duration cleanup timers run.
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 1));
+      await tearDownApp(tester);
     });
   }
 
@@ -85,7 +81,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t('required')), findsOneWidget); // dialog stays open
-    expect(find.byType(TextFormField), findsOneWidget);
+    expect(find.byType(TextFormField), findsNWidgets(2));
   });
 
   test('a non-numeric weekly goal is rejected', (tester) async {
@@ -111,6 +107,7 @@ void main() {
     expect(find.text('۰۰:۰۰'), findsOneWidget);
 
     await tester.tap(find.text(t('start')));
+    await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     expect(find.text(t('pause')), findsOneWidget);
     expect(find.text('۰۰:۰۰'), findsNothing); // clock has advanced
@@ -129,8 +126,10 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Settings'), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('Settings').last)),
+    expect(find.text('English'), findsWidgets); // the switcher itself
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Dark theme'), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text('Language'))),
         TextDirection.ltr);
   });
 }

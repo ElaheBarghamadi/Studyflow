@@ -40,6 +40,16 @@ Future<void> pumpApp(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Disposes the app and lets drift's shutdown work run, so no timers are left
+/// pending when flutter_test checks invariants.
+Future<void> tearDownApp(WidgetTester tester) async {
+  final container = containerOf(tester);
+  container.read(databaseProvider).close();
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 1));
+}
+
 /// Reads the app's provider container from a widget in the (test) tree.
 ProviderContainer containerOf(WidgetTester tester) => ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),

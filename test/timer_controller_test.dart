@@ -12,11 +12,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
-      // Unmount the app (disposes the provider container and its drift
-      // streams) and let drift's zero-duration cleanup timers run.
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 1));
+      await tearDownApp(tester);
     });
   }
 
