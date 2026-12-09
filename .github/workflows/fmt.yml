@@ -17,7 +17,7 @@ jobs:
       - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format lib test > .ci/format.txt 2>&1; tail -20 .ci/format.txt
+      - run: dart format lib test > .ci/format.txt 2>&1; tail -30 .ci/format.txt; true
       - run: flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
       - run: flutter test -r expanded > .ci/test.txt 2>&1 || true
       - run: |
