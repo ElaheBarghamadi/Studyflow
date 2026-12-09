@@ -27,8 +27,7 @@ void main() {
         TextDirection.rtl);
   });
 
-  test('every tab is reachable from the navigation rail',
-      (tester) async {
+  test('every tab is reachable from the navigation rail', (tester) async {
     await pumpApp(tester);
 
     for (final (icon, key) in [

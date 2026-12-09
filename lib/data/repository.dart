@@ -16,10 +16,12 @@ class Repo {
           name: name,
           colorValue: Value(color),
           weeklyGoalMinutes: Value(weeklyGoal)));
+
   /// Deletes a subject and detaches it from everything that referenced it.
   /// Done explicitly so it never depends on SQLite's `foreign_keys` pragma.
   Future<void> deleteSubject(int id) => db.transaction(() async {
-        await (db.update(db.studySessions)..where((s) => s.subjectId.equals(id)))
+        await (db.update(db.studySessions)
+              ..where((s) => s.subjectId.equals(id)))
             .write(const StudySessionsCompanion(subjectId: Value(null)));
         await (db.update(db.exams)..where((e) => e.subjectId.equals(id)))
             .write(const ExamsCompanion(subjectId: Value(null)));

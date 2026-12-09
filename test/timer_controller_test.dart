@@ -30,8 +30,7 @@ void main() {
     expect(st.targetMs, 15 * 60 * 1000);
   });
 
-  test('configuration is locked while the timer is running',
-      (tester) async {
+  test('configuration is locked while the timer is running', (tester) async {
     await pumpApp(tester);
     await tester.pumpAndSettle();
 
