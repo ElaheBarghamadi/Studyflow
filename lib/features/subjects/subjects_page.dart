@@ -56,14 +56,15 @@ class SubjectsPage extends ConsumerWidget {
                         label: s.t('add'), icon: Icons.add, onPressed: add),
                   )
                 : ListView(
-                    padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+                    padding: const EdgeInsets.fromLTRB(
+                        N.pagePad, 10, N.pagePad, N.listBottom),
                     children: [
                       for (var i = 0; i < list.length; i++)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 14),
                           child: NBox(
                             color: N.white,
-                            padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
                             child: Row(children: [
                               Container(
                                 width: 40,
@@ -92,7 +93,7 @@ class SubjectsPage extends ConsumerWidget {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline,
+                                icon: Icon(Icons.delete_outline,
                                     color: N.ink),
                                 tooltip: s.t('delete'),
                                 onPressed: () async {

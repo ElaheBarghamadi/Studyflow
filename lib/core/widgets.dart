@@ -11,34 +11,34 @@ class NBox extends StatelessWidget {
   const NBox({
     super.key,
     required this.child,
-    this.color = N.cream,
+    Color? color,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
     this.radius = N.radius,
     this.shadowOffset = const Offset(5, 5),
-    this.shadowColor = N.ink,
-    this.borderColor = N.ink,
+    Color? shadowColor,
+    Color? borderColor,
   });
 
   final Widget child;
-  final Color color;
+  final Color? color;
   final EdgeInsets padding;
   final VoidCallback? onTap;
   final double radius;
   final Offset shadowOffset;
-  final Color shadowColor;
-  final Color borderColor;
+  final Color? shadowColor;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
     final content = DecoratedBox(
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? N.cream,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: borderColor, width: N.border),
+        border: Border.all(color: borderColor ?? N.ink, width: N.border),
         boxShadow: [
           BoxShadow(
-            color: shadowColor,
+            color: shadowColor ?? N.shadowColor,
             offset: shadowOffset,
             blurRadius: 0,
             spreadRadius: 0,
@@ -93,8 +93,8 @@ class NButton extends StatelessWidget {
     required this.label,
     this.icon,
     this.onPressed,
-    this.color = N.lime,
-    this.foreground = N.ink,
+    Color? color,
+    Color? foreground,
     this.expanded = false,
     this.small = false,
   });
@@ -102,14 +102,16 @@ class NButton extends StatelessWidget {
   final String label;
   final IconData? icon;
   final VoidCallback? onPressed;
-  final Color color;
-  final Color foreground;
+  final Color? color;
+  final Color? foreground;
   final bool expanded;
   final bool small;
 
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
+    final fill = color ?? N.lime;
+    final fg = foreground ?? N.onAccent;
     final button = _Pressable(
       onTap: enabled ? onPressed! : () {},
       child: Opacity(
@@ -120,7 +122,7 @@ class NButton extends StatelessWidget {
             vertical: small ? 9 : 14,
           ),
           decoration: BoxDecoration(
-            color: color,
+            color: fill,
             borderRadius: BorderRadius.circular(N.radiusSmall),
             border: Border.all(color: N.ink, width: N.border),
             boxShadow:
@@ -131,7 +133,7 @@ class NButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: small ? 17 : 20, color: foreground),
+                Icon(icon, size: small ? 17 : 20, color: fg),
                 const SizedBox(width: 8),
               ],
               // Flexible so a long Persian label shrinks instead of overflowing
@@ -143,7 +145,7 @@ class NButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: (small ? N.label.copyWith(fontSize: 13) : N.title)
-                      .copyWith(color: foreground),
+                      .copyWith(color: fg),
                 ),
               ),
             ],
@@ -160,12 +162,12 @@ class NBadge extends StatelessWidget {
   const NBadge(
     this.text, {
     super.key,
-    this.color = N.lime,
+    Color? color,
     this.icon,
   });
 
   final String text;
-  final Color color;
+  final Color? color;
   final IconData? icon;
 
   @override
@@ -173,16 +175,16 @@ class NBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? N.lime,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: N.ink, width: 2),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[
-          Icon(icon, size: 13, color: N.ink),
+          Icon(icon, size: 13, color: N.onAccent),
           const SizedBox(width: 4),
         ],
-        Text(text, style: N.label.copyWith(fontSize: 12)),
+        Text(text, style: N.label.copyWith(fontSize: 12, color: N.onAccent)),
       ]),
     );
   }
@@ -252,11 +254,47 @@ class NAddButton extends StatelessWidget {
   }
 }
 
+/// Chunky progress bar: ink frame, hard radius, no gradient.
+class NProgressBar extends StatelessWidget {
+  const NProgressBar({
+    super.key,
+    required this.value,
+    this.color,
+    this.track,
+    this.height = 16,
+  });
+
+  final double value;
+  final Color? color;
+  final Color? track;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: track ?? N.paperAlt,
+        border: Border.all(color: N.ink, width: 2),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: FractionallySizedBox(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: value.clamp(0.0, 1.0),
+          child: ColoredBox(color: color ?? N.lime),
+        ),
+      ),
+    );
+  }
+}
+
 /// Section heading with a bold underline block.
 class NSectionTitle extends StatelessWidget {
-  const NSectionTitle(this.text, {super.key, this.color = N.ink});
+  const NSectionTitle(this.text, {super.key, this.color});
   final String text;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -265,12 +303,20 @@ class NSectionTitle extends StatelessWidget {
         width: 10,
         height: 10,
         decoration: BoxDecoration(
-          color: color,
+          color: color ?? N.lime,
+          borderRadius: BorderRadius.circular(3),
           border: Border.all(color: N.ink, width: 2),
         ),
       ),
-      const SizedBox(width: 8),
-      Text(text, style: N.title),
+      const SizedBox(width: 10),
+      Flexible(
+        child: Text(
+          text,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: N.title,
+        ),
+      ),
     ]);
   }
 }
@@ -292,14 +338,17 @@ Future<Map<String, String>?> formDialog(
     builder: (ctx) {
       final formKey = GlobalKey<FormState>();
       return AlertDialog(
-        title: Text(title, style: N.hero.copyWith(fontSize: 24)),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+        titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 6),
+        contentPadding: const EdgeInsets.fromLTRB(22, 4, 22, 4),
+        title: Text(title, style: N.hero.copyWith(fontSize: 23)),
         content: Form(
           key: formKey,
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               for (final f in fields)
                 Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 14),
                   child: TextFormField(
                     controller: ctrls[f.key],
                     autofocus: f == fields.first,
@@ -341,7 +390,7 @@ Future<Map<String, String>?> formDialog(
             ]),
           ),
         ),
-        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        actionsPadding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
         actions: [
           Row(children: [
             Expanded(
@@ -409,9 +458,12 @@ Future<bool> confirm(
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+      titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+      contentPadding: const EdgeInsets.fromLTRB(22, 0, 22, 8),
       title: Text(title, style: N.hero.copyWith(fontSize: 22)),
       content: Text(message, style: N.body.copyWith(fontSize: 15)),
-      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      actionsPadding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
       actions: [
         Row(children: [
           Expanded(

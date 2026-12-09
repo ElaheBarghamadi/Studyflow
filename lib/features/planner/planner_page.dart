@@ -49,14 +49,15 @@ class PlannerPage extends ConsumerWidget {
               final pending = list.where((t) => !t.done).toList();
               final done = list.where((t) => t.done).toList();
               return ListView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+                padding: const EdgeInsets.fromLTRB(
+                    N.pagePad, 10, N.pagePad, N.listBottom),
                 children: [
                   for (final t in [...pending, ...done])
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 14),
                       child: NBox(
                         color: t.done ? N.paperAlt : N.white,
-                        padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+                        padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
                         shadowOffset: const Offset(4, 4),
                         child: Row(children: [
                           GestureDetector(
@@ -100,7 +101,7 @@ class PlannerPage extends ConsumerWidget {
                                         color: !t.done &&
                                                 startOfDay(t.dueDate!)
                                                     .isBefore(today)
-                                            ? const Color(0xFFE53935)
+                                            ? N.danger
                                             : N.ink.withValues(alpha: 0.7),
                                       ),
                                     ),
@@ -110,7 +111,7 @@ class PlannerPage extends ConsumerWidget {
                           ),
                           IconButton(
                             icon:
-                                const Icon(Icons.delete_outline, color: N.ink),
+                                Icon(Icons.delete_outline, color: N.ink),
                             tooltip: s.t('delete'),
                             onPressed: () async {
                               if (!await confirmDelete(context)) return;

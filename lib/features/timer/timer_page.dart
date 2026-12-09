@@ -61,7 +61,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
         NPageHeader(title: s.t('timer'), subtitle: s.t('pomodoro')),
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 6, 18, N.listBottom),
+            padding: const EdgeInsets.fromLTRB(
+                N.pagePad, 8, N.pagePad, N.listBottom),
             children: [
               // ---- mode picker: chunky segmented stickers ----
               Row(children: [
@@ -81,12 +82,12 @@ class _TimerPageState extends ConsumerState<TimerPage>
                     ),
                   ),
               ]),
-              const SizedBox(height: 18),
+              const SizedBox(height: N.gapL),
 
               // ---- hero timer card ----
               NBox(
                 color: N.lime,
-                padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
                 shadowOffset: const Offset(8, 8),
                 child: Column(children: [
                   Row(
@@ -167,12 +168,12 @@ class _TimerPageState extends ConsumerState<TimerPage>
                   ],
                 ]),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: N.gap),
 
               // ---- subject ----
               NBox(
                 color: N.white,
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
                 child: Row(children: [
                   Text(s.t('subject'), style: N.label.copyWith(fontSize: 13)),
                   const SizedBox(width: 12),
@@ -183,7 +184,7 @@ class _TimerPageState extends ConsumerState<TimerPage>
                         isExpanded: true,
                         borderRadius: BorderRadius.circular(N.radiusSmall),
                         style: N.title.copyWith(fontSize: 15),
-                        icon: const Icon(Icons.expand_more, color: N.ink),
+                        icon: Icon(Icons.expand_more, color: N.ink),
                         items: [
                           DropdownMenuItem<int?>(
                             value: null,
@@ -217,9 +218,9 @@ class _TimerPageState extends ConsumerState<TimerPage>
               ),
 
               if (st.mode == TimerMode.countdown && st.isIdle) ...[
-                const SizedBox(height: 16),
+                const SizedBox(height: N.gapL),
                 NSectionTitle(s.t('countdown')),
-                const SizedBox(height: 10),
+                const SizedBox(height: N.gapS),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final m in [15, 25, 45, 60, 90])
                     GestureDetector(
@@ -264,7 +265,7 @@ class _ModeSticker extends StatelessWidget {
       child: Opacity(
         opacity: onTap == null && !active ? 0.45 : 1,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: active ? N.ink : N.white,

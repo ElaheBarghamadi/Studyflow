@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/services.dart' show SystemSound, SystemSoundType;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/notifier.dart';
 import '../../core/providers.dart';
 import '../../data/database.dart';
 import 'timer_engine.dart';
@@ -98,6 +99,15 @@ class TimerController extends Notifier<TimerState> {
     final now = _now;
     if (!state.isFinished(now)) return;
     SystemSound.play(SystemSoundType.alert);
+    // Remind even if the app is in the background: the phone buzzes when a
+    // focus block or a break is over.
+    final focusEnded = state.mode == TimerMode.pomodoro &&
+        state.phase == PomodoroPhase.focus;
+    unawaited(NotifierService.instance.phaseFinished(
+      focusEnded: focusEnded,
+      faBody: 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.',
+      enBody: 'Break is over; back to focus.',
+    ));
     switch (state.mode) {
       case TimerMode.stopwatch:
         return;

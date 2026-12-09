@@ -11,6 +11,7 @@ import '../features/settings/settings_page.dart';
 import '../features/subjects/subjects_page.dart';
 import '../features/timer/timer_page.dart';
 import 'design.dart';
+import 'reminders.dart';
 import 'strings.dart';
 
 typedef _Tab = (String, String, IconData, Widget);
@@ -60,7 +61,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.location, required this.child});
   final String location;
   final Widget child;
@@ -76,9 +77,11 @@ class AppShell extends StatelessWidget {
   void _go(BuildContext context, String path) => context.go(path);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
+    // Keeps the scheduled reminders in step with the plan (cheap, idempotent).
+    ref.watch(remindersSyncProvider);
 
     if (wide) {
       return Scaffold(
@@ -100,12 +103,14 @@ class AppShell extends StatelessWidget {
   }
 }
 
-/// Phone navigation: a floating black bar with a lime active tab.
+/// Phone navigation: a floating cream dock, a lime pill for the active tab.
 ///
-/// There are eight destinations, more than fits on a phone, so the bar scrolls
-/// horizontally and always brings the active tab fully into view (the bar is
-/// rebuilt when the location changes, and the resulting scroll is animated
-/// after the first frame).
+/// Nine destinations do not fit on a phone, so the dock scrolls horizontally
+/// and always brings the active tab fully into view (it is rebuilt when the
+/// location changes, and the resulting scroll is animated after the first
+/// frame). The active tab is a lime sticker with a hard ink shadow; everything
+/// else is plain ink on the card, so the bar reads as paper rather than as a
+/// heavy black slab.
 class _BottomBar extends StatefulWidget {
   const _BottomBar({
     required this.index,
@@ -123,7 +128,7 @@ class _BottomBar extends StatefulWidget {
 
 class _BottomBarState extends State<_BottomBar> {
   static const double _itemWidth = 74;
-  static const double _pad = 6;
+  static const double _pad = 8;
 
   final _controller = ScrollController();
 
@@ -182,11 +187,10 @@ class _BottomBarState extends State<_BottomBar> {
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         child: Container(
           decoration: BoxDecoration(
-            color: N.ink,
-            borderRadius: BorderRadius.circular(N.radius),
+            color: N.cream,
+            borderRadius: BorderRadius.circular(N.radius + 4),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow:
-                N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
+            boxShadow: N.shadow(const Offset(0, 4)),
           ),
           padding: const EdgeInsets.all(_pad),
           child: SingleChildScrollView(
@@ -227,28 +231,31 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ink = active ? N.onAccent : N.ink;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         curve: Curves.easeOut,
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
         decoration: BoxDecoration(
           color: active ? N.lime : Colors.transparent,
           borderRadius: BorderRadius.circular(N.radiusSmall),
+          border: Border.all(
+            color: active ? N.ink : Colors.transparent,
+            width: 2,
+          ),
+          boxShadow: active ? N.shadow(const Offset(2, 2)) : null,
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 22, color: active ? N.ink : N.cream),
+          Icon(icon, size: 21, color: ink),
           const SizedBox(height: 3),
           Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: N.label.copyWith(
-              fontSize: 10.5,
-              color: active ? N.ink : N.cream,
-            ),
+            style: N.label.copyWith(fontSize: 10.5, color: ink),
           ),
         ]),
       ),
@@ -267,23 +274,25 @@ class _SideRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 248,
-      decoration: const BoxDecoration(
-        color: N.paper,
-        border: Border(right: BorderSide(color: N.ink, width: N.border)),
+      width: 252,
+      decoration: BoxDecoration(
+        color: N.cream,
+        border: Border(
+          right: BorderSide(color: N.ink, width: N.border),
+        ),
       ),
       child: SafeArea(
         right: false,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
           children: [
             Padding(
-              padding: const EdgeInsets.only(bottom: 18, left: 4),
+              padding: const EdgeInsets.only(bottom: 22, left: 4),
               child: Text('StudyFlow', style: N.hero.copyWith(fontSize: 26)),
             ),
             for (var i = 0; i < _tabs.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 6),
                 child: GestureDetector(
                   onTap: () => onSelect(_tabs[i].$2),
                   child: Container(

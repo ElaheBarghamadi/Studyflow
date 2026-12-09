@@ -48,14 +48,15 @@ class ExamsPage extends ConsumerWidget {
                         label: s.t('addExam'), icon: Icons.add, onPressed: add),
                   )
                 : ListView(
-                    padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+                    padding: const EdgeInsets.fromLTRB(
+                        N.pagePad, 10, N.pagePad, N.listBottom),
                     children: [
                       for (final e in list)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 14),
                           child: NBox(
                             color: e.score != null ? N.paperAlt : N.white,
-                            padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+                            padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
                             onTap: () async {
                               final r =
                                   await formDialog(context, s.t('score'), [
@@ -108,7 +109,7 @@ class ExamsPage extends ConsumerWidget {
                                   children: [
                                     Text(e.title,
                                         style: N.title.copyWith(fontSize: 16)),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: 5),
                                     Text(
                                       [
                                         fmtDate(e.examDate, jalali: s.isFa),
@@ -124,7 +125,7 @@ class ExamsPage extends ConsumerWidget {
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline,
+                                icon: Icon(Icons.delete_outline,
                                     color: N.ink),
                                 tooltip: s.t('delete'),
                                 onPressed: () async {

@@ -100,7 +100,8 @@ class JalaliMonthView extends ConsumerWidget {
 
     return NBox(
       color: N.white,
-      padding: EdgeInsets.fromLTRB(10, compact ? 10 : 14, 10, 10),
+      padding: EdgeInsets.fromLTRB(
+          compact ? 12 : 14, compact ? 12 : 16, compact ? 12 : 14, 14),
       radius: compact ? N.radiusSmall : N.radius,
       shadowOffset: compact ? const Offset(4, 4) : const Offset(6, 6),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -119,9 +120,9 @@ class JalaliMonthView extends ConsumerWidget {
                   onSelectDay?.call(today.toGregorian());
                 },
         ),
-        SizedBox(height: compact ? 6 : 10),
+        SizedBox(height: compact ? 10 : 16),
         _WeekdayRow(s: s, compact: compact),
-        const SizedBox(height: 4),
+        const SizedBox(height: compact ? 6 : 10),
         _Grid(
           shown: shown,
           today: today,
@@ -133,7 +134,7 @@ class JalaliMonthView extends ConsumerWidget {
           onTap: onSelectDay,
         ),
         if (goal > 0) ...[
-          SizedBox(height: compact ? 8 : 12),
+          SizedBox(height: compact ? 12 : 18),
           _MonthProgress(total: monthTotal, goal: goal, s: s),
         ],
       ]),
@@ -161,7 +162,9 @@ class _MonthBar extends StatelessWidget {
     final s = S.of(context);
     final title =
         '${s.monthName(shown.month)} ${digitsOf('${shown.year}', fa: s.isFa)}';
-    return Row(children: [
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Row(children: [
       if (onPrev != null)
         _RoundButton(icon: Icons.chevron_right, onTap: onPrev!)
       else
@@ -183,11 +186,12 @@ class _MonthBar extends StatelessWidget {
         const SizedBox(width: 6),
         GestureDetector(
           onTap: onToday,
-          child:
-              NBadge(s.t('today'), color: isCurrentMonth ? N.lime : N.paperAlt),
+          child: NBadge(s.t('today'),
+              color: isCurrentMonth ? N.lime : N.paperAlt),
         ),
       ],
-    ]);
+    ]),
+    );
   }
 }
 
@@ -231,7 +235,7 @@ class _WeekdayRow extends StatelessWidget {
                 s.weekdayShort(i),
                 style: N.label.copyWith(
                   fontSize: compact ? 9 : 10.5,
-                  color: i == 6 ? const Color(0xFFB23A48) : N.ink,
+                  color: i == 6 ? N.weekend : N.ink,
                 ),
               ),
             ),
@@ -385,22 +389,7 @@ class _MonthProgress extends StatelessWidget {
             style: N.label.copyWith(fontSize: 11)),
       ]),
       const SizedBox(height: 6),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Container(
-          height: 12,
-          decoration: BoxDecoration(
-            color: N.paperAlt,
-            border: Border.all(color: N.ink, width: 2),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: FractionallySizedBox(
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: pct,
-            child: Container(color: N.pink),
-          ),
-        ),
-      ),
+      NProgressBar(value: pct, color: N.pink, height: 12),
     ]);
   }
 }

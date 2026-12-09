@@ -43,7 +43,8 @@ class NotesPage extends ConsumerWidget {
                         label: s.t('addNote'), icon: Icons.add, onPressed: add),
                   )
                 : ListView(
-                    padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+                    padding: const EdgeInsets.fromLTRB(
+                        N.pagePad, 10, N.pagePad, N.listBottom),
                     children: [
                       for (var i = 0; i < list.length; i++)
                         Padding(
@@ -52,7 +53,7 @@ class NotesPage extends ConsumerWidget {
                             color: i % 3 == 0
                                 ? N.lime
                                 : (i % 3 == 1 ? N.white : N.pink),
-                            padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+                            padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
                             onTap: () async {
                               final n = list[i];
                               final r = await formDialog(
@@ -91,7 +92,7 @@ class NotesPage extends ConsumerWidget {
                                     ),
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.delete_outline,
+                                    icon: Icon(Icons.delete_outline,
                                         color: N.ink),
                                     tooltip: s.t('delete'),
                                     onPressed: () async {

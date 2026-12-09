@@ -156,7 +156,8 @@ class AnalyticsPage extends ConsumerWidget {
         NPageHeader(title: s.t('analytics'), subtitle: s.t(_rangeKey(range))),
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+            padding: const EdgeInsets.fromLTRB(
+                        N.pagePad, 10, N.pagePad, N.listBottom),
             children: [
               _RangeBar(
                 value: ref.watch(analyticsRangeProvider),
@@ -344,7 +345,7 @@ class _DailyBars extends StatelessWidget {
             drawVerticalLine: false,
             horizontalInterval: maxY <= 0 ? 1 : (maxY * 1.25) / 3,
             getDrawingHorizontalLine: (_) =>
-                const FlLine(color: N.paperAlt, strokeWidth: 2),
+                FlLine(color: N.paperAlt, strokeWidth: 2),
           ),
           borderData: FlBorderData(
             show: true,
@@ -407,7 +408,7 @@ class _DailyBars extends StatelessWidget {
                   toY: values[i],
                   width: per,
                   color: dateKey(stats.days[i]) == todayKey ? N.pink : N.lime,
-                  borderSide: const BorderSide(color: N.ink, width: 2),
+                  borderSide: BorderSide(color: N.ink, width: 2),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(3),
                     topRight: Radius.circular(3),
@@ -586,7 +587,7 @@ class _SubjectShare extends StatelessWidget {
                           : colorOf(entries[i].key)),
                   radius: 28,
                   showTitle: false,
-                  borderSide: const BorderSide(color: N.ink, width: 2),
+                  borderSide: BorderSide(color: N.ink, width: 2),
                 ),
             ],
           )),

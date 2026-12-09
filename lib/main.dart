@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/design.dart';
 import 'core/providers.dart';
 import 'core/router.dart';
 import 'core/strings.dart';
-import 'core/design.dart';
+import 'core/notifier.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await NotifierService.instance.init();
+  NotifierService.instance.enabled = true;
   runApp(const ProviderScope(child: StudyFlowApp()));
 }
 
@@ -20,12 +23,18 @@ class StudyFlowApp extends ConsumerWidget {
     // state (localeProvider / themeModeProvider) and rebuilds when it changes.
     ref.watch(bootProvider);
     final locale = ref.watch(localeProvider);
+    final mode = ref.watch(themeModeProvider);
+    final brightness = switch (mode) {
+      ThemeMode.dark => Brightness.dark,
+      ThemeMode.light => Brightness.light,
+      ThemeMode.system => MediaQuery.platformBrightnessOf(context),
+    };
     return MaterialApp.router(
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false,
       theme: N.theme(),
-      darkTheme: N.theme(),
-      themeMode: ref.watch(themeModeProvider),
+      darkTheme: N.theme(brightness: Brightness.dark),
+      themeMode: mode,
       locale: locale,
       supportedLocales: S.supportedLocales,
       localizationsDelegates: const [
@@ -35,9 +44,12 @@ class StudyFlowApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => Directionality(
-        textDirection: S.of(context).textDirection,
-        child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => StudyFlowTheme(
+        brightness: brightness,
+        child: Directionality(
+          textDirection: S.of(context).textDirection,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

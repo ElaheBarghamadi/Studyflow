@@ -146,15 +146,103 @@ def patch_launch_background() -> None:
             (candidate / "launch_background.xml").write_text(xml)
 
 
-def patch_manifest_label() -> None:
-    """Make sure the launcher label is the product name, and the icon points at
-    ic_launcher (Flutter's template already does; be explicit anyway)."""
+def patch_manifest() -> None:
+    """Notifications need a mail-style status icon, the Android 13 permission,
+    a boot receiver (so a scheduled reminder survives a restart) and exact
+    alarms for the quiet-hours-aware 9 o'clock reminders."""
+    icons = {
+        "mdpi": 24,
+        "hdpi": 36,
+        "xhdpi": 48,
+        "xxhdpi": 72,
+        "xxxhdpi": 96,
+    }
+    for name, size in icons.items():
+        folder = RES / f"drawable-{name}"
+        folder.mkdir(parents=True, exist_ok=True)
+        art = Image.open(ROOT / "assets" / "app_icon_foreground.png").convert("RGBA")
+        art = art.resize((size * 3, size * 3), Image.LANCZOS)
+        # Status icons are drawn by the system as a flat silhouette.
+        alpha = art.split()[3].point(lambda a: 255 if a > 40 else 0)
+        glyph = Image.new("RGBA", art.size, (255, 255, 255, 255))
+        glyph.putalpha(alpha)
+        glyph = glyph.resize((size, size), Image.LANCZOS)
+        glyph.save(folder / "ic_notification.png")
+
     manifest = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
     if not manifest.exists():
         return
     xml = manifest.read_text()
     xml = xml.replace('android:label="studyflow"', 'android:label="StudyFlow"')
+    perms = [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+    ]
+    missing = [p for p in perms if p not in xml]
+    if missing:
+        block = "".join(
+            f'    <uses-permission android:name="{p}"/>\n' for p in missing
+        )
+        # after the last existing uses-permission, else right after <manifest ...>
+        idx = xml.rfind("<uses-permission")
+        if idx >= 0:
+            end = xml.index("/>", idx) + 2
+            xml = xml[: end + 1] + block + xml[end + 1 :]
+        else:
+            end = xml.index(">", xml.index("<manifest")) + 1
+            xml = xml[: end + 1] + "\n" + block + xml[end + 1 :]
+
+    receivers = """
+        <receiver android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+"""
+    if "ScheduledNotificationReceiver" not in xml:
+        xml = xml.replace("</application>", receivers + "    </application>")
     manifest.write_text(xml)
+
+
+def patch_gradle() -> None:
+    """flutter_local_notifications needs core-library desugaring (Java 17) and
+    a compileSdk of at least 37."""
+    app = ROOT / "android" / "app" / "build.gradle.kts"
+    if not app.exists():
+        app = ROOT / "android" / "app" / "build.gradle"
+    if not app.exists():
+        return
+    text = app.read_text()
+    if "coreLibraryDesugaringEnabled" in text or "isCoreLibraryDesugaringEnabled" in text:
+        return
+    text = text.replace("compileSdk = flutter.compileSdkVersion", "compileSdk = 37")
+    text = text.replace("compileSdkVersion flutter.compileSdkVersion", "compileSdkVersion 37")
+    text = text.replace("        targetSdk = flutter.targetSdkVersion",
+                        "        targetSdk = 36")
+    text = text.replace("        multiDexEnabled true",
+                        "        multiDexEnabled true")
+    if "compileOptions {" in text:
+        text = text.replace(
+            "compileOptions {",
+            "compileOptions {\n        isCoreLibraryDesugaringEnabled = true\n"
+            "        coreLibraryDesugaringEnabled true",
+            1,
+        )
+    if "coreLibraryDesugaring" not in text:
+        text += (
+            "\n\ndependencies {\n"
+            "    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n"
+            "}\n"
+        )
+    app.write_text(text)
 
 
 def main() -> int:
@@ -167,7 +255,8 @@ def main() -> int:
     make_adaptive_icons(fg)
     make_splash()
     patch_launch_background()
-    patch_manifest_label()
+    patch_manifest()
+    patch_gradle()
     print("branding applied to", RES)
     return 0
 

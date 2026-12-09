@@ -1,0 +1,331 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+
+import 'design.dart';
+import '../data/database.dart';
+
+/// Everything StudyFlow is allowed to remind the user about.
+enum NotifKind {
+  /// A pomodoro phase ended (focus -> break, or break -> focus).
+  phaseDone,
+
+  /// "Your exam is in N days" at 9 in the morning, 7/3/1 days out.
+  examCountdown,
+
+  /// "This task is due today" at 9 in the morning.
+  taskDue,
+}
+
+/// Local reminders: scheduled, cancelling and the Android channel setup.
+///
+/// Deliberately one small service with a synchronous façade. Widget tests run
+/// on a host without a notification plugin host, so every call swallows plugin
+/// errors and the whole thing stays a no-op when `inited` is false.
+class NotifierService {
+  NotifierService._();
+  static final instance = NotifierService._();
+
+  final _plugin = FlutterLocalNotificationsPlugin();
+  bool _inited = false;
+  bool _enabled = true;
+  bool _permissionAsked = false;
+
+  /// Ids are namespaced so one kind can be cancelled without touching another.
+  static const _phaseId = 1000;
+  static const _examBase = 2000;
+  static const _taskBase = 3000;
+
+  static const _phaseChannel = 'studyflow_timer';
+  static const _planChannel = 'studyflow_plans';
+
+  bool get isSupported =>
+      !Platform.isWindows && (Platform.isAndroid || Platform.isIOS);
+
+  bool get enabled => _enabled;
+  set enabled(bool v) => _enabled = v;
+
+  /// Short tick sound + no vibration for the timer, so it fits a study room.
+  AndroidNotificationChannel get _phaseChannelDetails =>
+      const AndroidNotificationChannel(
+        _phaseChannel,
+        'StudyFlow · timer',
+        description: 'Focus and break transitions',
+        importance: Importance.high,
+        playSound: true,
+      );
+
+  AndroidNotificationChannel get _planChannelDetails =>
+      const AndroidNotificationChannel(
+        _planChannel,
+        'StudyFlow · plans',
+        description: 'Exam countdowns and tasks due today',
+        importance: Importance.defaultImportance,
+      );
+
+  Future<void> init() async {
+    if (_inited) return;
+    try {
+      tzdata.initializeTimeZones();
+      tz.setLocalLocation(tz.getLocation(_localZoneName()));
+
+      const android = AndroidInitializationSettings('@drawable/ic_notification');
+      const darwin = DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      );
+      final ok = await _plugin.initialize(
+        const InitializationSettings(android: android, iOS: darwin),
+      );
+      _inited = ok ?? false;
+      if (!_inited) return;
+
+      final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      await androidImpl?.createNotificationChannel(_phaseChannelDetails);
+      await androidImpl?.createNotificationChannel(_planChannelDetails);
+    } catch (_) {
+      // No plugin host (tests, desktop without support): stay disabled.
+      _inited = false;
+    }
+  }
+
+  /// Asks for POST_NOTIFICATIONS / the iOS alert permission exactly once.
+  /// Returns whether notifications may be shown.
+  Future<bool> ensurePermission() async {
+    if (!isSupported || !_inited) return false;
+    if (_permissionAsked) return true;
+    _permissionAsked = true;
+    try {
+      if (Platform.isAndroid) {
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+        await android?.requestNotificationsPermission();
+        await android?.requestExactAlarmsPermission();
+      } else {
+        final ios = _plugin.resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>();
+        await ios?.requestPermissions(alert: true, badge: true, sound: true);
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  AndroidNotificationDetails _android(String channel, String channelName,
+          {Importance importance = Importance.defaultImportance}) =>
+      AndroidNotificationDetails(
+        channel,
+        channelName,
+        importance: importance,
+        priority: importance == Importance.high
+            ? Priority.high
+            : Priority.defaultPriority,
+        styleInformation: const BigTextStyleInformation(''),
+      );
+
+  NotificationDetails _details(NotifKind kind) => NotificationDetails(
+        android: _android(
+          kind == NotifKind.phaseDone ? _phaseChannel : _planChannel,
+          kind == NotifKind.phaseDone ? 'StudyFlow · timer' : 'StudyFlow · plans',
+          importance: kind == NotifKind.phaseDone
+              ? Importance.high
+              : Importance.defaultImportance,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
+
+  /// Shows a reminder right away.
+  Future<void> show(NotifKind kind, String title, String body,
+      {int? id}) async {
+    if (!_enabled || !_inited) return;
+    try {
+      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+    } catch (_) {}
+  }
+
+  /// Schedules a reminder for [when] (must be in the future).
+  Future<void> schedule(NotifKind kind, int id, String title, String body,
+      DateTime when) async {
+    if (!_enabled || !_inited) return;
+    if (!when.isAfter(DateTime.now())) return;
+    try {
+      await _plugin.zonedSchedule(
+        id,
+        title,
+        body,
+        tz.TZDateTime.from(when, tz.local),
+        _details(kind),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    } catch (_) {
+      // Exact alarms can be refused by the OS; a missed reminder must never
+      // crash a timer or a page build.
+    }
+  }
+
+  Future<void> cancel(int id) async {
+    if (!_inited) return;
+    try {
+      await _plugin.cancel(id);
+    } catch (_) {}
+  }
+
+  Future<void> cancelAll() async {
+    if (!_inited) return;
+    try {
+      await _plugin.cancelAll();
+    } catch (_) {}
+  }
+
+  /// Re-schedules the exam countdowns and today's due tasks.
+  ///
+  /// Called after any plan change and once at startup: the calendar is the
+  /// source of truth, so simply cancelling and re-planning is cheap and keeps
+  /// notifications in sync with edited or deleted rows.
+  Future<void> syncPlans({
+    required List<Exam> exams,
+    required List<Task> tasks,
+    required String Function(int days) examBody,
+    required String Function(String title) taskBody,
+    required String examTitle,
+    required String taskTitle,
+    required bool fa,
+  }) async {
+    if (!_enabled || !_inited) return;
+    await cancelAll();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    var i = 0;
+    for (final e in exams) {
+      final examDay = DateTime(e.examDate.year, e.examDate.month, e.examDate.day);
+      if (examDay.isBefore(today)) continue;
+      for (final days in const [1, 3, 7]) {
+        final when = examDay.subtract(Duration(days: days));
+        final reminder =
+            DateTime(when.year, when.month, when.day, 9, 0);
+        if (!reminder.isAfter(now)) continue;
+        await schedule(NotifKind.examCountdown, _examBase + i * 10 + days,
+            examTitle, examBody(days), reminder);
+      }
+      i++;
+      if (i > 20) break; // plenty; avoids flooding the OS scheduler
+    }
+
+    i = 0;
+    for (final t in tasks) {
+      if (t.done || t.dueDate == null) continue;
+      final due = DateTime(t.dueDate!.year, t.dueDate!.month, t.dueDate!.day);
+      if (due.isBefore(today)) continue;
+      // Due date itself at 9:00, plus the evening before at 20:00.
+      final morning = DateTime(due.year, due.month, due.day, 9, 0);
+      if (morning.isAfter(now)) {
+        await schedule(NotifKind.taskDue, _taskBase + i * 10,
+            taskTitle, taskBody(t.title), morning);
+      }
+      final evening = DateTime(due.year, due.month, due.day - 1, 20, 0);
+      if (evening.isAfter(now)) {
+        await schedule(NotifKind.taskDue, _taskBase + i * 10 + 1,
+            taskTitle, taskBody(t.title), evening);
+      }
+      i++;
+      if (i > 20) break;
+    }
+  }
+
+  /// Timer transitions. Called from the timer controller.
+  Future<void> phaseFinished({
+    required bool focusEnded,
+    required String faBody,
+    required String enBody,
+  }) =>
+      show(
+        NotifKind.phaseDone,
+        focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
+        focusEnded ? faBody : enBody,
+        id: _phaseId,
+      );
+
+  /// A reasonable timezone guess. `timezone` ships a full tz database; Android
+  /// supplies the real zone name but the plugin does not expose it, and Iran
+  /// has had no DST since 2022, so a fixed offset fallback is safe.
+  String _localZoneName() {
+    try {
+      final name = DateTime.now().timeZoneName;
+      if (name.contains('Asia/Tehran')) return 'Asia/Tehran';
+      if (name.contains('UTC') || name.isEmpty) return 'UTC';
+      return 'Asia/Tehran';
+    } catch (_) {
+      return 'Asia/Tehran';
+    }
+  }
+}
+
+/// Themed reminder toggle row used by the settings page.
+class NotifPermissionCard extends StatelessWidget {
+  const NotifPermissionCard({
+    super.key,
+    required this.title,
+    required this.body,
+    required this.enabled,
+    required this.onChanged,
+    required this.buttonLabel,
+    required this.onAsk,
+  });
+
+  final String title;
+  final String body;
+  final bool enabled;
+  final ValueChanged<bool> onChanged;
+  final String buttonLabel;
+  final VoidCallback onAsk;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      decoration: BoxDecoration(
+        color: N.lime,
+        borderRadius: BorderRadius.circular(N.radius),
+        border: Border.all(color: N.ink, width: N.border),
+        boxShadow: N.shadow(const Offset(4, 4)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text(title, style: N.title)),
+          Switch(value: enabled, onChanged: onChanged),
+        ]),
+        const SizedBox(height: 6),
+        Text(body,
+            style: N.body.copyWith(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: N.ink.withValues(alpha: 0.75))),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(
+            onPressed: onAsk,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: N.ink,
+              backgroundColor: N.cream,
+              side: BorderSide(color: N.ink, width: 2),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(N.radiusSmall)),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            ),
+            child: Text(buttonLabel,
+                style: N.label.copyWith(fontSize: 12, color: N.ink)),
+          ),
+        ),
+      ]),
+    );
+  }
+}

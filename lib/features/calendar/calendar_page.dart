@@ -62,7 +62,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         ),
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+            padding: const EdgeInsets.fromLTRB(
+                        N.pagePad, 10, N.pagePad, N.listBottom),
             children: [
               JalaliMonthView(
                 month: shown,

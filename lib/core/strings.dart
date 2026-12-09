@@ -111,6 +111,24 @@ class S {
     'dateRequired': 'این مورد بدون تاریخ ذخیره نمی‌شود',
     'dailyBars': 'روند روزانه (دقیقه)',
     'hoursShort': 'ساعت',
+    'themeSystem': 'هم‌سیستم',
+    'themeLight': 'روشن',
+    'themeDark': 'تیره',
+    'appearance': 'ظاهر برنامه',
+    'notifications': 'یادآوری‌ها',
+    'notificationsBody':
+        'یادآوری آزمون (۷، ۳ و ۱ روز مانده)، کارهای سررسید امروز و پایان بلوک‌های پومودورو.',
+    'notificationsOff': 'یادآوری‌ها خاموش است',
+    'allowNotifications': 'اجازهٔ نمایش یادآوری',
+    'notifOn': 'یادآوری‌ها روشن شد',
+    'notifDenied': 'اجازهٔ نمایش یادآوری داده نشد',
+    'examTomorrow': 'آزمون فردا!',
+    'examInDays': 'روز تا آزمون',
+    'taskDueToday': 'این کار امروز سررسید دارد',
+    'taskDueTomorrow': 'این کار فردا سررسید دارد',
+    'nextUp': 'قدم بعدی',
+    'noExam': 'آزمونی در پیش نیست',
+    'todayShort': 'امروز',
   };
 
   /// Jalali month names, Farvardin (1) first.
@@ -282,6 +300,24 @@ class S {
     'dateRequired': 'This needs a date to be saved',
     'dailyBars': 'Daily trend (min)',
     'hoursShort': 'h',
+    'themeSystem': 'System',
+    'themeLight': 'Light',
+    'themeDark': 'Dark',
+    'appearance': 'Appearance',
+    'notifications': 'Reminders',
+    'notificationsBody':
+        'Exam countdowns (7, 3 and 1 days out), tasks due today and the end of each pomodoro block.',
+    'notificationsOff': 'Reminders are off',
+    'allowNotifications': 'Allow reminders',
+    'notifOn': 'Reminders are on',
+    'notifDenied': 'Notification permission was not granted',
+    'examTomorrow': 'Exam tomorrow!',
+    'examInDays': 'days to the exam',
+    'taskDueToday': 'This task is due today',
+    'taskDueTomorrow': 'This task is due tomorrow',
+    'nextUp': 'Next up',
+    'noExam': 'No exam scheduled',
+    'todayShort': 'Today',
   };
 
   String t(String key) => (isFa ? _fa : _en)[key] ?? key;
