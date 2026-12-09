@@ -25,7 +25,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final shown = ref.watch(calendarMonthProvider) as JDate;
+    final shown = ref.watch(calendarMonthProvider);
     final sessions = ref.watch(allSessionsProvider).valueOrNull ?? const [];
     final tasks = ref.watch(tasksProvider).valueOrNull ?? const [];
     final exams = ref.watch(examsProvider).valueOrNull ?? const [];
