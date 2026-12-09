@@ -28,6 +28,13 @@ Every successful build publishes a GitHub Release with the installable APK:
 
 **https://github.com/ElaheBarghamadi/Studyflow/releases/latest**
 
+<p align="center">
+  <img src="design/apk-download-qr.png" alt="QR code for the latest StudyFlow release" width="280">
+</p>
+
+Scan the code with the phone's camera to open the release page and download
+`studyflow-<version>-android.apk` directly on the device.
+
 The release APK is signed with the debug key, so Android asks you to allow
 "install from unknown sources". For a Play Store upload, add a keystore and
 configure `android/key.properties` (already git-ignored).
