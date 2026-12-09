@@ -63,23 +63,42 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
+          set -u
           VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
           TAG="v$VERSION"
           SVG=$(du -h studyflow-release.apk | cut -f1)
           ASSET="studyflow-$VERSION-android.apk"
           cp studyflow-release.apk "$ASSET"
-          NOTES="Android APK ($SVG, single ABI: arm64-v8a) built by CI from $GITHUB_SHA.
-
-          Signed with the debug key: install it by allowing \"install from unknown sources\".
-          For Play Store releases add a keystore and configure android/key.properties."
+          NOTES="Android APK ($SVG, single ABI: arm64-v8a) built by CI from $GITHUB_SHA."
+          NOTES="$NOTES"$'\n\n'"Signed with the debug key: install it by allowing \"install from unknown sources\"."
+          NOTES="$NOTES"$'\n'"For Play Store releases add a keystore and configure android/key.properties."
+          ok=1
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET" --clobber
-            gh release edit "$TAG" --notes "$NOTES"
+            for attempt in 1 2 3; do
+              if gh release upload "$TAG" "$ASSET" --clobber; then ok=0; break; fi
+              echo "upload attempt $attempt failed; retrying in 5s"
+              sleep 5
+            done
+            gh release edit "$TAG" --notes "$NOTES" || true
           else
-            gh release create "$TAG" "$ASSET" --title "StudyFlow $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
+            for attempt in 1 2 3; do
+              if gh release create "$TAG" "$ASSET" --title "StudyFlow $TAG" \
+                   --notes "$NOTES" --target "$GITHUB_SHA"; then ok=0; break; fi
+              sleep 5
+            done
           fi
-          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'
+          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"' \
+            > .ci/publish.txt 2>&1 || true
+          cat .ci/publish.txt
+          if [ "$ok" != "0" ]; then
+            echo "publish failed" >> .ci/publish.txt
+            git add -f .ci/publish.txt
+            git -c user.name=arena-agent \
+                -c user.email=arena-agent@users.noreply.github.com \
+                commit -q -m "ci: publish report" || true
+            git push -q origin HEAD:"${{ github.ref_name }}" || true
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-release.apk, path: studyflow-release.apk, compression-level: 0}
       - uses: actions/upload-artifact@v4
