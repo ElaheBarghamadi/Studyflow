@@ -289,8 +289,8 @@ class NotifierService {
   /// just finished. Copy and title depend on the mode and on which pomodoro
   /// phase ended, in the language the user is reading the app in.
   Future<void> phaseFinished(TimerState done, {bool fa = true}) {
-    final focusEnded = done.mode == TimerMode.pomodoro &&
-        done.phase == PomodoroPhase.focus;
+    final focusEnded =
+        done.mode == TimerMode.pomodoro && done.phase == PomodoroPhase.focus;
     final breakEnded = done.mode == TimerMode.pomodoro && !focusEnded;
     final title = switch (true) {
       _ when focusEnded => fa ? 'وقت استراحت' : 'Break time',
@@ -298,10 +298,12 @@ class NotifierService {
       _ => fa ? 'زمان تمام شد' : 'Time is up',
     };
     final body = switch (true) {
-      _ when focusEnded =>
-        fa ? 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.' : 'That focus block is done. Take a few minutes.',
-      _ when breakEnded =>
-        fa ? 'استراحت تمام شد؛ آمادهٔ بلوک بعدی؟' : 'Break is over. Ready for the next block?',
+      _ when focusEnded => fa
+          ? 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.'
+          : 'That focus block is done. Take a few minutes.',
+      _ when breakEnded => fa
+          ? 'استراحت تمام شد؛ آمادهٔ بلوک بعدی؟'
+          : 'Break is over. Ready for the next block?',
       _ => fa ? 'جلسهٔ مطالعه ذخیره شد.' : 'Your study session was saved.',
     };
     return show(NotifKind.phaseDone, title, body, id: _phaseId);

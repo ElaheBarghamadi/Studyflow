@@ -1,0 +1,2 @@
+Formatted lib/core/notifier.dart
+Formatted 37 files (1 changed) in 0.13 seconds.
