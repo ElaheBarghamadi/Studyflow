@@ -1,9 +1,2 @@
-Formatted lib/core/jalali.dart
-Formatted lib/core/strings.dart
-Formatted lib/features/analytics/analytics_page.dart
-Formatted lib/features/calendar/calendar_page.dart
-Formatted lib/features/calendar/jalali_calendar.dart
-Formatted lib/features/dashboard/dashboard_page.dart
-Formatted test/jalali_test.dart
-Formatted 32 files (7 changed) in 0.20 seconds.
+Formatted 32 files (0 changed) in 0.16 seconds.
 fmt_exit=0
