@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../features/calendar/jalali_date_picker.dart';
 import 'design.dart';
 import 'strings.dart';
+import 'toast.dart';
 
 typedef FormSpec = ({String key, String label, bool number});
 
@@ -370,16 +372,31 @@ Future<Map<String, String>?> formDialog(
   );
 }
 
-Future<DateTime?> pickDate(BuildContext context) => showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
-      builder: (ctx, child) => Theme(
-        data: N.theme(),
-        child: child ?? const SizedBox.shrink(),
-      ),
+/// Jalali date picker, in the app's own style. See [pickJalaliDate].
+///
+/// [allowClear] is false where a date is mandatory (exams).
+Future<DateTime?> pickDate(
+  BuildContext context, {
+  DateTime? initial,
+  String? title,
+  bool allowClear = true,
+  bool required = false,
+}) async {
+  while (true) {
+    final picked = await pickJalaliDate(
+      context,
+      initial: initial,
+      title: title,
+      allowClear: allowClear,
     );
+    if (picked != null) return picked;
+    // Dismissed. When the date is mandatory, say so and ask again instead of
+    // silently dropping everything the user just typed.
+    if (!required) return null;
+    if (!context.mounted) return null;
+    showToast(context, S.of(context).t('dateRequired'));
+  }
+}
 
 /// Simple yes/no dialog. Returns false when dismissed.
 Future<bool> confirm(

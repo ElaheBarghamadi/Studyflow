@@ -23,7 +23,7 @@ class ExamsPage extends ConsumerWidget {
       if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
         return;
       }
-      final date = await pickDate(context);
+      final date = await pickDate(context, required: true);
       if (date == null) {
         return;
       }

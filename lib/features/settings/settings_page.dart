@@ -5,6 +5,7 @@ import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
+import '../../core/toast.dart';
 import '../../core/widgets.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -18,14 +19,7 @@ class SettingsPage extends ConsumerWidget {
     final goal = ref.watch(dailyGoalProvider);
     final monthGoal = ref.watch(monthlyGoalProvider);
 
-    void toast(String msg) {
-      if (!context.mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(msg)));
-    }
+    void toast(String msg) => showToast(context, msg);
 
     Widget row({
       required IconData icon,

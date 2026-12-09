@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/format.dart';
 import 'package:studyflow/core/jalali.dart';
+import 'package:studyflow/core/widgets.dart';
 import 'package:studyflow/core/strings.dart';
 
 import 'helpers.dart';
@@ -128,6 +129,69 @@ void main() {
     // Analytics: the headline adds it up too.
     await open(tester, 'analytics');
     expect(find.textContaining('۶۰'), findsWidgets);
+  });
+
+  test('adding an exam opens the Jalali date picker', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'exams');
+
+    await tester.tap(find.byType(NAddButton).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'ریاضی');
+    await tester.tap(find.text(t('save')));
+    await tester.pumpAndSettle();
+
+    // The picker is ours: Jalali weekday names and month name, no Gregorian
+    // Material picker.
+    expect(find.text(t('pickDate')), findsOneWidget);
+    final s = S(_fa);
+    final now = JDate.fromGregorian(DateTime.now());
+    expect(find.text(s.monthName(now.month)), findsWidgets);
+    expect(find.byType(CalendarDatePicker), findsNothing);
+
+    // Pick a shortcut day and confirm: the exam lands on that day.
+    await tester.tap(find.text(t('plus7')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t('choose')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ریاضی'), findsOneWidget);
+  });
+
+  test('cancelling the exam date picker saves nothing but keeps the form clean',
+      (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'exams');
+
+    await tester.tap(find.byType(NAddButton).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'شیمی');
+    await tester.tap(find.text(t('save')));
+    await tester.pumpAndSettle();
+
+    // The date is mandatory, so dismissing explains it and re-opens the picker.
+    await tester.tap(find.text(t('noDate')));
+    await tester.pumpAndSettle();
+    expect(find.text(t('pickDate')), findsOneWidget);
+    expect(find.text(t('dateRequired')), findsOneWidget);
+  });
+
+  test('the planner date is optional', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'planner');
+
+    await tester.tap(find.byType(NAddButton).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'مرور فصل ۲');
+    await tester.tap(find.text(t('save')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(t('pickDate')), findsOneWidget);
+    await tester.tap(find.text(t('noDate')));
+    await tester.pumpAndSettle();
+    // Saved without a due date.
+    expect(find.text('مرور فصل ۲'), findsOneWidget);
+    expect(find.text(t('pickDate')), findsNothing);
   });
 
   group('phone layout', () {
