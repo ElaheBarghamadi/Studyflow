@@ -1,16 +1,12 @@
-APK: app-release.apk — 23.08 MiB on disk
+APK: app-arm64-v8a-release.apk — 19.90 MiB on disk
 
 == biggest 20 entries (compressed) ==
   10.82 MiB  raw   10.82  stored   lib/arm64-v8a/libflutter.so
    6.38 MiB  raw    6.38  stored   lib/arm64-v8a/libapp.so
-   1.48 MiB  raw    1.48  stored   lib/x86_64/libsqlite3.so
    1.46 MiB  raw    1.46  stored   lib/arm64-v8a/libsqlite3.so
-   1.45 MiB  raw    1.45  stored   lib/armeabi-v7a/libsqlite3.so
    0.24 MiB  raw    0.52  deflate  classes.dex
    0.13 MiB  raw    0.13  stored   lib/arm64-v8a/libdartjni.so
-   0.11 MiB  raw    0.11  stored   lib/x86_64/libdartjni.so
    0.10 MiB  raw    0.10  deflate  assets/flutter_assets/NOTICES.Z
-   0.08 MiB  raw    0.08  stored   lib/armeabi-v7a/libdartjni.so
    0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-ExtraBold.ttf
    0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Light.ttf
    0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Bold.ttf
@@ -21,14 +17,16 @@ APK: app-release.apk — 23.08 MiB on disk
    0.05 MiB  raw    0.05  stored   res/CH.png
    0.03 MiB  raw    0.03  stored   res/BM.png
    0.03 MiB  raw    0.03  stored   res/o-.png
+   0.02 MiB  raw    0.02  stored   res/RJ.png
+   0.02 MiB  raw    0.02  stored   res/tP.png
+   0.02 MiB  raw    0.02  stored   res/dW.png
+   0.01 MiB  raw    0.01  stored   res/yi.png
 
 == by category (compressed) ==
-  18.78 MiB   81.8%  lib/ native (arm64-v8a)
-   1.59 MiB    6.9%  lib/ native (x86_64)
-   1.53 MiB    6.7%  lib/ native (armeabi-v7a)
-   0.46 MiB    2.0%  assets: Vazirmatn (7 weights)
-   0.24 MiB    1.0%  classes.dex
-   0.23 MiB    1.0%  res/ (icon + splash + xml)
+  18.78 MiB   94.7%  lib/ native (arm64-v8a)
+   0.46 MiB    2.3%  assets: Vazirmatn (7 weights)
+   0.24 MiB    1.2%  classes.dex
+   0.23 MiB    1.2%  res/ (icon + splash + xml)
    0.11 MiB    0.5%  assets: other flutter_assets
    0.01 MiB    0.1%  other
    0.01 MiB    0.0%  resources.arsc
@@ -39,9 +37,5 @@ APK: app-release.apk — 23.08 MiB on disk
 == native libraries stored uncompressed ==
   10.82 MiB  lib/arm64-v8a/libflutter.so
    6.38 MiB  lib/arm64-v8a/libapp.so
-   1.48 MiB  lib/x86_64/libsqlite3.so
    1.46 MiB  lib/arm64-v8a/libsqlite3.so
-   1.45 MiB  lib/armeabi-v7a/libsqlite3.so
    0.13 MiB  lib/arm64-v8a/libdartjni.so
-   0.11 MiB  lib/x86_64/libdartjni.so
-   0.08 MiB  lib/armeabi-v7a/libdartjni.so
