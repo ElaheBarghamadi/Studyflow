@@ -1,6 +1,7 @@
 name: fmt
 on:
   push: {branches: ['arena/**']}
+permissions: {contents: write}
 jobs:
   fmt:
     runs-on: ubuntu-latest
