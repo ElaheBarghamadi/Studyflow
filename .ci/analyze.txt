@@ -5,11 +5,9 @@ Analyzing Studyflow...
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/router.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/widgets.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/analytics/analytics_page.dart:2:1 • deprecated_member_use
-warning • The declaration 'num' isn't referenced. Try removing the declaration of 'num' • lib/features/analytics/analytics_page.dart:145:12 • unused_element
-   info • Unnecessary braces in a string interpolation. Try removing the braces • lib/features/analytics/analytics_page.dart:279:45 • unnecessary_brace_in_string_interps
-   info • Unnecessary use of string interpolation. Try replacing the string literal with the variable name • lib/features/analytics/analytics_page.dart:292:42 • unnecessary_string_interpolations
+   info • Unnecessary braces in a string interpolation. Try removing the braces • lib/features/analytics/analytics_page.dart:278:45 • unnecessary_brace_in_string_interps
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/calendar/calendar_page.dart:1:1 • deprecated_member_use
-warning • The left operand can't be null, so the right operand is never executed. Try removing the operator and the right operand • lib/features/calendar/calendar_page.dart:68:33 • dead_null_aware_expression
+warning • Unnecessary cast. Try removing the cast • lib/features/calendar/calendar_page.dart:28:19 • unnecessary_cast
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/calendar/jalali_calendar.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/dashboard/dashboard_page.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/exams/exams_page.dart:1:1 • deprecated_member_use
@@ -28,5 +26,5 @@ warning • The left operand can't be null, so the right operand is never execut
    info • 'GlobalCupertinoLocalizations' is deprecated and shouldn't be used. Use GlobalCupertinoLocalizations from package:cupertino_ui/cupertino_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/helpers.dart:31:11 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/smoke_test.dart:2:1 • deprecated_member_use
 
-27 issues found. (ran in 7.3s)
+25 issues found. (ran in 5.7s)
 an_exit=1
