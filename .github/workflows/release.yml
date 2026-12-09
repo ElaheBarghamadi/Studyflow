@@ -27,8 +27,7 @@ jobs:
         run: |
           RID="$INPUT_RUN_ID"
           if [ -z "$RID" ]; then
-            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/build.yml/runs?status=success&per_page=1" \
-                  -q '.workflow_runs[0].id')
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/build.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].id')
           fi
           test -n "$RID"
           echo "id=$RID" >> "$GITHUB_OUTPUT"
@@ -60,9 +59,6 @@ jobs:
             gh release upload "$TAG" dist/*.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" dist/*.apk \
-              --title "StudyFlow $TAG" \
-              --notes "$NOTES" \
-              --target "$GITHUB_SHA"
+            gh release create "$TAG" dist/*.apk --title "StudyFlow $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
           gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'
