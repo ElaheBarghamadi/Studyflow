@@ -19,11 +19,14 @@ class NotesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(s.t('notes'))),
       floatingActionButton: FloatingActionButton(
+        tooltip: s.t('addNote'),
         child: const Icon(Icons.add),
         onPressed: () async {
           final r = await formDialog(context, s.t('addNote'), fields);
-          if (r == null || r['title']!.isEmpty) return;
-          await repo.addNote(r['title']!, r['body']!);
+          if (r == null || r['title']!.trim().isEmpty) {
+            return;
+          }
+          await repo.addNote(r['title']!.trim(), r['body']!);
         },
       ),
       body: notes.when(
@@ -37,17 +40,43 @@ class NotesPage extends ConsumerWidget {
                     title: Text(n.title),
                     subtitle: n.body.isEmpty
                         ? null
-                        : Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        : Text(n.body,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
                     onTap: () async {
                       final r = await formDialog(context, s.t('notes'), fields,
                           initial: {'title': n.title, 'body': n.body});
-                      if (r == null || r['title']!.isEmpty) return;
-                      await repo.updateNote(n.id, r['title']!, r['body']!);
+                      if (r == null || r['title']!.trim().isEmpty) {
+                        return;
+                      }
+                      await repo.updateNote(
+                          n.id, r['title']!.trim(), r['body']!);
                     },
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => repo.deleteNote(n.id),
-                    ),
+                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: s.t('save'),
+                        onPressed: () async {
+                          final r = await formDialog(
+                              context, s.t('notes'), fields,
+                              initial: {'title': n.title, 'body': n.body});
+                          if (r == null || r['title']!.trim().isEmpty) {
+                            return;
+                          }
+                          await repo.updateNote(
+                              n.id, r['title']!.trim(), r['body']!);
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline),
+                        tooltip: s.t('delete'),
+                        onPressed: () async {
+                          if (!await confirmDelete(context)) {
+                            return;
+                          }
+                          await repo.deleteNote(n.id);
+                        },
+                      ),
+                    ]),
                   ),
               ]),
       ),

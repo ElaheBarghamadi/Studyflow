@@ -1,0 +1,68 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id holding the studyflow-release.apk artifact (empty = latest successful build)'
+        required: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: ver
+        run: |
+          VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
+      - name: Resolve the run that built the APK
+        id: run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          RID="$INPUT_RUN_ID"
+          if [ -z "$RID" ]; then
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/build.yml/runs?status=success&per_page=1" \
+                  -q '.workflow_runs[0].id')
+          fi
+          test -n "$RID"
+          echo "id=$RID" >> "$GITHUB_OUTPUT"
+          echo "Publishing the APK from run $RID"
+      - uses: actions/download-artifact@v4
+        with:
+          name: studyflow-release.apk
+          path: dist
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename for the release
+        run: |
+          ls -la dist
+          APK=$(ls dist/*.apk | head -1)
+          mv "$APK" "dist/studyflow-${{ steps.ver.outputs.version }}-android.apk"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          RUN_ID: ${{ steps.run.outputs.id }}
+        run: |
+          set -e
+          TAG="v$VERSION"
+          NOTES="Android APK built by CI from run $RUN_ID ($GITHUB_SHA).
+
+          Signed with the debug key: install it by allowing \"install from unknown sources\".
+          For Play Store releases add a keystore and configure android/key.properties."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.apk --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" dist/*.apk \
+              --title "StudyFlow $TAG" \
+              --notes "$NOTES" \
+              --target "$GITHUB_SHA"
+          fi
+          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'

@@ -1,1 +1,45 @@
-"# Studyflow" 
+# Studyflow
+
+Offline-first study manager (Flutter, Windows + Android). Persian (RTL) and English UI,
+Jalali dates, and a timestamp-based study timer.
+
+## Structure
+
+```
+lib/
+  core/        localization, theme, router, shared widgets, formatting
+  data/        drift database + repository (queries, JSON backup)
+  features/    dashboard, subjects, timer, planner, exams, analytics, notes, settings
+test/          unit + widget tests
+assets/fonts/  Vazirmatn (SIL OFL 1.1, see assets/fonts/OFL.txt)
+```
+
+## Development
+
+The platform folders (`android/`, `windows/`) are generated, and the drift code
+(`*.g.dart`) is generated too — both are git-ignored.
+
+```bash
+flutter create . --platforms=android,windows --project-name studyflow
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter analyze
+flutter test
+```
+
+## Notes
+
+* Elapsed time in the timer always comes from timestamps, so it survives
+  backgrounding, app kills and restarts (state is persisted in `timer_snapshots`).
+* Backup/restore goes through the clipboard as JSON, so it needs no file picker.
+  Restores decode and validate everything before writing, inside one transaction.
+* `dailyGoal`, `locale` and `dark` are stored in the `app_settings` table and are
+  included in backups.
+* CI (`.github/workflows/build.yml`) runs format check, analyze and tests before
+  building the APK and the Windows zip.
+
+## پانویس
+
+فونت «وزیرمتن» با مجوز SIL OFL 1.1 در `assets/fonts` قرار دارد. برای اجرای
+پروژه ابتدا دستورهای بخش Development را اجرا کنید (پوشه‌های پلتفرم و فایل‌های
+generated شده در مخزن نگهداری نمی‌شوند).

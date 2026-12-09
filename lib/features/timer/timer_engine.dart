@@ -63,6 +63,10 @@ class TimerState {
   bool get isRunning => status == TimerStatus.running;
   bool get isPaused => status == TimerStatus.paused;
 
+  /// Whether the time currently being measured counts as study time.
+  bool get isCountable =>
+      mode != TimerMode.pomodoro || phase == PomodoroPhase.focus;
+
   int elapsedMs(int nowMs) {
     if (isRunning && startedAtMs != null) {
       return accumulatedMs + max(0, nowMs - startedAtMs!);
@@ -70,8 +74,10 @@ class TimerState {
     return accumulatedMs;
   }
 
-  int? remainingMs(int nowMs) =>
-      targetMs == null ? null : max(0, targetMs! - elapsedMs(nowMs));
+  int? remainingMs(int nowMs) {
+    if (targetMs == null) return null;
+    return max(0, targetMs! - elapsedMs(nowMs));
+  }
 
   bool isFinished(int nowMs) =>
       isRunning && targetMs != null && elapsedMs(nowMs) >= targetMs!;
@@ -84,6 +90,7 @@ class TimerState {
           status: TimerStatus.running,
           subjectId: subjectId,
           startedAtMs: nowMs,
+          // Resuming continues from the frozen elapsed time.
           accumulatedMs: accumulatedMs,
           targetMs: targetMs,
           phase: phase,

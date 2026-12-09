@@ -24,15 +24,24 @@ const List<_Tab> _tabs = [
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(routes: [
+  final router = GoRouter(routes: [
     ShellRoute(
-      builder: (c, state, child) => AppShell(location: state.uri.path, child: child),
+      // Flutter reuses the shell page across navigations, so localised copy has
+      // to rebuild when the language changes.
+      builder: (c, state, child) => AppShell(
+        key: ValueKey(Localizations.localeOf(c).languageCode),
+        location: state.uri.path,
+        child: child,
+      ),
       routes: [
         for (final t in _tabs)
-          GoRoute(path: t.$2, pageBuilder: (c, s) => NoTransitionPage(child: t.$4)),
+          GoRoute(
+              path: t.$2, pageBuilder: (c, s) => NoTransitionPage(child: t.$4)),
       ],
     ),
   ]);
+  ref.onDispose(router.dispose);
+  return router;
 });
 
 class AppShell extends StatelessWidget {
@@ -43,8 +52,14 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final found = _tabs.indexWhere((t) => t.$2 == location);
-    final idx = found < 0 ? 0 : found;
+    // Most specific match first: '/' must not swallow every other route.
+    final idx = () {
+      final exact = _tabs.indexWhere((t) => t.$2 == location);
+      if (exact >= 0) return exact;
+      final nested = _tabs
+          .indexWhere((t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
+      return nested < 0 ? 0 : nested;
+    }();
     void go(int i) => context.go(_tabs[i].$2);
 
     if (MediaQuery.sizeOf(context).width >= 800) {
@@ -56,7 +71,8 @@ class AppShell extends StatelessWidget {
             onDestinationSelected: go,
             destinations: [
               for (final t in _tabs)
-                NavigationRailDestination(icon: Icon(t.$3), label: Text(s.t(t.$1))),
+                NavigationRailDestination(
+                    icon: Icon(t.$3), label: Text(s.t(t.$1))),
             ],
           ),
           const VerticalDivider(width: 1),
@@ -69,6 +85,8 @@ class AppShell extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: idx,
         onDestinationSelected: go,
+        // Eight destinations do not fit next to their labels on a phone, so
+        // only the selected one shows its label.
         labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
         destinations: [
           for (final t in _tabs)
