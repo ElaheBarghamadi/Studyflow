@@ -147,6 +147,7 @@ class _SDelegate extends LocalizationsDelegate<S> {
       S.supportedLocales.any((s) => s.languageCode == l.languageCode);
   @override
   Future<S> load(Locale l) async => S(l);
+
   /// `S` is a thin wrapper, so always reload it when the locale changes —
   /// returning false can leave the previous language strings cached.
   @override
