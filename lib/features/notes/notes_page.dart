@@ -40,9 +40,7 @@ class NotesPage extends ConsumerWidget {
                 ? EmptyState(
                     icon: Icons.sticky_note_2_outlined,
                     action: NButton(
-                        label: s.t('addNote'),
-                        icon: Icons.add,
-                        onPressed: add),
+                        label: s.t('addNote'), icon: Icons.add, onPressed: add),
                   )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),

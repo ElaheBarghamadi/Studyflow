@@ -45,9 +45,7 @@ class ExamsPage extends ConsumerWidget {
                 ? EmptyState(
                     icon: Icons.quiz_outlined,
                     action: NButton(
-                        label: s.t('addExam'),
-                        icon: Icons.add,
-                        onPressed: add),
+                        label: s.t('addExam'), icon: Icons.add, onPressed: add),
                   )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
