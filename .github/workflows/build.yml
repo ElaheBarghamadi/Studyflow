@@ -42,12 +42,15 @@ jobs:
       # A single-ABI APK: Flutter's default release build packs arm64 + armeabi
       # + x64 native libraries (uncompressed), which nearly triples the download.
       # Every phone made since ~2017 is arm64.
-      - run: flutter build apk --release --target-platform android-arm64 > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
+      # --split-per-abi is what also prunes the *plugin* .so files
+      # (sqlite3_flutter_libs, dartjni): --target-platform alone still packs
+      # their armeabi-v7a and x86_64 copies, ~3.1 MiB of nothing.
+      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
       - run: tail -30 .ci/build.txt
       - run: grep -q "exit=0" .ci/build.txt
       - run: du -h build/app/outputs/flutter-apk/*.apk
       # Compressed, so the download is not inflated by the raw (stored) zip.
-      - run: cp build/app/outputs/flutter-apk/app-release.apk studyflow-release.apk && ls -la studyflow-release.apk
+      - run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk studyflow-release.apk && ls -la studyflow-release.apk
       # Publish straight from here: the separate release workflow kept picking an
       # older successful run and re-uploading the previous (fat) APK.
       # Only push runs publish, so there is never more than one publisher and no
