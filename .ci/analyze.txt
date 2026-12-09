@@ -39,4 +39,4 @@ Analyzing Studyflow...
    info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • test/theme_test.dart:30:5 • prefer_const_declarations
    info • Use 'const' for final variables initialized to a constant value. Try replacing 'final' with 'const' • test/theme_test.dart:31:5 • prefer_const_declarations
 
-38 issues found. (ran in 5.8s)
+38 issues found. (ran in 7.6s)
