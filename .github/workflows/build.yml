@@ -45,7 +45,9 @@ jobs:
       # --split-per-abi is what also prunes the *plugin* .so files
       # (sqlite3_flutter_libs, dartjni): --target-platform alone still packs
       # their armeabi-v7a and x86_64 copies, ~3.1 MiB of nothing.
-      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
+      # --split-debug-info moves the DWARF symbols out of libapp.so (~1 MiB);
+      # the symbols are kept as a build artifact so crashes stay symbolizable.
+      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi --split-debug-info=build/symbols > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
       - run: tail -30 .ci/build.txt
       - run: grep -q "exit=0" .ci/build.txt
       - run: du -h build/app/outputs/flutter-apk/*.apk
@@ -80,6 +82,8 @@ jobs:
           gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-release.apk, path: studyflow-release.apk, compression-level: 0}
+      - uses: actions/upload-artifact@v4
+        with: {name: studyflow-symbols, path: build/symbols, retention-days: 30}
   windows:
     needs: test
     runs-on: windows-latest
