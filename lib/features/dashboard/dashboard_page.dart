@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
+import '../../core/jalali.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
@@ -192,7 +193,11 @@ class DashboardPage extends ConsumerWidget {
             const SizedBox(height: 10),
             GestureDetector(
               onTap: () => context.go('/calendar'),
-              child: const JalaliMonthView(compact: true),
+              child: JalaliMonthView(
+                compact: true,
+                month: ref.watch(calendarMonthProvider) ??
+                    JDate.fromGregorian(DateTime.now()).monthStart,
+              ),
             ),
 
             // ---- today's goal ----

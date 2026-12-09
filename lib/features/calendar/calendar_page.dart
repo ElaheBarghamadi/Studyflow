@@ -65,6 +65,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
             children: [
               JalaliMonthView(
+                month: shown ?? JDate.fromGregorian(DateTime.now()).monthStart,
                 selected: _selected,
                 onChangeMonth: (m) =>
                     ref.read(calendarMonthProvider.notifier).state = m,

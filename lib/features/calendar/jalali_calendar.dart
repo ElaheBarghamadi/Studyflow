@@ -48,15 +48,17 @@ class DayMarkers {
 class JalaliMonthView extends ConsumerWidget {
   const JalaliMonthView({
     super.key,
-    this.month,
+    required this.month,
     this.selected,
     this.onSelectDay,
     this.onChangeMonth,
     this.compact = false,
   });
 
-  /// The month to draw; defaults to the shared [calendarMonthProvider].
-  final JDate? month;
+  /// The month to draw. Not nullable on purpose: `StateProvider<T>` exposes a
+  /// nullable `T` on watched reads, so a nullable field here would push null
+  /// checks into every use below.
+  final JDate month;
 
   /// Only used in interactive mode.
   final DateTime? selected;
@@ -67,7 +69,7 @@ class JalaliMonthView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
-    final shown = month ?? ref.watch(calendarMonthProvider);
+    final shown = month;
     final today = JDate.fromGregorian(DateTime.now());
     final sessions = ref.watch(allSessionsProvider).valueOrNull ?? const [];
     final tasks = ref.watch(tasksProvider).valueOrNull ?? const [];
