@@ -71,7 +71,8 @@ class S {
     'invalidNumber': 'عدد معتبر وارد کنید',
     'required': 'این فیلد لازم است',
     'confirmDelete': 'حذف شود؟',
-    'minutes': 'دقیقه',
+    'minutes': 'دقیقه', 'streak': 'روز پشت‌سرهم',
+    'todayFocus': 'تمرکز امروز', 'recent': 'اخیر', 'manage': 'مدیریت',
     'cancelTimer': 'لغو تایمر',
     'discardTimer': 'تایمر فعال است؛ زمان سپری‌شده ذخیره نشده است.',
   };
@@ -133,6 +134,8 @@ class S {
     'required': 'This field is required',
     'confirmDelete': 'Delete this item?',
     'minutes': 'minutes',
+    'streak': 'day streak',
+    'todayFocus': 'Focus today', 'recent': 'Recent', 'manage': 'Manage',
     'cancelTimer': 'Cancel timer',
     'discardTimer': 'A timer is active; elapsed time will not be saved.',
   };

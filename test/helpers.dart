@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/router.dart';
 import 'package:studyflow/core/strings.dart';
-import 'package:studyflow/core/theme.dart';
+import 'package:studyflow/core/design.dart';
 import 'package:studyflow/data/database.dart';
 
 /// Boots the real app shell (router + shell + pages) on top of an in-memory db.
@@ -19,7 +19,7 @@ Future<void> pumpApp(WidgetTester tester,
     ],
     child: Consumer(
       builder: (context, ref, _) => MaterialApp.router(
-        theme: AppTheme.light,
+        theme: N.theme(),
         locale: locale,
         supportedLocales: S.supportedLocales,
         // The real global delegates are needed for Material widgets (the

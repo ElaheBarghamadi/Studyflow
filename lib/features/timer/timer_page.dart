@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
@@ -16,8 +18,7 @@ class TimerPage extends ConsumerStatefulWidget {
   ConsumerState<TimerPage> createState() => _TimerPageState();
 }
 
-class _TimerPageState extends ConsumerState<TimerPage>
-    with WidgetsBindingObserver {
+class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -32,8 +33,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Re-render immediately when the app returns from the background: the
-    // elapsed time is timestamp based, the label just needs a rebuild.
+    // The clock is timestamp based; coming back from the background only needs
+    // a rebuild.
     if (state == AppLifecycleState.resumed) setState(() {});
   }
 
@@ -43,123 +44,251 @@ class _TimerPageState extends ConsumerState<TimerPage>
     final st = ref.watch(timerProvider);
     final c = ref.read(timerProvider.notifier);
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
-    final theme = Theme.of(context);
 
     // Only offer subjects that still exist, otherwise the dropdown asserts.
     final selected =
         subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null;
 
-    String label() {
-      if (st.mode != TimerMode.pomodoro) return '';
-      final p = switch (st.phase) {
-        PomodoroPhase.focus => s.t('focus'),
-        PomodoroPhase.shortBreak => s.t('shortBreak'),
-        PomodoroPhase.longBreak => s.t('longBreak'),
-      };
-      final cycle = digitsOf('${st.cycle + 1}', fa: s.isFa);
-      return '$p · ${s.t('cycle')} $cycle';
-    }
+    final phaseLabel = switch (st.phase) {
+      PomodoroPhase.focus => s.t('focus'),
+      PomodoroPhase.shortBreak => s.t('shortBreak'),
+      PomodoroPhase.longBreak => s.t('longBreak'),
+    };
 
-    return Scaffold(
-      appBar: AppBar(title: Text(s.t('timer'))),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              SegmentedButton<TimerMode>(
-                segments: [
-                  ButtonSegment(
-                      value: TimerMode.stopwatch,
-                      label: Text(s.t('stopwatch'))),
-                  ButtonSegment(
-                      value: TimerMode.countdown,
-                      label: Text(s.t('countdown'))),
-                  ButtonSegment(
-                      value: TimerMode.pomodoro, label: Text(s.t('pomodoro'))),
-                ],
-                selected: {st.mode},
-                onSelectionChanged:
-                    st.isIdle ? (v) => c.setMode(v.first) : null,
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+      children: [
+        _PageHeader(title: s.t('timer'), subtitle: s.t('pomodoro')),
+        const SizedBox(height: 18),
+
+        // ---- mode picker: chunky segmented stickers ----
+        Row(children: [
+          for (final m in TimerMode.values)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: _ModeSticker(
+                  label: switch (m) {
+                    TimerMode.stopwatch => s.t('stopwatch'),
+                    TimerMode.countdown => s.t('countdown'),
+                    TimerMode.pomodoro => s.t('pomodoro'),
+                  },
+                  active: st.mode == m,
+                  onTap: st.isIdle ? () => c.setMode(m) : null,
+                ),
               ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<int?>(
-                initialValue: selected,
-                decoration: InputDecoration(labelText: s.t('subject')),
-                items: [
-                  DropdownMenuItem<int?>(value: null, child: Text(s.t('none'))),
-                  for (final x in subjects)
-                    DropdownMenuItem<int?>(value: x.id, child: Text(x.name)),
-                ],
-                onChanged: st.isIdle ? c.setSubject : null,
-              ),
-              if (st.mode == TimerMode.countdown && st.isIdle) ...[
-                const SizedBox(height: 12),
-                Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
-                  for (final m in [15, 25, 45, 60, 90])
-                    ChoiceChip(
-                      label: Text(digitsOf('$m', fa: s.isFa)),
-                      selected: st.targetMs == m * 60000,
-                      onSelected: (_) => c.setCountdownMinutes(m),
-                    ),
-                ]),
+            ),
+        ]),
+        const SizedBox(height: 18),
+
+        // ---- hero timer card ----
+        NBox(
+          color: N.lime,
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+          shadowOffset: const Offset(8, 8),
+          child: Column(children: [
+            Row(
+              children: [
+                NBadge(
+                  st.mode == TimerMode.pomodoro
+                      ? '$phaseLabel · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
+                      : switch (st.mode) {
+                          TimerMode.stopwatch => s.t('stopwatch'),
+                          TimerMode.countdown => s.t('countdown'),
+                          TimerMode.pomodoro => s.t('pomodoro'),
+                        },
+                  color: N.white,
+                  icon: Icons.circle,
+                ),
+                const Spacer(),
+                if (st.mode != TimerMode.stopwatch)
+                  NBadge(st.isIdle ? s.t('start') : s.t('focus'), color: N.pink),
               ],
-              const SizedBox(height: 32),
-              if (label().isNotEmpty)
-                Center(
-                    child: Text(label(), style: theme.textTheme.titleMedium)),
-              _TickingText(
-                running: st.isRunning,
-                build: (now) {
-                  final ms = st.remainingMs(now) ?? st.elapsedMs(now);
-                  return Center(
-                    child: Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Text(
-                        fmtHms(ms, fa: s.isFa),
-                        style: theme.textTheme.displayLarge
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  );
+            ),
+            const SizedBox(height: 10),
+            _RingTimer(state: st, fa: s.isFa),
+            const SizedBox(height: 16),
+            Row(children: [
+              if (st.isRunning)
+                Expanded(
+                  child: NButton(
+                    label: s.t('pause'),
+                    icon: Icons.pause,
+                    expanded: true,
+                    color: N.white,
+                    onPressed: c.pause,
+                  ),
+                )
+              else
+                Expanded(
+                  child: NButton(
+                    label: st.isPaused ? s.t('resume') : s.t('start'),
+                    icon: Icons.play_arrow,
+                    expanded: true,
+                    color: N.blue,
+                    foreground: N.white,
+                    onPressed: c.start,
+                  ),
+                ),
+              if (!st.isIdle) ...[
+                const SizedBox(width: 10),
+                NButton(
+                  label: s.t('stop'),
+                  icon: Icons.stop,
+                  color: N.pink,
+                  onPressed: c.stop,
+                ),
+              ],
+            ]),
+            if (!st.isIdle) ...[
+              const SizedBox(height: 8),
+              GestureDetector(
+                onTap: () async {
+                  final ok = await confirm(context,
+                      title: s.t('cancelTimer'),
+                      message: s.t('discardTimer'),
+                      okLabel: s.t('cancelTimer'));
+                  if (ok) await c.discard();
                 },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(
+                    s.t('cancelTimer'),
+                    style: N.label.copyWith(
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 2,
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 32),
-              Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    if (st.isRunning)
-                      FilledButton.tonalIcon(
-                          onPressed: c.pause,
-                          icon: const Icon(Icons.pause),
-                          label: Text(s.t('pause')))
-                    else
-                      FilledButton.icon(
-                          onPressed: c.start,
-                          icon: const Icon(Icons.play_arrow),
-                          label:
-                              Text(st.isPaused ? s.t('resume') : s.t('start'))),
-                    if (!st.isIdle)
-                      OutlinedButton.icon(
-                          onPressed: c.stop,
-                          icon: const Icon(Icons.stop),
-                          label: Text(s.t('stop'))),
-                    if (!st.isIdle)
-                      TextButton.icon(
-                          onPressed: () async {
-                            final ok = await confirm(context,
-                                title: s.t('cancelTimer'),
-                                message: s.t('discardTimer'),
-                                okLabel: s.t('cancelTimer'));
-                            if (ok) await c.discard();
-                          },
-                          icon: const Icon(Icons.close),
-                          label: Text(s.t('cancelTimer'))),
-                  ]),
             ],
+          ]),
+        ),
+        const SizedBox(height: 20),
+
+        // ---- subject ----
+        NBox(
+          color: N.white,
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+          child: Row(children: [
+            Text(s.t('subject'), style: N.label.copyWith(fontSize: 13)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<int?>(
+                  value: selected,
+                  isExpanded: true,
+                  borderRadius: BorderRadius.circular(N.radiusSmall),
+                  style: N.title.copyWith(fontSize: 15),
+                  icon: const Icon(Icons.expand_more, color: N.ink),
+                  items: [
+                    DropdownMenuItem<int?>(
+                      value: null,
+                      child: Text(s.t('none'), style: N.title.copyWith(fontSize: 15)),
+                    ),
+                    for (final x in subjects)
+                      DropdownMenuItem<int?>(
+                        value: x.id,
+                        child: Row(children: [
+                          Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              color: Color(x.colorValue),
+                              border: Border.all(color: N.ink, width: 2),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(x.name, style: N.title.copyWith(fontSize: 15)),
+                        ]),
+                      ),
+                  ],
+                  onChanged: st.isIdle ? c.setSubject : null,
+                ),
+              ),
+            ),
+          ]),
+        ),
+
+        if (st.mode == TimerMode.countdown && st.isIdle) ...[
+          const SizedBox(height: 16),
+          NSectionTitle(s.t('countdown')),
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final m in [15, 25, 45, 60, 90])
+              GestureDetector(
+                onTap: () => c.setCountdownMinutes(m),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: st.targetMs == m * 60000 ? N.lime : N.white,
+                    borderRadius: BorderRadius.circular(N.radiusSmall),
+                    border: Border.all(color: N.ink, width: N.border),
+                    boxShadow: st.targetMs == m * 60000
+                        ? N.shadow(const Offset(3, 3))
+                        : null,
+                  ),
+                  child: Text(
+                    '${digitsOf('$m', fa: s.isFa)} ${s.t('min')}',
+                    style: N.label.copyWith(fontSize: 13),
+                  ),
+                ),
+              ),
+          ]),
+        ],
+      ],
+    );
+  }
+}
+
+class _PageHeader extends StatelessWidget {
+  const _PageHeader({required this.title, required this.subtitle});
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(children: [
+      Text(title, style: N.hero),
+      const SizedBox(width: 10),
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(subtitle, style: N.body.copyWith(fontSize: 12)),
+      ),
+    ]);
+  }
+}
+
+class _ModeSticker extends StatelessWidget {
+  const _ModeSticker({required this.label, required this.active, this.onTap});
+  final String label;
+  final bool active;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Opacity(
+        opacity: onTap == null && !active ? 0.45 : 1,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: active ? N.ink : N.white,
+            borderRadius: BorderRadius.circular(N.radiusSmall),
+            border: Border.all(color: N.ink, width: N.border),
+            boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
+          ),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: N.label.copyWith(
+              fontSize: 12.5,
+              color: active ? N.lime : N.ink,
+            ),
           ),
         ),
       ),
@@ -167,19 +296,107 @@ class _TimerPageState extends ConsumerState<TimerPage>
   }
 }
 
-/// Repaints the clock ~4x/second while the timer runs and stays completely idle
-/// otherwise (no pending timers, no wasted rebuilds while paused).
-class _TickingText extends StatefulWidget {
-  const _TickingText({required this.running, required this.build});
-
-  final bool running;
-  final Widget Function(int nowMs) build;
+/// Big timer: a thick ring around chunky numerals.
+class _RingTimer extends StatelessWidget {
+  const _RingTimer({required this.state, required this.fa});
+  final TimerState state;
+  final bool fa;
 
   @override
-  State<_TickingText> createState() => _TickingTextState();
+  Widget build(BuildContext context) {
+    return _TickingClock(
+      running: state.isRunning,
+      builder: (now) {
+        final remaining = state.remainingMs(now);
+        final ms = remaining ?? state.elapsedMs(now);
+        final progress = state.targetMs == null
+            ? 0.0
+            : (1 - (remaining! / state.targetMs!)).clamp(0.0, 1.0);
+        return SizedBox(
+          height: 250,
+          child: Stack(alignment: Alignment.center, children: [
+            CustomPaint(
+              size: const Size(250, 250),
+              painter: _RingPainter(progress: progress),
+            ),
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(
+                fmtHms(ms, fa: fa),
+                style: N.display.copyWith(fontSize: 62),
+              ),
+              const SizedBox(height: 6),
+              // Mode badge: Pomodoro / Countdown / Stopwatch.
+              NBadge(
+                switch (state.mode) {
+                  TimerMode.stopwatch => S.of(context).t('stopwatch'),
+                  TimerMode.countdown => S.of(context).t('countdown'),
+                  TimerMode.pomodoro => S.of(context).t('pomodoro'),
+                },
+                color: N.white,
+              ),
+            ]),
+          ]),
+        );
+      },
+    );
+  }
 }
 
-class _TickingTextState extends State<_TickingText> {
+class _RingPainter extends CustomPainter {
+  _RingPainter({required this.progress});
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.width / 2 - 10;
+
+    // Track: white with an ink outline drawn as two strokes.
+    final track = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 20
+      ..color = N.white;
+    canvas.drawCircle(center, radius, track);
+
+    final outline = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = N.border
+      ..color = N.ink;
+    canvas.drawCircle(center, radius + 10, outline);
+    canvas.drawCircle(center, radius - 10, outline);
+
+    if (progress <= 0) return;
+
+    // Progress: thick ink arc with a hard square cap.
+    final arc = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 20
+      ..strokeCap = StrokeCap.butt
+      ..color = N.ink;
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      -math.pi / 2,
+      2 * math.pi * progress,
+      false,
+      arc,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => old.progress != progress;
+}
+
+/// Repaints the clock ~4x/second while running and stays idle otherwise.
+class _TickingClock extends StatefulWidget {
+  const _TickingClock({required this.running, required this.builder});
+  final bool running;
+  final Widget Function(int nowMs) builder;
+
+  @override
+  State<_TickingClock> createState() => _TickingClockState();
+}
+
+class _TickingClockState extends State<_TickingClock> {
   Timer? _repaint;
 
   @override
@@ -189,7 +406,7 @@ class _TickingTextState extends State<_TickingText> {
   }
 
   @override
-  void didUpdateWidget(_TickingText oldWidget) {
+  void didUpdateWidget(_TickingClock oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.running != widget.running) _sync();
   }
@@ -211,5 +428,5 @@ class _TickingTextState extends State<_TickingText> {
 
   @override
   Widget build(BuildContext context) =>
-      widget.build(DateTime.now().millisecondsSinceEpoch);
+      widget.builder(DateTime.now().millisecondsSinceEpoch);
 }

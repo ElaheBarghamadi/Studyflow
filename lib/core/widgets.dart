@@ -1,7 +1,206 @@
 import 'package:flutter/material.dart';
+import 'design.dart';
 import 'strings.dart';
 
 typedef FormSpec = ({String key, String label, bool number});
+
+/// Surface with the neo-brutalist treatment: thick ink outline, hard shadow.
+class NBox extends StatelessWidget {
+  const NBox({
+    super.key,
+    required this.child,
+    this.color = N.cream,
+    this.padding = const EdgeInsets.all(16),
+    this.onTap,
+    this.radius = N.radius,
+    this.shadowOffset = const Offset(5, 5),
+    this.shadowColor = N.ink,
+    this.borderColor = N.ink,
+  });
+
+  final Widget child;
+  final Color color;
+  final EdgeInsets padding;
+  final VoidCallback? onTap;
+  final double radius;
+  final Offset shadowOffset;
+  final Color shadowColor;
+  final Color borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: borderColor, width: N.border),
+        boxShadow: [
+          BoxShadow(
+            color: shadowColor,
+            offset: shadowOffset,
+            blurRadius: 0,
+            spreadRadius: 0,
+          ),
+        ],
+      ),
+      child: Padding(padding: padding, child: child),
+    );
+    if (onTap == null) return content;
+    return _Pressable(onTap: onTap!, child: content);
+  }
+}
+
+/// Shrinks/pushes the child onto its own shadow when pressed.
+class _Pressable extends StatefulWidget {
+  const _Pressable({required this.onTap, required this.child});
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<_Pressable> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) {
+        setState(() => _down = false);
+        widget.onTap();
+      },
+      child: AnimatedPadding(
+        duration: const Duration(milliseconds: 90),
+        padding: EdgeInsets.only(
+          top: _down ? 4 : 0,
+          left: _down ? 4 : 0,
+        ),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// Chunky pill button with an ink outline and a hard shadow.
+class NButton extends StatelessWidget {
+  const NButton({
+    super.key,
+    required this.label,
+    this.icon,
+    this.onPressed,
+    this.color = N.lime,
+    this.foreground = N.ink,
+    this.expanded = false,
+    this.small = false,
+  });
+
+  final String label;
+  final IconData? icon;
+  final VoidCallback? onPressed;
+  final Color color;
+  final Color foreground;
+  final bool expanded;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    final button = _Pressable(
+      onTap: enabled ? onPressed! : () {},
+      child: Opacity(
+        opacity: enabled ? 1 : 0.45,
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: small ? 14 : 20,
+            vertical: small ? 9 : 14,
+          ),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(N.radiusSmall),
+            border: Border.all(color: N.ink, width: N.border),
+            boxShadow: N.shadow(small ? const Offset(3, 3) : const Offset(5, 5)),
+          ),
+          child: Row(
+            mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: small ? 17 : 20, color: foreground),
+                const SizedBox(width: 8),
+              ],
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: (small ? N.label.copyWith(fontSize: 13) : N.title)
+                    .copyWith(color: foreground),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return button;
+  }
+}
+
+/// Small sticker-style tag (e.g. "پومودورو", "۳ از ۴").
+class NBadge extends StatelessWidget {
+  const NBadge(
+    this.text, {
+    super.key,
+    this.color = N.lime,
+    this.icon,
+  });
+
+  final String text;
+  final Color color;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: N.ink, width: 2),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (icon != null) ...[
+          Icon(icon, size: 13, color: N.ink),
+          const SizedBox(width: 4),
+        ],
+        Text(text, style: N.label.copyWith(fontSize: 12)),
+      ]),
+    );
+  }
+}
+
+/// Section heading with a bold underline block.
+class NSectionTitle extends StatelessWidget {
+  const NSectionTitle(this.text, {super.key, this.color = N.ink});
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(
+          color: color,
+          border: Border.all(color: N.ink, width: 2),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Text(text, style: N.title),
+    ]);
+  }
+}
 
 /// Shows a small form. Returns the trimmed values, or null when cancelled.
 Future<Map<String, String>?> formDialog(
@@ -12,34 +211,33 @@ Future<Map<String, String>?> formDialog(
 }) {
   final s = S.of(context);
   final ctrls = {
-    for (final f in fields)
-      f.key: TextEditingController(text: initial[f.key] ?? ''),
+    for (final f in fields) f.key: TextEditingController(text: initial[f.key] ?? ''),
   };
   return showDialog<Map<String, String>>(
     context: context,
     builder: (ctx) {
       final formKey = GlobalKey<FormState>();
       return AlertDialog(
-        title: Text(title),
+        title: Text(title, style: N.hero.copyWith(fontSize: 24)),
         content: Form(
           key: formKey,
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               for (final f in fields)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: 10),
                   child: TextFormField(
                     controller: ctrls[f.key],
                     autofocus: f == fields.first,
+                    cursorColor: N.ink,
                     keyboardType: f.number
                         ? const TextInputType.numberWithOptions(decimal: true)
                         : f.key == 'body'
                             ? TextInputType.multiline
                             : TextInputType.text,
                     maxLines: f.key == 'body' ? 5 : 1,
-                    textInputAction: f == fields.last
-                        ? TextInputAction.done
-                        : TextInputAction.next,
+                    textInputAction:
+                        f == fields.last ? TextInputAction.done : TextInputAction.next,
                     decoration: InputDecoration(labelText: f.label),
                     validator: (v) {
                       final text = (v ?? '').trim();
@@ -55,11 +253,9 @@ Future<Map<String, String>?> formDialog(
                       return null;
                     },
                     onFieldSubmitted: (_) {
-                      if (f == fields.last &&
-                          formKey.currentState!.validate()) {
+                      if (f == fields.last && formKey.currentState!.validate()) {
                         Navigator.pop(ctx, {
-                          for (final e in ctrls.entries)
-                            e.key: e.value.text.trim(),
+                          for (final e in ctrls.entries) e.key: e.value.text.trim(),
                         });
                       }
                     },
@@ -68,20 +264,31 @@ Future<Map<String, String>?> formDialog(
             ]),
           ),
         ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(s.t('cancel'))),
-          FilledButton(
-            onPressed: () {
-              if (!formKey.currentState!.validate()) {
-                return;
-              }
-              Navigator.pop(ctx, {
-                for (final e in ctrls.entries) e.key: e.value.text.trim(),
-              });
-            },
-            child: Text(s.t('save')),
-          ),
+          Row(children: [
+            Expanded(
+              child: NButton(
+                label: s.t('cancel'),
+                color: N.white,
+                expanded: true,
+                onPressed: () => Navigator.pop(ctx),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: NButton(
+                label: s.t('save'),
+                expanded: true,
+                onPressed: () {
+                  if (!formKey.currentState!.validate()) return;
+                  Navigator.pop(ctx, {
+                    for (final e in ctrls.entries) e.key: e.value.text.trim(),
+                  });
+                },
+              ),
+            ),
+          ]),
         ],
       );
     },
@@ -93,6 +300,10 @@ Future<DateTime?> pickDate(BuildContext context) => showDatePicker(
       initialDate: DateTime.now(),
       firstDate: DateTime(2020),
       lastDate: DateTime(2100),
+      builder: (ctx, child) => Theme(
+        data: N.theme(),
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
 
 /// Simple yes/no dialog. Returns false when dismissed.
@@ -106,14 +317,29 @@ Future<bool> confirm(
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(title),
-      content: Text(message),
+      title: Text(title, style: N.hero.copyWith(fontSize: 22)),
+      content: Text(message, style: N.body.copyWith(fontSize: 15)),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(s.t('cancel'))),
-        FilledButton(
-            onPressed: () => Navigator.pop(ctx, true), child: Text(okLabel)),
+        Row(children: [
+          Expanded(
+            child: NButton(
+              label: s.t('cancel'),
+              color: N.white,
+              expanded: true,
+              onPressed: () => Navigator.pop(ctx, false),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: NButton(
+              label: okLabel,
+              color: N.pink,
+              expanded: true,
+              onPressed: () => Navigator.pop(ctx, true),
+            ),
+          ),
+        ]),
       ],
     ),
   );
@@ -123,14 +349,29 @@ Future<bool> confirm(
 Future<bool> confirmDelete(BuildContext context) {
   final s = S.of(context);
   return confirm(context,
-      title: s.t('delete'),
-      message: s.t('confirmDelete'),
-      okLabel: s.t('delete'));
+      title: s.t('delete'), message: s.t('confirmDelete'), okLabel: s.t('delete'));
 }
 
+/// Empty state: sticker card instead of a lonely line of text.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key});
+  const EmptyState({super.key, this.icon = Icons.inbox_outlined});
+  final IconData icon;
+
   @override
-  Widget build(BuildContext context) =>
-      Center(child: Text(S.of(context).t('empty')));
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: NBox(
+          color: N.white,
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 40, color: N.ink),
+            const SizedBox(height: 10),
+            Text(S.of(context).t('empty'), style: N.title),
+          ]),
+        ),
+      ),
+    );
+  }
 }

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/providers.dart';
 import 'core/router.dart';
 import 'core/strings.dart';
-import 'core/theme.dart';
+import 'core/design.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,8 +23,8 @@ class StudyFlowApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: N.theme(),
+      darkTheme: N.theme(),
       themeMode: ref.watch(themeModeProvider),
       locale: locale,
       supportedLocales: S.supportedLocales,

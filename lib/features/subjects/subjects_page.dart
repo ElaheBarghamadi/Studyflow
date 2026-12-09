@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 
-const _palette = [
-  0xFF2F80ED,
-  0xFF27AE60,
-  0xFFF2994A,
-  0xFF9B51E0,
-  0xFFEB5757,
-  0xFF00A3A3
-];
+const _palette = [N.lime, N.pink, N.blue, Color(0xFFFFD84D), Color(0xFF9B8CFF), Color(0xFF7EE0C1)];
 
 class SubjectsPage extends ConsumerWidget {
   const SubjectsPage({super.key});
@@ -25,7 +19,7 @@ class SubjectsPage extends ConsumerWidget {
       appBar: AppBar(title: Text(s.t('subjects'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('add'),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, size: 28),
         onPressed: () async {
           final r = await formDialog(context, s.t('add'), [
             (key: 'name', label: s.t('name'), number: false),
@@ -37,7 +31,7 @@ class SubjectsPage extends ConsumerWidget {
           final count = subjects.valueOrNull?.length ?? 0;
           await ref.read(repoProvider).addSubject(
                 name,
-                _palette[count % _palette.length],
+                _palette[count % _palette.length].toARGB32(),
                 double.tryParse(r['goal']!.trim())?.round() ?? 0,
               );
         },
@@ -46,28 +40,56 @@ class SubjectsPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) => list.isEmpty
-            ? const EmptyState()
-            : ListView(children: [
-                for (final x in list)
-                  ListTile(
-                    leading: CircleAvatar(backgroundColor: Color(x.colorValue)),
-                    title: Text(x.name),
-                    subtitle: x.weeklyGoalMinutes > 0
-                        ? Text('${s.t('goal')}: '
-                            '${digitsOf('${x.weeklyGoalMinutes}', fa: s.isFa)} ${s.t('min')}')
-                        : null,
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      tooltip: s.t('delete'),
-                      onPressed: () async {
-                        if (!await confirmDelete(context)) {
-                          return;
-                        }
-                        await ref.read(repoProvider).deleteSubject(x.id);
-                      },
+            ? const EmptyState(icon: Icons.menu_book_outlined)
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+                children: [
+                  for (var i = 0; i < list.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: NBox(
+                        color: N.white,
+                        padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                        child: Row(children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: Color(list[i].colorValue),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: N.ink, width: 3),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(list[i].name,
+                                    style: N.title.copyWith(fontSize: 16)),
+                                if (list[i].weeklyGoalMinutes > 0)
+                                  Text(
+                                    '${s.t('goal')}: '
+                                    '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
+                                    '${s.t('min')}',
+                                    style: N.body.copyWith(fontSize: 12),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline, color: N.ink),
+                            tooltip: s.t('delete'),
+                            onPressed: () async {
+                              if (!await confirmDelete(context)) return;
+                              await ref.read(repoProvider).deleteSubject(list[i].id);
+                            },
+                          ),
+                        ]),
+                      ),
                     ),
-                  ),
-              ]),
+                ],
+              ),
       ),
     );
   }

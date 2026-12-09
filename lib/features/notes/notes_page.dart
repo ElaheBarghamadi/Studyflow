@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/design.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
@@ -20,7 +21,7 @@ class NotesPage extends ConsumerWidget {
       appBar: AppBar(title: Text(s.t('notes'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('addNote'),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, size: 28),
         onPressed: () async {
           final r = await formDialog(context, s.t('addNote'), fields);
           if (r == null || r['title']!.trim().isEmpty) {
@@ -33,52 +34,58 @@ class NotesPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) => list.isEmpty
-            ? const EmptyState()
-            : ListView(children: [
-                for (final n in list)
-                  ListTile(
-                    title: Text(n.title),
-                    subtitle: n.body.isEmpty
-                        ? null
-                        : Text(n.body,
-                            maxLines: 2, overflow: TextOverflow.ellipsis),
-                    onTap: () async {
-                      final r = await formDialog(context, s.t('notes'), fields,
-                          initial: {'title': n.title, 'body': n.body});
-                      if (r == null || r['title']!.trim().isEmpty) {
-                        return;
-                      }
-                      await repo.updateNote(
-                          n.id, r['title']!.trim(), r['body']!);
-                    },
-                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        tooltip: s.t('save'),
-                        onPressed: () async {
-                          final r = await formDialog(
-                              context, s.t('notes'), fields,
+            ? const EmptyState(icon: Icons.sticky_note_2_outlined)
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+                children: [
+                  for (var i = 0; i < list.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: NBox(
+                        color: i % 3 == 0 ? N.lime : (i % 3 == 1 ? N.white : N.pink),
+                        padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+                        onTap: () async {
+                          final n = list[i];
+                          final r = await formDialog(context, s.t('notes'), fields,
                               initial: {'title': n.title, 'body': n.body});
                           if (r == null || r['title']!.trim().isEmpty) {
                             return;
                           }
-                          await repo.updateNote(
-                              n.id, r['title']!.trim(), r['body']!);
+                          await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
                         },
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(list[i].title,
+                                    style: N.title.copyWith(fontSize: 16)),
+                                if (list[i].body.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4),
+                                    child: Text(
+                                      list[i].body,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: N.body.copyWith(fontSize: 13),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline, color: N.ink),
+                            tooltip: s.t('delete'),
+                            onPressed: () async {
+                              if (!await confirmDelete(context)) return;
+                              await repo.deleteNote(list[i].id);
+                            },
+                          ),
+                        ]),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline),
-                        tooltip: s.t('delete'),
-                        onPressed: () async {
-                          if (!await confirmDelete(context)) {
-                            return;
-                          }
-                          await repo.deleteNote(n.id);
-                        },
-                      ),
-                    ]),
-                  ),
-              ]),
+                    ),
+                ],
+              ),
       ),
     );
   }

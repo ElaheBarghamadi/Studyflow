@@ -11,8 +11,8 @@ String t(String key) => S(_fa).t(key);
 void main() {
   void test(String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
-      // Tall enough that dialog action buttons are never scrolled out of view.
-      tester.view.physicalSize = const Size(1080, 2400);
+      // Wide enough for the side rail layout.
+      tester.view.physicalSize = const Size(1200, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
@@ -20,46 +20,44 @@ void main() {
     });
   }
 
+  /// Picks a destination from the wide-layout side rail.
+  Future<void> open(WidgetTester tester, String key) async {
+    await tester.tap(find.text(t(key)).first);
+    await tester.pumpAndSettle();
+  }
+
   test('starts on the dashboard in RTL', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('StudyFlow'), findsOneWidget);
+    expect(find.text('StudyFlow'), findsWidgets);
     expect(find.text(t('dashboard')), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('StudyFlow'))),
+    expect(Directionality.of(tester.element(find.text(t('dashboard')).first)),
         TextDirection.rtl);
   });
 
-  test('every tab is reachable from the navigation rail', (tester) async {
+  test('every destination is reachable from the side rail', (tester) async {
     await pumpApp(tester);
 
-    for (final (icon, key) in [
-      (Icons.menu_book_outlined, 'subjects'),
-      (Icons.timer_outlined, 'timer'),
-      (Icons.event_note_outlined, 'planner'),
-      (Icons.quiz_outlined, 'exams'),
-      (Icons.bar_chart_outlined, 'analytics'),
-      (Icons.sticky_note_2_outlined, 'notes'),
-      (Icons.settings_outlined, 'settings'),
+    for (final key in [
+      'timer',
+      'planner',
+      'analytics',
+      'subjects',
+      'exams',
+      'notes',
+      'settings',
+      'dashboard',
     ]) {
-      await tester.tap(find.byIcon(icon).first);
-      await tester.pumpAndSettle();
-      // The selected destination's page (with its app bar) is shown.
-      expect(find.text(t(key)), findsWidgets,
-          reason: '$key page should render');
+      await open(tester, key);
+      // The destination is selected (bold ink pill) and its page has an app bar.
+      expect(find.text(t(key)), findsWidgets, reason: '$key page should render');
       expect(find.byType(Scaffold), findsWidgets);
     }
-
-    // Back to the dashboard.
-    await tester.tap(find.byIcon(Icons.dashboard_outlined).first);
-    await tester.pumpAndSettle();
-    expect(find.text('StudyFlow'), findsOneWidget);
   });
 
   test('adding a subject shows up in the list', (tester) async {
     await pumpApp(tester);
-
-    await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
-    await tester.pumpAndSettle();
+    await open(tester, 'subjects');
     expect(find.text(t('empty')), findsOneWidget);
 
     await tester.tap(find.byType(FloatingActionButton));
@@ -73,9 +71,8 @@ void main() {
 
   test('an empty subject name is rejected', (tester) async {
     await pumpApp(tester);
+    await open(tester, 'subjects');
 
-    await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
-    await tester.pumpAndSettle();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text(t('save')));
@@ -87,9 +84,8 @@ void main() {
 
   test('a non-numeric weekly goal is rejected', (tester) async {
     await pumpApp(tester);
+    await open(tester, 'subjects');
 
-    await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
-    await tester.pumpAndSettle();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'شیمی');
@@ -102,21 +98,33 @@ void main() {
 
   test('timer starts, runs and can be stopped', (tester) async {
     await pumpApp(tester);
-
-    await tester.tap(find.byIcon(Icons.timer_outlined).first);
-    await tester.pumpAndSettle();
+    await open(tester, 'timer');
     expect(find.text('۰۰:۰۰'), findsOneWidget);
 
     await tester.tap(find.text(t('start')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     expect(find.text(t('pause')), findsOneWidget);
-    expect(find.text(t('stop')), findsOneWidget);
 
     await tester.tap(find.text(t('stop')));
     await tester.pumpAndSettle();
     expect(find.text(t('start')), findsOneWidget);
     expect(find.text('۰۰:۰۰'), findsOneWidget);
+  });
+
+  test('the mode picker is disabled while the timer runs', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'timer');
+
+    await tester.tap(find.text(t('start')));
+    await tester.pump();
+    await tester.tap(find.text(t('pomodoro')));
+    await tester.pump();
+    // Still in stopwatch mode: the clock label is the stopwatch badge.
+    expect(find.text(t('stopwatch')), findsWidgets);
+
+    await tester.tap(find.text(t('stop')));
+    await tester.pumpAndSettle();
   });
 
   test('English locale renders the English copy in LTR', (tester) async {
@@ -130,9 +138,8 @@ void main() {
 
   test('choosing English persists the choice', (tester) async {
     await pumpApp(tester);
+    await open(tester, 'settings');
 
-    await tester.tap(find.byIcon(Icons.settings_outlined).first);
-    await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
