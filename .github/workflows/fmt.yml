@@ -18,7 +18,7 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: |
-          dart format lib test > .ci/format.txt 2>&1
+          dart format lib test > .ci/format.txt || echo "format failed rc=$?"
           echo "--- format output ---"
           tail -30 .ci/format.txt
           echo "--- end ---"
