@@ -142,7 +142,6 @@ class AnalyticsPage extends ConsumerWidget {
       bestDay: bestDay,
     );
 
-    String num(int n) => digitsOf('$n', fa: s.isFa);
     String nameOf(int? id) {
       for (final x in subjects) {
         if (x.id == id) return x.name;
@@ -289,7 +288,7 @@ class _Headline extends StatelessWidget {
           const SizedBox(height: 4),
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(
-              digitsOf(hours > 0 ? big : '$big', fa: s.isFa),
+              digitsOf(hours > 0 ? big : big.toString(), fa: s.isFa),
               style: N.display.copyWith(color: N.lime, fontSize: 44),
             ),
             Padding(

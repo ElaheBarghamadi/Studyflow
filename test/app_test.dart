@@ -95,7 +95,9 @@ void main() {
     await open(tester, 'analytics');
 
     for (final key in ['range7', 'range30', 'rangeMonth', 'rangeAll']) {
-      await tester.tap(find.text(t(key)));
+      // The ranges are chips in a bar; the header repeats the active label, so
+      // tap the last match (the chip renders after the header in the tree).
+      await tester.tap(find.text(t(key)).last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: '$key range broke');
       expect(find.text(t(key)), findsWidgets);

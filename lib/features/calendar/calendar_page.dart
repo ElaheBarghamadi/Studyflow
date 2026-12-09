@@ -25,7 +25,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final shown = ref.watch(calendarMonthProvider);
+    final shown = ref.watch(calendarMonthProvider) as JDate;
     final sessions = ref.watch(allSessionsProvider).valueOrNull ?? const [];
     final tasks = ref.watch(tasksProvider).valueOrNull ?? const [];
     final exams = ref.watch(examsProvider).valueOrNull ?? const [];
@@ -65,7 +65,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
             children: [
               JalaliMonthView(
-                month: shown ?? JDate.fromGregorian(DateTime.now()).monthStart,
+                month: shown,
                 selected: _selected,
                 onChangeMonth: (m) =>
                     ref.read(calendarMonthProvider.notifier).state = m,
