@@ -91,6 +91,29 @@ void main() {
       }
       await tearDownApp(tester);
     });
+
+    // Every screen must lay out on a 390 px wide phone without an overflow.
+    testWidgets('no screen overflows at phone width', (tester) async {
+      await pumpPhone(tester);
+      for (final key in [
+        'planner',
+        'timer',
+        'analytics',
+        'subjects',
+        'exams',
+        'notes',
+        'settings',
+        'dashboard',
+      ]) {
+        final item = find.text(t(key)).first;
+        await tester.ensureVisible(item);
+        await tester.pumpAndSettle();
+        await tester.tap(item, warnIfMissed: false);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$key overflowed');
+      }
+      await tearDownApp(tester);
+    });
   });
 
   test('adding a subject shows up in the list', (tester) async {

@@ -132,11 +132,17 @@ class NButton extends StatelessWidget {
                 Icon(icon, size: small ? 17 : 20, color: foreground),
                 const SizedBox(width: 8),
               ],
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: (small ? N.label.copyWith(fontSize: 13) : N.title)
-                    .copyWith(color: foreground),
+              // Flexible so a long Persian label shrinks instead of overflowing
+              // when the button shares a narrow Row (e.g. start/stop on a phone).
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: (small ? N.label.copyWith(fontSize: 13) : N.title)
+                      .copyWith(color: foreground),
+                ),
               ),
             ],
           ),
