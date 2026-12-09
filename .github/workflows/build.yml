@@ -33,27 +33,15 @@ jobs:
       - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      # Tuned Android config: arm64-only (no fat APK) + R8 shrinking + a real
-      # keystore when one is configured. flutter create only writes the default
-      # template, so copy the maintained files over it.
-      - run: cp tool/android_build.gradle.kts android/app/build.gradle.kts && cp tool/android_proguard-rules.pro android/app/proguard-rules.pro
       - run: mkdir -p .ci
-      - run: flutter build apk --release > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
-      - run: tail -50 .ci/build.txt
-      - run: |
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          git add .ci/build.txt
-          git commit -m "ci: gradle log" || true
-          git push || true
-        if: always()
+      # A single-ABI APK: Flutter's default release build packs arm64 + armeabi
+      # + x64 native libraries (uncompressed), which nearly triples the download.
+      # Every phone made since ~2017 is arm64.
+      - run: flutter build apk --release --target-platform android-arm64 > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
+      - run: tail -30 .ci/build.txt
       - run: grep -q "exit=0" .ci/build.txt
-      # The ABI split names the output by ABI (app-arm64-v8a-release.apk).
-      - run: |
-          APK=$(ls build/app/outputs/flutter-apk/app-*-release.apk 2>/dev/null | head -1 || true)
-          test -n "$APK" || APK=build/app/outputs/flutter-apk/app-release.apk
-          cp "$APK" studyflow-release.apk
-          ls -la studyflow-release.apk
+      - run: du -h build/app/outputs/flutter-apk/*.apk
+      - run: cp build/app/outputs/flutter-apk/app-release.apk studyflow-release.apk && ls -la studyflow-release.apk
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-release.apk, path: studyflow-release.apk}
   windows:
