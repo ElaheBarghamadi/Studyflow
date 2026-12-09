@@ -1,3 +1,2 @@
-Formatted lib/features/calendar/jalali_date_picker.dart
-Formatted 34 files (1 changed) in 0.15 seconds.
+Formatted 34 files (0 changed) in 0.11 seconds.
 fmt_exit=0
