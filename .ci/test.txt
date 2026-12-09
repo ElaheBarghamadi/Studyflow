@@ -25,7 +25,7 @@
 00:00 +23: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
 00:00 +24: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
 00:02 +25: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:03 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 00:03 +27: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 00:03 +28: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 00:03 +29: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
@@ -50,8 +50,8 @@
 00:03 +30 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 00:03 +31 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 00:03 +32 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +33 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +33 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
+00:03 +33 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +33 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -83,8 +83,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +34 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +34 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
+00:03 +34 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +34 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -116,8 +116,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +35 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +35 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
+00:03 +35 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +35 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -149,8 +149,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +36 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +36 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
+00:03 +36 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +36 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -182,8 +182,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +37 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +37 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -215,9 +215,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +38 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +39 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +39 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
+00:03 +38 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:04 +39 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -235,8 +234,8 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:05 +40 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +40 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
+00:04 +40 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +40 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -254,17 +253,17 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:05 +41 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +42 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +43 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +44 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +45 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +41 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +42 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +43 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +44 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +45 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
 00:05 +46 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
 00:05 +47 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
 00:05 +48 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +49 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
-TEXTS: $texts
-LOCALE: ${Localizations.localeOf(tester.element(find.byType(Scaffold).first))}
+00:05 +49 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
+TEXTS: داشبورد | دروس | تایمر | برنامه‌ریز | آزمون‌ها | آمار | یادداشت‌ها | تنظیمات | زبان | فارسی | English | پوسته تیره | هدف روزانه (دقیقه) | ۰ | کپی پشتیبان در کلیپ‌بورد | بازیابی از کلیپ‌بورد | تنظیمات
+LOCALE: fa
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: at least one matching candidate
@@ -272,9 +271,9 @@ Expected: at least one matching candidate
    Which: means none were found but some were expected
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:144:5)
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:147:5)
 <asynchronous suspension>
-#5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:30:7)
+#5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:33:7)
 <asynchronous suspension>
 #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
 <asynchronous suspension>
@@ -284,7 +283,7 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 144
+  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 147
 The test description was:
   switching to English flips the layout to LTR
 ════════════════════════════════════════════════════════════════════════════════════════════════════

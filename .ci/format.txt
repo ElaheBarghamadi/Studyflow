@@ -1,2 +1,1 @@
-Formatted test/app_test.dart
-Formatted 27 files (1 changed) in 0.11 seconds.
+Formatted 27 files (0 changed) in 0.11 seconds.
