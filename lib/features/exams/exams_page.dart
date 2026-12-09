@@ -17,22 +17,23 @@ class ExamsPage extends ConsumerWidget {
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final today = startOfDay(now);
 
+    Future<void> add() async {
+      final r = await formDialog(context, s.t('addExam'),
+          [(key: 'title', label: s.t('title'), number: false)]);
+      if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
+        return;
+      }
+      final date = await pickDate(context);
+      if (date == null) {
+        return;
+      }
+      await repo.addExam(r['title']!.trim(), date);
+    }
+
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: NAddButton(
         tooltip: s.t('addExam'),
-        child: const Icon(Icons.add, size: 28),
-        onPressed: () async {
-          final r = await formDialog(context, s.t('addExam'),
-              [(key: 'title', label: s.t('title'), number: false)]);
-          if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
-            return;
-          }
-          final date = await pickDate(context);
-          if (date == null) {
-            return;
-          }
-          await repo.addExam(r['title']!.trim(), date);
-        },
+        onPressed: add,
       ),
       body: Column(children: [
         NPageHeader(title: s.t('exams')),
@@ -41,7 +42,13 @@ class ExamsPage extends ConsumerWidget {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('$e')),
             data: (list) => list.isEmpty
-                ? const EmptyState(icon: Icons.quiz_outlined)
+                ? EmptyState(
+                    icon: Icons.quiz_outlined,
+                    action: NButton(
+                        label: s.t('addExam'),
+                        icon: Icons.add,
+                        onPressed: add),
+                  )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                     children: [

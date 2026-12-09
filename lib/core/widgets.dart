@@ -217,6 +217,33 @@ class NPageHeader extends StatelessWidget {
   }
 }
 
+/// The single "add" affordance: a pink floating button sitting on its own hard
+/// shadow, lifted above the floating nav bar. Every list screen uses it, so the
+/// add button never drifts in size, colour or position.
+class NAddButton extends StatelessWidget {
+  const NAddButton({super.key, required this.tooltip, required this.onPressed});
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 6, bottom: 6),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(N.radius),
+          boxShadow: N.shadow(const Offset(4, 4)),
+        ),
+        child: FloatingActionButton(
+          tooltip: tooltip,
+          onPressed: onPressed,
+          child: const Icon(Icons.add, size: 30),
+        ),
+      ),
+    );
+  }
+}
+
 /// Section heading with a bold underline block.
 class NSectionTitle extends StatelessWidget {
   const NSectionTitle(this.text, {super.key, this.color = N.ink});
@@ -398,8 +425,19 @@ Future<bool> confirmDelete(BuildContext context) {
 
 /// Empty state: sticker card instead of a lonely line of text.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, this.icon = Icons.inbox_outlined});
+  const EmptyState({
+    super.key,
+    this.icon = Icons.inbox_outlined,
+    this.action,
+    this.message,
+  });
   final IconData icon;
+
+  /// Optional line under the title; defaults to the generic "empty" string.
+  final String? message;
+
+  /// Optional call to action, e.g. the same "add" button the screen shows.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -412,7 +450,11 @@ class EmptyState extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 40, color: N.ink),
             const SizedBox(height: 10),
-            Text(S.of(context).t('empty'), style: N.title),
+            Text(message ?? S.of(context).t('empty'), style: N.title),
+            if (action != null) ...[
+              const SizedBox(height: 18),
+              action!,
+            ],
           ]),
         ),
       ),

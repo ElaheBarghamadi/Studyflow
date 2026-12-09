@@ -22,25 +22,26 @@ class SubjectsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
     final subjects = ref.watch(subjectsProvider);
+    Future<void> add() async {
+      final r = await formDialog(context, s.t('add'), [
+        (key: 'name', label: s.t('name'), number: false),
+        (key: 'goal', label: s.t('weeklyGoal'), number: true),
+      ]);
+      if (r == null) return;
+      final name = r['name']!.trim();
+      if (name.isEmpty) return;
+      final count = subjects.valueOrNull?.length ?? 0;
+      await ref.read(repoProvider).addSubject(
+            name,
+            _palette[count % _palette.length].toARGB32(),
+            double.tryParse(r['goal']!.trim())?.round() ?? 0,
+          );
+    }
+
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: NAddButton(
         tooltip: s.t('add'),
-        child: const Icon(Icons.add, size: 28),
-        onPressed: () async {
-          final r = await formDialog(context, s.t('add'), [
-            (key: 'name', label: s.t('name'), number: false),
-            (key: 'goal', label: s.t('weeklyGoal'), number: true),
-          ]);
-          if (r == null) return;
-          final name = r['name']!.trim();
-          if (name.isEmpty) return;
-          final count = subjects.valueOrNull?.length ?? 0;
-          await ref.read(repoProvider).addSubject(
-                name,
-                _palette[count % _palette.length].toARGB32(),
-                double.tryParse(r['goal']!.trim())?.round() ?? 0,
-              );
-        },
+        onPressed: add,
       ),
       body: Column(children: [
         NPageHeader(title: s.t('subjects')),
@@ -49,7 +50,11 @@ class SubjectsPage extends ConsumerWidget {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('$e')),
             data: (list) => list.isEmpty
-                ? const EmptyState(icon: Icons.menu_book_outlined)
+                ? EmptyState(
+                    icon: Icons.menu_book_outlined,
+                    action: NButton(
+                        label: s.t('add'), icon: Icons.add, onPressed: add),
+                  )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                     children: [

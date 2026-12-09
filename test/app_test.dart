@@ -56,6 +56,43 @@ void main() {
     }
   });
 
+  group('phone layout', () {
+    // A narrow screen: the eight-strong bottom bar has to scroll, and every
+    // destination must still be reachable (this used to silently drop three).
+    Future<void> pumpPhone(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pumpApp(tester);
+    }
+
+    testWidgets('all eight tabs are reachable from the scrolling bar',
+        (tester) async {
+      await pumpPhone(tester);
+      expect(find.byType(BottomNavigationBar), findsNothing);
+
+      for (final key in [
+        'timer',
+        'planner',
+        'analytics',
+        'subjects',
+        'exams',
+        'notes',
+        'settings',
+        'dashboard',
+      ]) {
+        // The bar scrolls; ensureVisible brings the tab into the viewport
+        // whatever the text direction.
+        await tester.ensureVisible(find.text(t(key)).first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t(key)).first, warnIfMissed: false);
+        await tester.pumpAndSettle();
+        expect(find.text(t(key)), findsWidgets, reason: '$key should render');
+      }
+      await tearDownApp(tester);
+    });
+  });
+
   test('adding a subject shows up in the list', (tester) async {
     await pumpApp(tester);
     await open(tester, 'subjects');

@@ -17,17 +17,18 @@ class NotesPage extends ConsumerWidget {
       (key: 'title', label: s.t('title'), number: false),
       (key: 'body', label: s.t('body'), number: false),
     ];
+    Future<void> add() async {
+      final r = await formDialog(context, s.t('addNote'), fields);
+      if (r == null || r['title']!.trim().isEmpty) {
+        return;
+      }
+      await repo.addNote(r['title']!.trim(), r['body']!);
+    }
+
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: NAddButton(
         tooltip: s.t('addNote'),
-        child: const Icon(Icons.add, size: 28),
-        onPressed: () async {
-          final r = await formDialog(context, s.t('addNote'), fields);
-          if (r == null || r['title']!.trim().isEmpty) {
-            return;
-          }
-          await repo.addNote(r['title']!.trim(), r['body']!);
-        },
+        onPressed: add,
       ),
       body: Column(children: [
         NPageHeader(title: s.t('notes')),
@@ -36,7 +37,13 @@ class NotesPage extends ConsumerWidget {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('$e')),
             data: (list) => list.isEmpty
-                ? const EmptyState(icon: Icons.sticky_note_2_outlined)
+                ? EmptyState(
+                    icon: Icons.sticky_note_2_outlined,
+                    action: NButton(
+                        label: s.t('addNote'),
+                        icon: Icons.add,
+                        onPressed: add),
+                  )
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                     children: [

@@ -17,19 +17,20 @@ class PlannerPage extends ConsumerWidget {
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final today = startOfDay(now);
 
+    Future<void> add() async {
+      final r = await formDialog(context, s.t('addTask'),
+          [(key: 'title', label: s.t('title'), number: false)]);
+      if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
+        return;
+      }
+      final due = await pickDate(context); // optional: cancel = no due date
+      await repo.addTask(r['title']!.trim(), due);
+    }
+
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: NAddButton(
         tooltip: s.t('addTask'),
-        child: const Icon(Icons.add, size: 28),
-        onPressed: () async {
-          final r = await formDialog(context, s.t('addTask'),
-              [(key: 'title', label: s.t('title'), number: false)]);
-          if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
-            return;
-          }
-          final due = await pickDate(context); // optional: cancel = no due date
-          await repo.addTask(r['title']!.trim(), due);
-        },
+        onPressed: add,
       ),
       body: Column(children: [
         NPageHeader(title: s.t('planner')),
@@ -39,7 +40,11 @@ class PlannerPage extends ConsumerWidget {
             error: (e, _) => Center(child: Text('$e')),
             data: (list) {
               if (list.isEmpty) {
-                return const EmptyState(icon: Icons.event_note_outlined);
+                return EmptyState(
+                  icon: Icons.event_note_outlined,
+                  action: NButton(
+                      label: s.t('addTask'), icon: Icons.add, onPressed: add),
+                );
               }
               final pending = list.where((t) => !t.done).toList();
               final done = list.where((t) => t.done).toList();

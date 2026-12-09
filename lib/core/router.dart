@@ -90,35 +90,86 @@ class AppShell extends StatelessWidget {
         index: _index,
         onSelect: (p) => _go(context, p),
         s: s,
-        scrollToEnd: _index >= 4,
       ),
     );
   }
 }
 
 /// Phone navigation: a floating black bar with a lime active tab.
-class _BottomBar extends StatelessWidget {
+///
+/// There are eight destinations, more than fits on a phone, so the bar scrolls
+/// horizontally and always brings the active tab fully into view (the bar is
+/// rebuilt when the location changes, and the resulting scroll is animated
+/// after the first frame).
+class _BottomBar extends StatefulWidget {
   const _BottomBar({
     required this.index,
     required this.onSelect,
     required this.s,
-    required this.scrollToEnd,
   });
 
   final int index;
   final void Function(String) onSelect;
   final S s;
 
-  /// Whether the current destination sits near the end of the bar; in that case
-  /// the bar opens scrolled to the right so the active tab is visible.
-  final bool scrollToEnd;
+  @override
+  State<_BottomBar> createState() => _BottomBarState();
+}
+
+class _BottomBarState extends State<_BottomBar> {
+  static const double _itemWidth = 74;
+  static const double _pad = 6;
+
+  final _controller = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    // The controller has no viewport until the first layout has happened.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealActive());
+  }
+
+  @override
+  void didUpdateWidget(covariant _BottomBar old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index) _revealActive();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls just enough to show the active tab, with its neighbours if the
+  /// viewport allows it. No-op before the first layout or when it already fits.
+  void _revealActive() {
+    if (!_controller.hasClients) return;
+    final pos = _controller.position;
+    final key = _destinations[widget.index].$1;
+    final i = _destinations.indexWhere((d) => d.$1 == key);
+    if (i < 0) return;
+    final start = _pad + i * _itemWidth;
+    final end = start + _itemWidth;
+    final view = pos.viewportDimension;
+    var target = pos.pixels;
+    if (start < target) {
+      target = start;
+    } else if (end > target + view) {
+      target = end - view;
+    }
+    target = target.clamp(pos.minScrollExtent, pos.maxScrollExtent);
+    if ((target - pos.pixels).abs() < 0.5) return;
+    _controller.animateTo(
+      target,
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final activeKey = _tabs[index].$1;
-    final controller = ScrollController(
-      initialScrollOffset: scrollToEnd ? 100000 : 0,
-    );
+    final activeKey = _tabs[widget.index].$1;
 
     return SafeArea(
       top: false,
@@ -132,19 +183,19 @@ class _BottomBar extends StatelessWidget {
             boxShadow:
                 N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
           ),
-          padding: const EdgeInsets.all(6),
+          padding: const EdgeInsets.all(_pad),
           child: SingleChildScrollView(
-            controller: controller,
+            controller: _controller,
             scrollDirection: Axis.horizontal,
             child: Row(children: [
               for (final d in _destinations)
                 SizedBox(
-                  width: 74,
+                  width: _itemWidth,
                   child: _NavItem(
-                    label: s.t(d.$1),
+                    label: widget.s.t(d.$1),
                     icon: activeKey == d.$1 ? d.$3 : d.$2,
                     active: activeKey == d.$1,
-                    onTap: () => onSelect(
+                    onTap: () => widget.onSelect(
                       _tabs.firstWhere((t) => t.$1 == d.$1).$2,
                     ),
                   ),
