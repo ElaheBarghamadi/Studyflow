@@ -12,13 +12,13 @@ class NBox extends StatelessWidget {
   const NBox({
     super.key,
     required this.child,
-    Color? color,
+    this.color,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
     this.radius = N.radius,
     this.shadowOffset = const Offset(5, 5),
-    Color? shadowColor,
-    Color? borderColor,
+    this.shadowColor,
+    this.borderColor,
   });
 
   final Widget child;
@@ -91,8 +91,8 @@ class NButton extends StatelessWidget {
     required this.label,
     this.icon,
     this.onPressed,
-    Color? color,
-    Color? foreground,
+    this.color,
+    this.foreground,
     this.expanded = false,
     this.small = false,
   });
@@ -158,7 +158,7 @@ class NButton extends StatelessWidget {
 
 /// Small sticker-style tag (e.g. "پومودورو", "۳ از ۴").
 class NBadge extends StatelessWidget {
-  const NBadge(this.text, {super.key, Color? color, this.icon});
+  const NBadge(this.text, {super.key, this.color, this.icon});
 
   final String text;
   final Color? color;

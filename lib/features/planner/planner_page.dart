@@ -79,11 +79,8 @@ class PlannerPage extends ConsumerWidget {
                                     borderRadius: BorderRadius.circular(7),
                                   ),
                                   child: t.done
-                                      ? const Icon(
-                                          Icons.check,
-                                          size: 18,
-                                          color: N.ink,
-                                        )
+                                      ? Icon(Icons.check,
+                                          size: 18, color: N.ink)
                                       : null,
                                 ),
                               ),

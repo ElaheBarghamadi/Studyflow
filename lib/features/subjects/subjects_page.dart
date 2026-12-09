@@ -7,7 +7,7 @@ import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 
-const _palette = [
+List<Color> get _palette => [
   N.lime,
   N.pink,
   N.blue,

@@ -133,7 +133,7 @@ class JalaliMonthView extends ConsumerWidget {
           ),
           SizedBox(height: compact ? 10 : 16),
           _WeekdayRow(s: s, compact: compact),
-          const SizedBox(height: compact ? 6 : 10),
+          SizedBox(height: compact ? 6 : 10),
           _Grid(
             shown: shown,
             today: today,

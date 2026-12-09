@@ -191,7 +191,7 @@ class NotifierService {
   Future<void> cancel(int id) async {
     if (!_inited) return;
     try {
-      await _plugin.cancel(id);
+      await _plugin.cancel(id: id);
     } catch (_) {}
   }
 

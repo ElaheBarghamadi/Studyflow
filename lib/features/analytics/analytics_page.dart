@@ -390,7 +390,7 @@ class _DailyBars extends StatelessWidget {
             ),
             borderData: FlBorderData(
               show: true,
-              border: const Border(
+              border: Border(
                 left: BorderSide(color: N.ink, width: 2),
                 bottom: BorderSide(color: N.ink, width: 2),
               ),
@@ -601,7 +601,7 @@ class _SubjectShare extends StatelessWidget {
   final String Function(int?) nameOf;
   final List<Subject> subjects;
 
-  static const _palette = [
+  static List<Color> get _palette => [
     N.lime,
     N.pink,
     N.blue,
@@ -615,7 +615,7 @@ class _SubjectShare extends StatelessWidget {
     final entries = stats.perSubject.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     if (entries.isEmpty) {
-      return const NBox(
+      return NBox(
         color: N.white,
         child: Center(child: Text('—', style: N.hero)),
       );

@@ -67,11 +67,9 @@ class DashboardPage extends ConsumerWidget {
       children: [
         NPageHeader(
           title: 'StudyFlow',
-          subtitle: s.isFa
-              ? '${s.weekdayLong(JDate.fromGregorian(today).weekday)} '
-                    '${num(JDate.fromGregorian(today).day)} '
-                    '${s.monthName(JDate.fromGregorian(today).month)}'
-              : fmtDate(today),
+          subtitle: '${s.weekdayLong(JDate.fromGregorian(today).weekday)} '
+              '${num(JDate.fromGregorian(today).day)} '
+              '${s.monthName(JDate.fromGregorian(today).month)}',
           trailing: _StreakSticker(
             value: num(streak),
             label: s.isFa ? 'روز پشت‌سرهم' : 'day streak',
