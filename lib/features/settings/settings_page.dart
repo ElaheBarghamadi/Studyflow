@@ -16,6 +16,7 @@ class SettingsPage extends ConsumerWidget {
     final repo = ref.read(repoProvider);
     final locale = ref.watch(localeProvider);
     final goal = ref.watch(dailyGoalProvider);
+    final monthGoal = ref.watch(monthlyGoalProvider);
 
     void toast(String msg) {
       if (!context.mounted) {
@@ -129,6 +130,32 @@ class SettingsPage extends ConsumerWidget {
                   }
                   ref.read(dailyGoalProvider.notifier).state = v;
                   await repo.setSetting('dailyGoal', '$v');
+                },
+              ),
+              row(
+                icon: Icons.calendar_month_outlined,
+                title: s.t('monthlyGoal'),
+                color: N.pink,
+                trailing: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: Text(digitsOf('$monthGoal', fa: s.isFa),
+                      style: N.hero.copyWith(fontSize: 20)),
+                ),
+                onTap: () async {
+                  final r = await formDialog(context, s.t('monthlyGoal'), [
+                    (key: 'goal', label: s.t('monthlyGoal'), number: true),
+                  ], initial: {
+                    'goal': '$monthGoal'
+                  });
+                  if (r == null) {
+                    return;
+                  }
+                  final v = double.tryParse(r['goal']!.trim())?.round();
+                  if (v == null || v < 0) {
+                    return;
+                  }
+                  ref.read(monthlyGoalProvider.notifier).state = v;
+                  await repo.setSetting('monthlyGoal', '$v');
                 },
               ),
               const SizedBox(height: 6),

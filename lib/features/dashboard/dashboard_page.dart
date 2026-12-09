@@ -6,6 +6,7 @@ import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
+import '../calendar/jalali_calendar.dart';
 
 class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
@@ -71,7 +72,7 @@ class DashboardPage extends ConsumerWidget {
             // ---- jump into a focus session ----
             NBox(
               color: N.ink,
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
               shadowOffset: const Offset(6, 6),
               shadowColor: N.blue,
               child: Row(children: [
@@ -79,25 +80,49 @@ class DashboardPage extends ConsumerWidget {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(s.t('timer'),
-                            style: N.title.copyWith(color: N.cream)),
+                        Text(s.t('todayFocus'),
+                            style: N.label
+                                .copyWith(color: N.cream, fontSize: 11.5)),
                         const SizedBox(height: 2),
-                        Text(
-                          s.t('focus'),
-                          style:
-                              N.display.copyWith(color: N.lime, fontSize: 30),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              num(todayMin),
+                              style: N.display
+                                  .copyWith(color: N.lime, fontSize: 32),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6, left: 6),
+                              child: Text(s.t('min'),
+                                  style: N.label
+                                      .copyWith(color: N.cream, fontSize: 11)),
+                            ),
+                            if (dailyGoal > 0) ...[
+                              const SizedBox(width: 10),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 7),
+                                child: Text(
+                                  '${num((goalProgress * 100).round())}٪ ${s.t('goal')}',
+                                  style: N.label.copyWith(
+                                      color: N.pink, fontSize: 10.5),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                       ]),
                 ),
                 NButton(
                   label: s.t('start'),
-                  icon: Icons.arrow_forward,
+                  icon: Icons.play_arrow,
                   small: true,
                   onPressed: () => context.go('/timer'),
                 ),
               ]),
             ),
             const SizedBox(height: 18),
+
 
             // ---- stat stickers ----
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -151,6 +176,24 @@ class DashboardPage extends ConsumerWidget {
               ),
             ]),
             const SizedBox(height: 18),
+
+            // ---- the current Jalali month at a glance ----
+            const SizedBox(height: 18),
+            Row(children: [
+              NSectionTitle(s.t('calendar')),
+              const Spacer(),
+              GestureDetector(
+                onTap: () => context.go('/calendar'),
+                child: Text(s.t('jumpToCalendar'),
+                    style: N.label
+                        .copyWith(decoration: TextDecoration.underline)),
+              ),
+            ]),
+            const SizedBox(height: 10),
+            GestureDetector(
+              onTap: () => context.go('/calendar'),
+              child: const JalaliMonthView(compact: true),
+            ),
 
             // ---- today's goal ----
             if (dailyGoal > 0)

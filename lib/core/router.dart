@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../features/analytics/analytics_page.dart';
+import '../features/calendar/calendar_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/exams/exams_page.dart';
 import '../features/notes/notes_page.dart';
@@ -15,6 +16,7 @@ import 'strings.dart';
 typedef _Tab = (String, String, IconData, Widget);
 const List<_Tab> _tabs = [
   ('dashboard', '/', Icons.home_outlined, DashboardPage()),
+  ('calendar', '/calendar', Icons.calendar_month_outlined, CalendarPage()),
   ('timer', '/timer', Icons.timer_outlined, TimerPage()),
   ('planner', '/planner', Icons.event_note_outlined, PlannerPage()),
   ('analytics', '/analytics', Icons.bar_chart_outlined, AnalyticsPage()),
@@ -25,10 +27,13 @@ const List<_Tab> _tabs = [
 ];
 
 /// Destinations shown in the phone bottom bar, in order.
+/// Must list every tab, in the same order as [_tabs]: the bar indexes into
+/// both lists and the active item is derived from the tab index.
 const _destinations = [
   ('dashboard', Icons.home_outlined, Icons.home),
-  ('planner', Icons.event_note_outlined, Icons.event_note),
+  ('calendar', Icons.calendar_month_outlined, Icons.calendar_month),
   ('timer', Icons.timer_outlined, Icons.timer),
+  ('planner', Icons.event_note_outlined, Icons.event_note),
   ('analytics', Icons.bar_chart_outlined, Icons.bar_chart),
   ('subjects', Icons.menu_book_outlined, Icons.menu_book),
   ('exams', Icons.quiz_outlined, Icons.quiz),

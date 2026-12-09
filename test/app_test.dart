@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/providers.dart';
+import 'package:studyflow/core/format.dart';
+import 'package:studyflow/core/jalali.dart';
 import 'package:studyflow/core/strings.dart';
 
 import 'helpers.dart';
@@ -39,6 +41,7 @@ void main() {
     await pumpApp(tester);
 
     for (final key in [
+      'calendar',
       'timer',
       'planner',
       'analytics',
@@ -54,6 +57,75 @@ void main() {
           reason: '$key page should render');
       expect(find.byType(Scaffold), findsWidgets);
     }
+  });
+
+  test('the calendar opens on the current Jalali month', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'calendar');
+
+    final s = S(_fa);
+    final today = DateTime.now();
+    final j = JDate.fromGregorian(today);
+    // Header shows the month + year and the grid marks today with its number.
+    expect(find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
+        findsWidgets);
+    expect(find.text(toFaDigits('${j.day}')), findsWidgets);
+    // Weekday header starts with Saturday.
+    expect(find.text('ش'), findsOneWidget);
+  });
+
+  test('moving the calendar back a month keeps the grid consistent',
+      (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'calendar');
+
+    final s = S(_fa);
+    final j = JDate.fromGregorian(DateTime.now()).monthStart.addMonths(-1);
+    await tester.tap(find.byIcon(Icons.chevron_right).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
+        findsWidgets);
+    // The grid never shows a day number above 31.
+    expect(find.text('۳۲'), findsNothing);
+  });
+
+  test('analytics can switch ranges without errors', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'analytics');
+
+    for (final key in ['range7', 'range30', 'rangeMonth', 'rangeAll']) {
+      await tester.tap(find.text(t(key)));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$key range broke');
+      expect(find.text(t(key)), findsWidgets);
+    }
+    // With no sessions yet the page explains itself instead of drawing nothing.
+    expect(find.text(t('noData')), findsOneWidget);
+  });
+
+  test('study time shows up in the dashboard, calendar and analytics',
+      (tester) async {
+    await pumpApp(tester);
+    final container = containerOf(tester);
+    final today = DateTime.now();
+    await container.read(repoProvider).addSession(
+          subjectId: null,
+          start: today.subtract(const Duration(hours: 2)),
+          end: today.subtract(const Duration(hours: 1)),
+          seconds: 3600,
+          mode: 'stopwatch',
+        );
+    await tester.pumpAndSettle();
+
+    // Dashboard: today's focus headline is there.
+    expect(find.text(t('todayFocus')), findsOneWidget);
+    // Calendar: the selected day lists the session and its length.
+    await open(tester, 'calendar');
+    expect(find.text('۶۰ ${t('min')}'), findsWidgets);
+    // Analytics: the headline adds it up too.
+    await open(tester, 'analytics');
+    expect(find.textContaining('۶۰'), findsWidgets);
   });
 
   group('phone layout', () {
@@ -72,6 +144,7 @@ void main() {
       expect(find.byType(BottomNavigationBar), findsNothing);
 
       for (final key in [
+        'calendar',
         'timer',
         'planner',
         'analytics',
@@ -111,6 +184,10 @@ void main() {
         await tester.tap(item, warnIfMissed: false);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: '$key overflowed');
+        // A phone-sized screen must not produce overflow exceptions; takeException
+        // is checked both before and after settling the next frame.
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(tester.takeException(), isNull, reason: '$key overflowed late');
       }
       await tearDownApp(tester);
     });

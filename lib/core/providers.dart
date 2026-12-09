@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/database.dart';
+import 'jalali.dart';
 import '../data/repository.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
@@ -22,6 +23,7 @@ final bootProvider = FutureProvider<void>((ref) async {
   final lang = await repo.getSetting('locale');
   final dark = await repo.getSetting('dark');
   final goal = int.tryParse(await repo.getSetting('dailyGoal') ?? '');
+  final monthGoal = int.tryParse(await repo.getSetting('monthlyGoal') ?? '');
 
   // Never overwrite a choice the user made while startup was still running.
   if (lang != null &&
@@ -35,6 +37,11 @@ final bootProvider = FutureProvider<void>((ref) async {
   }
   if (goal != null && goal >= 0 && ref.read(dailyGoalProvider) == 0) {
     ref.read(dailyGoalProvider.notifier).state = goal;
+  }
+  if (monthGoal != null &&
+      monthGoal >= 0 &&
+      ref.read(monthlyGoalProvider) == 0) {
+    ref.read(monthlyGoalProvider.notifier).state = monthGoal;
   }
 });
 
@@ -62,3 +69,23 @@ final weekSessionsProvider =
       DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
   return ref.watch(repoProvider).watchSessionsSince(since);
 });
+
+/// Every session ever recorded, oldest first. Used by the calendar (which can
+/// be moved back months/years) and by the "everything" range in analytics.
+/// Drift re-runs the query on every write, so the heatmap updates live.
+final allSessionsProvider =
+    StreamProvider.autoDispose<List<StudySession>>((ref) async* {
+  yield* ref.watch(repoProvider).watchSessionsSince(DateTime(2000));
+});
+
+/// The Jalali month the calendar page is showing (persisted across restarts).
+final calendarMonthProvider = StateProvider<JDate>((_) {
+  return JDate.fromGregorian(DateTime.now()).monthStart;
+});
+
+/// Analytics range: 0 = 7 days, 1 = 30 days, 2 = the current Jalali month,
+/// 3 = everything.
+final analyticsRangeProvider = StateProvider<int>((_) => 0);
+
+/// Minutes studied per day, loaded from settings (0 = no goal).
+final monthlyGoalProvider = StateProvider<int>((_) => 0);
