@@ -36,7 +36,9 @@ jobs:
       # keystore when one is configured. flutter create only writes the default
       # template, so copy the maintained files over it.
       - run: cp tool/android_build.gradle.kts android/app/build.gradle.kts && cp tool/android_proguard-rules.pro android/app/proguard-rules.pro
-      - run: flutter build apk --release
+      - run: mkdir -p .ci
+      - run: flutter build apk --release > .ci/build.txt 2>&1 || (tail -60 .ci/build.txt; exit 1)
+      - run: grep -iE "error|what went wrong|caused by|FAILURE" -A6 .ci/build.txt | head -60 || true
       # The ABI split names the output by ABI (app-arm64-v8a-release.apk).
       - run: |
           APK=$(ls build/app/outputs/flutter-apk/app-*-release.apk 2>/dev/null | head -1 || true)
