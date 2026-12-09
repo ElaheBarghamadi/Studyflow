@@ -1,22 +1,22 @@
 
 ::group::✅ Passing tests
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: starting an already running timer is a no-op
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
@@ -195,328 +195,16 @@ Here is the stacktrace from when the database was opened a second time:
 <asynchronous suspension>
 This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the dark palette is not just a dimmed light one (failed)
-Expected: a value greater than <4.5>
-  Actual: <3.6795326908981707>
-   Which: is not a value greater than <4.5>
-
-package:matcher                                     expect
-package:flutter_test/src/widget_tester.dart 473:18  expect
-test/theme_test.dart 48:7                           main.<fn>
-::endgroup::
-::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the dark palette is not just a dimmed light one
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the calendar opens on the current Jalali month
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: moving the calendar back a month keeps the grid consistent
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: analytics can switch ranges without errors
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: study time shows up in the dashboard, calendar and analytics
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme (failed)
-Pending timers:
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running invariant verifications after a test:
-A Timer is still pending even after the widget tree was disposed.
-'package:flutter_test/src/binding.dart':
-Failed assertion: line 2657 pos 12: '!timersPending'
-
-When the exception was thrown, this was the stack:
-#2      AutomatedTestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:2657:12)
-#3      TestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2207:9)
-#4      AutomatedTestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2662:11)
-#6      Invoker.runTearDowns.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:296:18)
-#7      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#10     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#11     Invoker.runTearDowns.<anonymous closure> (package:test_api/src/backend/invoker.dart:295:9)
-#14     Invoker.runTearDowns (package:test_api/src/backend/invoker.dart:290:12)
-#15     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:459:23)
-#16     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#19     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#20     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:458:21)
-<asynchronous suspension>
-(elided 9 frames from class _AssertionError and dart:async)
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: the app renders in the dark theme
-
-::endgroup::
-::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding an exam opens the Jalali date picker
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered (failed)
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:18:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart:75:11)
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: true
-  Actual: <false>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart:82:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart line 82
-The test description was:
-  choosing a theme repaints and is remembered
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: choosing a theme repaints and is remembered
-
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: reminders are on by default and can be turned off (failed)
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:18:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart:92:11)
-#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-Pending timers:
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-Timer (duration: 0:00:00.000000, periodic: false), created:
-#0      new FakeTimer._ (package:fake_async/fake_async.dart:342:62)
-#1      FakeAsync._createTimer (package:fake_async/fake_async.dart:260:29)
-#2      FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:185:15)
-#6      StreamQueryStore.markAsClosed (package:drift/src/runtime/executor/stream_queries.dart:154:11)
-#7      QueryStream._onCancelOrPause (package:drift/src/runtime/executor/stream_queries.dart:305:14)
-#8      QueryStream._stream.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/executor/stream_queries.dart:237:11)
-#17     FutureHandlerProviderElementMixin.runOnDispose (package:riverpod/src/async_notifier/base.dart:430:26)
-#18     ProviderElementBase.dispose (package:riverpod/src/framework/element.dart:861:5)
-#19     FutureHandlerProviderElementMixin.dispose (package:riverpod/src/async_notifier/base.dart:471:11)
-#20     StreamProviderElement.dispose (package:riverpod/src/stream_provider/base.dart:180:11)
-#21     ProviderContainer.dispose (package:riverpod/src/framework/container.dart:634:15)
-#22     ProviderScopeState.dispose (package:flutter_riverpod/src/framework.dart:264:15)
-#23     StatefulElement.unmount (package:flutter/src/widgets/framework.dart:6048:11)
-#24     _InactiveElements._unmount (package:flutter/src/widgets/framework.dart:2124:13)
-#25     ListIterable.forEach (dart:_internal/iterable.dart:49:13)
-#26     _InactiveElements._unmountAll (package:flutter/src/widgets/framework.dart:2133:25)
-#27     BuildOwner.lockState (package:flutter/src/widgets/framework.dart:3038:15)
-#28     BuildOwner.finalizeTree (package:flutter/src/widgets/framework.dart:3362:7)
-#29     AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2562:19)
-#30     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
-#31     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
-#32     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
-#33     AutomatedTestWidgetsFlutterBinding.scheduleWarmUpFrame (package:flutter_test/src/binding.dart:2466:5)
-#34     _runWidget (package:flutter/src/widgets/binding.dart:1966:7)
-#35     runApp (package:flutter/src/widgets/binding.dart:1899:3)
-#36     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1975:7)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided 12 frames from dart:async and package:stack_trace)
-
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running invariant verifications after a test:
-A Timer is still pending even after the widget tree was disposed.
-'package:flutter_test/src/binding.dart':
-Failed assertion: line 2657 pos 12: '!timersPending'
-
-When the exception was thrown, this was the stack:
-#2      AutomatedTestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:2657:12)
-#3      TestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2207:9)
-#4      AutomatedTestWidgetsFlutterBinding.postTest (package:flutter_test/src/binding.dart:2662:11)
-#6      Invoker.runTearDowns.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:296:18)
-#7      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#10     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#11     Invoker.runTearDowns.<anonymous closure> (package:test_api/src/backend/invoker.dart:295:9)
-#14     Invoker.runTearDowns (package:test_api/src/backend/invoker.dart:290:12)
-#15     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:459:23)
-#16     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#19     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#20     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:458:21)
-<asynchronous suspension>
-(elided 9 frames from class _AssertionError and dart:async)
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: reminders are on by default and can be turned off
-
-::endgroup::
-::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: reminders are on by default and can be turned off
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
@@ -581,4 +269,4 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
 ::endgroup::
 
-::error::74 tests passed, 4 failed.
+🎉 78 tests passed.

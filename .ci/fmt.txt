@@ -20,4 +20,5 @@ Formatted lib/features/timer/timer_engine.dart
 Formatted lib/features/timer/timer_page.dart
 Formatted test/app_test.dart
 Formatted test/helpers.dart
-Formatted 37 files (22 changed) in 0.17 seconds.
+Formatted test/theme_test.dart
+Formatted 37 files (23 changed) in 0.18 seconds.
