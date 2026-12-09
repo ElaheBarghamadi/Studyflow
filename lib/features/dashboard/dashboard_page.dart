@@ -35,9 +35,8 @@ class DashboardPage extends ConsumerWidget {
     final todaySeconds = sessions.where((x) => !x.startedAt.isBefore(today));
     final todayMin = minutes(todaySeconds.map((x) => x.durationSeconds));
     final weekMin = minutes(sessions.map((x) => x.durationSeconds));
-    final goalProgress = dailyGoal > 0
-        ? (todayMin / dailyGoal).clamp(0.0, 1.0)
-        : 0.0;
+    final goalProgress =
+        dailyGoal > 0 ? (todayMin / dailyGoal).clamp(0.0, 1.0) : 0.0;
 
     final pending = tasks.where((t) => !t.done).toList();
     final doneCount = tasks.length - pending.length;
@@ -58,9 +57,8 @@ class DashboardPage extends ConsumerWidget {
     }
 
     final nextExam = upcoming.isEmpty ? null : upcoming.first;
-    final nextExamDays = nextExam == null
-        ? 0
-        : daysBetween(now, nextExam.examDate);
+    final nextExamDays =
+        nextExam == null ? 0 : daysBetween(now, nextExam.examDate);
     final showGoalCard = dailyGoal > 0 && todayMin < dailyGoal;
 
     return Column(
@@ -152,8 +150,7 @@ class DashboardPage extends ConsumerWidget {
                 onTap: () => context.go('/calendar'),
                 child: JalaliMonthView(
                   compact: true,
-                  month:
-                      ref.watch(calendarMonthProvider) ??
+                  month: ref.watch(calendarMonthProvider) ??
                       JDate.fromGregorian(DateTime.now()).monthStart,
                 ),
               ),

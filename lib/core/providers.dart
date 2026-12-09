@@ -42,9 +42,8 @@ final bootProvider = FutureProvider<void>((ref) async {
     ref.read(themeModeProvider.notifier).state = saved;
   } else if (dark != null && ref.read(themeModeProvider) == ThemeMode.light) {
     // Migrate the old on/off flag once.
-    ref.read(themeModeProvider.notifier).state = dark == '1'
-        ? ThemeMode.dark
-        : ThemeMode.light;
+    ref.read(themeModeProvider.notifier).state =
+        dark == '1' ? ThemeMode.dark : ThemeMode.light;
   }
   if (goal != null && goal >= 0 && ref.read(dailyGoalProvider) == 0) {
     ref.read(dailyGoalProvider.notifier).state = goal;

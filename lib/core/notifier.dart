@@ -88,16 +88,13 @@ class NotifierService {
         requestSoundPermission: false,
       );
       final ok = await _plugin.initialize(
-        settings:
-            const InitializationSettings(android: android, iOS: darwin),
+        settings: const InitializationSettings(android: android, iOS: darwin),
       );
       _inited = ok ?? false;
       if (!_inited) return;
 
-      final androidImpl = _plugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >();
+      final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
       await androidImpl?.createNotificationChannel(_phaseChannelDetails);
       await androidImpl?.createNotificationChannel(_planChannelDetails);
     } catch (_) {
@@ -114,16 +111,12 @@ class NotifierService {
     _permissionAsked = true;
     try {
       if (Platform.isAndroid) {
-        final android = _plugin
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >();
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
         await android?.requestNotificationsPermission();
       } else {
-        final ios = _plugin
-            .resolvePlatformSpecificImplementation<
-              IOSFlutterLocalNotificationsPlugin
-            >();
+        final ios = _plugin.resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>();
         await ios?.requestPermissions(alert: true, badge: true, sound: true);
       }
       return true;
@@ -136,26 +129,29 @@ class NotifierService {
     String channel,
     String channelName, {
     Importance importance = Importance.defaultImportance,
-  }) => AndroidNotificationDetails(
-    channel,
-    channelName,
-    importance: importance,
-    priority: importance == Importance.high
-        ? Priority.high
-        : Priority.defaultPriority,
-    styleInformation: const BigTextStyleInformation(''),
-  );
+  }) =>
+      AndroidNotificationDetails(
+        channel,
+        channelName,
+        importance: importance,
+        priority: importance == Importance.high
+            ? Priority.high
+            : Priority.defaultPriority,
+        styleInformation: const BigTextStyleInformation(''),
+      );
 
   NotificationDetails _details(NotifKind kind) => NotificationDetails(
-    android: _android(
-      kind == NotifKind.phaseDone ? _phaseChannel : _planChannel,
-      kind == NotifKind.phaseDone ? 'StudyFlow · timer' : 'StudyFlow · plans',
-      importance: kind == NotifKind.phaseDone
-          ? Importance.high
-          : Importance.defaultImportance,
-    ),
-    iOS: const DarwinNotificationDetails(),
-  );
+        android: _android(
+          kind == NotifKind.phaseDone ? _phaseChannel : _planChannel,
+          kind == NotifKind.phaseDone
+              ? 'StudyFlow · timer'
+              : 'StudyFlow · plans',
+          importance: kind == NotifKind.phaseDone
+              ? Importance.high
+              : Importance.defaultImportance,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
 
   /// Shows a reminder right away.
   Future<void> show(
@@ -293,12 +289,13 @@ class NotifierService {
     required bool focusEnded,
     required String faBody,
     required String enBody,
-  }) => show(
-    NotifKind.phaseDone,
-    focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
-    focusEnded ? faBody : enBody,
-    id: _phaseId,
-  );
+  }) =>
+      show(
+        NotifKind.phaseDone,
+        focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
+        focusEnded ? faBody : enBody,
+        id: _phaseId,
+      );
 
   /// A reasonable timezone guess. `timezone` ships a full tz database; Android
   /// supplies the real zone name but the plugin does not expose it, and Iran

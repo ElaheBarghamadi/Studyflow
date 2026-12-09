@@ -28,7 +28,8 @@ double _contrast(Color a, Color b) {
 void main() {
   /// Same harness as app_test: a wide window, then a clean shutdown so the
   /// plan-sync timers and drift's streams are drained.
-  void widgetTest(String description, Future<void> Function(WidgetTester) body) {
+  void widgetTest(
+      String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
       tester.view.physicalSize = const Size(1200, 5200);
       tester.view.devicePixelRatio = 1.0;

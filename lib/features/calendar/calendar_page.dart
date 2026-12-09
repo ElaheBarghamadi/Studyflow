@@ -34,9 +34,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     final repo = ref.read(repoProvider);
 
     final dayKey = dateKey(_selected);
-    final daySessions = sessions
-        .where((x) => dateKey(x.startedAt) == dayKey)
-        .toList();
+    final daySessions =
+        sessions.where((x) => dateKey(x.startedAt) == dayKey).toList();
     final dayTasks = tasks.where(
       (t) => t.dueDate != null && dateKey(t.dueDate!) == dayKey,
     );
@@ -151,9 +150,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                               overflow: TextOverflow.ellipsis,
                               style: N.body.copyWith(
                                 fontWeight: FontWeight.w700,
-                                decoration: t.done
-                                    ? TextDecoration.lineThrough
-                                    : null,
+                                decoration:
+                                    t.done ? TextDecoration.lineThrough : null,
                               ),
                             ),
                           ),

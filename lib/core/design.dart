@@ -229,14 +229,15 @@ class N {
   static List<BoxShadow> shadow([
     Offset offset = const Offset(5, 5),
     Color? color,
-  ]) => [
-    BoxShadow(
-      color: color ?? shadowColor,
-      offset: offset,
-      blurRadius: 0,
-      spreadRadius: 0,
-    ),
-  ];
+  ]) =>
+      [
+        BoxShadow(
+          color: color ?? shadowColor,
+          offset: offset,
+          blurRadius: 0,
+          spreadRadius: 0,
+        ),
+      ];
 
   /// Slightly larger shadow for "loud" surfaces (hero cards, buttons).
   static List<BoxShadow> shadowBig([Offset offset = const Offset(7, 7)]) =>
@@ -248,57 +249,57 @@ class N {
   static const _family = 'Vazirmatn';
 
   static TextStyle get display => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w900,
-    fontSize: 56,
-    height: 1.0,
-    letterSpacing: -1,
-    color: ink,
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w900,
+        fontSize: 56,
+        height: 1.0,
+        letterSpacing: -1,
+        color: ink,
+      );
 
   static TextStyle get hero => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w900,
-    fontSize: 34,
-    height: 1.15,
-    letterSpacing: -0.5,
-    color: ink,
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w900,
+        fontSize: 34,
+        height: 1.15,
+        letterSpacing: -0.5,
+        color: ink,
+      );
 
   static TextStyle get title => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w800,
-    fontSize: 18,
-    height: 1.35,
-    color: ink,
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w800,
+        fontSize: 18,
+        height: 1.35,
+        color: ink,
+      );
 
   static TextStyle get body => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w500,
-    fontSize: 14,
-    height: 1.55,
-    color: ink,
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w500,
+        fontSize: 14,
+        height: 1.55,
+        color: ink,
+      );
 
   /// Small caps-ish label used above numbers.
   static TextStyle get label => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w800,
-    fontSize: 11.5,
-    height: 1.35,
-    letterSpacing: 0.2,
-    color: ink,
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w800,
+        fontSize: 11.5,
+        height: 1.35,
+        letterSpacing: 0.2,
+        color: ink,
+      );
 
   static TextStyle get mono => TextStyle(
-    fontFamily: _family,
-    fontWeight: FontWeight.w900,
-    fontSize: 20,
-    height: 1.15,
-    color: ink,
-    fontFeatures: const [FontFeature.tabularFigures()],
-  );
+        fontFamily: _family,
+        fontWeight: FontWeight.w900,
+        fontSize: 20,
+        height: 1.15,
+        color: ink,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 
   /// Builds the Material theme around a palette.
   static ThemeData theme({Brightness brightness = Brightness.light}) {
@@ -310,20 +311,19 @@ class N {
       brightness: brightness,
       fontFamily: _family,
       fontFamilyFallback: const ['Segoe UI', 'Roboto', 'Noto Sans', 'Arial'],
-      colorScheme:
-          ColorScheme.fromSeed(
-            seedColor: const Color(0xFF3D5AFE),
-            brightness: brightness,
-          ).copyWith(
-            primary: p.lime,
-            onPrimary: p.onAccent,
-            secondary: p.pink,
-            onSecondary: p.onAccent,
-            surface: p.cream,
-            onSurface: p.ink,
-            outline: p.ink,
-            error: p.danger,
-          ),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: const Color(0xFF3D5AFE),
+        brightness: brightness,
+      ).copyWith(
+        primary: p.lime,
+        onPrimary: p.onAccent,
+        secondary: p.pink,
+        onSecondary: p.onAccent,
+        surface: p.cream,
+        onSurface: p.ink,
+        outline: p.ink,
+        error: p.danger,
+      ),
       scaffoldBackgroundColor: p.paper,
       canvasColor: p.paper,
       splashFactory: NoSplash.splashFactory,

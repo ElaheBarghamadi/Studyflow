@@ -361,8 +361,8 @@ Future<Map<String, String>?> formDialog(
                       keyboardType: f.number
                           ? const TextInputType.numberWithOptions(decimal: true)
                           : f.key == 'body'
-                          ? TextInputType.multiline
-                          : TextInputType.text,
+                              ? TextInputType.multiline
+                              : TextInputType.text,
                       maxLines: f.key == 'body' ? 5 : 1,
                       textInputAction: f == fields.last
                           ? TextInputAction.done

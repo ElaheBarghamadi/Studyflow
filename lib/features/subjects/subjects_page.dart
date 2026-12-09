@@ -8,13 +8,13 @@ import '../../core/strings.dart';
 import '../../core/widgets.dart';
 
 List<Color> get _palette => [
-  N.lime,
-  N.pink,
-  N.blue,
-  Color(0xFFFFD84D),
-  Color(0xFF9B8CFF),
-  Color(0xFF7EE0C1),
-];
+      N.lime,
+      N.pink,
+      N.blue,
+      Color(0xFFFFD84D),
+      Color(0xFF9B8CFF),
+      Color(0xFF7EE0C1),
+    ];
 
 class SubjectsPage extends ConsumerWidget {
   const SubjectsPage({super.key});
@@ -32,9 +32,7 @@ class SubjectsPage extends ConsumerWidget {
       final name = r['name']!.trim();
       if (name.isEmpty) return;
       final count = subjects.valueOrNull?.length ?? 0;
-      await ref
-          .read(repoProvider)
-          .addSubject(
+      await ref.read(repoProvider).addSubject(
             name,
             _palette[count % _palette.length].toARGB32(),
             double.tryParse(r['goal']!.trim())?.round() ?? 0,

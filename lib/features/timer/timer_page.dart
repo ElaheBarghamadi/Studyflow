@@ -48,9 +48,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
 
     // Only offer subjects that still exist, otherwise the dropdown asserts.
-    final selected = subjects.any((x) => x.id == st.subjectId)
-        ? st.subjectId
-        : null;
+    final selected =
+        subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null;
 
     final phaseLabel = switch (st.phase) {
       PomodoroPhase.focus => s.t('focus'),
@@ -355,11 +354,13 @@ class _RingTimer extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   // Mode badge: Pomodoro / Countdown / Stopwatch.
-                  NBadge(switch (state.mode) {
-                    TimerMode.stopwatch => S.of(context).t('stopwatch'),
-                    TimerMode.countdown => S.of(context).t('countdown'),
-                    TimerMode.pomodoro => S.of(context).t('pomodoro'),
-                  }, color: N.white),
+                  NBadge(
+                      switch (state.mode) {
+                        TimerMode.stopwatch => S.of(context).t('stopwatch'),
+                        TimerMode.countdown => S.of(context).t('countdown'),
+                        TimerMode.pomodoro => S.of(context).t('pomodoro'),
+                      },
+                      color: N.white),
                 ],
               ),
             ],

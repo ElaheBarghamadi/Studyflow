@@ -14,11 +14,11 @@ import '../../data/database.dart';
 enum _Range { week, month, thisMonth, all }
 
 _Range _rangeOf(int i) => switch (i) {
-  1 => _Range.month,
-  2 => _Range.thisMonth,
-  3 => _Range.all,
-  _ => _Range.week,
-};
+      1 => _Range.month,
+      2 => _Range.thisMonth,
+      3 => _Range.all,
+      _ => _Range.week,
+    };
 
 /// Everything the charts need, computed in a single pass over the sessions.
 class _Stats {
@@ -233,11 +233,11 @@ class AnalyticsPage extends ConsumerWidget {
   }
 
   String _rangeKey(_Range r) => switch (r) {
-    _Range.week => 'range7',
-    _Range.month => 'range30',
-    _Range.thisMonth => 'rangeMonth',
-    _Range.all => 'rangeAll',
-  };
+        _Range.week => 'range7',
+        _Range.month => 'range30',
+        _Range.thisMonth => 'rangeMonth',
+        _Range.all => 'rangeAll',
+      };
 }
 
 class _RangeBar extends StatelessWidget {
@@ -367,9 +367,8 @@ class _DailyBars extends StatelessWidget {
     final maxY = values.fold<double>(0, (a, b) => b > a ? b : a);
     // Fewer bars = wider bars; long ranges get a label every few days.
     final per = values.length <= 10 ? 26.0 : (values.length <= 31 ? 9.0 : 5.0);
-    final labelStep = values.length <= 10
-        ? 1
-        : (values.length ~/ 6).clamp(1, 30);
+    final labelStep =
+        values.length <= 10 ? 1 : (values.length ~/ 6).clamp(1, 30);
     final todayKey = dateKey(DateTime.now());
 
     return NBox(
@@ -456,9 +455,8 @@ class _DailyBars extends StatelessWidget {
                     BarChartRodData(
                       toY: values[i],
                       width: per,
-                      color: dateKey(stats.days[i]) == todayKey
-                          ? N.pink
-                          : N.lime,
+                      color:
+                          dateKey(stats.days[i]) == todayKey ? N.pink : N.lime,
                       borderSide: BorderSide(color: N.ink, width: 2),
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(3),
@@ -514,9 +512,8 @@ class _WeekdayBreakdown extends StatelessWidget {
                         ),
                         child: FractionallySizedBox(
                           alignment: AlignmentDirectional.centerStart,
-                          widthFactor: maxV == 0
-                              ? 0
-                              : stats.perWeekday[i] / maxV,
+                          widthFactor:
+                              maxV == 0 ? 0 : stats.perWeekday[i] / maxV,
                           child: Container(color: i == 6 ? N.pink : N.lime),
                         ),
                       ),
@@ -602,13 +599,13 @@ class _SubjectShare extends StatelessWidget {
   final List<Subject> subjects;
 
   static List<Color> get _palette => [
-    N.lime,
-    N.pink,
-    N.blue,
-    Color(0xFFFFD84D),
-    Color(0xFF9B8CFF),
-    Color(0xFF7EE0C1),
-  ];
+        N.lime,
+        N.pink,
+        N.blue,
+        Color(0xFFFFD84D),
+        Color(0xFF9B8CFF),
+        Color(0xFF7EE0C1),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -648,8 +645,8 @@ class _SubjectShare extends StatelessWidget {
                       color: entries.length == 1
                           ? N.lime
                           : (colorOf(entries[i].key) == N.paperAlt
-                                ? _palette[i % _palette.length]
-                                : colorOf(entries[i].key)),
+                              ? _palette[i % _palette.length]
+                              : colorOf(entries[i].key)),
                       radius: 28,
                       showTitle: false,
                       borderSide: BorderSide(color: N.ink, width: 2),
@@ -675,8 +672,8 @@ class _SubjectShare extends StatelessWidget {
                             color: entries.length == 1
                                 ? N.lime
                                 : (colorOf(entries[i].key) == N.paperAlt
-                                      ? _palette[i % _palette.length]
-                                      : colorOf(entries[i].key)),
+                                    ? _palette[i % _palette.length]
+                                    : colorOf(entries[i].key)),
                             border: Border.all(color: N.ink, width: 1.5),
                             borderRadius: BorderRadius.circular(3),
                           ),

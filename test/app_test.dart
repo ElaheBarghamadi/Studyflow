@@ -130,9 +130,7 @@ void main() {
     await pumpApp(tester);
     final container = containerOf(tester);
     final today = DateTime.now();
-    await container
-        .read(repoProvider)
-        .addSession(
+    await container.read(repoProvider).addSession(
           subjectId: null,
           start: today.subtract(const Duration(hours: 2)),
           end: today.subtract(const Duration(hours: 1)),

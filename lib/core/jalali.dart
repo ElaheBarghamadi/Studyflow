@@ -87,8 +87,8 @@ class JDate implements Comparable<JDate> {
 
   @override
   int compareTo(JDate other) => (year * 10000 + month * 100 + day).compareTo(
-    other.year * 10000 + other.month * 100 + other.day,
-  );
+        other.year * 10000 + other.month * 100 + other.day,
+      );
 
   bool operator <(JDate o) => compareTo(o) < 0;
   bool operator <=(JDate o) => compareTo(o) <= 0;

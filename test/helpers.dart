@@ -13,6 +13,7 @@ import 'package:studyflow/data/database.dart';
 Future<void> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale('fa'),
+
   /// Forces the mode; pass null to let the app's own provider decide (and be
   /// switched from the settings page, like the real app).
   ThemeMode? themeMode,
@@ -63,6 +64,6 @@ Future<void> tearDownApp(WidgetTester tester) async {
 
 /// Reads the app's provider container from a widget in the (test) tree.
 ProviderContainer containerOf(WidgetTester tester) => ProviderScope.containerOf(
-  tester.element(find.byType(Scaffold).first),
-  listen: false,
-);
+      tester.element(find.byType(Scaffold).first),
+      listen: false,
+    );

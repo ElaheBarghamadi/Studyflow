@@ -47,35 +47,36 @@ class SettingsPage extends ConsumerWidget {
       required Widget trailing,
       VoidCallback? onTap,
       Color? color,
-    }) => NBox(
-      color: color,
-      padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-      onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: N.lime,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: N.ink, width: 2.5),
-            ),
-            child: Icon(icon, size: 19, color: N.onAccent),
+    }) =>
+        NBox(
+          color: color,
+          padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+          onTap: onTap,
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: N.lime,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: N.ink, width: 2.5),
+                ),
+                child: Icon(icon, size: 19, color: N.onAccent),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text(title, style: N.title.copyWith(fontSize: 15)),
+                ),
+              ),
+              const SizedBox(width: 8),
+              trailing,
+            ],
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(title, style: N.title.copyWith(fontSize: 15)),
-            ),
-          ),
-          const SizedBox(width: 8),
-          trailing,
-        ],
-      ),
-    );
+        );
 
     Widget stackedRow({
       required IconData icon,
@@ -150,30 +151,31 @@ class SettingsPage extends ConsumerWidget {
       required int value,
       required Color color,
       required Future<void> Function(int) onSaved,
-    }) => row(
-      icon: Icons.flag_outlined,
-      title: title,
-      color: color,
-      trailing: Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: Text(
-          digitsOf('$value', fa: s.isFa),
-          style: N.hero.copyWith(fontSize: 20),
-        ),
-      ),
-      onTap: () async {
-        final r = await formDialog(
-          context,
-          title,
-          [(key: 'goal', label: title, number: true)],
-          initial: {'goal': '$value'},
+    }) =>
+        row(
+          icon: Icons.flag_outlined,
+          title: title,
+          color: color,
+          trailing: Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: Text(
+              digitsOf('$value', fa: s.isFa),
+              style: N.hero.copyWith(fontSize: 20),
+            ),
+          ),
+          onTap: () async {
+            final r = await formDialog(
+              context,
+              title,
+              [(key: 'goal', label: title, number: true)],
+              initial: {'goal': '$value'},
+            );
+            if (r == null) return;
+            final v = double.tryParse(r['goal']!.trim())?.round();
+            if (v == null || v < 0) return;
+            await onSaved(v);
+          },
         );
-        if (r == null) return;
-        final v = double.tryParse(r['goal']!.trim())?.round();
-        if (v == null || v < 0) return;
-        await onSaved(v);
-      },
-    );
 
     return Scaffold(
       body: Column(
@@ -244,8 +246,8 @@ class SettingsPage extends ConsumerWidget {
                   onChanged: toggleNotifications,
                   buttonLabel: s.t('allowNotifications'),
                   onAsk: () async {
-                    final ok = await NotifierService.instance
-                        .ensurePermission();
+                    final ok =
+                        await NotifierService.instance.ensurePermission();
                     if (!context.mounted) return;
                     toast(ok ? s.t('notifOn') : s.t('notifDenied'));
                   },

@@ -118,12 +118,10 @@ class JalaliMonthView extends ConsumerWidget {
             shown: shown,
             isCurrentMonth:
                 shown.year == today.year && shown.month == today.month,
-            onPrev: compact
-                ? null
-                : () => onChangeMonth?.call(shown.addMonths(-1)),
-            onNext: compact
-                ? null
-                : () => onChangeMonth?.call(shown.addMonths(1)),
+            onPrev:
+                compact ? null : () => onChangeMonth?.call(shown.addMonths(-1)),
+            onNext:
+                compact ? null : () => onChangeMonth?.call(shown.addMonths(1)),
             onToday: compact
                 ? null
                 : () {
@@ -321,10 +319,10 @@ class _Grid extends StatelessWidget {
     final base = isToday
         ? N.lime
         : isSelected
-        ? N.pink
-        : (intensity == 0
-              ? Colors.transparent
-              : N.lime.withValues(alpha: 0.18 * intensity));
+            ? N.pink
+            : (intensity == 0
+                ? Colors.transparent
+                : N.lime.withValues(alpha: 0.18 * intensity));
 
     final cell = Container(
       height: size,
@@ -376,11 +374,11 @@ class _Grid extends StatelessWidget {
   }
 
   Widget _dot(Color c) => Container(
-    width: 5,
-    height: 5,
-    margin: const EdgeInsets.symmetric(horizontal: 1),
-    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-  );
+        width: 5,
+        height: 5,
+        margin: const EdgeInsets.symmetric(horizontal: 1),
+        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+      );
 }
 
 class _MonthProgress extends StatelessWidget {

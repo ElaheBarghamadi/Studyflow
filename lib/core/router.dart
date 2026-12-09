@@ -323,9 +323,8 @@ class _SideRail extends StatelessWidget {
                         color: i == index ? N.ink : Colors.transparent,
                         width: N.border,
                       ),
-                      boxShadow: i == index
-                          ? N.shadow(const Offset(3, 3))
-                          : null,
+                      boxShadow:
+                          i == index ? N.shadow(const Offset(3, 3)) : null,
                     ),
                     child: Row(
                       children: [

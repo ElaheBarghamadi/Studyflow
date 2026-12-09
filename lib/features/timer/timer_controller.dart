@@ -137,9 +137,7 @@ class TimerController extends Notifier<TimerState> {
     if (ms < _minSessionMs) return;
     final end = DateTime.now();
     try {
-      await ref
-          .read(repoProvider)
-          .addSession(
+      await ref.read(repoProvider).addSession(
             subjectId: state.subjectId,
             start: end.subtract(Duration(milliseconds: ms)),
             end: end,
@@ -158,9 +156,7 @@ class TimerController extends Notifier<TimerState> {
         await (_db.delete(t)..where((r) => r.id.equals(1))).go();
         return;
       }
-      await _db
-          .into(t)
-          .insertOnConflictUpdate(
+      await _db.into(t).insertOnConflictUpdate(
             TimerSnapshotsCompanion.insert(
               id: const Value(1),
               mode: state.mode.name,
@@ -185,7 +181,8 @@ class TimerController extends Notifier<TimerState> {
       final t = _db.timerSnapshots;
       final row = await (_db.select(
         t,
-      )..where((r) => r.id.equals(1))).getSingleOrNull();
+      )..where((r) => r.id.equals(1)))
+          .getSingleOrNull();
       if (row == null || _disposed) return;
       final restored = TimerState(
         mode: TimerMode.values.byName(row.mode),
@@ -213,7 +210,8 @@ class TimerController extends Notifier<TimerState> {
       try {
         await (_db.delete(
           _db.timerSnapshots,
-        )..where((r) => r.id.equals(1))).go();
+        )..where((r) => r.id.equals(1)))
+            .go();
       } catch (_) {}
     }
   }

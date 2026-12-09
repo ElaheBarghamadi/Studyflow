@@ -106,8 +106,7 @@ class PlannerPage extends ConsumerWidget {
                                           style: N.body.copyWith(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w700,
-                                            color:
-                                                !t.done &&
+                                            color: !t.done &&
                                                     startOfDay(t.dueDate!)
                                                         .isBefore(today)
                                                 ? N.danger

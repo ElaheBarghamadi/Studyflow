@@ -116,7 +116,8 @@ class S {
     'themeDark': 'تیره',
     'appearance': 'ظاهر برنامه',
     'notifications': 'یادآوری‌ها',
-    'notificationsBody': 'یادآوری آزمون (۷، ۳ و ۱ روز مانده)، کارهای سررسید امروز و پایان بلوک‌های پومودورو.',
+    'notificationsBody':
+        'یادآوری آزمون (۷، ۳ و ۱ روز مانده)، کارهای سررسید امروز و پایان بلوک‌های پومودورو.',
     'notificationsOff': 'یادآوری‌ها خاموش است',
     'allowNotifications': 'اجازهٔ نمایش یادآوری',
     'notifOn': 'یادآوری‌ها روشن شد',
@@ -296,7 +297,8 @@ class S {
     'themeDark': 'Dark',
     'appearance': 'Appearance',
     'notifications': 'Reminders',
-    'notificationsBody': 'Exam countdowns (7, 3 and 1 days out), tasks due today and the end of each pomodoro block.',
+    'notificationsBody':
+        'Exam countdowns (7, 3 and 1 days out), tasks due today and the end of each pomodoro block.',
     'notificationsOff': 'Reminders are off',
     'allowNotifications': 'Allow reminders',
     'notifOn': 'Reminders are on',

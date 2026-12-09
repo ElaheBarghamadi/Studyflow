@@ -22,14 +22,15 @@ Future<DateTime?> pickJalaliDate(
   DateTime? initial,
   String? title,
   bool allowClear = true,
-}) => showModalBottomSheet<DateTime>(
-  context: context,
-  isScrollControlled: true,
-  backgroundColor: Colors.transparent,
-  barrierColor: N.ink.withValues(alpha: 0.55),
-  builder: (_) =>
-      JalaliDatePicker(initial: initial, title: title, allowClear: allowClear),
-);
+}) =>
+    showModalBottomSheet<DateTime>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: N.ink.withValues(alpha: 0.55),
+      builder: (_) => JalaliDatePicker(
+          initial: initial, title: title, allowClear: allowClear),
+    );
 
 /// A date picker drawn with the app's own calendar instead of Material's
 /// Gregorian one, so the whole app speaks Solar Hijri.

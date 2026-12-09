@@ -13,10 +13,10 @@ class PomodoroConfig {
   static const cyclesBeforeLong = 4;
 
   static int durationOf(PomodoroPhase p) => switch (p) {
-    PomodoroPhase.focus => focusMs,
-    PomodoroPhase.shortBreak => shortMs,
-    PomodoroPhase.longBreak => longMs,
-  };
+        PomodoroPhase.focus => focusMs,
+        PomodoroPhase.shortBreak => shortMs,
+        PomodoroPhase.longBreak => longMs,
+      };
 }
 
 /// Immutable timer state. Elapsed time is ALWAYS derived from timestamps
@@ -38,16 +38,17 @@ class TimerState {
     TimerMode mode = TimerMode.stopwatch,
     int? targetMs,
     int? subjectId,
-  }) => TimerState(
-    mode: mode,
-    status: TimerStatus.idle,
-    subjectId: subjectId,
-    targetMs: switch (mode) {
-      TimerMode.stopwatch => null,
-      TimerMode.countdown => targetMs ?? 25 * 60 * 1000,
-      TimerMode.pomodoro => PomodoroConfig.focusMs,
-    },
-  );
+  }) =>
+      TimerState(
+        mode: mode,
+        status: TimerStatus.idle,
+        subjectId: subjectId,
+        targetMs: switch (mode) {
+          TimerMode.stopwatch => null,
+          TimerMode.countdown => targetMs ?? 25 * 60 * 1000,
+          TimerMode.pomodoro => PomodoroConfig.focusMs,
+        },
+      );
 
   final TimerMode mode;
   final TimerStatus status;
