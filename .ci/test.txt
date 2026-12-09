@@ -1,4 +1,4 @@
-00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart
+00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart
 00:00 +0: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
 00:00 +1: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
 00:00 +2: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
@@ -9,9 +9,33 @@
 00:00 +7: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
 00:00 +8: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
 00:00 +9: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
-00:00 +10: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +11: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +11: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
+00:00 +10: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
+00:00 +11: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
+00:00 +12: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
+00:00 +13: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+00:00 +14: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +15: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +16: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+00:00 +17: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
+00:00 +18: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
+00:00 +19: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
+00:00 +20: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: toFaDigits only touches ASCII digits
+00:00 +21: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: trimNum drops trailing zeros
+00:00 +22: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
+00:00 +23: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
+00:00 +24: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
+00:02 +25: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +27: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +28: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +29: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +30: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +31: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +32: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +33: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +34: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:03 +35: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:03 +35: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -43,8 +67,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:00 +12: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +12: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
+00:03 +36: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:03 +36: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -76,8 +100,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:00 +13: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +13: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
+00:03 +37: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:03 +37: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -109,8 +133,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:00 +14: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +14: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
+00:03 +38: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:03 +38: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -142,8 +166,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:00 +15: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +15: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
+00:04 +39: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:04 +39: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -175,34 +199,9 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:00 +16: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:00 +17: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +18: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +19: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +20: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +21: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +22: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +23: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +24: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +25: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
-00:01 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +27: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +28: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +29: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +30: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +31: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +32: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +33: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +34: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +35: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +36: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +37: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +38: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +39: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +40: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:01 +41: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:02 +42: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:02 +42: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
+00:04 +40: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
+00:04 +41: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +42: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -220,9 +219,8 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:02 +43: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
-00:02 +44: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +44: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
+00:04 +43: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +43: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -240,87 +238,14 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:02 +45: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +46: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +47: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +48: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +49: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:02 +50: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:02 +51: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 2 widgets with text "پومودورو": [
-  Text("پومودورو", inherit: true, color: Color(alpha: 1.0000, red: 0.0667, green: 0.0667, blue:
-0.0667, colorSpace: ColorSpace.sRGB), family: Vazirmatn, size: 12.0, weight: 500, height: 1.4x,
-dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
-  Text("پومودورو", inherit: true, color: Color(alpha: 1.0000, red: 0.0667, green: 0.0667, blue:
-0.0667, colorSpace: ColorSpace.sRGB), family: Vazirmatn, size: 12.5, weight: 800, letterSpacing:
-0.2, height: 1.2x, overflow: ellipsis, maxLines: 1, dependencies: [DefaultSelectionStyle,
-DefaultTextStyle, MediaQuery]),
-]" (used in a call to "tap()") ambiguously found multiple matching widgets. The "tap()" method needs
-a single target.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2099:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:122:18)
-<asynchronous suspension>
-#4      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:18:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  the mode picker is disabled while the timer runs
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:02 +51 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs [E]
-  Test failed. See exception logs above.
-  The test description was: the mode picker is disabled while the timer runs
-  
-00:02 +51 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:15:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:132:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:18:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:03 +52 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:15:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:141:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:18:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:03 +53 -1: Some tests failed.
-
-Failing tests:
-  /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
+00:04 +44: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +45: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +46: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +47: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +48: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +49: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:05 +50: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:05 +51: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
+00:05 +52: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
+00:05 +53: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
+00:05 +54: All tests passed!
