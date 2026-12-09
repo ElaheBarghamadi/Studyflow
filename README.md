@@ -14,6 +14,14 @@ test/          unit + widget tests
 assets/fonts/  Vazirmatn (SIL OFL 1.1, see assets/fonts/OFL.txt)
 ```
 
+## ظاهر (Neo-Brutalist)
+
+طرح انتخاب‌شده در پوشهٔ `design/` است (`02-neo-brutalist.png`) و طراحی کامل در
+`lib/core/design.dart` پیاده شده: زمینهٔ کاغذی، خطوط ضخیم مشکی، سایه‌های
+آفست‌دار بدون بلور، پالت لیمویی/صورتی/آبی و وزن‌های Black/ExtraBold فونت
+وزیرمتن. ویجت‌های مشترک (`NBox`, `NButton`, `NBadge`, `NSectionTitle`) در
+`lib/core/widgets.dart` هستند.
+
 ## Download the APK
 
 Every successful build publishes a GitHub Release with the installable APK:
