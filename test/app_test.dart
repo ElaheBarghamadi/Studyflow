@@ -16,9 +16,12 @@ void main() {
         .map((w) => w.data)
         .whereType<String>()
         .toList();
-    debugPrint('TEXTS: \$texts');
-    debugPrint(
-        'LOCALE: \${Localizations.localeOf(tester.element(find.byType(Scaffold).first))}');
+    // ignore: avoid_print
+    print('TEXTS: ' + texts.join(' | '));
+    // ignore: avoid_print
+    print('LOCALE: ' +
+        Localizations.localeOf(tester.element(find.byType(Scaffold).first))
+            .toString());
   }
 
   void test(String description, Future<void> Function(WidgetTester) body) {
