@@ -23,7 +23,6 @@ class SubjectsPage extends ConsumerWidget {
     final s = S.of(context);
     final subjects = ref.watch(subjectsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('subjects'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('add'),
         child: const Icon(Icons.add, size: 28),
@@ -43,13 +42,16 @@ class SubjectsPage extends ConsumerWidget {
               );
         },
       ),
-      body: subjects.when(
+      body: Column(children: [
+        NPageHeader(title: s.t('subjects')),
+        Expanded(
+          child: subjects.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) => list.isEmpty
             ? const EmptyState(icon: Icons.menu_book_outlined)
             : ListView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                 children: [
                   for (var i = 0; i < list.length; i++)
                     Padding(
@@ -100,7 +102,9 @@ class SubjectsPage extends ConsumerWidget {
                     ),
                 ],
               ),
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

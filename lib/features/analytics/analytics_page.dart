@@ -58,9 +58,11 @@ class AnalyticsPage extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('analytics'))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
+      body: Column(children: [
+        NPageHeader(title: s.t('analytics')),
+        Expanded(
+          child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
         children: [
           // ---- headline number ----
           NBox(
@@ -198,7 +200,9 @@ class AnalyticsPage extends ConsumerWidget {
               ),
             ),
         ],
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

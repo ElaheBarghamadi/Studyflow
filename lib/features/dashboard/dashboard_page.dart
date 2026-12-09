@@ -54,37 +54,20 @@ class DashboardPage extends ConsumerWidget {
     final nextExamDays =
         nextExam == null ? 0 : daysBetween(now, nextExam.examDate);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
+    return Column(children: [
+      NPageHeader(
+        title: 'StudyFlow',
+        subtitle: s.t('thisWeek'),
+        trailing: _Sticker(
+          icon: Icons.local_fire_department,
+          value: num(streak),
+          label: s.isFa ? 'روز پشت‌سرهم' : 'day streak',
+        ),
+      ),
+      Expanded(
+        child: ListView(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, N.listBottom),
       children: [
-        // ---- masthead ----
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('StudyFlow', style: N.hero.copyWith(fontSize: 34)),
-              const SizedBox(height: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: N.ink,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  s.t('thisWeek'),
-                  style: N.label.copyWith(color: N.lime, fontSize: 11),
-                ),
-              ),
-            ]),
-          ),
-          _Sticker(
-            icon: Icons.local_fire_department,
-            value: num(streak),
-            label: s.isFa ? 'روز پشت‌سرهم' : 'day streak',
-          ),
-        ]),
-        const SizedBox(height: 20),
-
         // ---- jump into a focus session ----
         NBox(
           color: N.ink,
@@ -327,7 +310,9 @@ class DashboardPage extends ConsumerWidget {
           ]),
         ],
       ],
-    );
+        ),
+      ),
+    ]);
   }
 }
 

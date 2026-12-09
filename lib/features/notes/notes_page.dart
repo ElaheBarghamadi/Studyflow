@@ -18,7 +18,6 @@ class NotesPage extends ConsumerWidget {
       (key: 'body', label: s.t('body'), number: false),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('notes'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('addNote'),
         child: const Icon(Icons.add, size: 28),
@@ -30,13 +29,16 @@ class NotesPage extends ConsumerWidget {
           await repo.addNote(r['title']!.trim(), r['body']!);
         },
       ),
-      body: notes.when(
+      body: Column(children: [
+        NPageHeader(title: s.t('notes')),
+        Expanded(
+          child: notes.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) => list.isEmpty
             ? const EmptyState(icon: Icons.sticky_note_2_outlined)
             : ListView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                 children: [
                   for (var i = 0; i < list.length; i++)
                     Padding(
@@ -93,7 +95,9 @@ class NotesPage extends ConsumerWidget {
                     ),
                 ],
               ),
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

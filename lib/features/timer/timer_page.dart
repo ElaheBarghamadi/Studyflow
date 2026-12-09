@@ -56,11 +56,12 @@ class _TimerPageState extends ConsumerState<TimerPage>
       PomodoroPhase.longBreak => s.t('longBreak'),
     };
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+    return Column(children: [
+      NPageHeader(title: s.t('timer'), subtitle: s.t('pomodoro')),
+      Expanded(
+        child: ListView(
+      padding: const EdgeInsets.fromLTRB(18, 6, 18, N.listBottom),
       children: [
-        _PageHeader(title: s.t('timer'), subtitle: s.t('pomodoro')),
-        const SizedBox(height: 18),
 
         // ---- mode picker: chunky segmented stickers ----
         Row(children: [
@@ -242,25 +243,10 @@ class _TimerPageState extends ConsumerState<TimerPage>
           ]),
         ],
       ],
-    );
-  }
-}
-
-class _PageHeader extends StatelessWidget {
-  const _PageHeader({required this.title, required this.subtitle});
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(children: [
-      Text(title, style: N.hero),
-      const SizedBox(width: 10),
-      Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Text(subtitle, style: N.body.copyWith(fontSize: 12)),
+        ),
       ),
-    ]);
+    ],
+    );
   }
 }
 

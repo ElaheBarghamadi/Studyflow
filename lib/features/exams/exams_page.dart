@@ -18,7 +18,6 @@ class ExamsPage extends ConsumerWidget {
     final today = startOfDay(now);
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('exams'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('addExam'),
         child: const Icon(Icons.add, size: 28),
@@ -35,13 +34,16 @@ class ExamsPage extends ConsumerWidget {
           await repo.addExam(r['title']!.trim(), date);
         },
       ),
-      body: exams.when(
+      body: Column(children: [
+        NPageHeader(title: s.t('exams')),
+        Expanded(
+          child: exams.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) => list.isEmpty
             ? const EmptyState(icon: Icons.quiz_outlined)
             : ListView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
                 children: [
                   for (final e in list)
                     Padding(
@@ -120,7 +122,9 @@ class ExamsPage extends ConsumerWidget {
                     ),
                 ],
               ),
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

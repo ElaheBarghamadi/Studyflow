@@ -18,7 +18,6 @@ class PlannerPage extends ConsumerWidget {
     final today = startOfDay(now);
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('planner'))),
       floatingActionButton: FloatingActionButton(
         tooltip: s.t('addTask'),
         child: const Icon(Icons.add, size: 28),
@@ -32,7 +31,10 @@ class PlannerPage extends ConsumerWidget {
           await repo.addTask(r['title']!.trim(), due);
         },
       ),
-      body: tasks.when(
+      body: Column(children: [
+        NPageHeader(title: s.t('planner')),
+        Expanded(
+          child: tasks.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) {
@@ -42,7 +44,7 @@ class PlannerPage extends ConsumerWidget {
           final pending = list.where((t) => !t.done).toList();
           final done = list.where((t) => t.done).toList();
           return ListView(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 96),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
             children: [
               for (final t in [...pending, ...done])
                 Padding(
@@ -113,7 +115,9 @@ class PlannerPage extends ConsumerWidget {
             ],
           );
         },
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

@@ -15,7 +15,6 @@ class SettingsPage extends ConsumerWidget {
     final s = S.of(context);
     final repo = ref.read(repoProvider);
     final locale = ref.watch(localeProvider);
-    final dark = ref.watch(themeModeProvider) == ThemeMode.dark;
     final goal = ref.watch(dailyGoalProvider);
 
     void toast(String msg) {
@@ -82,9 +81,11 @@ class SettingsPage extends ConsumerWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('settings'))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
+      body: Column(children: [
+        NPageHeader(title: s.t('settings')),
+        Expanded(
+          child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
         children: [
           row(
             icon: Icons.translate,
@@ -101,21 +102,6 @@ class SettingsPage extends ConsumerWidget {
                 repo.setSetting('locale', 'en');
               }),
             ]),
-          ),
-          // The new look is a single, cohesive light theme (the dark switch is
-          // kept so existing saved preferences keep working).
-          const SizedBox.shrink(),
-          row(
-            icon: Icons.dark_mode_outlined,
-            title: s.t('theme'),
-            trailing: Switch(
-              value: dark,
-              onChanged: (v) {
-                ref.read(themeModeProvider.notifier).state =
-                    v ? ThemeMode.dark : ThemeMode.light;
-                repo.setSetting('dark', v ? '1' : '0');
-              },
-            ),
           ),
           row(
             icon: Icons.flag_outlined,
@@ -186,7 +172,9 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
         ],
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }

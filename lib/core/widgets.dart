@@ -180,6 +180,41 @@ class NBadge extends StatelessWidget {
   }
 }
 
+/// Page header used by every screen: big ink title plus an optional subtitle.
+class NPageHeader extends StatelessWidget {
+  const NPageHeader({super.key, required this.title, this.subtitle, this.trailing});
+
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: N.hero),
+              if (subtitle != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Text(
+                    subtitle!,
+                    style: N.body.copyWith(fontSize: 12, fontWeight: FontWeight.w700),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (trailing != null) trailing!,
+      ]),
+    );
+  }
+}
+
 /// Section heading with a bold underline block.
 class NSectionTitle extends StatelessWidget {
   const NSectionTitle(this.text, {super.key, this.color = N.ink});

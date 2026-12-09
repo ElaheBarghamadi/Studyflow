@@ -24,11 +24,16 @@ const List<_Tab> _tabs = [
   ('settings', '/settings', Icons.settings_outlined, SettingsPage()),
 ];
 
+/// Destinations shown in the phone bottom bar, in order.
 const _destinations = [
   ('dashboard', Icons.home_outlined, Icons.home),
-  ('timer', Icons.timer_outlined, Icons.timer),
   ('planner', Icons.event_note_outlined, Icons.event_note),
+  ('timer', Icons.timer_outlined, Icons.timer),
   ('analytics', Icons.bar_chart_outlined, Icons.bar_chart),
+  ('subjects', Icons.menu_book_outlined, Icons.menu_book),
+  ('exams', Icons.quiz_outlined, Icons.quiz),
+  ('notes', Icons.sticky_note_2_outlined, Icons.sticky_note_2),
+  ('settings', Icons.settings_outlined, Icons.settings),
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -85,61 +90,66 @@ class AppShell extends StatelessWidget {
         index: _index,
         onSelect: (p) => _go(context, p),
         s: s,
+        scrollToEnd: _index >= 4,
       ),
     );
   }
 }
 
-/// Phone navigation: a floating black bar with sticker-ish active tab.
+/// Phone navigation: a floating black bar with a lime active tab.
 class _BottomBar extends StatelessWidget {
-  const _BottomBar(
-      {required this.index, required this.onSelect, required this.s});
+  const _BottomBar({
+    required this.index,
+    required this.onSelect,
+    required this.s,
+    required this.scrollToEnd,
+  });
+
   final int index;
   final void Function(String) onSelect;
   final S s;
 
+  /// Whether the current destination sits near the end of the bar; in that case
+  /// the bar opens scrolled to the right so the active tab is visible.
+  final bool scrollToEnd;
+
   @override
   Widget build(BuildContext context) {
-    // The bottom bar shows the four main destinations; subjects/notes/settings
-    // are reachable from the "more" sheet.
-    final active = _destinations.indexWhere((d) {
-      final tab = _tabs[index];
-      return d.$1 == tab.$1;
-    });
+    final activeKey = _tabs[index].$1;
+    final controller = ScrollController(
+      initialScrollOffset: scrollToEnd ? 100000 : 0,
+    );
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         child: Container(
           decoration: BoxDecoration(
             color: N.ink,
             borderRadius: BorderRadius.circular(N.radius),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow:
-                N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
+            boxShadow: N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          child: Row(children: [
-            for (var i = 0; i < _destinations.length; i++)
-              Expanded(
-                child: _NavItem(
-                  label: s.t(_destinations[i].$1),
-                  icon: active == i ? _destinations[i].$3 : _destinations[i].$2,
-                  active: active == i,
-                  onTap: () => onSelect(
-                      _tabs.firstWhere((t) => t.$1 == _destinations[i].$1).$2),
+          padding: const EdgeInsets.all(6),
+          child: SingleChildScrollView(
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              for (final d in _destinations)
+                SizedBox(
+                  width: 74,
+                  child: _NavItem(
+                    label: s.t(d.$1),
+                    icon: activeKey == d.$1 ? d.$3 : d.$2,
+                    active: activeKey == d.$1,
+                    onTap: () => onSelect(
+                      _tabs.firstWhere((t) => t.$1 == d.$1).$2,
+                    ),
+                  ),
                 ),
-              ),
-            Expanded(
-              child: _NavItem(
-                label: s.t('settings'),
-                icon: active < 0 ? Icons.settings : Icons.settings_outlined,
-                active: active < 0 && _tabs[index].$1 == 'settings',
-                onTap: () => onSelect('/settings'),
-              ),
-            ),
-          ]),
+            ]),
+          ),
         ),
       ),
     );
