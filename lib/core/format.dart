@@ -1,4 +1,4 @@
-import 'package:shamsi_date/shamsi_date.dart';
+import 'jalali.dart';
 
 const _faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 
@@ -30,7 +30,9 @@ String fmtHms(int ms, {bool fa = false}) {
 String fmtDate(DateTime d, {required bool jalali}) {
   String two(int n) => n.toString().padLeft(2, '0');
   if (jalali) {
-    final j = Jalali.fromDateTime(d);
+    // Our own converter (lib/core/jalali.dart) instead of a package: one less
+    // dependency for what is a 3-line formatting job.
+    final j = JDate.fromGregorian(d);
     return digitsOf('${j.year}/${two(j.month)}/${two(j.day)}', fa: true);
   }
   return '${d.year}-${two(d.month)}-${two(d.day)}';

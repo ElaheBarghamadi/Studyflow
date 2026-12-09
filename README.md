@@ -11,12 +11,18 @@ lib/
   data/        drift database + repository (queries, JSON backup)
   features/    dashboard, subjects, timer, planner, exams, analytics, notes, settings
 test/          unit + widget tests
-assets/fonts/  Vazirmatn (SIL OFL 1.1, see assets/fonts/OFL.txt)
+assets/fonts/  Vazirmatn Regular/Bold/Black (SIL OFL 1.1, see OFL.txt)
+tool/          CI helpers: APK branding (icon/splash/notifications), size report
 ```
+
+`android/`, `windows/` and the IDE files are **not** in the repository: CI runs
+`flutter create` for them and `tool/apply_branding.py` re-applies the icon,
+splash screen and notification wiring. The source of truth is `lib/`, `test/`,
+`assets/` and the three files above.
 
 ## ظاهر (Neo-Brutalist)
 
-طرح انتخاب‌شده در پوشهٔ `design/` است (`02-neo-brutalist.png`) و طراحی کامل در
+طرح انتخاب‌شده در `design/02-neo-brutalist.png` است و طراحی کامل در
 `lib/core/design.dart` پیاده شده: زمینهٔ کاغذی، خطوط ضخیم مشکی، سایه‌های
 آفست‌دار بدون بلور، پالت لیمویی/صورتی/آبی و وزن‌های Black/ExtraBold فونت
 وزیرمتن. ویجت‌های مشترک (`NBox`, `NButton`, `NBadge`, `NSectionTitle`) در
