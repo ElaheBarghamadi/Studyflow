@@ -36,8 +36,9 @@ class PlannerPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) {
-          if (list.isEmpty)
+          if (list.isEmpty) {
             return const EmptyState(icon: Icons.event_note_outlined);
+          }
           final pending = list.where((t) => !t.done).toList();
           final done = list.where((t) => t.done).toList();
           return ListView(

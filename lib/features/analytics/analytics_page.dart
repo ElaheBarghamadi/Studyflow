@@ -174,9 +174,9 @@ class AnalyticsPage extends ConsumerWidget {
           NSectionTitle(s.t('perSubject')),
           const SizedBox(height: 12),
           if (perSubject.isEmpty)
-            NBox(
+            const NBox(
               color: N.white,
-              child: const Center(child: Text('—', style: N.hero)),
+              child: Center(child: Text('—', style: N.hero)),
             ),
           for (final e in perSubject.entries)
             Padding(
