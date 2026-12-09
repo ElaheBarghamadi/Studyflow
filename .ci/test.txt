@@ -1,9 +1,456 @@
-Resolving dependencies...
-Because studyflow depends on flutter_local_notifications ^23.0.4 which depends on timezone ^0.11.0, timezone ^0.11.0 is required.
-So, because studyflow depends on timezone ^0.10.0, version solving failed.
 
+::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: starting an already running timer is a no-op
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: toFaDigits only touches ASCII digits
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: trimNum drops trailing zeros
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
+lib/features/calendar/jalali_calendar.dart:134:34: Error: Not a constant expression.
+          const SizedBox(height: compact ? 6 : 10),
+                                 ^^^^^^^
+lib/features/dashboard/dashboard_page.dart:72:24: Error: Required named parameter 'jalali' must be provided.
+              : fmtDate(today),
+                       ^
+lib/core/format.dart:30:8: Context: Found this candidate, but the arguments don't match.
+String fmtDate(DateTime d, {required bool jalali}) {
+       ^^^^^^^
+lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      final ok = await _plugin.initialize(
+                                         ^
+lib/core/notifier.dart:159:25: Error: Too many positional arguments: 0 allowed, but 4 found.
+Try removing the extra positional arguments.
+      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+                        ^
+lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, but 5 found.
+Try removing the extra positional arguments.
+      await _plugin.zonedSchedule(
+                                 ^
+lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      await _plugin.cancel(id);
+                          ^
+lib/core/widgets.dart:25:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/core/widgets.dart:30:16: Error: Final field 'shadowColor' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? shadowColor;
+               ^^^^^^^^^^^
+lib/core/widgets.dart:31:16: Error: Final field 'borderColor' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? borderColor;
+               ^^^^^^^^^^^
+lib/core/widgets.dart:103:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/core/widgets.dart:104:16: Error: Final field 'foreground' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? foreground;
+               ^^^^^^^^^^
+lib/core/widgets.dart:164:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/features/analytics/analytics_page.dart:392:29: Error: Constant evaluation error:
+              border: const Border(
+                            ^
+lib/features/analytics/analytics_page.dart:393:43: Context: The invocation of 'ink' is not allowed in a constant expression.
+                left: BorderSide(color: N.ink, width: 2),
+                                          ^
+lib/features/analytics/analytics_page.dart:601:27: Error: Constant evaluation error:
+  static const _palette = [
+                          ^
+lib/features/analytics/analytics_page.dart:602:7: Context: The invocation of 'lime' is not allowed in a constant expression.
+    N.lime,
+      ^
+lib/features/analytics/analytics_page.dart:601:16: Context: While analyzing:
+  static const _palette = [
+               ^
+lib/features/analytics/analytics_page.dart:615:20: Error: Constant evaluation error:
+      return const NBox(
+                   ^
+lib/features/analytics/analytics_page.dart:616:18: Context: The invocation of 'white' is not allowed in a constant expression.
+        color: N.white,
+                 ^
+lib/features/planner/planner_page.dart:82:47: Error: Constant evaluation error:
+                                      ? const Icon(
+                                              ^
+lib/features/planner/planner_page.dart:85:52: Context: The invocation of 'ink' is not allowed in a constant expression.
+                                          color: N.ink,
+                                                   ^
+lib/features/subjects/subjects_page.dart:10:18: Error: Constant evaluation error:
+const _palette = [
+                 ^
+lib/features/subjects/subjects_page.dart:11:5: Context: The invocation of 'lime' is not allowed in a constant expression.
+  N.lime,
+    ^
+lib/features/subjects/subjects_page.dart:10:7: Context: While analyzing:
+const _palette = [
+      ^
+::endgroup::
+::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart (failed)
+Failed to load "/home/runner/work/Studyflow/Studyflow/test/app_test.dart":
+Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/app_test.dart: lib/features/calendar/jalali_calendar.dart:134:34: Error: Not a constant expression.
+          const SizedBox(height: compact ? 6 : 10),
+                                 ^^^^^^^
+lib/features/dashboard/dashboard_page.dart:72:24: Error: Required named parameter 'jalali' must be provided.
+              : fmtDate(today),
+                       ^
+lib/core/format.dart:30:8: Context: Found this candidate, but the arguments don't match.
+String fmtDate(DateTime d, {required bool jalali}) {
+       ^^^^^^^
+lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      final ok = await _plugin.initialize(
+                                         ^
+lib/core/notifier.dart:159:25: Error: Too many positional arguments: 0 allowed, but 4 found.
+Try removing the extra positional arguments.
+      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+                        ^
+lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, but 5 found.
+Try removing the extra positional arguments.
+      await _plugin.zonedSchedule(
+                                 ^
+lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      await _plugin.cancel(id);
+                          ^
+lib/core/widgets.dart:25:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/core/widgets.dart:30:16: Error: Final field 'shadowColor' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? shadowColor;
+               ^^^^^^^^^^^
+lib/core/widgets.dart:31:16: Error: Final field 'borderColor' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? borderColor;
+               ^^^^^^^^^^^
+lib/core/widgets.dart:103:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/core/widgets.dart:104:16: Error: Final field 'foreground' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? foreground;
+               ^^^^^^^^^^
+lib/core/widgets.dart:164:16: Error: Final field 'color' is not initialized.
+Try to initialize the field in the declaration or in every constructor.
+  final Color? color;
+               ^^^^^
+lib/features/analytics/analytics_page.dart:392:29: Error: Constant evaluation error:
+              border: const Border(
+                            ^
+lib/features/analytics/analytics_page.dart:393:43: Context: The invocation of 'ink' is not allowed in a constant expression.
+                left: BorderSide(color: N.ink, width: 2),
+                                          ^
+lib/features/analytics/analytics_page.dart:601:27: Error: Constant evaluation error:
+  static const _palette = [
+                          ^
+lib/features/analytics/analytics_page.dart:602:7: Context: The invocation of 'lime' is not allowed in a constant expression.
+    N.lime,
+      ^
+lib/features/analytics/analytics_page.dart:601:16: Context: While analyzing:
+  static const _palette = [
+               ^
+lib/features/analytics/analytics_page.dart:615:20: Error: Constant evaluation error:
+      return const NBox(
+                   ^
+lib/features/analytics/analytics_page.dart:616:18: Context: The invocation of 'white' is not allowed in a constant expression.
+        color: N.white,
+                 ^
+lib/features/planner/planner_page.dart:82:47: Error: Constant evaluation error:
+                                      ? const Icon(
+                                              ^
+lib/features/planner/planner_page.dart:85:52: Context: The invocation of 'ink' is not allowed in a constant expression.
+                                          color: N.ink,
+                                                   ^
+lib/features/subjects/subjects_page.dart:10:18: Error: Constant evaluation error:
+const _palette = [
+                 ^
+lib/features/subjects/subjects_page.dart:11:5: Context: The invocation of 'lime' is not allowed in a constant expression.
+  N.lime,
+    ^
+lib/features/subjects/subjects_page.dart:10:7: Context: While analyzing:
+const _palette = [
+      ^
+.
 
-You can try one of the following suggestions to make the pubspec resolve:
-* Try upgrading your constraint on timezone: flutter pub add timezone:^0.11.2
-* Consider downgrading your constraint on flutter_local_notifications: flutter pub add flutter_local_notifications:^20.1.0
-Failed to update packages.
+::endgroup::
+lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      final ok = await _plugin.initialize(
+                                         ^
+lib/core/notifier.dart:159:25: Error: Too many positional arguments: 0 allowed, but 4 found.
+Try removing the extra positional arguments.
+      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+                        ^
+lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, but 5 found.
+Try removing the extra positional arguments.
+      await _plugin.zonedSchedule(
+                                 ^
+lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      await _plugin.cancel(id);
+                          ^
+::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart (failed)
+Failed to load "/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart":
+Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      final ok = await _plugin.initialize(
+                                         ^
+lib/core/notifier.dart:159:25: Error: Too many positional arguments: 0 allowed, but 4 found.
+Try removing the extra positional arguments.
+      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+                        ^
+lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, but 5 found.
+Try removing the extra positional arguments.
+      await _plugin.zonedSchedule(
+                                 ^
+lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+Try removing the extra positional arguments.
+      await _plugin.cancel(id);
+                          ^
+.
+
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: database creates and stores a subject
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/backup_test.dart:16:20)
+<asynchronous suspension>
+#6      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:127:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/backup_test.dart:34:20)
+<asynchronous suspension>
+#6      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: invalid backup throws FormatException and writes nothing
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a malformed row anywhere leaves the database untouched
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: importing replaces rows with the same id
+✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: large weekly goal values are stored as-is (no overflow / truncation)
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian Nowruz maps to 1 Farvardin
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian the day before Nowruz is the last day of Esfand
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian handles 31-day and 30-day months
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian round-trips every day of a leap and a common year
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years first six months are 31 days, next five 30
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years Esfand has 30 days in a leap year only
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years year lengths match the month lengths
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: weekday starts on Saturday
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addDays walks across month and year boundaries
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addMonths clamps the day to the shorter month
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic monthStart and dayOfYear
+::endgroup::
+
+::error::48 tests passed, 2 failed.

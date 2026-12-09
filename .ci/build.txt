@@ -1,36 +1,71 @@
-Because studyflow depends on flutter_local_notifications ^23.0.4 which depends on timezone ^0.11.0, timezone ^0.11.0 is required.
-So, because studyflow depends on timezone ^0.10.0, version solving failed.
-
-
-You can try one of the following suggestions to make the pubspec resolve:
-* Try upgrading your constraint on timezone: dart pub add timezone:^0.11.2
-* Consider downgrading your constraint on flutter_local_notifications: dart pub add flutter_local_notifications:^20.1.0
-Bad state: Attempting to send request on closed client
-#0      _PubHttpClient.send (package:pub/src/http.dart:49)
-#1      _AuthenticatedClient.send (package:pub/src/authentication/client.dart:52)
-#2      RequestSending.fetch (package:pub/src/http.dart:412)
-#3      HostedSource._fetchVersionsNoPrefetching.<anonymous closure>.<anonymous closure> (package:pub/src/source/hosted.dart:495)
-#4      retryForHttp.<anonymous closure>.<anonymous closure> (package:pub/src/http.dart:337)
-#5      Pool.withResource (package:pool/pool.dart:127)
-<asynchronous suspension>
-#6      retryForHttp.<anonymous closure> (package:pub/src/http.dart:337)
-<asynchronous suspension>
-#7      retry (package:pub/src/utils.dart:740)
-<asynchronous suspension>
-#8      retryForHttp (package:pub/src/http.dart:336)
-<asynchronous suspension>
-#9      HostedSource._fetchVersionsNoPrefetching.<anonymous closure> (package:pub/src/source/hosted.dart:487)
-<asynchronous suspension>
-#10     withAuthenticatedClient (package:pub/src/authentication/client.dart:128)
-<asynchronous suspension>
-#11     HostedSource._fetchVersionsNoPrefetching (package:pub/src/source/hosted.dart:483)
-<asynchronous suspension>
-#12     HostedSource.fetchVersions (package:pub/src/source/hosted.dart:602)
-<asynchronous suspension>
-#13     RateLimitedScheduler._processNextTask.runJob (package:pub/src/rate_limited_scheduler.dart:83)
-<asynchronous suspension>
-#14     RateLimitedScheduler._processNextTask (package:pub/src/rate_limited_scheduler.dart:96)
-<asynchronous suspension>
-#15     Pool.withResource (package:pool/pool.dart:127)
-<asynchronous suspension>
-
+  1s compiling builders/aot
+  2s compiling builders/aot
+  3s compiling builders/aot
+  4s compiling builders/aot
+  5s compiling builders/aot
+  6s compiling builders/aot
+  7s compiling builders/aot
+  8s compiling builders/aot
+  9s compiling builders/aot
+  10s compiling builders/aot
+  11s compiling builders/aot
+  12s compiling builders/aot
+  14s compiling builders/aot
+  15s compiling builders/aot
+  16s compiling builders/aot
+  17s compiling builders/aot
+  18s compiling builders/aot
+  19s compiling builders/aot
+  20s compiling builders/aot
+  21s compiling builders/aot
+  22s compiling builders/aot
+  23s compiling builders/aot
+  24s compiling builders/aot
+  25s compiling builders/aot
+  26s compiling builders/aot
+  27s compiling builders/aot
+W These options have been removed and were ignored: --delete-conflicting-outputs
+  0s drift_dev on 140 inputs; lib/core/design.dart
+W SDK language version 3.14.0 is newer than `analyzer` language version 3.12.0. Run `flutter packages upgrade`.
+  7s drift_dev on 140 inputs: 1 output; spent 4s analyzing, 1s sdk; lib/core/format.dart
+  8s drift_dev on 140 inputs: 27 output; spent 6s analyzing, 1s sdk, 1s resolving; test/app_test.dart
+W drift_dev on lib/data/database.dart:
+  line 19, column 28 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  19 │       integer().references(Subjects, #id, onDelete: KeyAction.cascade)();
+     │                            ^^^^^^^^
+     ╵
+W drift_dev on lib/data/database.dart:
+  line 28, column 5 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  28 │     Subjects,
+     │     ^^^^^^^^
+     ╵
+W drift_dev on lib/data/database.dart:
+  line 59, column 5 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  59 │     Subjects,
+     │     ^^^^^^^^
+     ╵
+W drift_dev on lib/data/database.dart:
+  line 72, column 5 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  72 │     Subjects,
+     │     ^^^^^^^^
+     ╵
+W drift_dev on lib/data/database.dart:
+  line 85, column 5 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  85 │     Subjects,
+     │     ^^^^^^^^
+     ╵
+W drift_dev on lib/data/database.dart:
+  line 99, column 5 of package:studyflow/data/database.dart: This parameter should be a simple class name
+     ╷
+  99 │     Subjects,
+     │     ^^^^^^^^
+     ╵
+  9s drift_dev on 140 inputs: 35 skipped, 69 output, 36 no-op; spent 6s analyzing, 1s sdk, 1s resolving
+  0s source_gen:combining_builder on 70 inputs; lib/core/design.dart
+  0s source_gen:combining_builder on 70 inputs: 35 skipped, 1 output, 34 no-op
+  Built with build_runner/aot in 37s; wrote 70 outputs.

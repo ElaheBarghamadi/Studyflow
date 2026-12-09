@@ -1,27 +1,23 @@
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/core/design.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/data/database.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/analytics/analytics_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/calendar/calendar_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/dashboard/dashboard_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/exams/exams_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/notes/notes_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/planner/planner_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/settings/settings_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/subjects/subjects_page.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/features/timer/timer_controller.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "lib/main.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Warning: Package resolution error when reading "analysis_options.yaml" file for "test/app_test.dart":
-Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/Studyflow/Studyflow/analysis_options.yaml".
-Formatted 35 files (0 changed) in 0.32 seconds.
+Formatted lib/core/design.dart
+Formatted lib/core/jalali.dart
+Formatted lib/core/notifier.dart
+Formatted lib/core/providers.dart
+Formatted lib/core/router.dart
+Formatted lib/core/strings.dart
+Formatted lib/core/widgets.dart
+Formatted lib/data/database.dart
+Formatted lib/data/repository.dart
+Formatted lib/features/analytics/analytics_page.dart
+Formatted lib/features/calendar/calendar_page.dart
+Formatted lib/features/calendar/jalali_calendar.dart
+Formatted lib/features/calendar/jalali_date_picker.dart
+Formatted lib/features/dashboard/dashboard_page.dart
+Formatted lib/features/planner/planner_page.dart
+Formatted lib/features/settings/settings_page.dart
+Formatted lib/features/subjects/subjects_page.dart
+Formatted lib/features/timer/timer_controller.dart
+Formatted lib/features/timer/timer_engine.dart
+Formatted lib/features/timer/timer_page.dart
+Formatted test/app_test.dart
+Formatted test/helpers.dart
+Formatted 36 files (22 changed) in 0.16 seconds.
