@@ -192,50 +192,44 @@ class SettingsPage extends ConsumerWidget {
                 group(
                   title: s.t('appearance'),
                   children: [
-                    row(
+                    stackedRow(
                       icon: Icons.dark_mode_outlined,
                       title: s.t('theme'),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          segment(
-                            s.t('themeLight'),
-                            themeMode == ThemeMode.light,
-                            () => setTheme(ThemeMode.light),
-                          ),
-                          segment(
-                            s.t('themeDark'),
-                            themeMode == ThemeMode.dark,
-                            () => setTheme(ThemeMode.dark),
-                          ),
-                          segment(
-                            s.t('themeSystem'),
-                            themeMode == ThemeMode.system,
-                            () => setTheme(ThemeMode.system),
-                          ),
-                        ],
-                      ),
+                      options: [
+                        segment(
+                          s.t('themeLight'),
+                          themeMode == ThemeMode.light,
+                          () => setTheme(ThemeMode.light),
+                        ),
+                        segment(
+                          s.t('themeDark'),
+                          themeMode == ThemeMode.dark,
+                          () => setTheme(ThemeMode.dark),
+                        ),
+                        segment(
+                          s.t('themeSystem'),
+                          themeMode == ThemeMode.system,
+                          () => setTheme(ThemeMode.system),
+                        ),
+                      ],
                     ),
-                    row(
+                    stackedRow(
                       icon: Icons.translate,
                       title: s.t('language'),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          segment('فارسی', locale.languageCode == 'fa', () {
-                            if (locale.languageCode == 'fa') return;
-                            ref.read(localeProvider.notifier).state =
-                                const Locale('fa');
-                            repo.setSetting('locale', 'fa');
-                          }),
-                          segment('EN', locale.languageCode == 'en', () {
-                            if (locale.languageCode == 'en') return;
-                            ref.read(localeProvider.notifier).state =
-                                const Locale('en');
-                            repo.setSetting('locale', 'en');
-                          }),
-                        ],
-                      ),
+                      options: [
+                        segment('فارسی', locale.languageCode == 'fa', () {
+                          if (locale.languageCode == 'fa') return;
+                          ref.read(localeProvider.notifier).state =
+                              const Locale('fa');
+                          repo.setSetting('locale', 'fa');
+                        }),
+                        segment('EN', locale.languageCode == 'en', () {
+                          if (locale.languageCode == 'en') return;
+                          ref.read(localeProvider.notifier).state =
+                              const Locale('en');
+                          repo.setSetting('locale', 'en');
+                        }),
+                      ],
                     ),
                   ],
                 ),

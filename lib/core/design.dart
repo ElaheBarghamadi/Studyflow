@@ -136,6 +136,33 @@ class _ActivePalette {
   static NPalette get current => _current ?? NPalette.light;
 }
 
+/// Marks the widget tree as needing a repaint when the active palette changes.
+///
+/// [N]'s colours are plain getters, so a widget that reads `N.paper` does not
+/// register a dependency on the theme by itself. Every page of this app is
+/// rebuilt anyway when the locale, router or any provider changes, but a
+/// theme switch only changes the enclosing [Theme], so this inherited widget
+/// is what makes those getters repaint. It is installed once, high in the
+/// tree, and rebuilds its descendants when the brightness flips.
+class PaletteScope extends InheritedWidget {
+  const PaletteScope({
+    super.key,
+    required this.palette,
+    required super.child,
+  });
+
+  final NPalette palette;
+
+  /// The palette in scope (falls back to the light one outside the app).
+  static NPalette of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PaletteScope>()?.palette ??
+      NPalette.light;
+
+  @override
+  bool updateShouldNotify(PaletteScope oldWidget) =>
+      oldWidget.palette.brightness != palette.brightness;
+}
+
 /// Neo-brutalist design tokens for StudyFlow.
 ///
 /// Warm paper background in the light theme, near-black in the dark one, thick
@@ -537,7 +564,9 @@ class StudyFlowTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    N.activate(brightness == Brightness.dark ? NPalette.dark : NPalette.light);
-    return child;
+    final palette =
+        brightness == Brightness.dark ? NPalette.dark : NPalette.light;
+    N.activate(palette);
+    return PaletteScope(palette: palette, child: child);
   }
 }

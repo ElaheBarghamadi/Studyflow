@@ -13,6 +13,7 @@ import 'package:studyflow/data/database.dart';
 Future<void> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale('fa'),
+  ThemeMode themeMode = ThemeMode.light,
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   await tester.pumpWidget(
@@ -21,6 +22,8 @@ Future<void> pumpApp(
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
           theme: N.theme(),
+          darkTheme: N.theme(brightness: Brightness.dark),
+          themeMode: themeMode,
           locale: locale,
           supportedLocales: S.supportedLocales,
           // The real global delegates are needed for Material widgets (the
@@ -32,9 +35,12 @@ Future<void> pumpApp(
             GlobalCupertinoLocalizations.delegate,
           ],
           routerConfig: ref.watch(routerProvider),
-          builder: (context, child) => Directionality(
-            textDirection: S.of(context).textDirection,
-            child: child ?? const SizedBox.shrink(),
+          builder: (context, child) => StudyFlowTheme(
+            brightness: Theme.of(context).brightness,
+            child: Directionality(
+              textDirection: S.of(context).textDirection,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         ),
       ),

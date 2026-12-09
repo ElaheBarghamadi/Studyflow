@@ -53,10 +53,10 @@ void main() {
     container.read(themeModeProvider.notifier).state = ThemeMode.dark;
     await tester.pumpAndSettle();
     expect(container.read(themeModeProvider), ThemeMode.dark);
-
-    // The dark palette really is in force while painting.
-    final ctx = tester.element(find.text(t('settings')).first);
-    expect(NPalette.of(ctx).isDark, isTrue);
+    // The palette that paints the tree really flipped.
+    expect(N.isDark, isTrue);
+    final ctx = tester.element(find.text(t('appearance')).first);
+    expect(PaletteScope.of(ctx).isDark, isTrue);
   });
 
   testWidgets('the reminders switch is on by default and can be turned off',
