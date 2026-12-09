@@ -1,0 +1,36 @@
+Because studyflow depends on flutter_local_notifications ^23.0.4 which depends on timezone ^0.11.0, timezone ^0.11.0 is required.
+So, because studyflow depends on timezone ^0.10.0, version solving failed.
+
+
+You can try one of the following suggestions to make the pubspec resolve:
+* Try upgrading your constraint on timezone: dart pub add timezone:^0.11.2
+* Consider downgrading your constraint on flutter_local_notifications: dart pub add flutter_local_notifications:^20.1.0
+Bad state: Attempting to send request on closed client
+#0      _PubHttpClient.send (package:pub/src/http.dart:49)
+#1      _AuthenticatedClient.send (package:pub/src/authentication/client.dart:52)
+#2      RequestSending.fetch (package:pub/src/http.dart:412)
+#3      HostedSource._fetchVersionsNoPrefetching.<anonymous closure>.<anonymous closure> (package:pub/src/source/hosted.dart:495)
+#4      retryForHttp.<anonymous closure>.<anonymous closure> (package:pub/src/http.dart:337)
+#5      Pool.withResource (package:pool/pool.dart:127)
+<asynchronous suspension>
+#6      retryForHttp.<anonymous closure> (package:pub/src/http.dart:337)
+<asynchronous suspension>
+#7      retry (package:pub/src/utils.dart:740)
+<asynchronous suspension>
+#8      retryForHttp (package:pub/src/http.dart:336)
+<asynchronous suspension>
+#9      HostedSource._fetchVersionsNoPrefetching.<anonymous closure> (package:pub/src/source/hosted.dart:487)
+<asynchronous suspension>
+#10     withAuthenticatedClient (package:pub/src/authentication/client.dart:128)
+<asynchronous suspension>
+#11     HostedSource._fetchVersionsNoPrefetching (package:pub/src/source/hosted.dart:483)
+<asynchronous suspension>
+#12     HostedSource.fetchVersions (package:pub/src/source/hosted.dart:602)
+<asynchronous suspension>
+#13     RateLimitedScheduler._processNextTask.runJob (package:pub/src/rate_limited_scheduler.dart:83)
+<asynchronous suspension>
+#14     RateLimitedScheduler._processNextTask (package:pub/src/rate_limited_scheduler.dart:96)
+<asynchronous suspension>
+#15     Pool.withResource (package:pool/pool.dart:127)
+<asynchronous suspension>
+

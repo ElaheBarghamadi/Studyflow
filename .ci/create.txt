@@ -1,0 +1,10 @@
+Recreating project ....
+  test/widget_test.dart (created)
+Because studyflow depends on flutter_local_notifications ^23.0.4 which depends on timezone ^0.11.0, timezone ^0.11.0 is required.
+So, because studyflow depends on timezone ^0.10.0, version solving failed.
+
+
+You can try one of the following suggestions to make the pubspec resolve:
+* Try upgrading your constraint on timezone: flutter pub add timezone:^0.11.2
+* Consider downgrading your constraint on flutter_local_notifications: flutter pub add flutter_local_notifications:^20.1.0
+Failed to update packages.
