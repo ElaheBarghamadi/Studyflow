@@ -16,6 +16,7 @@ void main() {
       // streams) and let drift's zero-duration cleanup timers run.
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1));
     });
   }
 

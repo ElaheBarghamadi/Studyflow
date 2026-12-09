@@ -173,6 +173,8 @@ class TimerController extends Notifier<TimerState> {
         cycle: row.cycle,
       );
       if (restored.isIdle) return;
+      // Do not clobber a timer the user started while the restore was running.
+      if (!state.isIdle) return;
       state = restored;
       if (state.isRunning) {
         _startTicker();
