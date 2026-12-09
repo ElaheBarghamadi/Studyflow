@@ -105,7 +105,8 @@ class _JalaliDatePickerState extends ConsumerState<JalaliDatePicker> {
               // ---- the selected day, big ----
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                 decoration: BoxDecoration(
                   color: N.lime,
                   borderRadius: BorderRadius.circular(N.radiusSmall),
