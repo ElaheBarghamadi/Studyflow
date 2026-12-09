@@ -316,14 +316,9 @@ class NSectionTitle extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Flexible(
-          child: Text(
-            text,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: N.title,
-          ),
-        ),
+        // Plain Text on purpose: section titles also appear inside
+        // shrink-wrapped rows (unbounded width) where a flex child asserts.
+        Text(text, style: N.title),
       ],
     );
   }
