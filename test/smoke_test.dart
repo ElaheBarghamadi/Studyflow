@@ -86,6 +86,7 @@ void main() {
     final repo = container.read(repoProvider);
     await repo.addSubject('Math', 1, 0);
     final id = (await db.select(db.subjects).get()).single.id;
+    expect(id, isPositive);
     final now = DateTime.now();
     await repo.addSession(
       subjectId: id,

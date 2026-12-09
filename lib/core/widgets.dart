@@ -44,8 +44,9 @@ Future<Map<String, String>?> formDialog(
                     validator: (v) {
                       final text = (v ?? '').trim();
                       // Only the first field (the name/title) is mandatory.
-                      if (f == fields.first && text.isEmpty)
+                      if (f == fields.first && text.isEmpty) {
                         return s.t('required');
+                      }
                       if (f.number &&
                           text.isNotEmpty &&
                           double.tryParse(text) == null) {

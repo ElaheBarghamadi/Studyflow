@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/format.dart';
@@ -83,7 +85,7 @@ class _TimerPageState extends ConsumerState<TimerPage>
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int?>(
-                value: selected,
+                initialValue: selected,
                 decoration: InputDecoration(labelText: s.t('subject')),
                 items: [
                   DropdownMenuItem<int?>(value: null, child: Text(s.t('none'))),
@@ -107,13 +109,9 @@ class _TimerPageState extends ConsumerState<TimerPage>
               if (label().isNotEmpty)
                 Center(
                     child: Text(label(), style: theme.textTheme.titleMedium)),
-              StreamBuilder<int>(
-                // Purely a repaint clock; the real value comes from timestamps.
-                stream: Stream<int>.periodic(const Duration(milliseconds: 250),
-                    (_) => DateTime.now().millisecondsSinceEpoch),
-                initialData: DateTime.now().millisecondsSinceEpoch,
-                builder: (context, snap) {
-                  final now = snap.data!;
+              _TickingText(
+                running: st.isRunning,
+                build: (now) {
                   final ms = st.remainingMs(now) ?? st.elapsedMs(now);
                   return Center(
                     child: Directionality(
@@ -167,4 +165,51 @@ class _TimerPageState extends ConsumerState<TimerPage>
       ),
     );
   }
+}
+
+/// Repaints the clock ~4x/second while the timer runs and stays completely idle
+/// otherwise (no pending timers, no wasted rebuilds while paused).
+class _TickingText extends StatefulWidget {
+  const _TickingText({required this.running, required this.build});
+
+  final bool running;
+  final Widget Function(int nowMs) build;
+
+  @override
+  State<_TickingText> createState() => _TickingTextState();
+}
+
+class _TickingTextState extends State<_TickingText> {
+  Timer? _repaint;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_TickingText oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.running != widget.running) _sync();
+  }
+
+  void _sync() {
+    _repaint?.cancel();
+    _repaint = null;
+    if (!widget.running) return;
+    _repaint = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _repaint?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      widget.build(DateTime.now().millisecondsSinceEpoch);
 }

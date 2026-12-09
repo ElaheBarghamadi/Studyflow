@@ -5,10 +5,16 @@ import 'package:studyflow/features/timer/timer_engine.dart';
 import 'helpers.dart';
 
 void main() {
-  setUp(useWideViewport);
-  tearDown(resetViewport);
+  void test(String description, Future<void> Function(WidgetTester) body) {
+    testWidgets(description, (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await body(tester);
+    });
+  }
 
-  testWidgets('configuration updates the timer state', (tester) async {
+  test('configuration updates the timer state', (tester) async {
     await pumpApp(tester);
     // Let the restore microtask run.
     await tester.pumpAndSettle();
@@ -24,7 +30,7 @@ void main() {
     expect(st.targetMs, 15 * 60 * 1000);
   });
 
-  testWidgets('configuration is locked while the timer is running',
+  test('configuration is locked while the timer is running',
       (tester) async {
     await pumpApp(tester);
     await tester.pumpAndSettle();
@@ -41,7 +47,7 @@ void main() {
     expect(container.read(timerProvider).isIdle, isTrue);
   });
 
-  testWidgets('discard throws the timer away', (tester) async {
+  test('discard throws the timer away', (tester) async {
     await pumpApp(tester);
     await tester.pumpAndSettle();
 

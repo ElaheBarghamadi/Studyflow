@@ -45,10 +45,8 @@ final clockProvider = StreamProvider.autoDispose<DateTime>((ref) async* {
   yield* Stream.periodic(const Duration(minutes: 1), (_) => DateTime.now());
 });
 
-final subjectsProvider = StreamProvider<List<Subject>>((ref) {
-  ref.watch(clockProvider); // refresh at midnight
-  return ref.watch(repoProvider).watchSubjects();
-});
+final subjectsProvider =
+    StreamProvider<List<Subject>>((ref) => ref.watch(repoProvider).watchSubjects());
 final tasksProvider =
     StreamProvider<List<Task>>((ref) => ref.watch(repoProvider).watchTasks());
 final notesProvider =

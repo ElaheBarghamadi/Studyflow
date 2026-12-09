@@ -79,8 +79,9 @@ class AnalyticsPage extends ConsumerWidget {
                   reservedSize: 28,
                   getTitlesWidget: (v, meta) {
                     final i = v.round();
-                    if (i < 0 || i >= days.length)
+                    if (i < 0 || i >= days.length) {
                       return const SizedBox.shrink();
+                    }
                     return Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(digitsOf('${days[i].day}', fa: s.isFa)),

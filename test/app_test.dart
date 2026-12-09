@@ -8,10 +8,17 @@ const _fa = Locale('fa');
 String t(String key) => S(_fa).t(key);
 
 void main() {
-  setUp(useWideViewport);
-  tearDown(resetViewport);
+  void test(String description, Future<void> Function(WidgetTester) body) {
+    testWidgets(description, (tester) async {
+      // Tall enough that dialog action buttons are never scrolled out of view.
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await body(tester);
+    });
+  }
 
-  testWidgets('starts on the dashboard in RTL', (tester) async {
+  test('starts on the dashboard in RTL', (tester) async {
     await pumpApp(tester);
 
     expect(find.text('StudyFlow'), findsOneWidget);
@@ -20,7 +27,7 @@ void main() {
         TextDirection.rtl);
   });
 
-  testWidgets('every tab is reachable from the navigation rail',
+  test('every tab is reachable from the navigation rail',
       (tester) async {
     await pumpApp(tester);
 
@@ -47,7 +54,7 @@ void main() {
     expect(find.text('StudyFlow'), findsOneWidget);
   });
 
-  testWidgets('adding a subject shows up in the list', (tester) async {
+  test('adding a subject shows up in the list', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
@@ -63,7 +70,7 @@ void main() {
     expect(find.text('ریاضی'), findsOneWidget);
   });
 
-  testWidgets('an empty subject name is rejected', (tester) async {
+  test('an empty subject name is rejected', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
@@ -77,7 +84,7 @@ void main() {
     expect(find.byType(TextFormField), findsOneWidget);
   });
 
-  testWidgets('a non-numeric weekly goal is rejected', (tester) async {
+  test('a non-numeric weekly goal is rejected', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
@@ -92,7 +99,7 @@ void main() {
     expect(find.text(t('invalidNumber')), findsOneWidget);
   });
 
-  testWidgets('timer starts, runs and can be stopped', (tester) async {
+  test('timer starts, runs and can be stopped', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.timer_outlined).first);
@@ -110,7 +117,7 @@ void main() {
     expect(find.text('۰۰:۰۰'), findsOneWidget);
   });
 
-  testWidgets('switching to English flips the layout to LTR', (tester) async {
+  test('switching to English flips the layout to LTR', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.settings_outlined).first);
