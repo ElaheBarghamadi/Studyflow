@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/database.dart';
 import 'notifier.dart';
 import 'providers.dart';
 import 'strings.dart';

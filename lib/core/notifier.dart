@@ -81,7 +81,8 @@ class NotifierService {
         requestSoundPermission: false,
       );
       final ok = await _plugin.initialize(
-        const InitializationSettings(android: android, iOS: darwin),
+        settings:
+            const InitializationSettings(android: android, iOS: darwin),
       );
       _inited = ok ?? false;
       if (!_inited) return;
@@ -159,7 +160,12 @@ class NotifierService {
   }) async {
     if (!_enabled || !_inited) return;
     try {
-      await _plugin.show(id ?? kind.index, title, body, _details(kind));
+      await _plugin.show(
+        id: id ?? kind.index,
+        title: title,
+        body: body,
+        notificationDetails: _details(kind),
+      );
     } catch (_) {}
   }
 
@@ -175,11 +181,11 @@ class NotifierService {
     if (!when.isAfter(DateTime.now())) return;
     try {
       await _plugin.zonedSchedule(
-        id,
-        title,
-        body,
-        tz.TZDateTime.from(when, tz.local),
-        _details(kind),
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: tz.TZDateTime.from(when, tz.local),
+        notificationDetails: _details(kind),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       );
     } catch (_) {
