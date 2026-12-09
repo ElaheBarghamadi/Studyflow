@@ -79,13 +79,13 @@ class JalaliMonthView extends ConsumerWidget {
     for (final t in tasks) {
       if (t.done || t.dueDate == null) continue;
       final k = JDate.fromGregorian(t.dueDate!).key;
-      markers[k] = (markers[k] ?? const DayMarkers()).merge(
-          const DayMarkers(task: true));
+      markers[k] = (markers[k] ?? const DayMarkers())
+          .merge(const DayMarkers(task: true));
     }
     for (final e in exams) {
       final k = JDate.fromGregorian(e.examDate).key;
-      markers[k] =
-          (markers[k] ?? const DayMarkers()).merge(const DayMarkers(exam: true));
+      markers[k] = (markers[k] ?? const DayMarkers())
+          .merge(const DayMarkers(exam: true));
     }
 
     final maxMinutes = minutes.values.fold<int>(0, (a, b) => b > a ? b : a);
@@ -106,8 +106,10 @@ class JalaliMonthView extends ConsumerWidget {
           shown: shown,
           isCurrentMonth:
               shown.year == today.year && shown.month == today.month,
-          onPrev: compact ? null : () => onChangeMonth?.call(shown.addMonths(-1)),
-          onNext: compact ? null : () => onChangeMonth?.call(shown.addMonths(1)),
+          onPrev:
+              compact ? null : () => onChangeMonth?.call(shown.addMonths(-1)),
+          onNext:
+              compact ? null : () => onChangeMonth?.call(shown.addMonths(1)),
           onToday: compact
               ? null
               : () {
@@ -155,7 +157,8 @@ class _MonthBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final title = '${s.monthName(shown.month)} ${digitsOf('${shown.year}', fa: s.isFa)}';
+    final title =
+        '${s.monthName(shown.month)} ${digitsOf('${shown.year}', fa: s.isFa)}';
     return Row(children: [
       if (onPrev != null)
         _RoundButton(icon: Icons.chevron_right, onTap: onPrev!)
@@ -178,8 +181,8 @@ class _MonthBar extends StatelessWidget {
         const SizedBox(width: 6),
         GestureDetector(
           onTap: onToday,
-          child: NBadge(s.t('today'),
-              color: isCurrentMonth ? N.lime : N.paperAlt),
+          child:
+              NBadge(s.t('today'), color: isCurrentMonth ? N.lime : N.paperAlt),
         ),
       ],
     ]);
@@ -297,7 +300,9 @@ class _Grid extends StatelessWidget {
         ? N.lime
         : isSelected
             ? N.pink
-            : (intensity == 0 ? Colors.transparent : N.lime.withValues(alpha: 0.18 * intensity));
+            : (intensity == 0
+                ? Colors.transparent
+                : N.lime.withValues(alpha: 0.18 * intensity));
 
     final cell = Container(
       height: size,

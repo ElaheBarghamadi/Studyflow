@@ -93,7 +93,8 @@ class DashboardPage extends ConsumerWidget {
                                   .copyWith(color: N.lime, fontSize: 32),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 6, left: 6),
+                              padding:
+                                  const EdgeInsets.only(bottom: 6, left: 6),
                               child: Text(s.t('min'),
                                   style: N.label
                                       .copyWith(color: N.cream, fontSize: 11)),
@@ -104,8 +105,8 @@ class DashboardPage extends ConsumerWidget {
                                 padding: const EdgeInsets.only(bottom: 7),
                                 child: Text(
                                   '${num((goalProgress * 100).round())}٪ ${s.t('goal')}',
-                                  style: N.label.copyWith(
-                                      color: N.pink, fontSize: 10.5),
+                                  style: N.label
+                                      .copyWith(color: N.pink, fontSize: 10.5),
                                 ),
                               ),
                             ],
@@ -122,7 +123,6 @@ class DashboardPage extends ConsumerWidget {
               ]),
             ),
             const SizedBox(height: 18),
-
 
             // ---- stat stickers ----
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -185,8 +185,8 @@ class DashboardPage extends ConsumerWidget {
               GestureDetector(
                 onTap: () => context.go('/calendar'),
                 child: Text(s.t('jumpToCalendar'),
-                    style: N.label
-                        .copyWith(decoration: TextDecoration.underline)),
+                    style:
+                        N.label.copyWith(decoration: TextDecoration.underline)),
               ),
             ]),
             const SizedBox(height: 10),

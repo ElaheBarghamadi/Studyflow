@@ -15,7 +15,8 @@ void main() {
 
     test('handles 31-day and 30-day months', () {
       // 1404-07-01 is 2025-09-23 (Mehr 1st).
-      expect(JDate.fromGregorian(DateTime(2025, 9, 23)), const JDate(1404, 7, 1));
+      expect(
+          JDate.fromGregorian(DateTime(2025, 9, 23)), const JDate(1404, 7, 1));
       // 1404-12-29 (end of the year) is 2026-03-20.
       expect(const JDate(1404, 12, 29).toGregorian(), DateTime(2026, 3, 20));
     });
@@ -26,7 +27,8 @@ void main() {
         final start = JDate(year, 1, 1).toGregorian();
         for (var i = 0; i < days; i++) {
           final g = start.add(Duration(days: i));
-          expect(JDate.fromGregorian(g).toGregorian(), DateTime(g.year, g.month, g.day),
+          expect(JDate.fromGregorian(g).toGregorian(),
+              DateTime(g.year, g.month, g.day),
               reason: '$year day $i ($g)');
         }
       }
@@ -77,8 +79,7 @@ void main() {
       expect(const JDate(1404, 6, 31).addMonths(1), const JDate(1404, 7, 30));
       expect(const JDate(1404, 12, 29).addMonths(1), const JDate(1405, 1, 29));
       expect(const JDate(1404, 1, 15).addMonths(12), const JDate(1405, 1, 15));
-      expect(const JDate(1404, 1, 15).addMonths(-1),
-          const JDate(1403, 12, 15));
+      expect(const JDate(1404, 1, 15).addMonths(-1), const JDate(1403, 12, 15));
     });
 
     test('monthStart and dayOfYear', () {

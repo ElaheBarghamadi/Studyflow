@@ -37,8 +37,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         sessions.where((x) => dateKey(x.startedAt) == dayKey).toList();
     final dayTasks =
         tasks.where((t) => t.dueDate != null && dateKey(t.dueDate!) == dayKey);
-    final dayExams =
-        exams.where((e) => dateKey(e.examDate) == dayKey).toList();
+    final dayExams = exams.where((e) => dateKey(e.examDate) == dayKey).toList();
     final dayMinutes =
         daySessions.fold<int>(0, (a, x) => a + x.durationSeconds) ~/ 60;
     final monthlyGoal = ref.watch(monthlyGoalProvider);
@@ -129,7 +128,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                           overflow: TextOverflow.ellipsis,
                           style: N.body.copyWith(
                             fontWeight: FontWeight.w700,
-                            decoration: t.done ? TextDecoration.lineThrough : null,
+                            decoration:
+                                t.done ? TextDecoration.lineThrough : null,
                           ),
                         ),
                       ),
@@ -137,10 +137,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                         onTap: () => repo.toggleTask(t),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: Icon(
-                              t.done ? Icons.undo : Icons.done,
-                              size: 20,
-                              color: N.ink),
+                          child: Icon(t.done ? Icons.undo : Icons.done,
+                              size: 20, color: N.ink),
                         ),
                       ),
                     ]),
@@ -161,8 +159,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                         child: Text(e.title,
                             style: N.title.copyWith(fontSize: 15)),
                       ),
-                      Text(s.t('exams'),
-                          style: N.label.copyWith(fontSize: 11)),
+                      Text(s.t('exams'), style: N.label.copyWith(fontSize: 11)),
                     ]),
                   ),
                 ),

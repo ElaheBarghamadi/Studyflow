@@ -62,7 +62,8 @@ class AnalyticsPage extends ConsumerWidget {
     final s = S.of(context);
     final range = _rangeOf(ref.watch(analyticsRangeProvider));
     final allSessions = ref.watch(allSessionsProvider).valueOrNull ?? const [];
-    final weekSessions = ref.watch(weekSessionsProvider).valueOrNull ?? const [];
+    final weekSessions =
+        ref.watch(weekSessionsProvider).valueOrNull ?? const [];
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final today = startOfDay(now);
@@ -75,7 +76,9 @@ class AnalyticsPage extends ConsumerWidget {
         days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
         sessions = weekSessions;
       case _Range.month:
-        days = [for (var i = 29; i >= 0; i--) today.subtract(Duration(days: i))];
+        days = [
+          for (var i = 29; i >= 0; i--) today.subtract(Duration(days: i))
+        ];
         final since = days.first;
         sessions = allSessions
             .where((x) => !x.startedAt.isBefore(since))
@@ -164,7 +167,6 @@ class AnalyticsPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               _Headline(stats: stats, s: s),
-
               if (empty) ...[
                 const SizedBox(height: 16),
                 NBox(
@@ -220,7 +222,8 @@ class AnalyticsPage extends ConsumerWidget {
 }
 
 class _RangeBar extends StatelessWidget {
-  const _RangeBar({required this.value, required this.onChanged, required this.s});
+  const _RangeBar(
+      {required this.value, required this.onChanged, required this.s});
   final int value;
   final void Function(int) onChanged;
   final S s;
@@ -298,7 +301,8 @@ class _Headline extends StatelessWidget {
         ]),
         const Spacer(),
         Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          NBadge('${digitsOf('${stats.sessionCount}', fa: s.isFa)} × ${s.t('session')}',
+          NBadge(
+              '${digitsOf('${stats.sessionCount}', fa: s.isFa)} × ${s.t('session')}',
               color: N.pink),
           const SizedBox(height: 8),
           Text(
@@ -323,10 +327,9 @@ class _DailyBars extends StatelessWidget {
     ];
     final maxY = values.fold<double>(0, (a, b) => b > a ? b : a);
     // Fewer bars = wider bars; long ranges get a label every few days.
-    final per = values.length <= 10
-        ? 26.0
-        : (values.length <= 31 ? 9.0 : 5.0);
-    final labelStep = values.length <= 10 ? 1 : (values.length ~/ 6).clamp(1, 30);
+    final per = values.length <= 10 ? 26.0 : (values.length <= 31 ? 9.0 : 5.0);
+    final labelStep =
+        values.length <= 10 ? 1 : (values.length ~/ 6).clamp(1, 30);
     final todayKey = dateKey(DateTime.now());
 
     return NBox(
@@ -456,10 +459,8 @@ class _WeekdayBreakdown extends StatelessWidget {
                     ),
                     child: FractionallySizedBox(
                       alignment: AlignmentDirectional.centerStart,
-                      widthFactor:
-                          maxV == 0 ? 0 : stats.perWeekday[i] / maxV,
-                      child: Container(
-                          color: i == 6 ? N.pink : N.lime),
+                      widthFactor: maxV == 0 ? 0 : stats.perWeekday[i] / maxV,
+                      child: Container(color: i == 6 ? N.pink : N.lime),
                     ),
                   ),
                 ),
