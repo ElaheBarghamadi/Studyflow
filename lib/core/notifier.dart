@@ -7,6 +7,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'design.dart';
 import '../data/database.dart';
+import '../features/timer/timer_engine.dart';
 
 /// Everything StudyFlow is allowed to remind the user about.
 enum NotifKind {
@@ -284,18 +285,27 @@ class NotifierService {
     }
   }
 
-  /// Timer transitions. Called from the timer controller.
-  Future<void> phaseFinished({
-    required bool focusEnded,
-    required String faBody,
-    required String enBody,
-  }) =>
-      show(
-        NotifKind.phaseDone,
-        focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
-        focusEnded ? faBody : enBody,
-        id: _phaseId,
-      );
+  /// Timer transitions, called from the timer controller with the state that
+  /// just finished. Copy and title depend on the mode and on which pomodoro
+  /// phase ended, in the language the user is reading the app in.
+  Future<void> phaseFinished(TimerState done, {bool fa = true}) {
+    final focusEnded = done.mode == TimerMode.pomodoro &&
+        done.phase == PomodoroPhase.focus;
+    final breakEnded = done.mode == TimerMode.pomodoro && !focusEnded;
+    final title = switch (true) {
+      _ when focusEnded => fa ? 'وقت استراحت' : 'Break time',
+      _ when breakEnded => fa ? 'بریم برای تمرکز' : 'Back to focus',
+      _ => fa ? 'زمان تمام شد' : 'Time is up',
+    };
+    final body = switch (true) {
+      _ when focusEnded =>
+        fa ? 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.' : 'That focus block is done. Take a few minutes.',
+      _ when breakEnded =>
+        fa ? 'استراحت تمام شد؛ آمادهٔ بلوک بعدی؟' : 'Break is over. Ready for the next block?',
+      _ => fa ? 'جلسهٔ مطالعه ذخیره شد.' : 'Your study session was saved.',
+    };
+    return show(NotifKind.phaseDone, title, body, id: _phaseId);
+  }
 
   /// A reasonable timezone guess. `timezone` ships a full tz database; Android
   /// supplies the real zone name but the plugin does not expose it, and Iran

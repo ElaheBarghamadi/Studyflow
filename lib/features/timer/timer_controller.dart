@@ -107,16 +107,9 @@ class TimerController extends Notifier<TimerState> {
     if (!state.isFinished(now)) return;
     SystemSound.play(SystemSoundType.alert);
     // Remind even if the app is in the background: the phone buzzes when a
-    // focus block or a break is over.
-    final focusEnded =
-        state.mode == TimerMode.pomodoro && state.phase == PomodoroPhase.focus;
-    unawaited(
-      NotifierService.instance.phaseFinished(
-        focusEnded: focusEnded,
-        faBody: 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.',
-        enBody: 'Break is over; back to focus.',
-      ),
-    );
+    // focus block, a break or a countdown is over. The copy follows what just
+    // happened instead of always saying "back to focus".
+    unawaited(NotifierService.instance.phaseFinished(state));
     switch (state.mode) {
       case TimerMode.stopwatch:
         return;
