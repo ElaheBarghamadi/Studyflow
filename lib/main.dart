@@ -13,17 +13,21 @@ void main() {
 
 class StudyFlowApp extends ConsumerWidget {
   const StudyFlowApp({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(bootProvider); // load saved language/theme
+    // Kick off loading saved language/theme once; the UI reads the resulting
+    // state (localeProvider / themeModeProvider) and rebuilds when it changes.
+    ref.watch(bootProvider);
+    final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ref.watch(themeModeProvider),
-      locale: ref.watch(localeProvider),
-      supportedLocales: const [Locale('fa'), Locale('en')],
+      locale: locale,
+      supportedLocales: S.supportedLocales,
       localizationsDelegates: const [
         S.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -31,6 +35,10 @@ class StudyFlowApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => Directionality(
+        textDirection: S.of(context).textDirection,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

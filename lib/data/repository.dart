@@ -39,7 +39,11 @@ class Repo {
 
   // Tasks
   Stream<List<Task>> watchTasks() => (db.select(db.tasks)
-        ..orderBy([(t) => OrderingTerm.asc(t.done), (t) => OrderingTerm.asc(t.dueDate)]))
+        ..orderBy([
+          // Pending first; SQLite sorts NULL due dates first on ASC.
+          (t) => OrderingTerm.asc(t.done),
+          (t) => OrderingTerm.asc(t.dueDate),
+        ]))
       .watch();
   Future<void> addTask(String title, DateTime? due) =>
       db.into(db.tasks).insert(TasksCompanion.insert(title: title, dueDate: Value(due)));
@@ -84,10 +88,12 @@ class Repo {
         'tasks': [for (final r in await db.select(db.tasks).get()) r.toJson()],
         'notes': [for (final r in await db.select(db.notes).get()) r.toJson()],
         'goals': [for (final r in await db.select(db.goals).get()) r.toJson()],
+        'settings': [for (final r in await db.select(db.appSettings).get()) r.toJson()],
       });
 
   /// Merges a backup into the database (same ids are overwritten).
-  /// Throws FormatException on invalid input; nothing is written in that case.
+  /// Throws FormatException on invalid input; nothing is written in that case
+  /// (rows are decoded first, then written inside a single transaction).
   Future<void> importJson(String text) async {
     final Object? decoded;
     try {
@@ -102,35 +108,58 @@ class Repo {
           for (final e in (decoded[k] as List? ?? const []))
             Map<String, dynamic>.from(e as Map),
         ];
+
+    // Decode everything before touching the database so a malformed row can
+    // never leave a half-imported backup behind.
+    final List<Subject> subjects;
+    final List<Topic> topics;
+    final List<StudySession> sessions;
+    final List<Exam> exams;
+    final List<Task> tasks;
+    final List<Note> notes;
+    final List<Goal> goals;
+    final List<AppSetting> settings;
     try {
-      await db.transaction(() async {
-        for (final j in rows('subjects')) {
-          await db.into(db.subjects).insertOnConflictUpdate(Subject.fromJson(j));
-        }
-        for (final j in rows('topics')) {
-          await db.into(db.topics).insertOnConflictUpdate(Topic.fromJson(j));
-        }
-        for (final j in rows('sessions')) {
-          await db.into(db.studySessions).insertOnConflictUpdate(StudySession.fromJson(j));
-        }
-        for (final j in rows('exams')) {
-          await db.into(db.exams).insertOnConflictUpdate(Exam.fromJson(j));
-        }
-        for (final j in rows('tasks')) {
-          await db.into(db.tasks).insertOnConflictUpdate(Task.fromJson(j));
-        }
-        for (final j in rows('notes')) {
-          await db.into(db.notes).insertOnConflictUpdate(Note.fromJson(j));
-        }
-        for (final j in rows('goals')) {
-          await db.into(db.goals).insertOnConflictUpdate(Goal.fromJson(j));
-        }
-      });
+      subjects = [for (final j in rows('subjects')) Subject.fromJson(j)];
+      topics = [for (final j in rows('topics')) Topic.fromJson(j)];
+      sessions = [for (final j in rows('sessions')) StudySession.fromJson(j)];
+      exams = [for (final j in rows('exams')) Exam.fromJson(j)];
+      tasks = [for (final j in rows('tasks')) Task.fromJson(j)];
+      notes = [for (final j in rows('notes')) Note.fromJson(j)];
+      goals = [for (final j in rows('goals')) Goal.fromJson(j)];
+      settings = [for (final j in rows('settings')) AppSetting.fromJson(j)];
     } on FormatException {
       rethrow;
     } catch (_) {
       throw const FormatException('bad data'); // type errors in malformed rows
     }
+
+    await db.transaction(() async {
+      for (final r in subjects) {
+        await db.into(db.subjects).insertOnConflictUpdate(r);
+      }
+      for (final r in topics) {
+        await db.into(db.topics).insertOnConflictUpdate(r);
+      }
+      for (final r in sessions) {
+        await db.into(db.studySessions).insertOnConflictUpdate(r);
+      }
+      for (final r in exams) {
+        await db.into(db.exams).insertOnConflictUpdate(r);
+      }
+      for (final r in tasks) {
+        await db.into(db.tasks).insertOnConflictUpdate(r);
+      }
+      for (final r in notes) {
+        await db.into(db.notes).insertOnConflictUpdate(r);
+      }
+      for (final r in goals) {
+        await db.into(db.goals).insertOnConflictUpdate(r);
+      }
+      for (final r in settings) {
+        await db.into(db.appSettings).insertOnConflictUpdate(r);
+      }
+    });
   }
 
   // Settings

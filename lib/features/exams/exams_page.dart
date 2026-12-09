@@ -13,18 +13,21 @@ class ExamsPage extends ConsumerWidget {
     final s = S.of(context);
     final exams = ref.watch(examsProvider);
     final repo = ref.read(repoProvider);
-    final today = startOfDay(DateTime.now());
+    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final today = startOfDay(now);
+
     return Scaffold(
       appBar: AppBar(title: Text(s.t('exams'))),
       floatingActionButton: FloatingActionButton(
+        tooltip: s.t('addExam'),
         child: const Icon(Icons.add),
         onPressed: () async {
           final r = await formDialog(
               context, s.t('addExam'), [(key: 'title', label: s.t('title'), number: false)]);
-          if (r == null || r['title']!.isEmpty || !context.mounted) return;
+          if (r == null || r['title']!.trim().isEmpty || !context.mounted) return;
           final date = await pickDate(context);
           if (date == null) return;
-          await repo.addExam(r['title']!, date);
+          await repo.addExam(r['title']!.trim(), date);
         },
       ),
       body: exams.when(
@@ -39,22 +42,32 @@ class ExamsPage extends ConsumerWidget {
                     subtitle: Text([
                       fmtDate(e.examDate, jalali: s.isFa),
                       if (!e.examDate.isBefore(today))
-                        '${startOfDay(e.examDate).difference(today).inDays} ${s.t('daysLeft')}',
+                        '${digitsOf('${daysBetween(now, e.examDate)}', fa: s.isFa)} '
+                            '${s.t('daysLeft')}',
                       if (e.score != null)
-                        '${s.t('score')}: ${e.score}${e.maxScore != null ? ' / ${e.maxScore}' : ''}',
+                        '${s.t('score')}: '
+                            '${fmtScore(e.score!, s.isFa)}'
+                            '${e.maxScore != null ? ' / ${fmtScore(e.maxScore!, s.isFa)}' : ''}',
                     ].join(' · ')),
                     onTap: () async {
                       final r = await formDialog(context, s.t('score'), [
                         (key: 'score', label: s.t('score'), number: true),
                         (key: 'max', label: s.t('maxScore'), number: true),
-                      ]);
+                      ], initial: {
+                        if (e.score != null) 'score': trimNum(e.score!),
+                        if (e.maxScore != null) 'max': trimNum(e.maxScore!),
+                      });
                       if (r == null) return;
-                      await repo.setExamScore(
-                          e.id, double.tryParse(r['score']!), double.tryParse(r['max']!));
+                      await repo.setExamScore(e.id, double.tryParse(r['score']!.trim()),
+                          double.tryParse(r['max']!.trim()));
                     },
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline),
-                      onPressed: () => repo.deleteExam(e.id),
+                      tooltip: s.t('delete'),
+                      onPressed: () async {
+                        if (!await confirmDelete(context)) return;
+                        await repo.deleteExam(e.id);
+                      },
                     ),
                   ),
               ]),

@@ -3,19 +3,48 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
+import '../../core/widgets.dart';
 import 'timer_controller.dart';
 import 'timer_engine.dart';
 
-class TimerPage extends ConsumerWidget {
+class TimerPage extends ConsumerStatefulWidget {
   const TimerPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TimerPage> createState() => _TimerPageState();
+}
+
+class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Re-render immediately when the app returns from the background: the
+    // elapsed time is timestamp based, the label just needs a rebuild.
+    if (state == AppLifecycleState.resumed) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final s = S.of(context);
     final st = ref.watch(timerProvider);
     final c = ref.read(timerProvider.notifier);
-    final subjects = ref.watch(subjectsProvider).valueOrNull ?? [];
+    final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
     final theme = Theme.of(context);
+
+    // Only offer subjects that still exist, otherwise the dropdown asserts.
+    final selected =
+        subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null;
 
     String label() {
       if (st.mode != TimerMode.pomodoro) return '';
@@ -24,7 +53,8 @@ class TimerPage extends ConsumerWidget {
         PomodoroPhase.shortBreak => s.t('shortBreak'),
         PomodoroPhase.longBreak => s.t('longBreak'),
       };
-      return '$p · ${s.t('cycle')} ${st.cycle + 1}';
+      final cycle = digitsOf('${st.cycle + 1}', fa: s.isFa);
+      return '$p · ${s.t('cycle')} $cycle';
     }
 
     return Scaffold(
@@ -46,7 +76,7 @@ class TimerPage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int?>(
-                value: subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null,
+                value: selected,
                 decoration: InputDecoration(labelText: s.t('subject')),
                 items: [
                   DropdownMenuItem<int?>(value: null, child: Text(s.t('none'))),
@@ -60,7 +90,7 @@ class TimerPage extends ConsumerWidget {
                 Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
                   for (final m in [15, 25, 45, 60, 90])
                     ChoiceChip(
-                      label: Text('$m'),
+                      label: Text(digitsOf('$m', fa: s.isFa)),
                       selected: st.targetMs == m * 60000,
                       onSelected: (_) => c.setCountdownMinutes(m),
                     ),
@@ -70,7 +100,8 @@ class TimerPage extends ConsumerWidget {
               if (label().isNotEmpty)
                 Center(child: Text(label(), style: theme.textTheme.titleMedium)),
               StreamBuilder<int>(
-                stream: Stream.periodic(const Duration(milliseconds: 250),
+                // Purely a repaint clock; the real value comes from timestamps.
+                stream: Stream<int>.periodic(const Duration(milliseconds: 250),
                     (_) => DateTime.now().millisecondsSinceEpoch),
                 initialData: DateTime.now().millisecondsSinceEpoch,
                 builder: (context, snap) {
@@ -80,7 +111,7 @@ class TimerPage extends ConsumerWidget {
                     child: Directionality(
                       textDirection: TextDirection.ltr,
                       child: Text(
-                        fmtHms(ms),
+                        fmtHms(ms, fa: s.isFa),
                         style: theme.textTheme.displayLarge
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),
@@ -105,6 +136,17 @@ class TimerPage extends ConsumerWidget {
                       onPressed: c.stop,
                       icon: const Icon(Icons.stop),
                       label: Text(s.t('stop'))),
+                if (!st.isIdle)
+                  TextButton.icon(
+                      onPressed: () async {
+                        final ok = await confirm(context,
+                            title: s.t('cancelTimer'),
+                            message: s.t('discardTimer'),
+                            okLabel: s.t('cancelTimer'));
+                        if (ok) await c.discard();
+                      },
+                      icon: const Icon(Icons.close),
+                      label: Text(s.t('cancelTimer'))),
               ]),
             ],
           ),

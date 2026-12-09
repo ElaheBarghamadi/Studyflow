@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
@@ -14,6 +15,15 @@ class SettingsPage extends ConsumerWidget {
     final repo = ref.read(repoProvider);
     final locale = ref.watch(localeProvider);
     final dark = ref.watch(themeModeProvider) == ThemeMode.dark;
+    final goal = ref.watch(dailyGoalProvider);
+
+    void toast(String msg) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(msg)));
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(s.t('settings'))),
       body: ListView(children: [
@@ -25,28 +35,30 @@ class SettingsPage extends ConsumerWidget {
               ButtonSegment(value: 'en', label: Text('English')),
             ],
             selected: {locale.languageCode},
-            onSelectionChanged: (v) {
+            onSelectionChanged: (v) async {
               ref.read(localeProvider.notifier).state = Locale(v.first);
-              repo.setSetting('locale', v.first);
+              await repo.setSetting('locale', v.first);
             },
           ),
         ),
         SwitchListTile(
           title: Text(s.t('theme')),
           value: dark,
-          onChanged: (v) {
+          onChanged: (v) async {
             ref.read(themeModeProvider.notifier).state =
                 v ? ThemeMode.dark : ThemeMode.light;
-            repo.setSetting('dark', v ? '1' : '0');
+            await repo.setSetting('dark', v ? '1' : '0');
           },
         ),
         ListTile(
           title: Text(s.t('dailyGoal')),
-          trailing: Text('${ref.watch(dailyGoalProvider)}'),
+          trailing: Text(digitsOf('$goal', fa: s.isFa)),
           onTap: () async {
-            final r = await formDialog(context, s.t('dailyGoal'),
-                [(key: 'goal', label: s.t('dailyGoal'), number: true)]);
-            final v = int.tryParse(r?['goal'] ?? '');
+            final r = await formDialog(context, s.t('dailyGoal'), [
+              (key: 'goal', label: s.t('dailyGoal'), number: true),
+            ], initial: {'goal': '$goal'});
+            if (r == null) return;
+            final v = double.tryParse(r['goal']!.trim())?.round();
             if (v == null || v < 0) return;
             ref.read(dailyGoalProvider.notifier).state = v;
             await repo.setSetting('dailyGoal', '$v');
@@ -59,10 +71,7 @@ class SettingsPage extends ConsumerWidget {
           onTap: () async {
             final text = await repo.exportJson();
             await Clipboard.setData(ClipboardData(text: text));
-            if (context.mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(s.t('copied'))));
-            }
+            toast(s.t('copied'));
           },
         ),
         ListTile(
@@ -77,9 +86,7 @@ class SettingsPage extends ConsumerWidget {
             } on FormatException {
               msg = s.t('importError');
             }
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-            }
+            toast(msg);
           },
         ),
       ]),

@@ -1,9 +1,24 @@
 name: build
 on:
-  push: {branches: [main]}
+  push: {branches: [main, 'arena/**']}
+  pull_request:
   workflow_dispatch:
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: flutter create . --platforms=android,windows --project-name studyflow
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
   android:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,13 +30,12 @@ jobs:
       - run: flutter create . --platforms=android,windows --project-name studyflow
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test
       - run: flutter build apk --release
       - run: mv build/app/outputs/flutter-apk/app-release.apk studyflow-release.apk
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-release.apk, path: studyflow-release.apk}
   windows:
+    needs: test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
