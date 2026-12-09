@@ -25,15 +25,6 @@
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
-lib/features/calendar/jalali_calendar.dart:134:34: Error: Not a constant expression.
-          const SizedBox(height: compact ? 6 : 10),
-                                 ^^^^^^^
-lib/features/dashboard/dashboard_page.dart:72:24: Error: Required named parameter 'jalali' must be provided.
-              : fmtDate(today),
-                       ^
-lib/core/format.dart:30:8: Context: Found this candidate, but the arguments don't match.
-String fmtDate(DateTime d, {required bool jalali}) {
-       ^^^^^^^
 lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
       final ok = await _plugin.initialize(
@@ -46,83 +37,10 @@ lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, 
 Try removing the extra positional arguments.
       await _plugin.zonedSchedule(
                                  ^
-lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
-Try removing the extra positional arguments.
-      await _plugin.cancel(id);
-                          ^
-lib/core/widgets.dart:25:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/core/widgets.dart:30:16: Error: Final field 'shadowColor' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? shadowColor;
-               ^^^^^^^^^^^
-lib/core/widgets.dart:31:16: Error: Final field 'borderColor' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? borderColor;
-               ^^^^^^^^^^^
-lib/core/widgets.dart:103:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/core/widgets.dart:104:16: Error: Final field 'foreground' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? foreground;
-               ^^^^^^^^^^
-lib/core/widgets.dart:164:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/features/analytics/analytics_page.dart:392:29: Error: Constant evaluation error:
-              border: const Border(
-                            ^
-lib/features/analytics/analytics_page.dart:393:43: Context: The invocation of 'ink' is not allowed in a constant expression.
-                left: BorderSide(color: N.ink, width: 2),
-                                          ^
-lib/features/analytics/analytics_page.dart:601:27: Error: Constant evaluation error:
-  static const _palette = [
-                          ^
-lib/features/analytics/analytics_page.dart:602:7: Context: The invocation of 'lime' is not allowed in a constant expression.
-    N.lime,
-      ^
-lib/features/analytics/analytics_page.dart:601:16: Context: While analyzing:
-  static const _palette = [
-               ^
-lib/features/analytics/analytics_page.dart:615:20: Error: Constant evaluation error:
-      return const NBox(
-                   ^
-lib/features/analytics/analytics_page.dart:616:18: Context: The invocation of 'white' is not allowed in a constant expression.
-        color: N.white,
-                 ^
-lib/features/planner/planner_page.dart:82:47: Error: Constant evaluation error:
-                                      ? const Icon(
-                                              ^
-lib/features/planner/planner_page.dart:85:52: Context: The invocation of 'ink' is not allowed in a constant expression.
-                                          color: N.ink,
-                                                   ^
-lib/features/subjects/subjects_page.dart:10:18: Error: Constant evaluation error:
-const _palette = [
-                 ^
-lib/features/subjects/subjects_page.dart:11:5: Context: The invocation of 'lime' is not allowed in a constant expression.
-  N.lime,
-    ^
-lib/features/subjects/subjects_page.dart:10:7: Context: While analyzing:
-const _palette = [
-      ^
 ::endgroup::
 ::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart (failed)
 Failed to load "/home/runner/work/Studyflow/Studyflow/test/app_test.dart":
-Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/app_test.dart: lib/features/calendar/jalali_calendar.dart:134:34: Error: Not a constant expression.
-          const SizedBox(height: compact ? 6 : 10),
-                                 ^^^^^^^
-lib/features/dashboard/dashboard_page.dart:72:24: Error: Required named parameter 'jalali' must be provided.
-              : fmtDate(today),
-                       ^
-lib/core/format.dart:30:8: Context: Found this candidate, but the arguments don't match.
-String fmtDate(DateTime d, {required bool jalali}) {
-       ^^^^^^^
-lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
+Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/app_test.dart: lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
       final ok = await _plugin.initialize(
                                          ^
@@ -134,70 +52,6 @@ lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, 
 Try removing the extra positional arguments.
       await _plugin.zonedSchedule(
                                  ^
-lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
-Try removing the extra positional arguments.
-      await _plugin.cancel(id);
-                          ^
-lib/core/widgets.dart:25:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/core/widgets.dart:30:16: Error: Final field 'shadowColor' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? shadowColor;
-               ^^^^^^^^^^^
-lib/core/widgets.dart:31:16: Error: Final field 'borderColor' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? borderColor;
-               ^^^^^^^^^^^
-lib/core/widgets.dart:103:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/core/widgets.dart:104:16: Error: Final field 'foreground' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? foreground;
-               ^^^^^^^^^^
-lib/core/widgets.dart:164:16: Error: Final field 'color' is not initialized.
-Try to initialize the field in the declaration or in every constructor.
-  final Color? color;
-               ^^^^^
-lib/features/analytics/analytics_page.dart:392:29: Error: Constant evaluation error:
-              border: const Border(
-                            ^
-lib/features/analytics/analytics_page.dart:393:43: Context: The invocation of 'ink' is not allowed in a constant expression.
-                left: BorderSide(color: N.ink, width: 2),
-                                          ^
-lib/features/analytics/analytics_page.dart:601:27: Error: Constant evaluation error:
-  static const _palette = [
-                          ^
-lib/features/analytics/analytics_page.dart:602:7: Context: The invocation of 'lime' is not allowed in a constant expression.
-    N.lime,
-      ^
-lib/features/analytics/analytics_page.dart:601:16: Context: While analyzing:
-  static const _palette = [
-               ^
-lib/features/analytics/analytics_page.dart:615:20: Error: Constant evaluation error:
-      return const NBox(
-                   ^
-lib/features/analytics/analytics_page.dart:616:18: Context: The invocation of 'white' is not allowed in a constant expression.
-        color: N.white,
-                 ^
-lib/features/planner/planner_page.dart:82:47: Error: Constant evaluation error:
-                                      ? const Icon(
-                                              ^
-lib/features/planner/planner_page.dart:85:52: Context: The invocation of 'ink' is not allowed in a constant expression.
-                                          color: N.ink,
-                                                   ^
-lib/features/subjects/subjects_page.dart:10:18: Error: Constant evaluation error:
-const _palette = [
-                 ^
-lib/features/subjects/subjects_page.dart:11:5: Context: The invocation of 'lime' is not allowed in a constant expression.
-  N.lime,
-    ^
-lib/features/subjects/subjects_page.dart:10:7: Context: While analyzing:
-const _palette = [
-      ^
 .
 
 ::endgroup::
@@ -213,10 +67,6 @@ lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, 
 Try removing the extra positional arguments.
       await _plugin.zonedSchedule(
                                  ^
-lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
-Try removing the extra positional arguments.
-      await _plugin.cancel(id);
-                          ^
 ::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart (failed)
 Failed to load "/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart":
 Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: lib/core/notifier.dart:83:42: Error: Too many positional arguments: 0 allowed, but 1 found.
@@ -231,10 +81,6 @@ lib/core/notifier.dart:174:34: Error: Too many positional arguments: 0 allowed, 
 Try removing the extra positional arguments.
       await _plugin.zonedSchedule(
                                  ^
-lib/core/notifier.dart:191:27: Error: Too many positional arguments: 0 allowed, but 1 found.
-Try removing the extra positional arguments.
-      await _plugin.cancel(id);
-                          ^
 .
 
 ::endgroup::

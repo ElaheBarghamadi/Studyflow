@@ -24,11 +24,12 @@
   25s compiling builders/aot
   26s compiling builders/aot
   27s compiling builders/aot
+  27s compiling builders/aot
 W These options have been removed and were ignored: --delete-conflicting-outputs
   0s drift_dev on 140 inputs; lib/core/design.dart
 W SDK language version 3.14.0 is newer than `analyzer` language version 3.12.0. Run `flutter packages upgrade`.
-  7s drift_dev on 140 inputs: 1 output; spent 4s analyzing, 1s sdk; lib/core/format.dart
-  8s drift_dev on 140 inputs: 27 output; spent 6s analyzing, 1s sdk, 1s resolving; test/app_test.dart
+  6s drift_dev on 140 inputs: 1 output; spent 4s analyzing, 1s sdk; lib/core/format.dart
+  8s drift_dev on 140 inputs: 27 output; spent 5s analyzing, 1s sdk, 1s resolving; test/app_test.dart
 W drift_dev on lib/data/database.dart:
   line 19, column 28 of package:studyflow/data/database.dart: This parameter should be a simple class name
      ╷
