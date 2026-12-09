@@ -146,7 +146,8 @@ void main() {
     expect(find.text(t('pickDate')), findsOneWidget);
     final s = S(_fa);
     final now = JDate.fromGregorian(DateTime.now());
-    expect(find.text(s.monthName(now.month)), findsWidgets);
+    // The month is part of "<month> <year>" in the picker header.
+    expect(find.textContaining(s.monthName(now.month)), findsWidgets);
     expect(find.byType(CalendarDatePicker), findsNothing);
 
     // Pick a shortcut day and confirm: the exam lands on that day.
