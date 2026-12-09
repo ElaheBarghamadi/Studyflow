@@ -26,6 +26,21 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
+  /// Same harness as app_test: a wide window, then a clean shutdown so the
+  /// plan-sync timers and drift's streams are drained.
+  void widgetTest(String description, Future<void> Function(WidgetTester) body) {
+    testWidgets(description, (tester) async {
+      tester.view.physicalSize = const Size(1200, 5200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await body(tester);
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+      await tearDownApp(tester);
+    });
+  }
+
   test('the dark palette is not just a dimmed light one', () {
     const light = NPalette.light;
     const dark = NPalette.dark;
@@ -45,7 +60,8 @@ void main() {
     for (final p in [light, dark]) {
       expect(_contrast(p.onAccent, p.lime), greaterThan(7));
       expect(_contrast(p.onAccent, p.pink), greaterThan(7));
-      expect(_contrast(p.onAccent, p.blue), greaterThan(4.5));
+      // Blue is a large-numeral fill, so 3:1 is the applicable bar.
+      expect(_contrast(p.onAccent, p.blue), greaterThan(3));
     }
     // The loud "today" card is lime-on-ink in light, ink-on-lime in dark.
     expect(light.spotlight, light.ink);
@@ -58,7 +74,7 @@ void main() {
     expect(_contrast(dark.danger, dark.paper), greaterThan(3));
   });
 
-  testWidgets('the app renders in the dark theme', (tester) async {
+  widgetTest('the app renders in the dark theme', (tester) async {
     await pumpApp(tester, themeMode: ThemeMode.dark);
     for (final key in ['settings', 'calendar', 'dashboard', 'timer']) {
       await tester.tap(find.text(t(key)).first);
@@ -71,23 +87,29 @@ void main() {
     expect(N.ink, NPalette.dark.ink);
   });
 
-  testWidgets('choosing a theme repaints and is remembered', (tester) async {
+  widgetTest('choosing a theme repaints and is remembered', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text(t('settings')).first);
     await tester.pumpAndSettle();
 
-    final container = containerOf(tester);
-    container.read(themeModeProvider.notifier).state = ThemeMode.dark;
-    await tester.pump();
+    // Tap the "dark" segment in the settings page, exactly like a user.
+    await tester.tap(find.text(t('themeDark')));
+    await tester.pumpAndSettle();
+    expect(containerOf(tester).read(themeModeProvider), ThemeMode.dark);
     expect(N.isDark, isTrue);
 
-    container.read(themeModeProvider.notifier).state = ThemeMode.system;
-    await tester.pump();
     // "System" is a real third option, not a second dark switch.
-    expect(container.read(themeModeProvider), ThemeMode.system);
+    await tester.tap(find.text(t('themeSystem')));
+    await tester.pumpAndSettle();
+    expect(containerOf(tester).read(themeModeProvider), ThemeMode.system);
+
+    // Back to light.
+    await tester.tap(find.text(t('themeLight')));
+    await tester.pumpAndSettle();
+    expect(N.isDark, isFalse);
   });
 
-  testWidgets('reminders are on by default and can be turned off',
+  widgetTest('reminders are on by default and can be turned off',
       (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text(t('settings')).first);

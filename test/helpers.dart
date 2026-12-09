@@ -13,7 +13,9 @@ import 'package:studyflow/data/database.dart';
 Future<void> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale('fa'),
-  ThemeMode themeMode = ThemeMode.light,
+  /// Forces the mode; pass null to let the app's own provider decide (and be
+  /// switched from the settings page, like the real app).
+  ThemeMode? themeMode,
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   await tester.pumpWidget(
@@ -23,7 +25,7 @@ Future<void> pumpApp(
         builder: (context, ref, _) => MaterialApp.router(
           theme: N.theme(),
           darkTheme: N.theme(brightness: Brightness.dark),
-          themeMode: themeMode,
+          themeMode: themeMode ?? ref.watch(themeModeProvider),
           locale: locale,
           supportedLocales: S.supportedLocales,
           // The real global delegates are needed for Material widgets (the
