@@ -17,7 +17,8 @@ void main() {
         .whereType<String>()
         .toList();
     debugPrint('TEXTS: \$texts');
-    debugPrint('LOCALE: \${Localizations.localeOf(tester.element(find.byType(Scaffold).first))}');
+    debugPrint(
+        'LOCALE: \${Localizations.localeOf(tester.element(find.byType(Scaffold).first))}');
   }
 
   void test(String description, Future<void> Function(WidgetTester) body) {

@@ -1,2 +1,2 @@
-Formatted test/timer_controller_test.dart
-Formatted 27 files (1 changed) in 0.12 seconds.
+Formatted test/app_test.dart
+Formatted 27 files (1 changed) in 0.11 seconds.
