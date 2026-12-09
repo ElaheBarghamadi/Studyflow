@@ -1,4 +1,5 @@
 name: build
+permissions: {contents: write}
 on:
   push: {branches: [main, 'arena/**']}
   pull_request:
@@ -37,8 +38,16 @@ jobs:
       # template, so copy the maintained files over it.
       - run: cp tool/android_build.gradle.kts android/app/build.gradle.kts && cp tool/android_proguard-rules.pro android/app/proguard-rules.pro
       - run: mkdir -p .ci
-      - run: flutter build apk --release > .ci/build.txt 2>&1 || (tail -60 .ci/build.txt; exit 1)
-      - run: grep -iE "error|what went wrong|caused by|FAILURE" -A6 .ci/build.txt | head -60 || true
+      - run: flutter build apk --release > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
+      - run: tail -50 .ci/build.txt
+      - run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add .ci/build.txt
+          git commit -m "ci: gradle log" || true
+          git push || true
+        if: always()
+      - run: grep -q "exit=0" .ci/build.txt
       # The ABI split names the output by ABI (app-arm64-v8a-release.apk).
       - run: |
           APK=$(ls build/app/outputs/flutter-apk/app-*-release.apk 2>/dev/null | head -1 || true)
