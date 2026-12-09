@@ -4,3 +4,4 @@ build/
 *.jks
 key.properties
 .env
+.ci/
