@@ -27,8 +27,12 @@ void main() {
   TimerState state() => container.read(timerProvider);
   TimerController controller() => container.read(timerProvider.notifier);
 
-  /// The controller restores its snapshot in a microtask; let it finish first.
-  Future<void> settle() => Future<void>.delayed(Duration.zero);
+  /// Reading the provider starts the controller; it restores its snapshot in a
+  /// microtask, so wait until that state change has been delivered.
+  Future<void> settle() async {
+    container.listen(timerProvider, (_, __) {});
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
 
   test('configuration is stored while idle', () async {
     await settle();
