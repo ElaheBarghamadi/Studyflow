@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../features/analytics/analytics_page.dart';
 import '../features/calendar/calendar_page.dart';
 import '../features/dashboard/dashboard_page.dart';
@@ -43,20 +44,24 @@ const _destinations = [
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final router = GoRouter(routes: [
-    ShellRoute(
-      builder: (c, state, child) => AppShell(
-        key: ValueKey(Localizations.localeOf(c).languageCode),
-        location: state.uri.path,
-        child: child,
+  final router = GoRouter(
+    routes: [
+      ShellRoute(
+        builder: (c, state, child) => AppShell(
+          key: ValueKey(Localizations.localeOf(c).languageCode),
+          location: state.uri.path,
+          child: child,
+        ),
+        routes: [
+          for (final t in _tabs)
+            GoRoute(
+              path: t.$2,
+              pageBuilder: (c, s) => NoTransitionPage(child: t.$4),
+            ),
+        ],
       ),
-      routes: [
-        for (final t in _tabs)
-          GoRoute(
-              path: t.$2, pageBuilder: (c, s) => NoTransitionPage(child: t.$4)),
-      ],
-    ),
-  ]);
+    ],
+  );
   ref.onDispose(router.dispose);
   return router;
 });
@@ -69,8 +74,9 @@ class AppShell extends ConsumerWidget {
   int get _index {
     final exact = _tabs.indexWhere((t) => t.$2 == location);
     if (exact >= 0) return exact;
-    final nested =
-        _tabs.indexWhere((t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
+    final nested = _tabs.indexWhere(
+      (t) => t.$2 != '/' && location.startsWith('${t.$2}/'),
+    );
     return nested < 0 ? 0 : nested;
   }
 
@@ -85,10 +91,12 @@ class AppShell extends ConsumerWidget {
 
     if (wide) {
       return Scaffold(
-        body: Row(children: [
-          _SideRail(index: _index, onSelect: (p) => _go(context, p), s: s),
-          Expanded(child: child),
-        ]),
+        body: Row(
+          children: [
+            _SideRail(index: _index, onSelect: (p) => _go(context, p), s: s),
+            Expanded(child: child),
+          ],
+        ),
       );
     }
 
@@ -196,20 +204,22 @@ class _BottomBarState extends State<_BottomBar> {
           child: SingleChildScrollView(
             controller: _controller,
             scrollDirection: Axis.horizontal,
-            child: Row(children: [
-              for (final d in _destinations)
-                SizedBox(
-                  width: _itemWidth,
-                  child: _NavItem(
-                    label: widget.s.t(d.$1),
-                    icon: activeKey == d.$1 ? d.$3 : d.$2,
-                    active: activeKey == d.$1,
-                    onTap: () => widget.onSelect(
-                      _tabs.firstWhere((t) => t.$1 == d.$1).$2,
+            child: Row(
+              children: [
+                for (final d in _destinations)
+                  SizedBox(
+                    width: _itemWidth,
+                    child: _NavItem(
+                      label: widget.s.t(d.$1),
+                      icon: activeKey == d.$1 ? d.$3 : d.$2,
+                      active: activeKey == d.$1,
+                      onTap: () => widget.onSelect(
+                        _tabs.firstWhere((t) => t.$1 == d.$1).$2,
+                      ),
                     ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),
@@ -248,16 +258,19 @@ class _NavItem extends StatelessWidget {
           ),
           boxShadow: active ? N.shadow(const Offset(2, 2)) : null,
         ),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 21, color: ink),
-          const SizedBox(height: 3),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: N.label.copyWith(fontSize: 10.5, color: ink),
-          ),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 21, color: ink),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: N.label.copyWith(fontSize: 10.5, color: ink),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -265,8 +278,11 @@ class _NavItem extends StatelessWidget {
 
 /// Wide-window navigation rail.
 class _SideRail extends StatelessWidget {
-  const _SideRail(
-      {required this.index, required this.onSelect, required this.s});
+  const _SideRail({
+    required this.index,
+    required this.onSelect,
+    required this.s,
+  });
   final int index;
   final void Function(String) onSelect;
   final S s;
@@ -297,7 +313,9 @@ class _SideRail extends StatelessWidget {
                   onTap: () => onSelect(_tabs[i].$2),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 11),
+                      horizontal: 12,
+                      vertical: 11,
+                    ),
                     decoration: BoxDecoration(
                       color: i == index ? N.lime : Colors.transparent,
                       borderRadius: BorderRadius.circular(N.radiusSmall),
@@ -305,17 +323,20 @@ class _SideRail extends StatelessWidget {
                         color: i == index ? N.ink : Colors.transparent,
                         width: N.border,
                       ),
-                      boxShadow:
-                          i == index ? N.shadow(const Offset(3, 3)) : null,
+                      boxShadow: i == index
+                          ? N.shadow(const Offset(3, 3))
+                          : null,
                     ),
-                    child: Row(children: [
-                      Icon(_tabs[i].$3, size: 20, color: N.ink),
-                      const SizedBox(width: 12),
-                      Text(
-                        s.t(_tabs[i].$1),
-                        style: N.title.copyWith(fontSize: 15),
-                      ),
-                    ]),
+                    child: Row(
+                      children: [
+                        Icon(_tabs[i].$3, size: 20, color: N.ink),
+                        const SizedBox(width: 12),
+                        Text(
+                          s.t(_tabs[i].$1),
+                          style: N.title.copyWith(fontSize: 15),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

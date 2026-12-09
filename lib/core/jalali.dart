@@ -26,8 +26,11 @@ class JDate implements Comparable<JDate> {
       }
     }
     final year = _nowruz[lo].$2;
-    final start = DateTime.utc(_nowruz[lo].$1 ~/ 10000,
-        (_nowruz[lo].$1 ~/ 100) % 100, _nowruz[lo].$1 % 100);
+    final start = DateTime.utc(
+      _nowruz[lo].$1 ~/ 10000,
+      (_nowruz[lo].$1 ~/ 100) % 100,
+      _nowruz[lo].$1 % 100,
+    );
     final days = DateTime.utc(d.year, d.month, d.day).difference(start).inDays;
     return JDate._fromDayOfYear(year, days + 1);
   }
@@ -83,8 +86,9 @@ class JDate implements Comparable<JDate> {
   String get key => '$year-$month-$day';
 
   @override
-  int compareTo(JDate other) => (year * 10000 + month * 100 + day)
-      .compareTo(other.year * 10000 + other.month * 100 + other.day);
+  int compareTo(JDate other) => (year * 10000 + month * 100 + day).compareTo(
+    other.year * 10000 + other.month * 100 + other.day,
+  );
 
   bool operator <(JDate o) => compareTo(o) < 0;
   bool operator <=(JDate o) => compareTo(o) <= 0;
@@ -138,7 +142,10 @@ int _nowruzFor(int year) {
   final base = _nowruz[0];
   final delta = year - base.$2;
   final g = DateTime.utc(
-      base.$1 ~/ 10000 + delta, (base.$1 ~/ 100) % 100, base.$1 % 100);
+    base.$1 ~/ 10000 + delta,
+    (base.$1 ~/ 100) % 100,
+    base.$1 % 100,
+  );
   // 8 leap years every 33 years keeps this within a day of the truth.
   final leapDays = (delta * 8 / 33).round();
   final d = g.add(Duration(days: leapDays));

@@ -24,9 +24,11 @@ class Topics extends Table {
 @TableIndex(name: 'idx_sessions_started', columns: {#startedAt})
 class StudySessions extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer()
-      .nullable()
-      .references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer().nullable().references(
+    Subjects,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime()();
   IntColumn get durationSeconds => integer()();
@@ -53,9 +55,11 @@ class TimerSnapshots extends Table {
 
 class Exams extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer()
-      .nullable()
-      .references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer().nullable().references(
+    Subjects,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get title => text()();
   DateTimeColumn get examDate => dateTime()();
   RealColumn get score => real().nullable()();
@@ -64,9 +68,11 @@ class Exams extends Table {
 
 class Tasks extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer()
-      .nullable()
-      .references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer().nullable().references(
+    Subjects,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get title => text()();
   DateTimeColumn get dueDate => dateTime().nullable()();
   IntColumn get priority => integer().withDefault(const Constant(1))();
@@ -75,9 +81,11 @@ class Tasks extends Table {
 
 class Notes extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer()
-      .nullable()
-      .references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer().nullable().references(
+    Subjects,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get title => text()();
   TextColumn get body => text().withDefault(const Constant(''))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
@@ -87,9 +95,11 @@ class Goals extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get kind => text()(); // daily | weekly
   IntColumn get targetMinutes => integer()();
-  IntColumn get subjectId => integer()
-      .nullable()
-      .references(Subjects, #id, onDelete: KeyAction.cascade)();
+  IntColumn get subjectId => integer().nullable().references(
+    Subjects,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
 }
 
 class AppSettings extends Table {
@@ -99,34 +109,36 @@ class AppSettings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [
-  Subjects,
-  Topics,
-  StudySessions,
-  TimerSnapshots,
-  Exams,
-  Tasks,
-  Notes,
-  Goals,
-  AppSettings,
-])
+@DriftDatabase(
+  tables: [
+    Subjects,
+    Topics,
+    StudySessions,
+    TimerSnapshots,
+    Exams,
+    Tasks,
+    Notes,
+    Goals,
+    AppSettings,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e])
-      : super(e ?? driftDatabase(name: 'studyflow'));
+    : super(e ?? driftDatabase(name: 'studyflow'));
 
   @override
   int get schemaVersion => 1;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        // `customStatement` lives on the database, not on the OpeningDetails passed
-        // to this callback in newer drift versions.
-        beforeOpen: (d) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-        onCreate: (m) => m.createAll(),
-        onUpgrade: (m, from, to) async {
-          // Add stepwise migrations here as schemaVersion grows.
-        },
-      );
+    // `customStatement` lives on the database, not on the OpeningDetails passed
+    // to this callback in newer drift versions.
+    beforeOpen: (d) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      // Add stepwise migrations here as schemaVersion grows.
+    },
+  );
 }

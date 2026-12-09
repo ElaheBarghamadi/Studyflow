@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
@@ -12,7 +13,7 @@ const _palette = [
   N.blue,
   Color(0xFFFFD84D),
   Color(0xFF9B8CFF),
-  Color(0xFF7EE0C1)
+  Color(0xFF7EE0C1),
 ];
 
 class SubjectsPage extends ConsumerWidget {
@@ -31,7 +32,9 @@ class SubjectsPage extends ConsumerWidget {
       final name = r['name']!.trim();
       if (name.isEmpty) return;
       final count = subjects.valueOrNull?.length ?? 0;
-      await ref.read(repoProvider).addSubject(
+      await ref
+          .read(repoProvider)
+          .addSubject(
             name,
             _palette[count % _palette.length].toARGB32(),
             double.tryParse(r['goal']!.trim())?.round() ?? 0,
@@ -39,78 +42,101 @@ class SubjectsPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      floatingActionButton: NAddButton(
-        tooltip: s.t('add'),
-        onPressed: add,
-      ),
-      body: Column(children: [
-        NPageHeader(title: s.t('subjects')),
-        Expanded(
-          child: subjects.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text('$e')),
-            data: (list) => list.isEmpty
-                ? EmptyState(
-                    icon: Icons.menu_book_outlined,
-                    action: NButton(
-                        label: s.t('add'), icon: Icons.add, onPressed: add),
-                  )
-                : ListView(
-                    padding: const EdgeInsets.fromLTRB(
-                        N.pagePad, 10, N.pagePad, N.listBottom),
-                    children: [
-                      for (var i = 0; i < list.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 14),
-                          child: NBox(
-                            color: N.white,
-                            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
-                            child: Row(children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: Color(list[i].colorValue),
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: N.ink, width: 3),
-                                ),
+      floatingActionButton: NAddButton(tooltip: s.t('add'), onPressed: add),
+      body: Column(
+        children: [
+          NPageHeader(title: s.t('subjects')),
+          Expanded(
+            child: subjects.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('$e')),
+              data: (list) => list.isEmpty
+                  ? EmptyState(
+                      icon: Icons.menu_book_outlined,
+                      action: NButton(
+                        label: s.t('add'),
+                        icon: Icons.add,
+                        onPressed: add,
+                      ),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(
+                        N.pagePad,
+                        10,
+                        N.pagePad,
+                        N.listBottom,
+                      ),
+                      children: [
+                        for (var i = 0; i < list.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: NBox(
+                              color: N.white,
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                14,
+                                10,
+                                14,
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(list[i].name,
-                                        style: N.title.copyWith(fontSize: 16)),
-                                    if (list[i].weeklyGoalMinutes > 0)
-                                      Text(
-                                        '${s.t('goal')}: '
-                                        '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
-                                        '${s.t('min')}',
-                                        style: N.body.copyWith(fontSize: 12),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Color(list[i].colorValue),
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(
+                                        color: N.ink,
+                                        width: 3,
                                       ),
-                                  ],
-                                ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          list[i].name,
+                                          style: N.title.copyWith(fontSize: 16),
+                                        ),
+                                        if (list[i].weeklyGoalMinutes > 0)
+                                          Text(
+                                            '${s.t('goal')}: '
+                                            '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
+                                            '${s.t('min')}',
+                                            style: N.body.copyWith(
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                  IconButton(
+                                    icon: Icon(
+                                      Icons.delete_outline,
+                                      color: N.ink,
+                                    ),
+                                    tooltip: s.t('delete'),
+                                    onPressed: () async {
+                                      if (!await confirmDelete(context)) return;
+                                      await ref
+                                          .read(repoProvider)
+                                          .deleteSubject(list[i].id);
+                                    },
+                                  ),
+                                ],
                               ),
-                              IconButton(
-                                icon: Icon(Icons.delete_outline,
-                                    color: N.ink),
-                                tooltip: s.t('delete'),
-                                onPressed: () async {
-                                  if (!await confirmDelete(context)) return;
-                                  await ref
-                                      .read(repoProvider)
-                                      .deleteSubject(list[i].id);
-                                },
-                              ),
-                            ]),
+                            ),
                           ),
-                        ),
-                    ],
-                  ),
+                      ],
+                    ),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }

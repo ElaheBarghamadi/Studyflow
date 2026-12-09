@@ -72,7 +72,9 @@ class NotifierService {
       tzdata.initializeTimeZones();
       tz.setLocalLocation(tz.getLocation(_localZoneName()));
 
-      const android = AndroidInitializationSettings('@drawable/ic_notification');
+      const android = AndroidInitializationSettings(
+        '@drawable/ic_notification',
+      );
       const darwin = DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -84,8 +86,10 @@ class NotifierService {
       _inited = ok ?? false;
       if (!_inited) return;
 
-      final androidImpl = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final androidImpl = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       await androidImpl?.createNotificationChannel(_phaseChannelDetails);
       await androidImpl?.createNotificationChannel(_planChannelDetails);
     } catch (_) {
@@ -102,13 +106,17 @@ class NotifierService {
     _permissionAsked = true;
     try {
       if (Platform.isAndroid) {
-        final android = _plugin.resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+        final android = _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
         await android?.requestNotificationsPermission();
         await android?.requestExactAlarmsPermission();
       } else {
-        final ios = _plugin.resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>();
+        final ios = _plugin
+            .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin
+            >();
         await ios?.requestPermissions(alert: true, badge: true, sound: true);
       }
       return true;
@@ -117,32 +125,38 @@ class NotifierService {
     }
   }
 
-  AndroidNotificationDetails _android(String channel, String channelName,
-          {Importance importance = Importance.defaultImportance}) =>
-      AndroidNotificationDetails(
-        channel,
-        channelName,
-        importance: importance,
-        priority: importance == Importance.high
-            ? Priority.high
-            : Priority.defaultPriority,
-        styleInformation: const BigTextStyleInformation(''),
-      );
+  AndroidNotificationDetails _android(
+    String channel,
+    String channelName, {
+    Importance importance = Importance.defaultImportance,
+  }) => AndroidNotificationDetails(
+    channel,
+    channelName,
+    importance: importance,
+    priority: importance == Importance.high
+        ? Priority.high
+        : Priority.defaultPriority,
+    styleInformation: const BigTextStyleInformation(''),
+  );
 
   NotificationDetails _details(NotifKind kind) => NotificationDetails(
-        android: _android(
-          kind == NotifKind.phaseDone ? _phaseChannel : _planChannel,
-          kind == NotifKind.phaseDone ? 'StudyFlow · timer' : 'StudyFlow · plans',
-          importance: kind == NotifKind.phaseDone
-              ? Importance.high
-              : Importance.defaultImportance,
-        ),
-        iOS: const DarwinNotificationDetails(),
-      );
+    android: _android(
+      kind == NotifKind.phaseDone ? _phaseChannel : _planChannel,
+      kind == NotifKind.phaseDone ? 'StudyFlow · timer' : 'StudyFlow · plans',
+      importance: kind == NotifKind.phaseDone
+          ? Importance.high
+          : Importance.defaultImportance,
+    ),
+    iOS: const DarwinNotificationDetails(),
+  );
 
   /// Shows a reminder right away.
-  Future<void> show(NotifKind kind, String title, String body,
-      {int? id}) async {
+  Future<void> show(
+    NotifKind kind,
+    String title,
+    String body, {
+    int? id,
+  }) async {
     if (!_enabled || !_inited) return;
     try {
       await _plugin.show(id ?? kind.index, title, body, _details(kind));
@@ -150,8 +164,13 @@ class NotifierService {
   }
 
   /// Schedules a reminder for [when] (must be in the future).
-  Future<void> schedule(NotifKind kind, int id, String title, String body,
-      DateTime when) async {
+  Future<void> schedule(
+    NotifKind kind,
+    int id,
+    String title,
+    String body,
+    DateTime when,
+  ) async {
     if (!_enabled || !_inited) return;
     if (!when.isAfter(DateTime.now())) return;
     try {
@@ -204,15 +223,23 @@ class NotifierService {
 
     var i = 0;
     for (final e in exams) {
-      final examDay = DateTime(e.examDate.year, e.examDate.month, e.examDate.day);
+      final examDay = DateTime(
+        e.examDate.year,
+        e.examDate.month,
+        e.examDate.day,
+      );
       if (examDay.isBefore(today)) continue;
       for (final days in const [1, 3, 7]) {
         final when = examDay.subtract(Duration(days: days));
-        final reminder =
-            DateTime(when.year, when.month, when.day, 9, 0);
+        final reminder = DateTime(when.year, when.month, when.day, 9, 0);
         if (!reminder.isAfter(now)) continue;
-        await schedule(NotifKind.examCountdown, _examBase + i * 10 + days,
-            examTitle, examBody(days), reminder);
+        await schedule(
+          NotifKind.examCountdown,
+          _examBase + i * 10 + days,
+          examTitle,
+          examBody(days),
+          reminder,
+        );
       }
       i++;
       if (i > 20) break; // plenty; avoids flooding the OS scheduler
@@ -226,13 +253,23 @@ class NotifierService {
       // Due date itself at 9:00, plus the evening before at 20:00.
       final morning = DateTime(due.year, due.month, due.day, 9, 0);
       if (morning.isAfter(now)) {
-        await schedule(NotifKind.taskDue, _taskBase + i * 10,
-            taskTitle, taskBody(t.title), morning);
+        await schedule(
+          NotifKind.taskDue,
+          _taskBase + i * 10,
+          taskTitle,
+          taskBody(t.title),
+          morning,
+        );
       }
       final evening = DateTime(due.year, due.month, due.day - 1, 20, 0);
       if (evening.isAfter(now)) {
-        await schedule(NotifKind.taskDue, _taskBase + i * 10 + 1,
-            taskTitle, taskBody(t.title), evening);
+        await schedule(
+          NotifKind.taskDue,
+          _taskBase + i * 10 + 1,
+          taskTitle,
+          taskBody(t.title),
+          evening,
+        );
       }
       i++;
       if (i > 20) break;
@@ -244,13 +281,12 @@ class NotifierService {
     required bool focusEnded,
     required String faBody,
     required String enBody,
-  }) =>
-      show(
-        NotifKind.phaseDone,
-        focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
-        focusEnded ? faBody : enBody,
-        id: _phaseId,
-      );
+  }) => show(
+    NotifKind.phaseDone,
+    focusEnded ? 'وقت استراحت' : 'بریم برای تمرکز',
+    focusEnded ? faBody : enBody,
+    id: _phaseId,
+  );
 
   /// A reasonable timezone guess. `timezone` ships a full tz database; Android
   /// supplies the real zone name but the plugin does not expose it, and Iran
@@ -296,36 +332,49 @@ class NotifPermissionCard extends StatelessWidget {
         border: Border.all(color: N.ink, width: N.border),
         boxShadow: N.shadow(const Offset(4, 4)),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text(title, style: N.title)),
-          Switch(value: enabled, onChanged: onChanged),
-        ]),
-        const SizedBox(height: 6),
-        Text(body,
-            style: N.body.copyWith(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: N.ink.withValues(alpha: 0.75))),
-        const SizedBox(height: 12),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton(
-            onPressed: onAsk,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: N.ink,
-              backgroundColor: N.cream,
-              side: BorderSide(color: N.ink, width: 2),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(N.radiusSmall)),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            ),
-            child: Text(buttonLabel,
-                style: N.label.copyWith(fontSize: 12, color: N.ink)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(title, style: N.title)),
+              Switch(value: enabled, onChanged: onChanged),
+            ],
           ),
-        ),
-      ]),
+          const SizedBox(height: 6),
+          Text(
+            body,
+            style: N.body.copyWith(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: N.ink.withValues(alpha: 0.75),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              onPressed: onAsk,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: N.ink,
+                backgroundColor: N.cream,
+                side: BorderSide(color: N.ink, width: 2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(N.radiusSmall),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+              ),
+              child: Text(
+                buttonLabel,
+                style: N.label.copyWith(fontSize: 12, color: N.ink),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

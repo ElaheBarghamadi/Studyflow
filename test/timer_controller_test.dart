@@ -14,9 +14,9 @@ void main() {
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
-    container = ProviderContainer(overrides: [
-      databaseProvider.overrideWith((ref) => db),
-    ]);
+    container = ProviderContainer(
+      overrides: [databaseProvider.overrideWith((ref) => db)],
+    );
   });
 
   tearDown(() async {
@@ -107,12 +107,17 @@ void main() {
     expect(await db.select(db.studySessions).get(), isEmpty);
   });
 
-  test('the snapshot is persisted while running and removed when idle',
-      () async {
-    await controller().start();
-    expect((await db.select(db.timerSnapshots).get()).single.status, 'running');
+  test(
+    'the snapshot is persisted while running and removed when idle',
+    () async {
+      await controller().start();
+      expect(
+        (await db.select(db.timerSnapshots).get()).single.status,
+        'running',
+      );
 
-    await controller().stop();
-    expect(await db.select(db.timerSnapshots).get(), isEmpty);
-  });
+      await controller().stop();
+      expect(await db.select(db.timerSnapshots).get(), isEmpty);
+    },
+  );
 }

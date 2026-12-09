@@ -1,14 +1,17 @@
 import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/services.dart' show SystemSound, SystemSoundType;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/notifier.dart';
 import '../../core/providers.dart';
 import '../../data/database.dart';
 import 'timer_engine.dart';
 
-final timerProvider =
-    NotifierProvider<TimerController, TimerState>(TimerController.new);
+final timerProvider = NotifierProvider<TimerController, TimerState>(
+  TimerController.new,
+);
 
 class TimerController extends Notifier<TimerState> {
   Timer? _ticker;
@@ -38,7 +41,10 @@ class TimerController extends Notifier<TimerState> {
   void setSubject(int? id) {
     if (!state.isIdle) return;
     state = TimerState.idle(
-        mode: state.mode, targetMs: state.targetMs, subjectId: id);
+      mode: state.mode,
+      targetMs: state.targetMs,
+      subjectId: id,
+    );
     unawaited(_persist());
   }
 
@@ -47,9 +53,10 @@ class TimerController extends Notifier<TimerState> {
       return;
     }
     state = TimerState.idle(
-        mode: TimerMode.countdown,
-        targetMs: minutes * 60 * 1000,
-        subjectId: state.subjectId);
+      mode: TimerMode.countdown,
+      targetMs: minutes * 60 * 1000,
+      subjectId: state.subjectId,
+    );
     unawaited(_persist());
   }
 
@@ -101,13 +108,15 @@ class TimerController extends Notifier<TimerState> {
     SystemSound.play(SystemSoundType.alert);
     // Remind even if the app is in the background: the phone buzzes when a
     // focus block or a break is over.
-    final focusEnded = state.mode == TimerMode.pomodoro &&
-        state.phase == PomodoroPhase.focus;
-    unawaited(NotifierService.instance.phaseFinished(
-      focusEnded: focusEnded,
-      faBody: 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.',
-      enBody: 'Break is over; back to focus.',
-    ));
+    final focusEnded =
+        state.mode == TimerMode.pomodoro && state.phase == PomodoroPhase.focus;
+    unawaited(
+      NotifierService.instance.phaseFinished(
+        focusEnded: focusEnded,
+        faBody: 'بلوک تمرکز تمام شد؛ چند دقیقه استراحت کن.',
+        enBody: 'Break is over; back to focus.',
+      ),
+    );
     switch (state.mode) {
       case TimerMode.stopwatch:
         return;
@@ -128,7 +137,9 @@ class TimerController extends Notifier<TimerState> {
     if (ms < _minSessionMs) return;
     final end = DateTime.now();
     try {
-      await ref.read(repoProvider).addSession(
+      await ref
+          .read(repoProvider)
+          .addSession(
             subjectId: state.subjectId,
             start: end.subtract(Duration(milliseconds: ms)),
             end: end,
@@ -147,18 +158,22 @@ class TimerController extends Notifier<TimerState> {
         await (_db.delete(t)..where((r) => r.id.equals(1))).go();
         return;
       }
-      await _db.into(t).insertOnConflictUpdate(TimerSnapshotsCompanion.insert(
-            id: const Value(1),
-            mode: state.mode.name,
-            status: state.status.name,
-            updatedAtMs: _now,
-            subjectId: Value(state.subjectId),
-            startedAtMs: Value(state.startedAtMs),
-            accumulatedMs: Value(state.accumulatedMs),
-            targetMs: Value(state.targetMs),
-            pomodoroPhase: Value(state.phase.name),
-            cycle: Value(state.cycle),
-          ));
+      await _db
+          .into(t)
+          .insertOnConflictUpdate(
+            TimerSnapshotsCompanion.insert(
+              id: const Value(1),
+              mode: state.mode.name,
+              status: state.status.name,
+              updatedAtMs: _now,
+              subjectId: Value(state.subjectId),
+              startedAtMs: Value(state.startedAtMs),
+              accumulatedMs: Value(state.accumulatedMs),
+              targetMs: Value(state.targetMs),
+              pomodoroPhase: Value(state.phase.name),
+              cycle: Value(state.cycle),
+            ),
+          );
     } catch (_) {
       // Persistence is best-effort; never crash the timer UI.
     }
@@ -168,8 +183,9 @@ class TimerController extends Notifier<TimerState> {
     if (_disposed) return;
     try {
       final t = _db.timerSnapshots;
-      final row =
-          await (_db.select(t)..where((r) => r.id.equals(1))).getSingleOrNull();
+      final row = await (_db.select(
+        t,
+      )..where((r) => r.id.equals(1))).getSingleOrNull();
       if (row == null || _disposed) return;
       final restored = TimerState(
         mode: TimerMode.values.byName(row.mode),
@@ -178,8 +194,9 @@ class TimerController extends Notifier<TimerState> {
         startedAtMs: row.startedAtMs,
         accumulatedMs: row.accumulatedMs,
         targetMs: row.targetMs,
-        phase: PomodoroPhase.values
-            .byName(row.pomodoroPhase ?? PomodoroPhase.focus.name),
+        phase: PomodoroPhase.values.byName(
+          row.pomodoroPhase ?? PomodoroPhase.focus.name,
+        ),
         cycle: row.cycle,
       );
       if (restored.isIdle) return;
@@ -194,8 +211,9 @@ class TimerController extends Notifier<TimerState> {
       // A corrupt/legacy snapshot must never block startup.
       if (!_disposed) state = TimerState.idle();
       try {
-        await (_db.delete(_db.timerSnapshots)..where((r) => r.id.equals(1)))
-            .go();
+        await (_db.delete(
+          _db.timerSnapshots,
+        )..where((r) => r.id.equals(1))).go();
       } catch (_) {}
     }
   }

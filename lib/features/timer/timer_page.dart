@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
@@ -47,8 +48,9 @@ class _TimerPageState extends ConsumerState<TimerPage>
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
 
     // Only offer subjects that still exist, otherwise the dropdown asserts.
-    final selected =
-        subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null;
+    final selected = subjects.any((x) => x.id == st.subjectId)
+        ? st.subjectId
+        : null;
 
     final phaseLabel = switch (st.phase) {
       PomodoroPhase.focus => s.t('focus'),
@@ -62,26 +64,32 @@ class _TimerPageState extends ConsumerState<TimerPage>
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(
-                N.pagePad, 8, N.pagePad, N.listBottom),
+              N.pagePad,
+              8,
+              N.pagePad,
+              N.listBottom,
+            ),
             children: [
               // ---- mode picker: chunky segmented stickers ----
-              Row(children: [
-                for (final m in TimerMode.values)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: _ModeSticker(
-                        label: switch (m) {
-                          TimerMode.stopwatch => s.t('stopwatch'),
-                          TimerMode.countdown => s.t('countdown'),
-                          TimerMode.pomodoro => s.t('pomodoro'),
-                        },
-                        active: st.mode == m,
-                        onTap: st.isIdle ? () => c.setMode(m) : null,
+              Row(
+                children: [
+                  for (final m in TimerMode.values)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: _ModeSticker(
+                          label: switch (m) {
+                            TimerMode.stopwatch => s.t('stopwatch'),
+                            TimerMode.countdown => s.t('countdown'),
+                            TimerMode.pomodoro => s.t('pomodoro'),
+                          },
+                          active: st.mode == m,
+                          onTap: st.isIdle ? () => c.setMode(m) : null,
+                        ),
                       ),
                     ),
-                  ),
-              ]),
+                ],
+              ),
               const SizedBox(height: N.gapL),
 
               // ---- hero timer card ----
@@ -89,84 +97,92 @@ class _TimerPageState extends ConsumerState<TimerPage>
                 color: N.lime,
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
                 shadowOffset: const Offset(8, 8),
-                child: Column(children: [
-                  Row(
-                    children: [
-                      NBadge(
-                        st.mode == TimerMode.pomodoro
-                            ? '$phaseLabel · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
-                            : switch (st.mode) {
-                                TimerMode.stopwatch => s.t('stopwatch'),
-                                TimerMode.countdown => s.t('countdown'),
-                                TimerMode.pomodoro => s.t('pomodoro'),
-                              },
-                        color: N.white,
-                        icon: Icons.circle,
-                      ),
-                      const Spacer(),
-                      if (st.mode != TimerMode.stopwatch)
-                        NBadge(st.isIdle ? s.t('start') : s.t('focus'),
-                            color: N.pink),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  _RingTimer(state: st, fa: s.isFa),
-                  const SizedBox(height: 16),
-                  Row(children: [
-                    if (st.isRunning)
-                      Expanded(
-                        child: NButton(
-                          label: s.t('pause'),
-                          icon: Icons.pause,
-                          expanded: true,
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        NBadge(
+                          st.mode == TimerMode.pomodoro
+                              ? '$phaseLabel · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
+                              : switch (st.mode) {
+                                  TimerMode.stopwatch => s.t('stopwatch'),
+                                  TimerMode.countdown => s.t('countdown'),
+                                  TimerMode.pomodoro => s.t('pomodoro'),
+                                },
                           color: N.white,
-                          onPressed: c.pause,
+                          icon: Icons.circle,
                         ),
-                      )
-                    else
-                      Expanded(
-                        child: NButton(
-                          label: st.isPaused ? s.t('resume') : s.t('start'),
-                          icon: Icons.play_arrow,
-                          expanded: true,
-                          color: N.blue,
-                          foreground: N.white,
-                          onPressed: c.start,
-                        ),
-                      ),
+                        const Spacer(),
+                        if (st.mode != TimerMode.stopwatch)
+                          NBadge(
+                            st.isIdle ? s.t('start') : s.t('focus'),
+                            color: N.pink,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    _RingTimer(state: st, fa: s.isFa),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        if (st.isRunning)
+                          Expanded(
+                            child: NButton(
+                              label: s.t('pause'),
+                              icon: Icons.pause,
+                              expanded: true,
+                              color: N.white,
+                              onPressed: c.pause,
+                            ),
+                          )
+                        else
+                          Expanded(
+                            child: NButton(
+                              label: st.isPaused ? s.t('resume') : s.t('start'),
+                              icon: Icons.play_arrow,
+                              expanded: true,
+                              color: N.blue,
+                              foreground: N.white,
+                              onPressed: c.start,
+                            ),
+                          ),
+                        if (!st.isIdle) ...[
+                          const SizedBox(width: 10),
+                          NButton(
+                            label: s.t('stop'),
+                            icon: Icons.stop,
+                            color: N.pink,
+                            onPressed: c.stop,
+                          ),
+                        ],
+                      ],
+                    ),
                     if (!st.isIdle) ...[
-                      const SizedBox(width: 10),
-                      NButton(
-                        label: s.t('stop'),
-                        icon: Icons.stop,
-                        color: N.pink,
-                        onPressed: c.stop,
-                      ),
-                    ],
-                  ]),
-                  if (!st.isIdle) ...[
-                    const SizedBox(height: 8),
-                    GestureDetector(
-                      onTap: () async {
-                        final ok = await confirm(context,
+                      const SizedBox(height: 8),
+                      GestureDetector(
+                        onTap: () async {
+                          final ok = await confirm(
+                            context,
                             title: s.t('cancelTimer'),
                             message: s.t('discardTimer'),
-                            okLabel: s.t('cancelTimer'));
-                        if (ok) await c.discard();
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Text(
-                          s.t('cancelTimer'),
-                          style: N.label.copyWith(
-                            decoration: TextDecoration.underline,
-                            decorationThickness: 2,
+                            okLabel: s.t('cancelTimer'),
+                          );
+                          if (ok) await c.discard();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Text(
+                            s.t('cancelTimer'),
+                            style: N.label.copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationThickness: 2,
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ],
-                ]),
+                ),
               ),
               const SizedBox(height: N.gap),
 
@@ -174,75 +190,92 @@ class _TimerPageState extends ConsumerState<TimerPage>
               NBox(
                 color: N.white,
                 padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
-                child: Row(children: [
-                  Text(s.t('subject'), style: N.label.copyWith(fontSize: 13)),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<int?>(
-                        value: selected,
-                        isExpanded: true,
-                        borderRadius: BorderRadius.circular(N.radiusSmall),
-                        style: N.title.copyWith(fontSize: 15),
-                        icon: Icon(Icons.expand_more, color: N.ink),
-                        items: [
-                          DropdownMenuItem<int?>(
-                            value: null,
-                            child: Text(s.t('none'),
-                                style: N.title.copyWith(fontSize: 15)),
-                          ),
-                          for (final x in subjects)
+                child: Row(
+                  children: [
+                    Text(s.t('subject'), style: N.label.copyWith(fontSize: 13)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<int?>(
+                          value: selected,
+                          isExpanded: true,
+                          borderRadius: BorderRadius.circular(N.radiusSmall),
+                          style: N.title.copyWith(fontSize: 15),
+                          icon: Icon(Icons.expand_more, color: N.ink),
+                          items: [
                             DropdownMenuItem<int?>(
-                              value: x.id,
-                              child: Row(children: [
-                                Container(
-                                  width: 14,
-                                  height: 14,
-                                  decoration: BoxDecoration(
-                                    color: Color(x.colorValue),
-                                    border: Border.all(color: N.ink, width: 2),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(x.name,
-                                    style: N.title.copyWith(fontSize: 15)),
-                              ]),
+                              value: null,
+                              child: Text(
+                                s.t('none'),
+                                style: N.title.copyWith(fontSize: 15),
+                              ),
                             ),
-                        ],
-                        onChanged: st.isIdle ? c.setSubject : null,
+                            for (final x in subjects)
+                              DropdownMenuItem<int?>(
+                                value: x.id,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 14,
+                                      height: 14,
+                                      decoration: BoxDecoration(
+                                        color: Color(x.colorValue),
+                                        border: Border.all(
+                                          color: N.ink,
+                                          width: 2,
+                                        ),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      x.name,
+                                      style: N.title.copyWith(fontSize: 15),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                          onChanged: st.isIdle ? c.setSubject : null,
+                        ),
                       ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
               ),
 
               if (st.mode == TimerMode.countdown && st.isIdle) ...[
                 const SizedBox(height: N.gapL),
                 NSectionTitle(s.t('countdown')),
                 const SizedBox(height: N.gapS),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  for (final m in [15, 25, 45, 60, 90])
-                    GestureDetector(
-                      onTap: () => c.setCountdownMinutes(m),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 9),
-                        decoration: BoxDecoration(
-                          color: st.targetMs == m * 60000 ? N.lime : N.white,
-                          borderRadius: BorderRadius.circular(N.radiusSmall),
-                          border: Border.all(color: N.ink, width: N.border),
-                          boxShadow: st.targetMs == m * 60000
-                              ? N.shadow(const Offset(3, 3))
-                              : null,
-                        ),
-                        child: Text(
-                          '${digitsOf('$m', fa: s.isFa)} ${s.t('min')}',
-                          style: N.label.copyWith(fontSize: 13),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final m in [15, 25, 45, 60, 90])
+                      GestureDetector(
+                        onTap: () => c.setCountdownMinutes(m),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 9,
+                          ),
+                          decoration: BoxDecoration(
+                            color: st.targetMs == m * 60000 ? N.lime : N.white,
+                            borderRadius: BorderRadius.circular(N.radiusSmall),
+                            border: Border.all(color: N.ink, width: N.border),
+                            boxShadow: st.targetMs == m * 60000
+                                ? N.shadow(const Offset(3, 3))
+                                : null,
+                          ),
+                          child: Text(
+                            '${digitsOf('$m', fa: s.isFa)} ${s.t('min')}',
+                            style: N.label.copyWith(fontSize: 13),
+                          ),
                         ),
                       ),
-                    ),
-                ]),
+                  ],
+                ),
               ],
             ],
           ),
@@ -306,28 +339,31 @@ class _RingTimer extends StatelessWidget {
             : (1 - (remaining! / state.targetMs!)).clamp(0.0, 1.0);
         return SizedBox(
           height: 250,
-          child: Stack(alignment: Alignment.center, children: [
-            CustomPaint(
-              size: const Size(250, 250),
-              painter: _RingPainter(progress: progress),
-            ),
-            Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(
-                fmtHms(ms, fa: fa),
-                style: N.display.copyWith(fontSize: 62),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              CustomPaint(
+                size: const Size(250, 250),
+                painter: _RingPainter(progress: progress),
               ),
-              const SizedBox(height: 6),
-              // Mode badge: Pomodoro / Countdown / Stopwatch.
-              NBadge(
-                switch (state.mode) {
-                  TimerMode.stopwatch => S.of(context).t('stopwatch'),
-                  TimerMode.countdown => S.of(context).t('countdown'),
-                  TimerMode.pomodoro => S.of(context).t('pomodoro'),
-                },
-                color: N.white,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    fmtHms(ms, fa: fa),
+                    style: N.display.copyWith(fontSize: 62),
+                  ),
+                  const SizedBox(height: 6),
+                  // Mode badge: Pomodoro / Countdown / Stopwatch.
+                  NBadge(switch (state.mode) {
+                    TimerMode.stopwatch => S.of(context).t('stopwatch'),
+                    TimerMode.countdown => S.of(context).t('countdown'),
+                    TimerMode.pomodoro => S.of(context).t('pomodoro'),
+                  }, color: N.white),
+                ],
               ),
-            ]),
-          ]),
+            ],
+          ),
         );
       },
     );

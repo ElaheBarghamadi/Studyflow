@@ -10,34 +10,36 @@ import 'package:studyflow/core/design.dart';
 import 'package:studyflow/data/database.dart';
 
 /// Boots the real app shell (router + shell + pages) on top of an in-memory db.
-Future<void> pumpApp(WidgetTester tester,
-    {Locale locale = const Locale('fa')}) async {
+Future<void> pumpApp(
+  WidgetTester tester, {
+  Locale locale = const Locale('fa'),
+}) async {
   final db = AppDatabase(NativeDatabase.memory());
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      databaseProvider.overrideWith((ref) => db),
-    ],
-    child: Consumer(
-      builder: (context, ref, _) => MaterialApp.router(
-        theme: N.theme(),
-        locale: locale,
-        supportedLocales: S.supportedLocales,
-        // The real global delegates are needed for Material widgets (the
-        // Default* ones do not implement the fa locales).
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        routerConfig: ref.watch(routerProvider),
-        builder: (context, child) => Directionality(
-          textDirection: S.of(context).textDirection,
-          child: child ?? const SizedBox.shrink(),
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [databaseProvider.overrideWith((ref) => db)],
+      child: Consumer(
+        builder: (context, ref, _) => MaterialApp.router(
+          theme: N.theme(),
+          locale: locale,
+          supportedLocales: S.supportedLocales,
+          // The real global delegates are needed for Material widgets (the
+          // Default* ones do not implement the fa locales).
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          routerConfig: ref.watch(routerProvider),
+          builder: (context, child) => Directionality(
+            textDirection: S.of(context).textDirection,
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
 }
 
@@ -53,6 +55,6 @@ Future<void> tearDownApp(WidgetTester tester) async {
 
 /// Reads the app's provider container from a widget in the (test) tree.
 ProviderContainer containerOf(WidgetTester tester) => ProviderScope.containerOf(
-      tester.element(find.byType(Scaffold).first),
-      listen: false,
-    );
+  tester.element(find.byType(Scaffold).first),
+  listen: false,
+);

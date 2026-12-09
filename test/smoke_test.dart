@@ -12,12 +12,14 @@ void main() {
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
-    container = ProviderContainer(overrides: [
-      databaseProvider.overrideWith((ref) {
-        ref.onDispose(db.close);
-        return db;
-      }),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWith((ref) {
+          ref.onDispose(db.close);
+          return db;
+        }),
+      ],
+    );
   });
 
   tearDown(() => container.dispose());
@@ -55,8 +57,10 @@ void main() {
     await container.read(repoProvider).addSubject('Physics', 1, 0);
     await pumpEventQueue();
 
-    expect(container.read(subjectsProvider).valueOrNull!.map((e) => e.name),
-        contains('Physics'));
+    expect(
+      container.read(subjectsProvider).valueOrNull!.map((e) => e.name),
+      contains('Physics'),
+    );
     sub.close();
   });
 

@@ -34,8 +34,10 @@ void main() {
 
     expect(find.text('StudyFlow'), findsWidgets);
     expect(find.text(t('dashboard')), findsWidgets);
-    expect(Directionality.of(tester.element(find.text(t('dashboard')).first)),
-        TextDirection.rtl);
+    expect(
+      Directionality.of(tester.element(find.text(t('dashboard')).first)),
+      TextDirection.rtl,
+    );
   });
 
   test('every destination is reachable from the side rail', (tester) async {
@@ -54,8 +56,11 @@ void main() {
     ]) {
       await open(tester, key);
       // The destination is selected (bold ink pill) and its page has an app bar.
-      expect(find.text(t(key)), findsWidgets,
-          reason: '$key page should render');
+      expect(
+        find.text(t(key)),
+        findsWidgets,
+        reason: '$key page should render',
+      );
       expect(find.byType(Scaffold), findsWidgets);
     }
   });
@@ -68,15 +73,18 @@ void main() {
     final today = DateTime.now();
     final j = JDate.fromGregorian(today);
     // Header shows the month + year and the grid marks today with its number.
-    expect(find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
-        findsWidgets);
+    expect(
+      find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
+      findsWidgets,
+    );
     expect(find.text(toFaDigits('${j.day}')), findsWidgets);
     // Weekday header starts with Saturday.
     expect(find.text('ش'), findsOneWidget);
   });
 
-  test('moving the calendar back a month keeps the grid consistent',
-      (tester) async {
+  test('moving the calendar back a month keeps the grid consistent', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await open(tester, 'calendar');
 
@@ -85,8 +93,10 @@ void main() {
     await tester.tap(find.byIcon(Icons.chevron_right).first);
     await tester.pumpAndSettle();
 
-    expect(find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
-        findsWidgets);
+    expect(
+      find.text('${s.monthName(j.month)} ${toFaDigits('${j.year}')}'),
+      findsWidgets,
+    );
     // The grid never shows a day number above 31.
     expect(find.text('۳۲'), findsNothing);
   });
@@ -107,12 +117,15 @@ void main() {
     expect(find.text(t('noData')), findsOneWidget);
   });
 
-  test('study time shows up in the dashboard, calendar and analytics',
-      (tester) async {
+  test('study time shows up in the dashboard, calendar and analytics', (
+    tester,
+  ) async {
     await pumpApp(tester);
     final container = containerOf(tester);
     final today = DateTime.now();
-    await container.read(repoProvider).addSession(
+    await container
+        .read(repoProvider)
+        .addSession(
           subjectId: null,
           start: today.subtract(const Duration(hours: 2)),
           end: today.subtract(const Duration(hours: 1)),
@@ -159,23 +172,25 @@ void main() {
     expect(find.text('ریاضی'), findsOneWidget);
   });
 
-  test('cancelling the exam date picker saves nothing but keeps the form clean',
-      (tester) async {
-    await pumpApp(tester);
-    await open(tester, 'exams');
+  test(
+    'cancelling the exam date picker saves nothing but keeps the form clean',
+    (tester) async {
+      await pumpApp(tester);
+      await open(tester, 'exams');
 
-    await tester.tap(find.byType(NAddButton).first);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).first, 'شیمی');
-    await tester.tap(find.text(t('save')));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byType(NAddButton).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).first, 'شیمی');
+      await tester.tap(find.text(t('save')));
+      await tester.pumpAndSettle();
 
-    // The date is mandatory, so dismissing explains it and re-opens the picker.
-    await tester.tap(find.text(t('noDate')));
-    await tester.pumpAndSettle();
-    expect(find.text(t('pickDate')), findsOneWidget);
-    expect(find.text(t('dateRequired')), findsOneWidget);
-  });
+      // The date is mandatory, so dismissing explains it and re-opens the picker.
+      await tester.tap(find.text(t('noDate')));
+      await tester.pumpAndSettle();
+      expect(find.text(t('pickDate')), findsOneWidget);
+      expect(find.text(t('dateRequired')), findsOneWidget);
+    },
+  );
 
   test('the planner date is optional', (tester) async {
     await pumpApp(tester);
@@ -205,8 +220,9 @@ void main() {
       await pumpApp(tester);
     }
 
-    testWidgets('all eight tabs are reachable from the scrolling bar',
-        (tester) async {
+    testWidgets('all eight tabs are reachable from the scrolling bar', (
+      tester,
+    ) async {
       await pumpPhone(tester);
       expect(find.byType(BottomNavigationBar), findsNothing);
 
@@ -337,8 +353,10 @@ void main() {
 
     expect(find.text('Dashboard'), findsWidgets);
     expect(find.text('Settings'), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('Dashboard').first)),
-        TextDirection.ltr);
+    expect(
+      Directionality.of(tester.element(find.text('Dashboard').first)),
+      TextDirection.ltr,
+    );
   });
 
   test('choosing English persists the choice', (tester) async {

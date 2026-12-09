@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../data/database.dart';
 import 'jalali.dart';
 import '../data/repository.dart';
@@ -41,8 +42,9 @@ final bootProvider = FutureProvider<void>((ref) async {
     ref.read(themeModeProvider.notifier).state = saved;
   } else if (dark != null && ref.read(themeModeProvider) == ThemeMode.light) {
     // Migrate the old on/off flag once.
-    ref.read(themeModeProvider.notifier).state =
-        dark == '1' ? ThemeMode.dark : ThemeMode.light;
+    ref.read(themeModeProvider.notifier).state = dark == '1'
+        ? ThemeMode.dark
+        : ThemeMode.light;
   }
   if (goal != null && goal >= 0 && ref.read(dailyGoalProvider) == 0) {
     ref.read(dailyGoalProvider.notifier).state = goal;
@@ -66,28 +68,37 @@ final clockProvider = StreamProvider.autoDispose<DateTime>((ref) async* {
 });
 
 final subjectsProvider = StreamProvider<List<Subject>>(
-    (ref) => ref.watch(repoProvider).watchSubjects());
-final tasksProvider =
-    StreamProvider<List<Task>>((ref) => ref.watch(repoProvider).watchTasks());
-final notesProvider =
-    StreamProvider<List<Note>>((ref) => ref.watch(repoProvider).watchNotes());
-final examsProvider =
-    StreamProvider<List<Exam>>((ref) => ref.watch(repoProvider).watchExams());
+  (ref) => ref.watch(repoProvider).watchSubjects(),
+);
+final tasksProvider = StreamProvider<List<Task>>(
+  (ref) => ref.watch(repoProvider).watchTasks(),
+);
+final notesProvider = StreamProvider<List<Note>>(
+  (ref) => ref.watch(repoProvider).watchNotes(),
+);
+final examsProvider = StreamProvider<List<Exam>>(
+  (ref) => ref.watch(repoProvider).watchExams(),
+);
 
 /// Sessions from the start of the day 6 days ago (covers "last 7 days").
-final weekSessionsProvider =
-    StreamProvider.autoDispose<List<StudySession>>((ref) {
+final weekSessionsProvider = StreamProvider.autoDispose<List<StudySession>>((
+  ref,
+) {
   final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-  final since =
-      DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
+  final since = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).subtract(const Duration(days: 6));
   return ref.watch(repoProvider).watchSessionsSince(since);
 });
 
 /// Every session ever recorded, oldest first. Used by the calendar (which can
 /// be moved back months/years) and by the "everything" range in analytics.
 /// Drift re-runs the query on every write, so the heatmap updates live.
-final allSessionsProvider =
-    StreamProvider.autoDispose<List<StudySession>>((ref) async* {
+final allSessionsProvider = StreamProvider.autoDispose<List<StudySession>>((
+  ref,
+) async* {
   yield* ref.watch(repoProvider).watchSessionsSince(DateTime(2000));
 });
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/jalali.dart';
@@ -81,13 +82,15 @@ class JalaliMonthView extends ConsumerWidget {
     for (final t in tasks) {
       if (t.done || t.dueDate == null) continue;
       final k = JDate.fromGregorian(t.dueDate!).key;
-      markers[k] = (markers[k] ?? const DayMarkers())
-          .merge(const DayMarkers(task: true));
+      markers[k] = (markers[k] ?? const DayMarkers()).merge(
+        const DayMarkers(task: true),
+      );
     }
     for (final e in exams) {
       final k = JDate.fromGregorian(e.examDate).key;
-      markers[k] = (markers[k] ?? const DayMarkers())
-          .merge(const DayMarkers(exam: true));
+      markers[k] = (markers[k] ?? const DayMarkers()).merge(
+        const DayMarkers(exam: true),
+      );
     }
 
     final maxMinutes = minutes.values.fold<int>(0, (a, b) => b > a ? b : a);
@@ -101,43 +104,52 @@ class JalaliMonthView extends ConsumerWidget {
     return NBox(
       color: N.white,
       padding: EdgeInsets.fromLTRB(
-          compact ? 12 : 14, compact ? 12 : 16, compact ? 12 : 14, 14),
+        compact ? 12 : 14,
+        compact ? 12 : 16,
+        compact ? 12 : 14,
+        14,
+      ),
       radius: compact ? N.radiusSmall : N.radius,
       shadowOffset: compact ? const Offset(4, 4) : const Offset(6, 6),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        _MonthBar(
-          shown: shown,
-          isCurrentMonth:
-              shown.year == today.year && shown.month == today.month,
-          onPrev:
-              compact ? null : () => onChangeMonth?.call(shown.addMonths(-1)),
-          onNext:
-              compact ? null : () => onChangeMonth?.call(shown.addMonths(1)),
-          onToday: compact
-              ? null
-              : () {
-                  onChangeMonth?.call(today.monthStart);
-                  onSelectDay?.call(today.toGregorian());
-                },
-        ),
-        SizedBox(height: compact ? 10 : 16),
-        _WeekdayRow(s: s, compact: compact),
-        const SizedBox(height: compact ? 6 : 10),
-        _Grid(
-          shown: shown,
-          today: today,
-          selected: selected,
-          minutes: minutes,
-          markers: markers,
-          maxMinutes: maxMinutes,
-          compact: compact,
-          onTap: onSelectDay,
-        ),
-        if (goal > 0) ...[
-          SizedBox(height: compact ? 12 : 18),
-          _MonthProgress(total: monthTotal, goal: goal, s: s),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _MonthBar(
+            shown: shown,
+            isCurrentMonth:
+                shown.year == today.year && shown.month == today.month,
+            onPrev: compact
+                ? null
+                : () => onChangeMonth?.call(shown.addMonths(-1)),
+            onNext: compact
+                ? null
+                : () => onChangeMonth?.call(shown.addMonths(1)),
+            onToday: compact
+                ? null
+                : () {
+                    onChangeMonth?.call(today.monthStart);
+                    onSelectDay?.call(today.toGregorian());
+                  },
+          ),
+          SizedBox(height: compact ? 10 : 16),
+          _WeekdayRow(s: s, compact: compact),
+          const SizedBox(height: compact ? 6 : 10),
+          _Grid(
+            shown: shown,
+            today: today,
+            selected: selected,
+            minutes: minutes,
+            markers: markers,
+            maxMinutes: maxMinutes,
+            compact: compact,
+            onTap: onSelectDay,
+          ),
+          if (goal > 0) ...[
+            SizedBox(height: compact ? 12 : 18),
+            _MonthProgress(total: monthTotal, goal: goal, s: s),
+          ],
         ],
-      ]),
+      ),
     );
   }
 }
@@ -164,33 +176,37 @@ class _MonthBar extends StatelessWidget {
         '${s.monthName(shown.month)} ${digitsOf('${shown.year}', fa: s.isFa)}';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: Row(children: [
-      if (onPrev != null)
-        _RoundButton(icon: Icons.chevron_right, onTap: onPrev!)
-      else
-        const SizedBox(width: 0),
-      Expanded(
-        child: Text(
-          title,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: N.title.copyWith(fontSize: 17),
-        ),
+      child: Row(
+        children: [
+          if (onPrev != null)
+            _RoundButton(icon: Icons.chevron_right, onTap: onPrev!)
+          else
+            const SizedBox(width: 0),
+          Expanded(
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: N.title.copyWith(fontSize: 17),
+            ),
+          ),
+          if (onNext != null)
+            _RoundButton(icon: Icons.chevron_left, onTap: onNext!)
+          else
+            const SizedBox(width: 0),
+          if (onToday != null) ...[
+            const SizedBox(width: 6),
+            GestureDetector(
+              onTap: onToday,
+              child: NBadge(
+                s.t('today'),
+                color: isCurrentMonth ? N.lime : N.paperAlt,
+              ),
+            ),
+          ],
+        ],
       ),
-      if (onNext != null)
-        _RoundButton(icon: Icons.chevron_left, onTap: onNext!)
-      else
-        const SizedBox(width: 0),
-      if (onToday != null) ...[
-        const SizedBox(width: 6),
-        GestureDetector(
-          onTap: onToday,
-          child: NBadge(s.t('today'),
-              color: isCurrentMonth ? N.lime : N.paperAlt),
-        ),
-      ],
-    ]),
     );
   }
 }
@@ -273,17 +289,17 @@ class _Grid extends StatelessWidget {
     final days = lengthOfMonth(shown.year, shown.month);
     final cells = ((lead + days) / 7).ceil() * 7;
 
-    return Column(children: [
-      for (var row = 0; row < cells ~/ 7; row++)
-        Row(
-          children: [
-            for (var col = 0; col < 7; col++)
-              Expanded(
-                child: _cell(context, row * 7 + col - lead + 1),
-              ),
-          ],
-        ),
-    ]);
+    return Column(
+      children: [
+        for (var row = 0; row < cells ~/ 7; row++)
+          Row(
+            children: [
+              for (var col = 0; col < 7; col++)
+                Expanded(child: _cell(context, row * 7 + col - lead + 1)),
+            ],
+          ),
+      ],
+    );
   }
 
   Widget _cell(BuildContext context, int dayNumber) {
@@ -305,10 +321,10 @@ class _Grid extends StatelessWidget {
     final base = isToday
         ? N.lime
         : isSelected
-            ? N.pink
-            : (intensity == 0
-                ? Colors.transparent
-                : N.lime.withValues(alpha: 0.18 * intensity));
+        ? N.pink
+        : (intensity == 0
+              ? Colors.transparent
+              : N.lime.withValues(alpha: 0.18 * intensity));
 
     final cell = Container(
       height: size,
@@ -322,29 +338,32 @@ class _Grid extends StatelessWidget {
             : null,
         boxShadow: isToday ? N.shadow(const Offset(2, 2)) : null,
       ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text(
-          digitsOf('$dayNumber', fa: S.of(context).isFa),
-          style: (compact ? N.label : N.body).copyWith(
-            fontSize: compact ? 11 : 14,
-            fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
-          ),
-        ),
-        if (!compact) ...[
-          const SizedBox(height: 2),
-          SizedBox(
-            height: 6,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (studied > 0) _dot(N.ink),
-                if (m?.task ?? false) _dot(N.blue),
-                if (m?.exam ?? false) _dot(N.pink),
-              ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            digitsOf('$dayNumber', fa: S.of(context).isFa),
+            style: (compact ? N.label : N.body).copyWith(
+              fontSize: compact ? 11 : 14,
+              fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
             ),
           ),
+          if (!compact) ...[
+            const SizedBox(height: 2),
+            SizedBox(
+              height: 6,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (studied > 0) _dot(N.ink),
+                  if (m?.task ?? false) _dot(N.blue),
+                  if (m?.exam ?? false) _dot(N.pink),
+                ],
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
 
     if (compact || onTap == null) return cell;
@@ -357,11 +376,11 @@ class _Grid extends StatelessWidget {
   }
 
   Widget _dot(Color c) => Container(
-        width: 5,
-        height: 5,
-        margin: const EdgeInsets.symmetric(horizontal: 1),
-        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-      );
+    width: 5,
+    height: 5,
+    margin: const EdgeInsets.symmetric(horizontal: 1),
+    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+  );
 }
 
 class _MonthProgress extends StatelessWidget {
@@ -378,18 +397,25 @@ class _MonthProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pct = goal <= 0 ? 0.0 : (total / goal).clamp(0.0, 1.0);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        Text(
-          '${digitsOf('$total', fa: s.isFa)} / ${digitsOf('$goal', fa: s.isFa)} ${s.t('min')}',
-          style: N.label.copyWith(fontSize: 11),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Text(
+              '${digitsOf('$total', fa: s.isFa)} / ${digitsOf('$goal', fa: s.isFa)} ${s.t('min')}',
+              style: N.label.copyWith(fontSize: 11),
+            ),
+            const Spacer(),
+            Text(
+              '${digitsOf('${(pct * 100).round()}', fa: s.isFa)}٪',
+              style: N.label.copyWith(fontSize: 11),
+            ),
+          ],
         ),
-        const Spacer(),
-        Text('${digitsOf('${(pct * 100).round()}', fa: s.isFa)}٪',
-            style: N.label.copyWith(fontSize: 11)),
-      ]),
-      const SizedBox(height: 6),
-      NProgressBar(value: pct, color: N.pink, height: 12),
-    ]);
+        const SizedBox(height: 6),
+        NProgressBar(value: pct, color: N.pink, height: 12),
+      ],
+    );
   }
 }

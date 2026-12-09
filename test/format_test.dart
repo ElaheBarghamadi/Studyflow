@@ -45,13 +45,17 @@ void main() {
 
     test('same day is zero regardless of the time', () {
       expect(
-          daysBetween(DateTime(2026, 5, 10, 8), DateTime(2026, 5, 10, 22)), 0);
+        daysBetween(DateTime(2026, 5, 10, 8), DateTime(2026, 5, 10, 22)),
+        0,
+      );
     });
 
     test('survives a DST change (23-hour day)', () {
       // Europe/Berlin switches to summer time on 2026-03-29.
       expect(
-          daysBetween(DateTime(2026, 3, 28, 23), DateTime(2026, 3, 29, 1)), 1);
+        daysBetween(DateTime(2026, 3, 28, 23), DateTime(2026, 3, 29, 1)),
+        1,
+      );
     });
   });
 

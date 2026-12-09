@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../features/calendar/jalali_date_picker.dart';
 import 'design.dart';
 import 'strings.dart';
@@ -76,10 +77,7 @@ class _PressableState extends State<_Pressable> {
       },
       child: AnimatedPadding(
         duration: const Duration(milliseconds: 90),
-        padding: EdgeInsets.only(
-          top: _down ? 4 : 0,
-          left: _down ? 4 : 0,
-        ),
+        padding: EdgeInsets.only(top: _down ? 4 : 0, left: _down ? 4 : 0),
         child: widget.child,
       ),
     );
@@ -125,8 +123,9 @@ class NButton extends StatelessWidget {
             color: fill,
             borderRadius: BorderRadius.circular(N.radiusSmall),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow:
-                N.shadow(small ? const Offset(3, 3) : const Offset(5, 5)),
+            boxShadow: N.shadow(
+              small ? const Offset(3, 3) : const Offset(5, 5),
+            ),
           ),
           child: Row(
             mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
@@ -159,12 +158,7 @@ class NButton extends StatelessWidget {
 
 /// Small sticker-style tag (e.g. "پومودورو", "۳ از ۴").
 class NBadge extends StatelessWidget {
-  const NBadge(
-    this.text, {
-    super.key,
-    Color? color,
-    this.icon,
-  });
+  const NBadge(this.text, {super.key, Color? color, this.icon});
 
   final String text;
   final Color? color;
@@ -179,21 +173,28 @@ class NBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: N.ink, width: 2),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[
-          Icon(icon, size: 13, color: N.onAccent),
-          const SizedBox(width: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 13, color: N.onAccent),
+            const SizedBox(width: 4),
+          ],
+          Text(text, style: N.label.copyWith(fontSize: 12, color: N.onAccent)),
         ],
-        Text(text, style: N.label.copyWith(fontSize: 12, color: N.onAccent)),
-      ]),
+      ),
     );
   }
 }
 
 /// Page header used by every screen: big ink title plus an optional subtitle.
 class NPageHeader extends StatelessWidget {
-  const NPageHeader(
-      {super.key, required this.title, this.subtitle, this.trailing});
+  const NPageHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+  });
 
   final String title;
   final String? subtitle;
@@ -203,26 +204,31 @@ class NPageHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: N.hero),
-              if (subtitle != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 3),
-                  child: Text(
-                    subtitle!,
-                    style: N.body
-                        .copyWith(fontSize: 12, fontWeight: FontWeight.w700),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: N.hero),
+                if (subtitle != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(
+                      subtitle!,
+                      style: N.body.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-        if (trailing != null) trailing!,
-      ]),
+          if (trailing != null) trailing!,
+        ],
+      ),
     );
   }
 }
@@ -298,26 +304,28 @@ class NSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [
-      Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(
-          color: color ?? N.lime,
-          borderRadius: BorderRadius.circular(3),
-          border: Border.all(color: N.ink, width: 2),
+    return Row(
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color ?? N.lime,
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(color: N.ink, width: 2),
+          ),
         ),
-      ),
-      const SizedBox(width: 10),
-      Flexible(
-        child: Text(
-          text,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: N.title,
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: N.title,
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
@@ -345,76 +353,81 @@ Future<Map<String, String>?> formDialog(
         content: Form(
           key: formKey,
           child: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              for (final f in fields)
-                Padding(
-                  padding: const EdgeInsets.only(top: 14),
-                  child: TextFormField(
-                    controller: ctrls[f.key],
-                    autofocus: f == fields.first,
-                    cursorColor: N.ink,
-                    keyboardType: f.number
-                        ? const TextInputType.numberWithOptions(decimal: true)
-                        : f.key == 'body'
-                            ? TextInputType.multiline
-                            : TextInputType.text,
-                    maxLines: f.key == 'body' ? 5 : 1,
-                    textInputAction: f == fields.last
-                        ? TextInputAction.done
-                        : TextInputAction.next,
-                    decoration: InputDecoration(labelText: f.label),
-                    validator: (v) {
-                      final text = (v ?? '').trim();
-                      // Only the first field (the name/title) is mandatory.
-                      if (f == fields.first && text.isEmpty) {
-                        return s.t('required');
-                      }
-                      if (f.number &&
-                          text.isNotEmpty &&
-                          double.tryParse(text) == null) {
-                        return s.t('invalidNumber');
-                      }
-                      return null;
-                    },
-                    onFieldSubmitted: (_) {
-                      if (f == fields.last &&
-                          formKey.currentState!.validate()) {
-                        Navigator.pop(ctx, {
-                          for (final e in ctrls.entries)
-                            e.key: e.value.text.trim(),
-                        });
-                      }
-                    },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final f in fields)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: TextFormField(
+                      controller: ctrls[f.key],
+                      autofocus: f == fields.first,
+                      cursorColor: N.ink,
+                      keyboardType: f.number
+                          ? const TextInputType.numberWithOptions(decimal: true)
+                          : f.key == 'body'
+                          ? TextInputType.multiline
+                          : TextInputType.text,
+                      maxLines: f.key == 'body' ? 5 : 1,
+                      textInputAction: f == fields.last
+                          ? TextInputAction.done
+                          : TextInputAction.next,
+                      decoration: InputDecoration(labelText: f.label),
+                      validator: (v) {
+                        final text = (v ?? '').trim();
+                        // Only the first field (the name/title) is mandatory.
+                        if (f == fields.first && text.isEmpty) {
+                          return s.t('required');
+                        }
+                        if (f.number &&
+                            text.isNotEmpty &&
+                            double.tryParse(text) == null) {
+                          return s.t('invalidNumber');
+                        }
+                        return null;
+                      },
+                      onFieldSubmitted: (_) {
+                        if (f == fields.last &&
+                            formKey.currentState!.validate()) {
+                          Navigator.pop(ctx, {
+                            for (final e in ctrls.entries)
+                              e.key: e.value.text.trim(),
+                          });
+                        }
+                      },
+                    ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
         actions: [
-          Row(children: [
-            Expanded(
-              child: NButton(
-                label: s.t('cancel'),
-                color: N.white,
-                expanded: true,
-                onPressed: () => Navigator.pop(ctx),
+          Row(
+            children: [
+              Expanded(
+                child: NButton(
+                  label: s.t('cancel'),
+                  color: N.white,
+                  expanded: true,
+                  onPressed: () => Navigator.pop(ctx),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: NButton(
-                label: s.t('save'),
-                expanded: true,
-                onPressed: () {
-                  if (!formKey.currentState!.validate()) return;
-                  Navigator.pop(ctx, {
-                    for (final e in ctrls.entries) e.key: e.value.text.trim(),
-                  });
-                },
+              const SizedBox(width: 12),
+              Expanded(
+                child: NButton(
+                  label: s.t('save'),
+                  expanded: true,
+                  onPressed: () {
+                    if (!formKey.currentState!.validate()) return;
+                    Navigator.pop(ctx, {
+                      for (final e in ctrls.entries) e.key: e.value.text.trim(),
+                    });
+                  },
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
         ],
       );
     },
@@ -465,25 +478,27 @@ Future<bool> confirm(
       content: Text(message, style: N.body.copyWith(fontSize: 15)),
       actionsPadding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
       actions: [
-        Row(children: [
-          Expanded(
-            child: NButton(
-              label: s.t('cancel'),
-              color: N.white,
-              expanded: true,
-              onPressed: () => Navigator.pop(ctx, false),
+        Row(
+          children: [
+            Expanded(
+              child: NButton(
+                label: s.t('cancel'),
+                color: N.white,
+                expanded: true,
+                onPressed: () => Navigator.pop(ctx, false),
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: NButton(
-              label: okLabel,
-              color: N.pink,
-              expanded: true,
-              onPressed: () => Navigator.pop(ctx, true),
+            const SizedBox(width: 12),
+            Expanded(
+              child: NButton(
+                label: okLabel,
+                color: N.pink,
+                expanded: true,
+                onPressed: () => Navigator.pop(ctx, true),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
       ],
     ),
   );
@@ -492,10 +507,12 @@ Future<bool> confirm(
 
 Future<bool> confirmDelete(BuildContext context) {
   final s = S.of(context);
-  return confirm(context,
-      title: s.t('delete'),
-      message: s.t('confirmDelete'),
-      okLabel: s.t('delete'));
+  return confirm(
+    context,
+    title: s.t('delete'),
+    message: s.t('confirmDelete'),
+    okLabel: s.t('delete'),
+  );
 }
 
 /// Empty state: sticker card instead of a lonely line of text.
@@ -522,15 +539,15 @@ class EmptyState extends StatelessWidget {
         child: NBox(
           color: N.white,
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 40, color: N.ink),
-            const SizedBox(height: 10),
-            Text(message ?? S.of(context).t('empty'), style: N.title),
-            if (action != null) ...[
-              const SizedBox(height: 18),
-              action!,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 40, color: N.ink),
+              const SizedBox(height: 10),
+              Text(message ?? S.of(context).t('empty'), style: N.title),
+              if (action != null) ...[const SizedBox(height: 18), action!],
             ],
-          ]),
+          ),
         ),
       ),
     );

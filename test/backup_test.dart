@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/data/database.dart';
@@ -16,8 +17,10 @@ void main() {
     await b.importJson(json);
     expect((await b.db.select(b.db.subjects).get()).single.name, 'Math');
     expect((await b.db.select(b.db.notes).get()).single.body, 'body');
-    expect((await b.db.select(b.db.tasks).get()).single.dueDate,
-        DateTime(2026, 1, 2));
+    expect(
+      (await b.db.select(b.db.tasks).get()).single.dueDate,
+      DateTime(2026, 1, 2),
+    );
     await a.db.close();
     await b.db.close();
   });
@@ -40,8 +43,10 @@ void main() {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     expect(() => r.importJson('nope'), throwsFormatException);
     expect(() => r.importJson('{"version":2}'), throwsFormatException);
-    expect(() => r.importJson('{"version":1,"subjects":[{"id":"x"}]}'),
-        throwsFormatException);
+    expect(
+      () => r.importJson('{"version":1,"subjects":[{"id":"x"}]}'),
+      throwsFormatException,
+    );
     expect(await r.db.select(r.db.subjects).get(), isEmpty);
     await r.db.close();
   });
@@ -58,7 +63,7 @@ void main() {
           'colorValue': 1,
           'weeklyGoalMinutes': 0,
           'archived': false,
-          'createdAt': 0
+          'createdAt': 0,
         },
       ],
       'tasks': [
@@ -68,7 +73,7 @@ void main() {
           'title': 'x',
           'dueDate': 'not-a-date',
           'priority': 1,
-          'done': false
+          'done': false,
         },
       ],
     });
@@ -82,29 +87,35 @@ void main() {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     await r.addSubject('Old', 1, 0);
     final id = (await r.db.select(r.db.subjects).get()).single.id;
-    await r.importJson(jsonEncode({
-      'version': 1,
-      'subjects': [
-        {
-          'id': id,
-          'name': 'New',
-          'colorValue': 1,
-          'weeklyGoalMinutes': 0,
-          'archived': false,
-          'createdAt': 0
-        },
-      ],
-    }));
+    await r.importJson(
+      jsonEncode({
+        'version': 1,
+        'subjects': [
+          {
+            'id': id,
+            'name': 'New',
+            'colorValue': 1,
+            'weeklyGoalMinutes': 0,
+            'archived': false,
+            'createdAt': 0,
+          },
+        ],
+      }),
+    );
     expect((await r.db.select(r.db.subjects).get()).single.name, 'New');
     await r.db.close();
   });
 
-  test('large weekly goal values are stored as-is (no overflow / truncation)',
-      () async {
-    final r = Repo(AppDatabase(NativeDatabase.memory()));
-    await r.addSubject('Big', 1, 100000);
-    expect((await r.db.select(r.db.subjects).get()).single.weeklyGoalMinutes,
-        100000);
-    await r.db.close();
-  });
+  test(
+    'large weekly goal values are stored as-is (no overflow / truncation)',
+    () async {
+      final r = Repo(AppDatabase(NativeDatabase.memory()));
+      await r.addSubject('Big', 1, 100000);
+      expect(
+        (await r.db.select(r.db.subjects).get()).single.weeklyGoalMinutes,
+        100000,
+      );
+      await r.db.close();
+    },
+  );
 }
