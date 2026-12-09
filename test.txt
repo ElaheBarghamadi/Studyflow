@@ -1,0 +1,169 @@
+00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart
+00:00 +0: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
+00:00 +1: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
+00:00 +2: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
+00:00 +3: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
+00:00 +4: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
+00:00 +5: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
+00:00 +6: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+00:00 +7: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
+00:00 +8: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +9: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +10: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +11: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
+00:00 +12: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +13: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +14: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +15: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
+00:00 +16: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+00:00 +17: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
+00:00 +18: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
+00:00 +19: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
+00:00 +20: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: toFaDigits only touches ASCII digits
+00:00 +21: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: trimNum drops trailing zeros
+Error: Couldn't resolve the package 'material_ui' in 'package:material_ui/material_ui.dart'.
+test/widget_test.dart:9:8: Error: Not found: 'package:material_ui/material_ui.dart'
+import 'package:material_ui/material_ui.dart';
+       ^
+00:00 +22: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
+00:00 +23: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
+00:00 +24: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
+test/widget_test.dart:16:35: Error: Couldn't find constructor 'MyApp'.
+    await tester.pumpWidget(const MyApp());
+                                  ^^^^^
+test/widget_test.dart:23:34: Error: Undefined name 'Icons'.
+    await tester.tap(find.byIcon(Icons.add));
+                                 ^^^^^
+lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+ - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+        beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                   ^^^^^^^^^^^^^^^
+lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+ - 'Object' is from 'dart:core'.
+Try correcting the operator to an existing operator, or defining a '[]' operator.
+          for (final e in (decoded[k] as List? ?? const []))
+                                  ^
+00:02 +25 -1: loading /home/runner/work/Studyflow/Studyflow/test/widget_test.dart [E]
+  Failed to load "/home/runner/work/Studyflow/Studyflow/test/widget_test.dart":
+  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/widget_test.dart: Error: Couldn't resolve the package 'material_ui' in 'package:material_ui/material_ui.dart'.
+  test/widget_test.dart:9:8: Error: Not found: 'package:material_ui/material_ui.dart'
+  import 'package:material_ui/material_ui.dart';
+         ^
+  test/widget_test.dart:16:35: Error: Couldn't find constructor 'MyApp'.
+      await tester.pumpWidget(const MyApp());
+                                    ^^^^^
+  test/widget_test.dart:23:34: Error: Undefined name 'Icons'.
+      await tester.tap(find.byIcon(Icons.add));
+                                   ^^^^^
+  lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+   - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+          beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                     ^^^^^^^^^^^^^^^
+  lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+   - 'Object' is from 'dart:core'.
+  Try correcting the operator to an existing operator, or defining a '[]' operator.
+            for (final e in (decoded[k] as List? ?? const []))
+                                    ^
+  .
+lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+ - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+        beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                   ^^^^^^^^^^^^^^^
+lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+ - 'Object' is from 'dart:core'.
+Try correcting the operator to an existing operator, or defining a '[]' operator.
+          for (final e in (decoded[k] as List? ?? const []))
+                                  ^
+00:04 +25 -2: loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart [E]
+  Failed to load "/home/runner/work/Studyflow/Studyflow/test/app_test.dart":
+  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/app_test.dart: lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+   - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+          beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                     ^^^^^^^^^^^^^^^
+  lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+   - 'Object' is from 'dart:core'.
+  Try correcting the operator to an existing operator, or defining a '[]' operator.
+            for (final e in (decoded[k] as List? ?? const []))
+                                    ^
+  .
+lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+ - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+        beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                   ^^^^^^^^^^^^^^^
+lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+ - 'Object' is from 'dart:core'.
+Try correcting the operator to an existing operator, or defining a '[]' operator.
+          for (final e in (decoded[k] as List? ?? const []))
+                                  ^
+00:06 +25 -3: loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart [E]
+  Failed to load "/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart":
+  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+   - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+          beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                     ^^^^^^^^^^^^^^^
+  lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+   - 'Object' is from 'dart:core'.
+  Try correcting the operator to an existing operator, or defining a '[]' operator.
+            for (final e in (decoded[k] as List? ?? const []))
+                                    ^
+  .
+lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+ - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+        beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                   ^^^^^^^^^^^^^^^
+lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+ - 'Object' is from 'dart:core'.
+Try correcting the operator to an existing operator, or defining a '[]' operator.
+          for (final e in (decoded[k] as List? ?? const []))
+                                  ^
+00:07 +25 -4: loading /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart [E]
+  Failed to load "/home/runner/work/Studyflow/Studyflow/test/smoke_test.dart":
+  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+   - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+          beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                     ^^^^^^^^^^^^^^^
+  lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+   - 'Object' is from 'dart:core'.
+  Try correcting the operator to an existing operator, or defining a '[]' operator.
+            for (final e in (decoded[k] as List? ?? const []))
+                                    ^
+  .
+lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+ - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+        beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                   ^^^^^^^^^^^^^^^
+lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+ - 'Object' is from 'dart:core'.
+Try correcting the operator to an existing operator, or defining a '[]' operator.
+          for (final e in (decoded[k] as List? ?? const []))
+                                  ^
+00:09 +25 -5: loading /home/runner/work/Studyflow/Studyflow/test/backup_test.dart [E]
+  Failed to load "/home/runner/work/Studyflow/Studyflow/test/backup_test.dart":
+  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/backup_test.dart: lib/data/database.dart:122:36: Error: The method 'customStatement' isn't defined for the type 'OpeningDetails'.
+   - 'OpeningDetails' is from 'package:drift/src/runtime/query_builder/query_builder.dart' ('../../../.pub-cache/hosted/pub.dev/drift-2.31.0/lib/src/runtime/query_builder/query_builder.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'customStatement'.
+          beforeOpen: (d) async => d.customStatement('PRAGMA foreign_keys = ON'),
+                                     ^^^^^^^^^^^^^^^
+  lib/data/repository.dart:122:35: Error: The operator '[]' isn't defined for the type 'Object?'.
+   - 'Object' is from 'dart:core'.
+  Try correcting the operator to an existing operator, or defining a '[]' operator.
+            for (final e in (decoded[k] as List? ?? const []))
+                                    ^
+  .
+00:09 +25 -5: Some tests failed.
+
+Failing tests:
+  /home/runner/work/Studyflow/Studyflow/test/app_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart
+  /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/backup_test.dart
+  /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart
+  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart
+  /home/runner/work/Studyflow/Studyflow/test/widget_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/widget_test.dart
