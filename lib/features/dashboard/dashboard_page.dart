@@ -20,8 +20,9 @@ class DashboardPage extends ConsumerWidget {
     int minutes(Iterable<int> secs) => secs.fold<int>(0, (a, b) => a + b) ~/ 60;
     String num(int n) => digitsOf('$n', fa: s.isFa);
 
-    final todayMin =
-        minutes(sessions.where((x) => !x.startedAt.isBefore(today)).map((x) => x.durationSeconds));
+    final todayMin = minutes(sessions
+        .where((x) => !x.startedAt.isBefore(today))
+        .map((x) => x.durationSeconds));
     final weekMin = minutes(sessions.map((x) => x.durationSeconds));
     final pending = tasks.where((t) => !t.done).length;
     final upcoming = exams.where((e) => !e.examDate.isBefore(today)).toList()
@@ -30,7 +31,8 @@ class DashboardPage extends ConsumerWidget {
     Widget card(String title, String value, {Widget? extra}) => Card(
           child: Padding(
             padding: const EdgeInsets.all(20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(title, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: 8),
               Text(value, style: Theme.of(context).textTheme.headlineMedium),

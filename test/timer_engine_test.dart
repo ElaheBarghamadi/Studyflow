@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/features/timer/timer_engine.dart';
 
 void main() {
-  test('stopwatch derives elapsed from timestamps and survives pause/resume', () {
+  test('stopwatch derives elapsed from timestamps and survives pause/resume',
+      () {
     var s = TimerState.idle().start(1000);
     expect(s.elapsedMs(4000), 3000);
     s = s.pause(4000);
@@ -12,7 +13,8 @@ void main() {
   });
 
   test('countdown finishes at target and remaining never goes negative', () {
-    final s = TimerState.idle(mode: TimerMode.countdown, targetMs: 60000).start(0);
+    final s =
+        TimerState.idle(mode: TimerMode.countdown, targetMs: 60000).start(0);
     expect(s.isFinished(59999), isFalse);
     expect(s.isFinished(60000), isTrue);
     expect(s.remainingMs(90000), 0);
@@ -73,6 +75,7 @@ void main() {
   test('idle targets: stopwatch has none, countdown defaults to 25 min', () {
     expect(TimerState.idle().targetMs, isNull);
     expect(TimerState.idle(mode: TimerMode.countdown).targetMs, 25 * 60 * 1000);
-    expect(TimerState.idle(mode: TimerMode.pomodoro).targetMs, PomodoroConfig.focusMs);
+    expect(TimerState.idle(mode: TimerMode.pomodoro).targetMs,
+        PomodoroConfig.focusMs);
   });
 }

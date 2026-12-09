@@ -16,7 +16,8 @@ void main() {
     await b.importJson(json);
     expect((await b.db.select(b.db.subjects).get()).single.name, 'Math');
     expect((await b.db.select(b.db.notes).get()).single.body, 'body');
-    expect((await b.db.select(b.db.tasks).get()).single.dueDate, DateTime(2026, 1, 2));
+    expect((await b.db.select(b.db.tasks).get()).single.dueDate,
+        DateTime(2026, 1, 2));
     await a.db.close();
     await b.db.close();
   });
@@ -51,10 +52,24 @@ void main() {
     final bad = jsonEncode({
       'version': 1,
       'subjects': [
-        {'id': 1, 'name': 'Math', 'colorValue': 1, 'weeklyGoalMinutes': 0, 'archived': false, 'createdAt': 0},
+        {
+          'id': 1,
+          'name': 'Math',
+          'colorValue': 1,
+          'weeklyGoalMinutes': 0,
+          'archived': false,
+          'createdAt': 0
+        },
       ],
       'tasks': [
-        {'id': 1, 'subjectId': null, 'title': 'x', 'dueDate': 'not-a-date', 'priority': 1, 'done': false},
+        {
+          'id': 1,
+          'subjectId': null,
+          'title': 'x',
+          'dueDate': 'not-a-date',
+          'priority': 1,
+          'done': false
+        },
       ],
     });
     await expectLater(r.importJson(bad), throwsFormatException);
@@ -70,17 +85,26 @@ void main() {
     await r.importJson(jsonEncode({
       'version': 1,
       'subjects': [
-        {'id': id, 'name': 'New', 'colorValue': 1, 'weeklyGoalMinutes': 0, 'archived': false, 'createdAt': 0},
+        {
+          'id': id,
+          'name': 'New',
+          'colorValue': 1,
+          'weeklyGoalMinutes': 0,
+          'archived': false,
+          'createdAt': 0
+        },
       ],
     }));
     expect((await r.db.select(r.db.subjects).get()).single.name, 'New');
     await r.db.close();
   });
 
-  test('large weekly goal values are stored as-is (no overflow / truncation)', () async {
+  test('large weekly goal values are stored as-is (no overflow / truncation)',
+      () async {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     await r.addSubject('Big', 1, 100000);
-    expect((await r.db.select(r.db.subjects).get()).single.weeklyGoalMinutes, 100000);
+    expect((await r.db.select(r.db.subjects).get()).single.weeklyGoalMinutes,
+        100000);
     await r.db.close();
   });
 }

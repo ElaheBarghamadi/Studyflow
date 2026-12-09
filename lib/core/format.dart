@@ -23,8 +23,7 @@ String fmtHms(int ms, {bool fa = false}) {
   final total = ms ~/ 1000;
   final h = total ~/ 3600, m = (total % 3600) ~/ 60, s = total % 60;
   String two(int n) => n.toString().padLeft(2, '0');
-  final text =
-      h > 0 ? '${two(h)}:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
+  final text = h > 0 ? '${two(h)}:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
   return digitsOf(text, fa: fa);
 }
 

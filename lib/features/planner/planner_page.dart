@@ -22,9 +22,10 @@ class PlannerPage extends ConsumerWidget {
         tooltip: s.t('addTask'),
         child: const Icon(Icons.add),
         onPressed: () async {
-          final r = await formDialog(
-              context, s.t('addTask'), [(key: 'title', label: s.t('title'), number: false)]);
-          if (r == null || r['title']!.trim().isEmpty || !context.mounted) return;
+          final r = await formDialog(context, s.t('addTask'),
+              [(key: 'title', label: s.t('title'), number: false)]);
+          if (r == null || r['title']!.trim().isEmpty || !context.mounted)
+            return;
           final due = await pickDate(context); // optional: cancel = no due date
           await repo.addTask(r['title']!.trim(), due);
         },
@@ -46,14 +47,16 @@ class PlannerPage extends ConsumerWidget {
                 onChanged: (_) => repo.toggleTask(t),
                 title: Text(t.title,
                     style: t.done
-                        ? const TextStyle(decoration: TextDecoration.lineThrough)
+                        ? const TextStyle(
+                            decoration: TextDecoration.lineThrough)
                         : null),
                 subtitle: t.dueDate == null
                     ? null
                     : Text(
                         fmtDate(t.dueDate!, jalali: s.isFa),
                         style: overdue
-                            ? TextStyle(color: Theme.of(context).colorScheme.error)
+                            ? TextStyle(
+                                color: Theme.of(context).colorScheme.error)
                             : null,
                       ),
                 secondary: IconButton(

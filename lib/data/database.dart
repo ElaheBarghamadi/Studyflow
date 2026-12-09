@@ -6,7 +6,8 @@ part 'database.g.dart';
 class Subjects extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(min: 1, max: 80)();
-  IntColumn get colorValue => integer().withDefault(const Constant(0xFF2F80ED))();
+  IntColumn get colorValue =>
+      integer().withDefault(const Constant(0xFF2F80ED))();
   IntColumn get weeklyGoalMinutes => integer().withDefault(const Constant(0))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -14,7 +15,8 @@ class Subjects extends Table {
 
 class Topics extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer().references(Subjects, #id, onDelete: KeyAction.cascade)();
+  IntColumn get subjectId =>
+      integer().references(Subjects, #id, onDelete: KeyAction.cascade)();
   TextColumn get title => text()();
   BoolColumn get done => boolean().withDefault(const Constant(false))();
 }
@@ -22,7 +24,9 @@ class Topics extends Table {
 @TableIndex(name: 'idx_sessions_started', columns: {#startedAt})
 class StudySessions extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer().nullable().references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer()
+      .nullable()
+      .references(Subjects, #id, onDelete: KeyAction.setNull)();
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime()();
   IntColumn get durationSeconds => integer()();
@@ -49,7 +53,9 @@ class TimerSnapshots extends Table {
 
 class Exams extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer().nullable().references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer()
+      .nullable()
+      .references(Subjects, #id, onDelete: KeyAction.setNull)();
   TextColumn get title => text()();
   DateTimeColumn get examDate => dateTime()();
   RealColumn get score => real().nullable()();
@@ -58,7 +64,9 @@ class Exams extends Table {
 
 class Tasks extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer().nullable().references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer()
+      .nullable()
+      .references(Subjects, #id, onDelete: KeyAction.setNull)();
   TextColumn get title => text()();
   DateTimeColumn get dueDate => dateTime().nullable()();
   IntColumn get priority => integer().withDefault(const Constant(1))();
@@ -67,7 +75,9 @@ class Tasks extends Table {
 
 class Notes extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get subjectId => integer().nullable().references(Subjects, #id, onDelete: KeyAction.setNull)();
+  IntColumn get subjectId => integer()
+      .nullable()
+      .references(Subjects, #id, onDelete: KeyAction.setNull)();
   TextColumn get title => text()();
   TextColumn get body => text().withDefault(const Constant(''))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
@@ -77,7 +87,9 @@ class Goals extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get kind => text()(); // daily | weekly
   IntColumn get targetMinutes => integer()();
-  IntColumn get subjectId => integer().nullable().references(Subjects, #id, onDelete: KeyAction.cascade)();
+  IntColumn get subjectId => integer()
+      .nullable()
+      .references(Subjects, #id, onDelete: KeyAction.cascade)();
 }
 
 class AppSettings extends Table {
@@ -88,11 +100,19 @@ class AppSettings extends Table {
 }
 
 @DriftDatabase(tables: [
-  Subjects, Topics, StudySessions, TimerSnapshots,
-  Exams, Tasks, Notes, Goals, AppSettings,
+  Subjects,
+  Topics,
+  StudySessions,
+  TimerSnapshots,
+  Exams,
+  Tasks,
+  Notes,
+  Goals,
+  AppSettings,
 ])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? e]) : super(e ?? driftDatabase(name: 'studyflow'));
+  AppDatabase([QueryExecutor? e])
+      : super(e ?? driftDatabase(name: 'studyflow'));
 
   @override
   int get schemaVersion => 1;

@@ -38,22 +38,26 @@ class NotesPage extends ConsumerWidget {
                     title: Text(n.title),
                     subtitle: n.body.isEmpty
                         ? null
-                        : Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        : Text(n.body,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
                     onTap: () async {
                       final r = await formDialog(context, s.t('notes'), fields,
                           initial: {'title': n.title, 'body': n.body});
                       if (r == null || r['title']!.trim().isEmpty) return;
-                      await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
+                      await repo.updateNote(
+                          n.id, r['title']!.trim(), r['body']!);
                     },
                     trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                       IconButton(
                         icon: const Icon(Icons.edit_outlined),
                         tooltip: s.t('save'),
                         onPressed: () async {
-                          final r = await formDialog(context, s.t('notes'), fields,
+                          final r = await formDialog(
+                              context, s.t('notes'), fields,
                               initial: {'title': n.title, 'body': n.body});
                           if (r == null || r['title']!.trim().isEmpty) return;
-                          await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
+                          await repo.updateNote(
+                              n.id, r['title']!.trim(), r['body']!);
                         },
                       ),
                       IconButton(

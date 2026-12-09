@@ -60,7 +60,7 @@ final examsProvider =
 final weekSessionsProvider =
     StreamProvider.autoDispose<List<StudySession>>((ref) {
   final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-  final since = DateTime(now.year, now.month, now.day)
-      .subtract(const Duration(days: 6));
+  final since =
+      DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
   return ref.watch(repoProvider).watchSessionsSince(since);
 });

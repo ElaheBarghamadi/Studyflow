@@ -56,7 +56,9 @@ class SettingsPage extends ConsumerWidget {
           onTap: () async {
             final r = await formDialog(context, s.t('dailyGoal'), [
               (key: 'goal', label: s.t('dailyGoal'), number: true),
-            ], initial: {'goal': '$goal'});
+            ], initial: {
+              'goal': '$goal'
+            });
             if (r == null) return;
             final v = double.tryParse(r['goal']!.trim())?.round();
             if (v == null || v < 0) return;

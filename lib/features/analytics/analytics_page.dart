@@ -15,7 +15,9 @@ class AnalyticsPage extends ConsumerWidget {
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final today = startOfDay(now);
-    final days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
+    final days = [
+      for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))
+    ];
 
     // Bucket by calendar day once, instead of scanning all sessions 7 times.
     final secondsPerDay = <String, int>{};
@@ -23,11 +25,14 @@ class AnalyticsPage extends ConsumerWidget {
       final k = dateKey(x.startedAt);
       secondsPerDay[k] = (secondsPerDay[k] ?? 0) + x.durationSeconds;
     }
-    final perDay = [for (final d in days) (secondsPerDay[dateKey(d)] ?? 0) / 60.0];
+    final perDay = [
+      for (final d in days) (secondsPerDay[dateKey(d)] ?? 0) / 60.0
+    ];
 
     final perSubject = <int?, int>{};
     for (final x in sessions) {
-      perSubject[x.subjectId] = (perSubject[x.subjectId] ?? 0) + x.durationSeconds;
+      perSubject[x.subjectId] =
+          (perSubject[x.subjectId] ?? 0) + x.durationSeconds;
     }
     String nameOf(int? id) {
       for (final x in subjects) {
@@ -54,21 +59,26 @@ class AnalyticsPage extends ConsumerWidget {
                 getTooltipItem: (group, groupIndex, rod, rodIndex) =>
                     BarTooltipItem(
                   '${digitsOf(rod.toY.round().toString(), fa: s.isFa)} ${s.t('min')}',
-                  TextStyle(color: Theme.of(context).colorScheme.onInverseSurface),
+                  TextStyle(
+                      color: Theme.of(context).colorScheme.onInverseSurface),
                 ),
               ),
             ),
             titlesData: FlTitlesData(
-              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-              leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              topTitles:
+                  const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              rightTitles:
+                  const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              leftTitles:
+                  const AxisTitles(sideTitles: SideTitles(showTitles: false)),
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
                   reservedSize: 28,
                   getTitlesWidget: (v, meta) {
                     final i = v.round();
-                    if (i < 0 || i >= days.length) return const SizedBox.shrink();
+                    if (i < 0 || i >= days.length)
+                      return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(digitsOf('${days[i].day}', fa: s.isFa)),
@@ -97,7 +107,8 @@ class AnalyticsPage extends ConsumerWidget {
         for (final e in perSubject.entries)
           ListTile(
             title: Text(nameOf(e.key)),
-            trailing: Text('${digitsOf('${e.value ~/ 60}', fa: s.isFa)} ${s.t('min')}'),
+            trailing: Text(
+                '${digitsOf('${e.value ~/ 60}', fa: s.isFa)} ${s.t('min')}'),
           ),
       ]),
     );
