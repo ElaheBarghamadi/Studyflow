@@ -14,8 +14,10 @@ String t(String key) => S(_fa).t(key);
 void main() {
   void test(String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
-      // Wide enough for the side rail layout.
-      tester.view.physicalSize = const Size(1200, 2400);
+      // Wide enough for the side rail layout. Tall enough that the long lists
+      // (calendar grid, dashboard bands) are laid out on stage: a widget that
+      // never gets built cannot be found by a test.
+      tester.view.physicalSize = const Size(1200, 5200);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
@@ -214,7 +216,8 @@ void main() {
     // A narrow screen: the eight-strong bottom bar has to scroll, and every
     // destination must still be reachable (this used to silently drop three).
     Future<void> pumpPhone(WidgetTester tester) async {
-      tester.view.physicalSize = const Size(390, 844);
+      // A tall phone: the point of these tests is width, not vertical room.
+      tester.view.physicalSize = const Size(390, 1600);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await pumpApp(tester);

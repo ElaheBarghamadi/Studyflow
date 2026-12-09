@@ -77,6 +77,39 @@ class SettingsPage extends ConsumerWidget {
       ),
     );
 
+    Widget stackedRow({
+      required IconData icon,
+      required String title,
+      required List<Widget> options,
+    }) =>
+        NBox(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: N.lime,
+                    borderRadius: BorderRadius.circular(9),
+                    border: Border.all(color: N.ink, width: 2.5),
+                  ),
+                  child: Icon(icon, size: 18, color: N.onAccent),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(title, style: N.title.copyWith(fontSize: 15)),
+                ),
+              ]),
+              const SizedBox(height: 12),
+              Wrap(spacing: 6, runSpacing: 8, children: options),
+            ],
+          ),
+        );
+
     Widget segment(String label, bool active, VoidCallback onTap) =>
         GestureDetector(
           onTap: onTap,
