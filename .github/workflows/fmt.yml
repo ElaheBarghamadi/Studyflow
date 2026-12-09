@@ -1,0 +1,22 @@
+name: fmt
+on:
+  workflow_dispatch:
+  push: {branches: ['arena/**']}
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: flutter create . --platforms=android,windows --project-name studyflow
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format lib test || true
+      - run: flutter analyze --no-fatal-infos > analyze.txt 2>&1 || true
+      - run: flutter test -r expanded > test.txt 2>&1 || true
+      - run: tar czf out.tgz lib test analyze.txt test.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: fmt-out, path: out.tgz}
+      - run: cat analyze.txt; tail -60 test.txt
