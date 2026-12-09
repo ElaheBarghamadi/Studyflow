@@ -1,20 +1,20 @@
 00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart
-00:00 +0: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
-00:00 +1: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
-00:00 +2: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
-00:00 +3: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
-00:00 +4: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
-00:00 +5: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: starting an already running timer is a no-op
-00:00 +6: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
-00:00 +7: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
-00:00 +8: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
-00:00 +9: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
-00:00 +10: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
-00:00 +11: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
-00:00 +12: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
-00:00 +13: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
-00:00 +14: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
-00:00 +15: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +0: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
+00:00 +1: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
+00:00 +2: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
+00:00 +3: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
+00:00 +4: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
+00:00 +5: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
+00:00 +6: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+00:00 +7: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+00:00 +8: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
+00:00 +9: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +10: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+00:00 +11: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
+00:00 +12: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +13: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +14: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+00:00 +15: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
 00:00 +16: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
 00:00 +17: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
 00:00 +18: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
@@ -24,444 +24,34 @@
 00:00 +22: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
 00:00 +23: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
 00:00 +24: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
-test/timer_controller_test.dart:27:14: Error: Expected ';' after this.
-  TimerState get state => container.read(timerProvider);
-             ^^^
-test/timer_controller_test.dart:27:24: Error: A function declaration needs an explicit list of parameters.
-Try adding a parameter list to the function declaration.
-  TimerState get state => container.read(timerProvider);
-                       ^^
-test/timer_controller_test.dart:28:19: Error: 'get' is already declared in this scope.
-  TimerController get controller => container.read(timerProvider.notifier);
-                  ^^^
-test/timer_controller_test.dart:27:14: Context: Previous declaration of 'get'.
-  TimerState get state => container.read(timerProvider);
-             ^^^
-test/timer_controller_test.dart:28:19: Error: Expected ';' after this.
-  TimerController get controller => container.read(timerProvider.notifier);
-                  ^^^
-test/timer_controller_test.dart:28:34: Error: A function declaration needs an explicit list of parameters.
-Try adding a parameter list to the function declaration.
-  TimerController get controller => container.read(timerProvider.notifier);
-                                 ^^
-test/timer_controller_test.dart:31:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-    controller.setMode(TimerMode.countdown);
-               ^^^^^^^
-test/timer_controller_test.dart:32:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-    expect(state.mode, TimerMode.countdown);
-                 ^^^^
-test/timer_controller_test.dart:33:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-    expect(state.targetMs, 25 * 60 * 1000);
-                 ^^^^^^^^
-test/timer_controller_test.dart:35:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-    controller.setCountdownMinutes(15);
-               ^^^^^^^^^^^^^^^^^^^
-test/timer_controller_test.dart:36:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-    expect(state.targetMs, 15 * 60 * 1000);
-                 ^^^^^^^^
-test/timer_controller_test.dart:38:16: Error: The method 'setSubject' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setSubject'.
-    controller.setSubject(3);
-               ^^^^^^^^^^
-test/timer_controller_test.dart:39:18: Error: The getter 'subjectId' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'subjectId'.
-    expect(state.subjectId, 3);
-                 ^^^^^^^^^
-test/timer_controller_test.dart:43:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:44:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-    controller.setMode(TimerMode.countdown);
-               ^^^^^^^
-test/timer_controller_test.dart:45:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-    controller.setCountdownMinutes(5);
-               ^^^^^^^^^^^^^^^^^^^
-test/timer_controller_test.dart:46:16: Error: The method 'setSubject' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setSubject'.
-    controller.setSubject(9);
-               ^^^^^^^^^^
-test/timer_controller_test.dart:48:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-    expect(state.mode, TimerMode.stopwatch);
-                 ^^^^
-test/timer_controller_test.dart:49:18: Error: The getter 'subjectId' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'subjectId'.
-    expect(state.subjectId, isNull);
-                 ^^^^^^^^^
-test/timer_controller_test.dart:50:18: Error: The getter 'isRunning' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'isRunning'.
-    expect(state.isRunning, isTrue);
-                 ^^^^^^^^^
-test/timer_controller_test.dart:54:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:55:29: Error: The getter 'startedAtMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'startedAtMs'.
-    final startedAt = state.startedAtMs;
-                            ^^^^^^^^^^^
-test/timer_controller_test.dart:56:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:57:18: Error: The getter 'startedAtMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'startedAtMs'.
-    expect(state.startedAtMs, startedAt);
-                 ^^^^^^^^^^^
-test/timer_controller_test.dart:61:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:62:22: Error: The method 'pause' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'pause'.
-    await controller.pause();
-                     ^^^^^
-test/timer_controller_test.dart:63:26: Error: The method 'elapsedMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'elapsedMs'.
-    final frozen = state.elapsedMs(DateTime.now().millisecondsSinceEpoch);
-                         ^^^^^^^^^
-test/timer_controller_test.dart:64:18: Error: The getter 'isPaused' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'isPaused'.
-    expect(state.isPaused, isTrue);
-                 ^^^^^^^^
-test/timer_controller_test.dart:67:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:68:18: Error: The getter 'isRunning' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'isRunning'.
-    expect(state.isRunning, isTrue);
-                 ^^^^^^^^^
-test/timer_controller_test.dart:69:18: Error: The getter 'accumulatedMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'accumulatedMs'.
-    expect(state.accumulatedMs, frozen);
-                 ^^^^^^^^^^^^^
-test/timer_controller_test.dart:73:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-    controller.setMode(TimerMode.countdown);
-               ^^^^^^^
-test/timer_controller_test.dart:74:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-    controller.setCountdownMinutes(15);
-               ^^^^^^^^^^^^^^^^^^^
-test/timer_controller_test.dart:75:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:76:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-    await controller.stop();
-                     ^^^^
-test/timer_controller_test.dart:78:18: Error: The getter 'isIdle' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'isIdle'.
-    expect(state.isIdle, isTrue);
-                 ^^^^^^
-test/timer_controller_test.dart:79:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-    expect(state.mode, TimerMode.countdown);
-                 ^^^^
-test/timer_controller_test.dart:80:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-    expect(state.targetMs, 15 * 60 * 1000);
-                 ^^^^^^^^
-test/timer_controller_test.dart:84:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:85:22: Error: The method 'discard' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'discard'.
-    await controller.discard();
-                     ^^^^^^^
-test/timer_controller_test.dart:86:18: Error: The getter 'isIdle' isn't defined for the type 'TimerState Function()'.
- - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-Try correcting the name to the name of an existing getter, or defining a getter or field named 'isIdle'.
-    expect(state.isIdle, isTrue);
-                 ^^^^^^
-test/timer_controller_test.dart:91:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:92:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-    await controller.stop();
-                     ^^^^
-test/timer_controller_test.dart:97:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'start'.
-    await controller.start();
-                     ^^^^^
-test/timer_controller_test.dart:100:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
- - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-    await controller.stop();
-                     ^^^^
 00:02 +25: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:02 +25 -1: loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart [E]
-  Failed to load "/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart":
-  Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: test/timer_controller_test.dart:27:14: Error: Expected ';' after this.
-    TimerState get state => container.read(timerProvider);
-               ^^^
-  test/timer_controller_test.dart:27:24: Error: A function declaration needs an explicit list of parameters.
-  Try adding a parameter list to the function declaration.
-    TimerState get state => container.read(timerProvider);
-                         ^^
-  test/timer_controller_test.dart:28:19: Error: 'get' is already declared in this scope.
-    TimerController get controller => container.read(timerProvider.notifier);
-                    ^^^
-  test/timer_controller_test.dart:27:14: Context: Previous declaration of 'get'.
-    TimerState get state => container.read(timerProvider);
-               ^^^
-  test/timer_controller_test.dart:28:19: Error: Expected ';' after this.
-    TimerController get controller => container.read(timerProvider.notifier);
-                    ^^^
-  test/timer_controller_test.dart:28:34: Error: A function declaration needs an explicit list of parameters.
-  Try adding a parameter list to the function declaration.
-    TimerController get controller => container.read(timerProvider.notifier);
-                                   ^^
-  test/timer_controller_test.dart:31:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-      controller.setMode(TimerMode.countdown);
-                 ^^^^^^^
-  test/timer_controller_test.dart:32:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-      expect(state.mode, TimerMode.countdown);
-                   ^^^^
-  test/timer_controller_test.dart:33:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-      expect(state.targetMs, 25 * 60 * 1000);
-                   ^^^^^^^^
-  test/timer_controller_test.dart:35:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-      controller.setCountdownMinutes(15);
-                 ^^^^^^^^^^^^^^^^^^^
-  test/timer_controller_test.dart:36:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-      expect(state.targetMs, 15 * 60 * 1000);
-                   ^^^^^^^^
-  test/timer_controller_test.dart:38:16: Error: The method 'setSubject' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setSubject'.
-      controller.setSubject(3);
-                 ^^^^^^^^^^
-  test/timer_controller_test.dart:39:18: Error: The getter 'subjectId' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'subjectId'.
-      expect(state.subjectId, 3);
-                   ^^^^^^^^^
-  test/timer_controller_test.dart:43:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:44:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-      controller.setMode(TimerMode.countdown);
-                 ^^^^^^^
-  test/timer_controller_test.dart:45:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-      controller.setCountdownMinutes(5);
-                 ^^^^^^^^^^^^^^^^^^^
-  test/timer_controller_test.dart:46:16: Error: The method 'setSubject' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setSubject'.
-      controller.setSubject(9);
-                 ^^^^^^^^^^
-  test/timer_controller_test.dart:48:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-      expect(state.mode, TimerMode.stopwatch);
-                   ^^^^
-  test/timer_controller_test.dart:49:18: Error: The getter 'subjectId' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'subjectId'.
-      expect(state.subjectId, isNull);
-                   ^^^^^^^^^
-  test/timer_controller_test.dart:50:18: Error: The getter 'isRunning' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'isRunning'.
-      expect(state.isRunning, isTrue);
-                   ^^^^^^^^^
-  test/timer_controller_test.dart:54:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:55:29: Error: The getter 'startedAtMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'startedAtMs'.
-      final startedAt = state.startedAtMs;
-                              ^^^^^^^^^^^
-  test/timer_controller_test.dart:56:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:57:18: Error: The getter 'startedAtMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'startedAtMs'.
-      expect(state.startedAtMs, startedAt);
-                   ^^^^^^^^^^^
-  test/timer_controller_test.dart:61:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:62:22: Error: The method 'pause' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'pause'.
-      await controller.pause();
-                       ^^^^^
-  test/timer_controller_test.dart:63:26: Error: The method 'elapsedMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'elapsedMs'.
-      final frozen = state.elapsedMs(DateTime.now().millisecondsSinceEpoch);
-                           ^^^^^^^^^
-  test/timer_controller_test.dart:64:18: Error: The getter 'isPaused' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'isPaused'.
-      expect(state.isPaused, isTrue);
-                   ^^^^^^^^
-  test/timer_controller_test.dart:67:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:68:18: Error: The getter 'isRunning' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'isRunning'.
-      expect(state.isRunning, isTrue);
-                   ^^^^^^^^^
-  test/timer_controller_test.dart:69:18: Error: The getter 'accumulatedMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'accumulatedMs'.
-      expect(state.accumulatedMs, frozen);
-                   ^^^^^^^^^^^^^
-  test/timer_controller_test.dart:73:16: Error: The method 'setMode' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setMode'.
-      controller.setMode(TimerMode.countdown);
-                 ^^^^^^^
-  test/timer_controller_test.dart:74:16: Error: The method 'setCountdownMinutes' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'setCountdownMinutes'.
-      controller.setCountdownMinutes(15);
-                 ^^^^^^^^^^^^^^^^^^^
-  test/timer_controller_test.dart:75:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:76:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-      await controller.stop();
-                       ^^^^
-  test/timer_controller_test.dart:78:18: Error: The getter 'isIdle' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'isIdle'.
-      expect(state.isIdle, isTrue);
-                   ^^^^^^
-  test/timer_controller_test.dart:79:18: Error: The getter 'mode' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'mode'.
-      expect(state.mode, TimerMode.countdown);
-                   ^^^^
-  test/timer_controller_test.dart:80:18: Error: The getter 'targetMs' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'targetMs'.
-      expect(state.targetMs, 15 * 60 * 1000);
-                   ^^^^^^^^
-  test/timer_controller_test.dart:84:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:85:22: Error: The method 'discard' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'discard'.
-      await controller.discard();
-                       ^^^^^^^
-  test/timer_controller_test.dart:86:18: Error: The getter 'isIdle' isn't defined for the type 'TimerState Function()'.
-   - 'TimerState' is from 'package:studyflow/features/timer/timer_engine.dart' ('lib/features/timer/timer_engine.dart').
-  Try correcting the name to the name of an existing getter, or defining a getter or field named 'isIdle'.
-      expect(state.isIdle, isTrue);
-                   ^^^^^^
-  test/timer_controller_test.dart:91:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:92:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-      await controller.stop();
-                       ^^^^
-  test/timer_controller_test.dart:97:22: Error: The method 'start' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'start'.
-      await controller.start();
-                       ^^^^^
-  test/timer_controller_test.dart:100:22: Error: The method 'stop' isn't defined for the type 'TimerController Function()'.
-   - 'TimerController' is from 'package:studyflow/features/timer/timer_controller.dart' ('lib/features/timer/timer_controller.dart').
-  Try correcting the name to the name of an existing method, or defining a method named 'stop'.
-      await controller.stop();
-                       ^^^^
-  .
-00:03 +26 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +27 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +28 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +28 -1: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
+00:02 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +27: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +28: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +29: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +29 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +29 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: stop returns to idle and keeps the configuration [E]
+  Expected: true
+    Actual: <false>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/timer_controller_test.dart 78:5                main.<fn>
+  
+00:02 +29 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +29 -2: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard returns to idle without recording anything [E]
+  Expected: true
+    Actual: <false>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/timer_controller_test.dart 86:5                main.<fn>
+  
+00:02 +30 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:02 +31 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:03 +32 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +33 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +33 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -493,8 +83,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +29 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +29 -1: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
+00:03 +34 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +34 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -526,8 +116,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +30 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +30 -1: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
+00:03 +35 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +35 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -559,8 +149,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +31 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +31 -1: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
+00:03 +36 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +36 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -592,8 +182,8 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +32 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:04 +32 -1: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -625,10 +215,9 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +33 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-00:05 +34 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +35 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:05 +35 -1: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
+00:03 +38 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:04 +39 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +39 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -646,8 +235,8 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:05 +36 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-00:05 +37 -1: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
+00:04 +40 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +40 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -665,12 +254,15 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:05 +38 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:05 +39 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:05 +40 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:05 +41 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:05 +42 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:05 +43 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
+00:04 +41 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +42 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +43 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +44 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +45 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:04 +46 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:04 +47 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:05 +48 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:05 +49 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: at least one matching candidate
@@ -694,12 +286,13 @@ This was caught by the test expectation on the following line:
 The test description was:
   switching to English flips the layout to LTR
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:06 +43 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR [E]
+00:05 +49 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR [E]
   Test failed. See exception logs above.
   The test description was: switching to English flips the layout to LTR
   
-00:06 +43 -2: Some tests failed.
+00:05 +49 -3: Some tests failed.
 
 Failing tests:
   /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
-  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: loading /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart
+  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard returns to idle without recording anything
+  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: stop returns to idle and keeps the configuration

@@ -93,7 +93,8 @@ void main() {
     expect(await db.select(db.studySessions).get(), isEmpty);
   });
 
-  test('the snapshot is persisted while running and removed when idle', () async {
+  test('the snapshot is persisted while running and removed when idle',
+      () async {
     await controller().start();
     expect((await db.select(db.timerSnapshots).get()).single.status, 'running');
 
