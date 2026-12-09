@@ -46,62 +46,62 @@ class SubjectsPage extends ConsumerWidget {
         NPageHeader(title: s.t('subjects')),
         Expanded(
           child: subjects.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
-        data: (list) => list.isEmpty
-            ? const EmptyState(icon: Icons.menu_book_outlined)
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
-                children: [
-                  for (var i = 0; i < list.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: NBox(
-                        color: N.white,
-                        padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-                        child: Row(children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: Color(list[i].colorValue),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: N.ink, width: 3),
-                            ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text('$e')),
+            data: (list) => list.isEmpty
+                ? const EmptyState(icon: Icons.menu_book_outlined)
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+                    children: [
+                      for (var i = 0; i < list.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: NBox(
+                            color: N.white,
+                            padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                            child: Row(children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: Color(list[i].colorValue),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: N.ink, width: 3),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(list[i].name,
+                                        style: N.title.copyWith(fontSize: 16)),
+                                    if (list[i].weeklyGoalMinutes > 0)
+                                      Text(
+                                        '${s.t('goal')}: '
+                                        '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
+                                        '${s.t('min')}',
+                                        style: N.body.copyWith(fontSize: 12),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline,
+                                    color: N.ink),
+                                tooltip: s.t('delete'),
+                                onPressed: () async {
+                                  if (!await confirmDelete(context)) return;
+                                  await ref
+                                      .read(repoProvider)
+                                      .deleteSubject(list[i].id);
+                                },
+                              ),
+                            ]),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(list[i].name,
-                                    style: N.title.copyWith(fontSize: 16)),
-                                if (list[i].weeklyGoalMinutes > 0)
-                                  Text(
-                                    '${s.t('goal')}: '
-                                    '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
-                                    '${s.t('min')}',
-                                    style: N.body.copyWith(fontSize: 12),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            icon:
-                                const Icon(Icons.delete_outline, color: N.ink),
-                            tooltip: s.t('delete'),
-                            onPressed: () async {
-                              if (!await confirmDelete(context)) return;
-                              await ref
-                                  .read(repoProvider)
-                                  .deleteSubject(list[i].id);
-                            },
-                          ),
-                        ]),
-                      ),
-                    ),
-                ],
-              ),
+                        ),
+                    ],
+                  ),
           ),
         ),
       ]),

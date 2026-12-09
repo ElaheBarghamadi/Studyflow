@@ -182,7 +182,8 @@ class NBadge extends StatelessWidget {
 
 /// Page header used by every screen: big ink title plus an optional subtitle.
 class NPageHeader extends StatelessWidget {
-  const NPageHeader({super.key, required this.title, this.subtitle, this.trailing});
+  const NPageHeader(
+      {super.key, required this.title, this.subtitle, this.trailing});
 
   final String title;
   final String? subtitle;
@@ -203,7 +204,8 @@ class NPageHeader extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 3),
                   child: Text(
                     subtitle!,
-                    style: N.body.copyWith(fontSize: 12, fontWeight: FontWeight.w700),
+                    style: N.body
+                        .copyWith(fontSize: 12, fontWeight: FontWeight.w700),
                   ),
                 ),
             ],

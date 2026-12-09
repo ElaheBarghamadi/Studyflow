@@ -66,250 +66,255 @@ class DashboardPage extends ConsumerWidget {
       ),
       Expanded(
         child: ListView(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, N.listBottom),
-      children: [
-        // ---- jump into a focus session ----
-        NBox(
-          color: N.ink,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          shadowOffset: const Offset(6, 6),
-          shadowColor: N.blue,
-          child: Row(children: [
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(s.t('timer'), style: N.title.copyWith(color: N.cream)),
-                    const SizedBox(height: 2),
-                    Text(
-                      s.t('focus'),
-                      style: N.display.copyWith(color: N.lime, fontSize: 30),
-                    ),
-                  ]),
-            ),
-            NButton(
-              label: s.t('start'),
-              icon: Icons.arrow_forward,
-              small: true,
-              onPressed: () => context.go('/timer'),
-            ),
-          ]),
-        ),
-        const SizedBox(height: 18),
-
-        // ---- stat stickers ----
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: _StatCard(
-              label: s.t('today'),
-              value: num(todayMin),
-              unit: s.t('min'),
-              color: N.lime,
-              icon: Icons.access_time,
-              footer: dailyGoal > 0
-                  ? '${num((goalProgress * 100).round())}٪ ${s.t('goal')}'
-                  : null,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _StatCard(
-              label: s.t('thisWeek'),
-              value: num(weekMin),
-              unit: s.t('min'),
-              color: N.pink,
-              icon: Icons.insights,
-              footer: sessions.isEmpty
-                  ? null
-                  : '${num(sessions.length)} × ${s.t('timer')}',
-            ),
-          ),
-        ]),
-        const SizedBox(height: 14),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: _StatCard(
-              label: s.t('pending'),
-              value: num(pending.length),
-              color: N.blue,
-              icon: Icons.checklist_rtl,
-              textColor: N.white,
-              footer: tasks.isEmpty ? null : '${num(doneCount)} ✓',
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _StatCard(
-              label: s.t('daysLeft'),
-              value: nextExam == null ? '—' : num(nextExamDays),
-              color: N.white,
-              icon: Icons.event,
-              footer: nextExam?.title,
-            ),
-          ),
-        ]),
-        const SizedBox(height: 18),
-
-        // ---- today's goal ----
-        if (dailyGoal > 0)
-          NBox(
-            color: N.cream,
-            padding: const EdgeInsets.all(16),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                NSectionTitle(s.t('goal')),
-                const Spacer(),
-                Text(
-                  '${num(todayMin)} / ${num(dailyGoal)} ${s.t('min')}',
-                  style: N.label.copyWith(fontSize: 12.5),
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, N.listBottom),
+          children: [
+            // ---- jump into a focus session ----
+            NBox(
+              color: N.ink,
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              shadowOffset: const Offset(6, 6),
+              shadowColor: N.blue,
+              child: Row(children: [
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(s.t('timer'),
+                            style: N.title.copyWith(color: N.cream)),
+                        const SizedBox(height: 2),
+                        Text(
+                          s.t('focus'),
+                          style:
+                              N.display.copyWith(color: N.lime, fontSize: 30),
+                        ),
+                      ]),
+                ),
+                NButton(
+                  label: s.t('start'),
+                  icon: Icons.arrow_forward,
+                  small: true,
+                  onPressed: () => context.go('/timer'),
                 ),
               ]),
-              const SizedBox(height: 12),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: Container(
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: N.paperAlt,
-                    border: Border.all(color: N.ink, width: 2),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: FractionallySizedBox(
-                    alignment: AlignmentDirectional.centerStart,
-                    widthFactor: goalProgress,
-                    child: Container(color: N.lime),
-                  ),
+            ),
+            const SizedBox(height: 18),
+
+            // ---- stat stickers ----
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: _StatCard(
+                  label: s.t('today'),
+                  value: num(todayMin),
+                  unit: s.t('min'),
+                  color: N.lime,
+                  icon: Icons.access_time,
+                  footer: dailyGoal > 0
+                      ? '${num((goalProgress * 100).round())}٪ ${s.t('goal')}'
+                      : null,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _StatCard(
+                  label: s.t('thisWeek'),
+                  value: num(weekMin),
+                  unit: s.t('min'),
+                  color: N.pink,
+                  icon: Icons.insights,
+                  footer: sessions.isEmpty
+                      ? null
+                      : '${num(sessions.length)} × ${s.t('timer')}',
                 ),
               ),
             ]),
-          ),
-        if (dailyGoal > 0) const SizedBox(height: 18),
-
-        // ---- next up ----
-        Row(children: [
-          NSectionTitle(nextExam == null ? s.t('pending') : s.t('nextExam')),
-          const Spacer(),
-          if (nextExam != null)
-            GestureDetector(
-              onTap: () => context.go('/exams'),
-              child: Text(s.t('exams'),
-                  style:
-                      N.label.copyWith(decoration: TextDecoration.underline)),
-            ),
-        ]),
-        const SizedBox(height: 12),
-        if (nextExam != null)
-          NBox(
-            color: N.pink,
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
+            const SizedBox(height: 14),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
+                child: _StatCard(
+                  label: s.t('pending'),
+                  value: num(pending.length),
+                  color: N.blue,
+                  icon: Icons.checklist_rtl,
+                  textColor: N.white,
+                  footer: tasks.isEmpty ? null : '${num(doneCount)} ✓',
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _StatCard(
+                  label: s.t('daysLeft'),
+                  value: nextExam == null ? '—' : num(nextExamDays),
+                  color: N.white,
+                  icon: Icons.event,
+                  footer: nextExam?.title,
+                ),
+              ),
+            ]),
+            const SizedBox(height: 18),
+
+            // ---- today's goal ----
+            if (dailyGoal > 0)
+              NBox(
+                color: N.cream,
+                padding: const EdgeInsets.all(16),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(nextExam.title,
-                          style: N.hero.copyWith(fontSize: 22)),
-                      const SizedBox(height: 6),
-                      Text(
-                        '${fmtDate(nextExam.examDate, jalali: s.isFa)} · '
-                        '${num(nextExamDays)} ${s.t('daysLeft')}',
-                        style: N.body.copyWith(fontWeight: FontWeight.w700),
+                      Row(children: [
+                        NSectionTitle(s.t('goal')),
+                        const Spacer(),
+                        Text(
+                          '${num(todayMin)} / ${num(dailyGoal)} ${s.t('min')}',
+                          style: N.label.copyWith(fontSize: 12.5),
+                        ),
+                      ]),
+                      const SizedBox(height: 12),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: Container(
+                          height: 16,
+                          decoration: BoxDecoration(
+                            color: N.paperAlt,
+                            border: Border.all(color: N.ink, width: 2),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: FractionallySizedBox(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor: goalProgress,
+                            child: Container(color: N.lime),
+                          ),
+                        ),
                       ),
                     ]),
               ),
-              const Icon(Icons.arrow_back_ios_new, color: N.ink, size: 18),
-            ]),
-          )
-        else
-          NBox(
-            color: N.white,
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              const Icon(Icons.done_all, color: N.ink),
-              const SizedBox(width: 10),
-              Text(s.t('empty'), style: N.title),
-            ]),
-          ),
+            if (dailyGoal > 0) const SizedBox(height: 18),
 
-        if (pending.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          NSectionTitle(s.t('pending')),
-          const SizedBox(height: 12),
-          for (final t in pending.take(4))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: NBox(
-                color: N.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                shadowOffset: const Offset(4, 4),
+            // ---- next up ----
+            Row(children: [
+              NSectionTitle(
+                  nextExam == null ? s.t('pending') : s.t('nextExam')),
+              const Spacer(),
+              if (nextExam != null)
+                GestureDetector(
+                  onTap: () => context.go('/exams'),
+                  child: Text(s.t('exams'),
+                      style: N.label
+                          .copyWith(decoration: TextDecoration.underline)),
+                ),
+            ]),
+            const SizedBox(height: 12),
+            if (nextExam != null)
+              NBox(
+                color: N.pink,
+                padding: const EdgeInsets.all(16),
                 child: Row(children: [
-                  GestureDetector(
-                    onTap: () => ref.read(repoProvider).toggleTask(t),
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: N.white,
-                        border: Border.all(color: N.ink, width: 3),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(t.title, style: N.title.copyWith(fontSize: 15)),
-                        if (t.dueDate != null)
-                          Text(fmtDate(t.dueDate!, jalali: s.isFa),
-                              style: N.body.copyWith(fontSize: 12)),
-                      ],
-                    ),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(nextExam.title,
+                              style: N.hero.copyWith(fontSize: 22)),
+                          const SizedBox(height: 6),
+                          Text(
+                            '${fmtDate(nextExam.examDate, jalali: s.isFa)} · '
+                            '${num(nextExamDays)} ${s.t('daysLeft')}',
+                            style: N.body.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ]),
                   ),
-                  GestureDetector(
-                    onTap: () => context.go('/planner'),
-                    child: const Icon(Icons.arrow_back_ios_new,
-                        size: 15, color: N.ink),
-                  ),
+                  const Icon(Icons.arrow_back_ios_new, color: N.ink, size: 18),
+                ]),
+              )
+            else
+              NBox(
+                color: N.white,
+                padding: const EdgeInsets.all(16),
+                child: Row(children: [
+                  const Icon(Icons.done_all, color: N.ink),
+                  const SizedBox(width: 10),
+                  Text(s.t('empty'), style: N.title),
                 ]),
               ),
-            ),
-        ],
 
-        if (subjects.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          NSectionTitle(s.t('perSubject')),
-          const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final x in subjects.take(6))
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: BoxDecoration(
-                  color: N.white,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: N.ink, width: 2),
-                ),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: Color(x.colorValue),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: N.ink, width: 1.5),
-                    ),
+            if (pending.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              NSectionTitle(s.t('pending')),
+              const SizedBox(height: 12),
+              for (final t in pending.take(4))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: NBox(
+                    color: N.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 10),
+                    shadowOffset: const Offset(4, 4),
+                    child: Row(children: [
+                      GestureDetector(
+                        onTap: () => ref.read(repoProvider).toggleTask(t),
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: N.white,
+                            border: Border.all(color: N.ink, width: 3),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(t.title,
+                                style: N.title.copyWith(fontSize: 15)),
+                            if (t.dueDate != null)
+                              Text(fmtDate(t.dueDate!, jalali: s.isFa),
+                                  style: N.body.copyWith(fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => context.go('/planner'),
+                        child: const Icon(Icons.arrow_back_ios_new,
+                            size: 15, color: N.ink),
+                      ),
+                    ]),
                   ),
-                  const SizedBox(width: 6),
-                  Text(x.name, style: N.label.copyWith(fontSize: 12)),
-                ]),
-              ),
-          ]),
-        ],
-      ],
+                ),
+            ],
+
+            if (subjects.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              NSectionTitle(s.t('perSubject')),
+              const SizedBox(height: 12),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final x in subjects.take(6))
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: N.white,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: N.ink, width: 2),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: Color(x.colorValue),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: N.ink, width: 1.5),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(x.name, style: N.label.copyWith(fontSize: 12)),
+                    ]),
+                  ),
+              ]),
+            ],
+          ],
         ),
       ),
     ]);

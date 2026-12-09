@@ -26,7 +26,6 @@ class N {
   /// Bottom padding for scrolling pages (clears the floating nav bar).
   static const listBottom = 104.0;
 
-
   /// Hard, un-blurred offset shadow — the signature of the style.
   static List<BoxShadow> shadow(
           [Offset offset = const Offset(5, 5), Color c = ink]) =>

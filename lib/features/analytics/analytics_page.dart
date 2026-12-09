@@ -62,144 +62,153 @@ class AnalyticsPage extends ConsumerWidget {
         NPageHeader(title: s.t('analytics')),
         Expanded(
           child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
-        children: [
-          // ---- headline number ----
-          NBox(
-            color: N.ink,
-            padding: const EdgeInsets.all(18),
-            shadowOffset: const Offset(7, 7),
-            shadowColor: N.pink,
-            child: Row(children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s.t('thisWeek'),
-                    style: N.label.copyWith(color: N.cream, fontSize: 12)),
-                const SizedBox(height: 4),
-                Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  Text(
-                    digitsOf('${total ~/ 60}', fa: s.isFa),
-                    style: N.display.copyWith(color: N.lime, fontSize: 46),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8, left: 6),
-                    child: Text(s.t('min'),
-                        style: N.label.copyWith(color: N.cream, fontSize: 12)),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, N.listBottom),
+            children: [
+              // ---- headline number ----
+              NBox(
+                color: N.ink,
+                padding: const EdgeInsets.all(18),
+                shadowOffset: const Offset(7, 7),
+                shadowColor: N.pink,
+                child: Row(children: [
+                  Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(s.t('thisWeek'),
+                            style:
+                                N.label.copyWith(color: N.cream, fontSize: 12)),
+                        const SizedBox(height: 4),
+                        Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                digitsOf('${total ~/ 60}', fa: s.isFa),
+                                style: N.display
+                                    .copyWith(color: N.lime, fontSize: 46),
+                              ),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.only(bottom: 8, left: 6),
+                                child: Text(s.t('min'),
+                                    style: N.label.copyWith(
+                                        color: N.cream, fontSize: 12)),
+                              ),
+                            ]),
+                      ]),
+                  const Spacer(),
+                  NBadge(
+                    '${digitsOf('${sessions.length}', fa: s.isFa)} × ${s.t('timer')}',
+                    color: N.pink,
                   ),
                 ]),
-              ]),
-              const Spacer(),
-              NBadge(
-                '${digitsOf('${sessions.length}', fa: s.isFa)} × ${s.t('timer')}',
-                color: N.pink,
               ),
-            ]),
-          ),
-          const SizedBox(height: 18),
+              const SizedBox(height: 18),
 
-          // ---- weekly bars ----
-          NSectionTitle(s.t('last7')),
-          const SizedBox(height: 12),
-          NBox(
-            color: N.white,
-            padding: const EdgeInsets.fromLTRB(10, 18, 10, 8),
-            child: SizedBox(
-              height: 210,
-              child: BarChart(BarChartData(
-                maxY: maxY <= 0 ? 1 : maxY * 1.2,
-                alignment: BarChartAlignment.spaceAround,
-                gridData: const FlGridData(show: false),
-                borderData: FlBorderData(
-                  show: true,
-                  border: const Border(
-                    left: BorderSide(color: N.ink, width: 2),
-                    bottom: BorderSide(color: N.ink, width: 2),
-                  ),
-                ),
-                barTouchData: BarTouchData(
-                  touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (_) => N.ink,
-                    getTooltipItem: (group, groupIndex, rod, rodIndex) =>
-                        BarTooltipItem(
-                      '${digitsOf(rod.toY.round().toString(), fa: s.isFa)} ${s.t('min')}',
-                      N.label.copyWith(color: N.lime, fontSize: 12),
+              // ---- weekly bars ----
+              NSectionTitle(s.t('last7')),
+              const SizedBox(height: 12),
+              NBox(
+                color: N.white,
+                padding: const EdgeInsets.fromLTRB(10, 18, 10, 8),
+                child: SizedBox(
+                  height: 210,
+                  child: BarChart(BarChartData(
+                    maxY: maxY <= 0 ? 1 : maxY * 1.2,
+                    alignment: BarChartAlignment.spaceAround,
+                    gridData: const FlGridData(show: false),
+                    borderData: FlBorderData(
+                      show: true,
+                      border: const Border(
+                        left: BorderSide(color: N.ink, width: 2),
+                        bottom: BorderSide(color: N.ink, width: 2),
+                      ),
                     ),
-                  ),
-                ),
-                titlesData: FlTitlesData(
-                  topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
-                  leftTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 30,
-                      getTitlesWidget: (v, meta) {
-                        final i = v.round();
-                        if (i < 0 || i >= days.length) {
-                          return const SizedBox.shrink();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            digitsOf('${days[i].day}', fa: s.isFa),
-                            style: N.label.copyWith(fontSize: 11),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                barGroups: [
-                  for (var i = 0; i < 7; i++)
-                    BarChartGroupData(x: i, barRods: [
-                      BarChartRodData(
-                        toY: perDay[i],
-                        width: 22,
-                        color: bars[i],
-                        borderSide: const BorderSide(color: N.ink, width: 2.5),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(3),
-                          topRight: Radius.circular(3),
+                    barTouchData: BarTouchData(
+                      touchTooltipData: BarTouchTooltipData(
+                        getTooltipColor: (_) => N.ink,
+                        getTooltipItem: (group, groupIndex, rod, rodIndex) =>
+                            BarTooltipItem(
+                          '${digitsOf(rod.toY.round().toString(), fa: s.isFa)} ${s.t('min')}',
+                          N.label.copyWith(color: N.lime, fontSize: 12),
                         ),
                       ),
-                    ]),
-                ],
-              )),
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // ---- per subject ----
-          NSectionTitle(s.t('perSubject')),
-          const SizedBox(height: 12),
-          if (perSubject.isEmpty)
-            const NBox(
-              color: N.white,
-              child: Center(child: Text('—', style: N.hero)),
-            ),
-          for (final e in perSubject.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: NBox(
-                color: N.white,
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-                shadowOffset: const Offset(4, 4),
-                child: Row(children: [
-                  Expanded(
-                    child: Text(nameOf(e.key),
-                        style: N.title.copyWith(fontSize: 15)),
-                  ),
-                  NBadge(
-                    '${digitsOf('${e.value ~/ 60}', fa: s.isFa)} ${s.t('min')}',
-                    color: N.lime,
-                  ),
-                ]),
+                    ),
+                    titlesData: FlTitlesData(
+                      topTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
+                      rightTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
+                      leftTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false)),
+                      bottomTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                          showTitles: true,
+                          reservedSize: 30,
+                          getTitlesWidget: (v, meta) {
+                            final i = v.round();
+                            if (i < 0 || i >= days.length) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(
+                                digitsOf('${days[i].day}', fa: s.isFa),
+                                style: N.label.copyWith(fontSize: 11),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                    barGroups: [
+                      for (var i = 0; i < 7; i++)
+                        BarChartGroupData(x: i, barRods: [
+                          BarChartRodData(
+                            toY: perDay[i],
+                            width: 22,
+                            color: bars[i],
+                            borderSide:
+                                const BorderSide(color: N.ink, width: 2.5),
+                            borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(3),
+                              topRight: Radius.circular(3),
+                            ),
+                          ),
+                        ]),
+                    ],
+                  )),
+                ),
               ),
-            ),
-        ],
+              const SizedBox(height: 20),
+
+              // ---- per subject ----
+              NSectionTitle(s.t('perSubject')),
+              const SizedBox(height: 12),
+              if (perSubject.isEmpty)
+                const NBox(
+                  color: N.white,
+                  child: Center(child: Text('—', style: N.hero)),
+                ),
+              for (final e in perSubject.entries)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: NBox(
+                    color: N.white,
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                    shadowOffset: const Offset(4, 4),
+                    child: Row(children: [
+                      Expanded(
+                        child: Text(nameOf(e.key),
+                            style: N.title.copyWith(fontSize: 15)),
+                      ),
+                      NBadge(
+                        '${digitsOf('${e.value ~/ 60}', fa: s.isFa)} ${s.t('min')}',
+                        color: N.lime,
+                      ),
+                    ]),
+                  ),
+                ),
+            ],
           ),
         ),
       ]),

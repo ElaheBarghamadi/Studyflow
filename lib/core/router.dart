@@ -129,7 +129,8 @@ class _BottomBar extends StatelessWidget {
             color: N.ink,
             borderRadius: BorderRadius.circular(N.radius),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow: N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
+            boxShadow:
+                N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
           ),
           padding: const EdgeInsets.all(6),
           child: SingleChildScrollView(
