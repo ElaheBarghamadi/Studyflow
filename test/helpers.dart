@@ -10,7 +10,8 @@ import 'package:studyflow/core/theme.dart';
 import 'package:studyflow/data/database.dart';
 
 /// Boots the real app shell (router + shell + pages) on top of an in-memory db.
-Future<void> pumpApp(WidgetTester tester) async {
+Future<void> pumpApp(WidgetTester tester,
+    {Locale locale = const Locale('fa')}) async {
   final db = AppDatabase(NativeDatabase.memory());
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -19,7 +20,7 @@ Future<void> pumpApp(WidgetTester tester) async {
     child: Consumer(
       builder: (context, ref, _) => MaterialApp.router(
         theme: AppTheme.light,
-        locale: const Locale('fa'),
+        locale: locale,
         supportedLocales: S.supportedLocales,
         // The real global delegates are needed for Material widgets (the
         // Default* ones do not implement the fa locales).

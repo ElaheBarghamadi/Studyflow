@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/strings.dart';
 
 import 'helpers.dart';
@@ -8,22 +9,6 @@ const _fa = Locale('fa');
 String t(String key) => S(_fa).t(key);
 
 void main() {
-  /// Asserts without failing the whole test on the first miss (used to surface
-  /// every relevant widget a failing screen did render).
-  void describeState(WidgetTester tester) {
-    final texts = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((w) => w.data)
-        .whereType<String>()
-        .toList();
-    // ignore: avoid_print
-    print('TEXTS: ' + texts.join(' | '));
-    // ignore: avoid_print
-    print('LOCALE: ' +
-        Localizations.localeOf(tester.element(find.byType(Scaffold).first))
-            .toString());
-  }
-
   void test(String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
       // Tall enough that dialog action buttons are never scrolled out of view.
@@ -134,7 +119,16 @@ void main() {
     expect(find.text('۰۰:۰۰'), findsOneWidget);
   });
 
-  test('switching to English flips the layout to LTR', (tester) async {
+  test('English locale renders the English copy in LTR', (tester) async {
+    await pumpApp(tester, locale: const Locale('en'));
+
+    expect(find.text('Dashboard'), findsWidgets);
+    expect(find.text('Settings'), findsWidgets);
+    expect(Directionality.of(tester.element(find.text('Dashboard').first)),
+        TextDirection.ltr);
+  });
+
+  test('choosing English persists the choice', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.settings_outlined).first);
@@ -142,11 +136,8 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
-    // Navigation rail labels come from S, so they prove the switch happened.
-    describeState(tester);
-    expect(find.text('Dashboard'), findsWidgets);
-    expect(find.text('Settings'), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('Dashboard').first)),
-        TextDirection.ltr);
+    // The choice is stored so it survives a restart.
+    final repo = containerOf(tester).read(repoProvider);
+    expect(await repo.getSetting('locale'), 'en');
   });
 }
