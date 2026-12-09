@@ -1,4 +1,4 @@
-00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart
+00:00 +0: loading /home/runner/work/Studyflow/Studyflow/test/app_test.dart
 00:00 +0: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
 00:00 +1: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
 00:00 +2: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
@@ -9,24 +9,9 @@
 00:00 +7: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
 00:00 +8: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
 00:00 +9: /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
-00:00 +10: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
-00:00 +11: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
-00:00 +12: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
-00:00 +13: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
-00:00 +14: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
-00:00 +15: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
-00:00 +16: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
-00:00 +17: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
-00:00 +18: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
-00:00 +19: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
-00:00 +20: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: toFaDigits only touches ASCII digits
-00:00 +21: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: trimNum drops trailing zeros
-00:00 +22: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization every key exists in both languages
-00:00 +23: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization direction follows the language
-00:00 +24: /home/runner/work/Studyflow/Studyflow/test/format_test.dart: localization unknown keys fall back to the key itself
-00:02 +25: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
-00:03 +26: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration updates the timer state
-00:03 +26: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:00 +10: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +11: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +11: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -35,18 +20,31 @@ Here is the stacktrace from when the database was opened a second time:
 #2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
 #3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
 #4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:36:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:04 +27: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +27: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer is running
+00:00 +12: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +12: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -55,23 +53,139 @@ Here is the stacktrace from when the database was opened a second time:
 #2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
 #3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
 #4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:40:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:14:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
+00:00 +13: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +13: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:00 +14: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +14: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:00 +15: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +15: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
+WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
+#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
+#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
+#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
+#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
+#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
+#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
+#14     Future.doWhile (dart:async/future.dart:770:18)
+#15     Future.forEach (dart:async/future.dart:693:12)
+#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
+#18     _runZoned (dart:async/zone_api.dart:162:18)
+#19     runZoned (dart:async/zone_api.dart:91:10)
+#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
+#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
+#22     _runZoned (dart:async/zone_api.dart:162:18)
+#23     runZoned (dart:async/zone_api.dart:91:10)
+#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
+#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:00 +16: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
+00:00 +17: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:02 +18: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
+00:02 +19: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer is running
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: true
   Actual: <false>
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:52:5)
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:48:5)
 <asynchronous suspension>
 #5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:14:7)
 <asynchronous suspension>
@@ -83,16 +197,16 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart line 52
+  file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart line 48
 The test description was:
   configuration is locked while the timer is running
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:04 +27 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +27 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer is running [E]
+00:02 +19 -1: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+00:02 +19 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer is running [E]
   Test failed. See exception logs above.
   The test description was: configuration is locked while the timer is running
   
-00:04 +27 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away
+00:02 +19 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -102,7 +216,7 @@ Here is the stacktrace from when the database was opened a second time:
 #3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
 #4      new AppDatabase (package:studyflow/data/database.dart:115:9)
 #5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:56:11)
+#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:52:11)
 #7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:14:17)
 #8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
 <asynchronous suspension>
@@ -111,13 +225,14 @@ Here is the stacktrace from when the database was opened a second time:
 #10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
 <asynchronous suspension>
 This warning will only appear on debug builds.
+00:02 +20 -1: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: true
   Actual: <false>
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:65:5)
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:61:5)
 <asynchronous suspension>
 #5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart:14:7)
 <asynchronous suspension>
@@ -129,315 +244,33 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart line 65
+  file:///home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart line 61
 The test description was:
   discard throws the timer away
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:04 +27 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every tab is reachable from the navigation rail
-00:04 +27 -2: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away [E]
+00:02 +20 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
+00:02 +20 -2: /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away [E]
   Test failed. See exception logs above.
   The test description was: discard throws the timer away
   
-00:04 +28 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:62:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +29 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:78:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +30 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +30 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
-#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
-#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
-#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
-#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
-#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
-#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
-#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
-#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
-#14     Future.doWhile (dart:async/future.dart:770:18)
-#15     Future.forEach (dart:async/future.dart:693:12)
-#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
-#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
-#18     _runZoned (dart:async/zone_api.dart:162:18)
-#19     runZoned (dart:async/zone_api.dart:91:10)
-#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
-#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#22     _runZoned (dart:async/zone_api.dart:162:18)
-#23     runZoned (dart:async/zone_api.dart:91:10)
-#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +31 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +31 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
-#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
-#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
-#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
-#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
-#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
-#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
-#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
-#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
-#14     Future.doWhile (dart:async/future.dart:770:18)
-#15     Future.forEach (dart:async/future.dart:693:12)
-#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
-#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
-#18     _runZoned (dart:async/zone_api.dart:162:18)
-#19     runZoned (dart:async/zone_api.dart:91:10)
-#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
-#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#22     _runZoned (dart:async/zone_api.dart:162:18)
-#23     runZoned (dart:async/zone_api.dart:91:10)
-#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +32 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +32 -2: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
-#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
-#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
-#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
-#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
-#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
-#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
-#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
-#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
-#14     Future.doWhile (dart:async/future.dart:770:18)
-#15     Future.forEach (dart:async/future.dart:693:12)
-#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
-#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
-#18     _runZoned (dart:async/zone_api.dart:162:18)
-#19     runZoned (dart:async/zone_api.dart:91:10)
-#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
-#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#22     _runZoned (dart:async/zone_api.dart:162:18)
-#23     runZoned (dart:async/zone_api.dart:91:10)
-#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +32 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +32 -3: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows [E]
-  Expected: empty
-    Actual: <null>
-  NoSuchMethodError: The getter 'isEmpty' was called on null.
-  Receiver: null
-  Tried calling: isEmpty at #0      Object.noSuchMethod (dart:core-patch/object_patch.dart:38:5)
-  #1      _Empty.matches (package:matcher/src/core_matchers.dart:18:25)
-  #2      _expect (package:matcher/src/expect/expect.dart:176:30)
-  #3      expect (package:matcher/src/expect/expect.dart:65:3)
-  #4      expect (package:flutter_test/src/widget_tester.dart:473:18)
-  #5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:53:5)
-  #6      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
-  <asynchronous suspension>
-  #7      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
-  <asynchronous suspension>
-  #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
-  <asynchronous suspension>
-  
-  
-  package:matcher                                     expect
-  package:flutter_test/src/widget_tester.dart 473:18  expect
-  test/smoke_test.dart 53:5                           main.<fn>
-  
-00:05 +32 -3: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: week sessions only include the last 7 days
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
-#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
-#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
-#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
-#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
-#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
-#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
-#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
-#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
-#14     Future.doWhile (dart:async/future.dart:770:18)
-#15     Future.forEach (dart:async/future.dart:693:12)
-#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
-#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
-#18     _runZoned (dart:async/zone_api.dart:162:18)
-#19     runZoned (dart:async/zone_api.dart:91:10)
-#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
-#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#22     _runZoned (dart:async/zone_api.dart:162:18)
-#23     runZoned (dart:async/zone_api.dart:91:10)
-#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +33 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-00:05 +33 -3: /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: deleting a subject keeps its sessions but clears the link
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/smoke_test.dart:14:10)
-#6      Declarer._runSetUps.<anonymous closure> (package:test_api/src/backend/declarer.dart:434:61)
-#7      Future.forEach.<anonymous closure> (dart:async/future.dart:695:26)
-#8      Future.doWhile.<anonymous closure> (dart:async/future.dart:753:26)
-#9      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
-#10     StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
-#11     StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
-#12     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
-#13     Zone.bindUnaryCallbackGuarded.<anonymous closure> (dart:async/zone.dart:620:28)
-#14     Future.doWhile (dart:async/future.dart:770:18)
-#15     Future.forEach (dart:async/future.dart:693:12)
-#16     Declarer._runSetUps (package:test_api/src/backend/declarer.dart:434:18)
-#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:252:21)
-#18     _runZoned (dart:async/zone_api.dart:162:18)
-#19     runZoned (dart:async/zone_api.dart:91:10)
-#20     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:17)
-#21     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:17)
-#22     _runZoned (dart:async/zone_api.dart:162:18)
-#23     runZoned (dart:async/zone_api.dart:91:10)
-#24     Invoker._waitForOutstandingCallbacks (package:test_api/src/backend/invoker.dart:314:5)
-#25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:05 +34 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: exactly one matching candidate
-  Actual: _TypeWidgetFinder:<Found 2 widgets with type "TextFormField": [
-            TextFormField(dependencies: [InheritedCupertinoTheme, UnmanagedRestorationScope,
-_FormScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#1b7c0]], state:
-_TextFormFieldState#3cb90),
-            TextFormField(dependencies: [InheritedCupertinoTheme, UnmanagedRestorationScope,
-_FormScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#1b7c0]], state:
-_TextFormFieldState#b7faa),
-          ]>
-   Which: is too many
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:88:5)
-<asynchronous suspension>
-#5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:7)
-<asynchronous suspension>
-#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 88
-The test description was:
-  an empty subject name is rejected
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:05 +34 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected [E]
-  Test failed. See exception logs above.
-  The test description was: an empty subject name is rejected
-  
-00:05 +34 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:92:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:06 +35 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:115:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:107:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-00:06 +35 -4: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
+00:03 +21 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +22 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +23 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +24 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +25 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +26 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +27 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +28 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +29 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +30 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +31 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +32 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +33 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +34 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +35 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +36 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +37 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -455,8 +288,8 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:06 +36 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +36 -4: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
+00:03 +38 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +38 -2: /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: settings survive a backup round-trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -474,11 +307,11 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-00:06 +37 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +38 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +39 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +40 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-00:06 +41 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +39 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +40 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +41 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +42 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
+00:03 +43 -2: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: no matching candidates
@@ -494,7 +327,7 @@ baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color
    Which: means one was found but none were expected
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:116:5)
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:113:5)
 <asynchronous suspension>
 #5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:7)
 <asynchronous suspension>
@@ -506,15 +339,15 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 116
+  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 113
 The test description was:
   timer starts, runs and can be stopped
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:06 +41 -5: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped [E]
+00:03 +43 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped [E]
   Test failed. See exception logs above.
   The test description was: timer starts, runs and can be stopped
   
-00:06 +41 -5: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
+00:03 +43 -3: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
 Here is the stacktrace from when the database was opened a second time:
@@ -524,7 +357,7 @@ Here is the stacktrace from when the database was opened a second time:
 #3      new _$AppDatabase (package:studyflow/data/database.g.dart:2906:36)
 #4      new AppDatabase (package:studyflow/data/database.dart:115:9)
 #5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:14:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:125:11)
+#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:122:11)
 #7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:17)
 #8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
 <asynchronous suspension>
@@ -535,12 +368,12 @@ Here is the stacktrace from when the database was opened a second time:
 This warning will only appear on debug builds.
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
-Expected: at least one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "Settings": []>
-   Which: means none were found but some were expected
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Language": []>
+   Which: means none were found but one was expected
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:132:5)
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:130:5)
 <asynchronous suspension>
 #5      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:17:7)
 <asynchronous suspension>
@@ -552,19 +385,18 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 132
+  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 130
 The test description was:
   switching to English flips the layout to LTR
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:07 +41 -6: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR [E]
+00:04 +43 -4: /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR [E]
   Test failed. See exception logs above.
   The test description was: switching to English flips the layout to LTR
   
-00:07 +41 -6: Some tests failed.
+00:04 +43 -4: Some tests failed.
 
 Failing tests:
-  /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
   /home/runner/work/Studyflow/Studyflow/test/app_test.dart: switching to English flips the layout to LTR
   /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-  /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
-  ... and 2 more
+  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer is running
+  /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard throws the timer away
