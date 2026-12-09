@@ -1,0 +1,14 @@
+Formatted lib/core/design.dart
+Formatted lib/core/router.dart
+Formatted lib/core/strings.dart
+Formatted lib/core/widgets.dart
+Formatted lib/features/analytics/analytics_page.dart
+Formatted lib/features/dashboard/dashboard_page.dart
+Formatted lib/features/exams/exams_page.dart
+Formatted lib/features/notes/notes_page.dart
+Formatted lib/features/planner/planner_page.dart
+Formatted lib/features/settings/settings_page.dart
+Formatted lib/features/subjects/subjects_page.dart
+Formatted lib/features/timer/timer_page.dart
+Formatted test/app_test.dart
+Formatted 28 files (13 changed) in 0.10 seconds.

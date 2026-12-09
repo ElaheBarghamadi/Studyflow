@@ -58,8 +58,8 @@ class AppShell extends StatelessWidget {
   int get _index {
     final exact = _tabs.indexWhere((t) => t.$2 == location);
     if (exact >= 0) return exact;
-    final nested = _tabs
-        .indexWhere((t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
+    final nested =
+        _tabs.indexWhere((t) => t.$2 != '/' && location.startsWith('${t.$2}/'));
     return nested < 0 ? 0 : nested;
   }
 
@@ -92,7 +92,8 @@ class AppShell extends StatelessWidget {
 
 /// Phone navigation: a floating black bar with sticker-ish active tab.
 class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.index, required this.onSelect, required this.s});
+  const _BottomBar(
+      {required this.index, required this.onSelect, required this.s});
   final int index;
   final void Function(String) onSelect;
   final S s;
@@ -115,7 +116,8 @@ class _BottomBar extends StatelessWidget {
             color: N.ink,
             borderRadius: BorderRadius.circular(N.radius),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow: N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
+            boxShadow:
+                N.shadow(const Offset(0, 5), N.ink.withValues(alpha: 0.25)),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           child: Row(children: [
@@ -125,9 +127,8 @@ class _BottomBar extends StatelessWidget {
                   label: s.t(_destinations[i].$1),
                   icon: active == i ? _destinations[i].$3 : _destinations[i].$2,
                   active: active == i,
-                  onTap: () => onSelect(_tabs
-                      .firstWhere((t) => t.$1 == _destinations[i].$1)
-                      .$2),
+                  onTap: () => onSelect(
+                      _tabs.firstWhere((t) => t.$1 == _destinations[i].$1).$2),
                 ),
               ),
             Expanded(
@@ -190,7 +191,8 @@ class _NavItem extends StatelessWidget {
 
 /// Wide-window navigation rail.
 class _SideRail extends StatelessWidget {
-  const _SideRail({required this.index, required this.onSelect, required this.s});
+  const _SideRail(
+      {required this.index, required this.onSelect, required this.s});
   final int index;
   final void Function(String) onSelect;
   final S s;
@@ -218,8 +220,8 @@ class _SideRail extends StatelessWidget {
                 child: GestureDetector(
                   onTap: () => onSelect(_tabs[i].$2),
                   child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 11),
                     decoration: BoxDecoration(
                       color: i == index ? N.lime : Colors.transparent,
                       borderRadius: BorderRadius.circular(N.radiusSmall),
@@ -227,7 +229,8 @@ class _SideRail extends StatelessWidget {
                         color: i == index ? N.ink : Colors.transparent,
                         width: N.border,
                       ),
-                      boxShadow: i == index ? N.shadow(const Offset(3, 3)) : null,
+                      boxShadow:
+                          i == index ? N.shadow(const Offset(3, 3)) : null,
                     ),
                     child: Row(children: [
                       Icon(_tabs[i].$3, size: 20, color: N.ink),

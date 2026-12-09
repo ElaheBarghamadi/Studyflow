@@ -17,7 +17,9 @@ class AnalyticsPage extends ConsumerWidget {
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final today = startOfDay(now);
-    final days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
+    final days = [
+      for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))
+    ];
 
     // Bucket by calendar day once, instead of scanning all sessions 7 times.
     final secondsPerDay = <String, int>{};
@@ -25,13 +27,16 @@ class AnalyticsPage extends ConsumerWidget {
       final k = dateKey(x.startedAt);
       secondsPerDay[k] = (secondsPerDay[k] ?? 0) + x.durationSeconds;
     }
-    final perDay = [for (final d in days) (secondsPerDay[dateKey(d)] ?? 0) / 60.0];
+    final perDay = [
+      for (final d in days) (secondsPerDay[dateKey(d)] ?? 0) / 60.0
+    ];
     final maxY = perDay.fold<double>(0, (a, b) => b > a ? b : a);
     final total = sessions.fold<int>(0, (a, b) => a + b.durationSeconds);
 
     final perSubject = <int?, int>{};
     for (final x in sessions) {
-      perSubject[x.subjectId] = (perSubject[x.subjectId] ?? 0) + x.durationSeconds;
+      perSubject[x.subjectId] =
+          (perSubject[x.subjectId] ?? 0) + x.durationSeconds;
     }
     String nameOf(int? id) {
       for (final x in subjects) {
@@ -42,7 +47,15 @@ class AnalyticsPage extends ConsumerWidget {
       return s.t('none');
     }
 
-    const bars = [N.lime, N.pink, N.blue, Color(0xFFFFD84D), N.lime, N.pink, N.blue];
+    const bars = [
+      N.lime,
+      N.pink,
+      N.blue,
+      Color(0xFFFFD84D),
+      N.lime,
+      N.pink,
+      N.blue
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('analytics'))),
@@ -57,7 +70,8 @@ class AnalyticsPage extends ConsumerWidget {
             shadowColor: N.pink,
             child: Row(children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s.t('thisWeek'), style: N.label.copyWith(color: N.cream, fontSize: 12)),
+                Text(s.t('thisWeek'),
+                    style: N.label.copyWith(color: N.cream, fontSize: 12)),
                 const SizedBox(height: 4),
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text(
@@ -110,12 +124,12 @@ class AnalyticsPage extends ConsumerWidget {
                   ),
                 ),
                 titlesData: FlTitlesData(
-                  topTitles:
-                      const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles:
-                      const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  leftTitles:
-                      const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,

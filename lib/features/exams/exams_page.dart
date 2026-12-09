@@ -23,8 +23,8 @@ class ExamsPage extends ConsumerWidget {
         tooltip: s.t('addExam'),
         child: const Icon(Icons.add, size: 28),
         onPressed: () async {
-          final r = await formDialog(
-              context, s.t('addExam'), [(key: 'title', label: s.t('title'), number: false)]);
+          final r = await formDialog(context, s.t('addExam'),
+              [(key: 'title', label: s.t('title'), number: false)]);
           if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
             return;
           }
@@ -71,7 +71,9 @@ class ExamsPage extends ConsumerWidget {
                             height: 48,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: !e.examDate.isBefore(today) ? N.lime : N.paperAlt,
+                              color: !e.examDate.isBefore(today)
+                                  ? N.lime
+                                  : N.paperAlt,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: N.ink, width: 3),
                             ),
@@ -87,7 +89,8 @@ class ExamsPage extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(e.title, style: N.title.copyWith(fontSize: 16)),
+                                Text(e.title,
+                                    style: N.title.copyWith(fontSize: 16)),
                                 const SizedBox(height: 2),
                                 Text(
                                   [
@@ -104,7 +107,8 @@ class ExamsPage extends ConsumerWidget {
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.delete_outline, color: N.ink),
+                            icon:
+                                const Icon(Icons.delete_outline, color: N.ink),
                             tooltip: s.t('delete'),
                             onPressed: () async {
                               if (!await confirmDelete(context)) return;

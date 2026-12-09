@@ -24,11 +24,13 @@ class N {
   static const gap = 16.0;
 
   /// Hard, un-blurred offset shadow — the signature of the style.
-  static List<BoxShadow> shadow([Offset offset = const Offset(5, 5), Color c = ink]) =>
+  static List<BoxShadow> shadow(
+          [Offset offset = const Offset(5, 5), Color c = ink]) =>
       [BoxShadow(color: c, offset: offset, blurRadius: 0, spreadRadius: 0)];
 
   /// Slightly larger shadow for "loud" surfaces (hero cards, buttons).
-  static List<BoxShadow> shadowBig([Offset offset = const Offset(7, 7), Color c = ink]) =>
+  static List<BoxShadow> shadowBig(
+          [Offset offset = const Offset(7, 7), Color c = ink]) =>
       [BoxShadow(color: c, offset: offset, blurRadius: 0, spreadRadius: 0)];
 
   static Border get borderSide => Border.all(color: ink, width: border);
@@ -141,12 +143,14 @@ class N {
           side: const BorderSide(color: ink, width: border),
         ),
       ),
-      dividerTheme: const DividerThemeData(color: ink, thickness: border, space: 24),
+      dividerTheme:
+          const DividerThemeData(color: ink, thickness: border, space: 24),
       // Form fields: thick outline + white fill.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         labelStyle: N.body.copyWith(fontWeight: FontWeight.w700),
         hintStyle: N.body.copyWith(color: ink.withValues(alpha: 0.5)),
         border: OutlineInputBorder(
@@ -177,9 +181,11 @@ class N {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: ink,
-        contentTextStyle: N.body.copyWith(color: white, fontWeight: FontWeight.w700),
+        contentTextStyle:
+            N.body.copyWith(color: white, fontWeight: FontWeight.w700),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSmall)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusSmall)),
       ),
       checkboxTheme: CheckboxThemeData(
         side: const BorderSide(color: ink, width: border),
@@ -200,7 +206,8 @@ class N {
         backgroundColor: white,
         selectedColor: lime,
         side: const BorderSide(color: ink, width: border),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusSmall)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusSmall)),
         labelStyle: N.label.copyWith(fontSize: 13),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       ),

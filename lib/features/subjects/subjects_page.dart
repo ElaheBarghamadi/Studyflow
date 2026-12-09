@@ -6,7 +6,14 @@ import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
 
-const _palette = [N.lime, N.pink, N.blue, Color(0xFFFFD84D), Color(0xFF9B8CFF), Color(0xFF7EE0C1)];
+const _palette = [
+  N.lime,
+  N.pink,
+  N.blue,
+  Color(0xFFFFD84D),
+  Color(0xFF9B8CFF),
+  Color(0xFF7EE0C1)
+];
 
 class SubjectsPage extends ConsumerWidget {
   const SubjectsPage({super.key});
@@ -78,11 +85,14 @@ class SubjectsPage extends ConsumerWidget {
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.delete_outline, color: N.ink),
+                            icon:
+                                const Icon(Icons.delete_outline, color: N.ink),
                             tooltip: s.t('delete'),
                             onPressed: () async {
                               if (!await confirmDelete(context)) return;
-                              await ref.read(repoProvider).deleteSubject(list[i].id);
+                              await ref
+                                  .read(repoProvider)
+                                  .deleteSubject(list[i].id);
                             },
                           ),
                         ]),

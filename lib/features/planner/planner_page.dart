@@ -23,8 +23,8 @@ class PlannerPage extends ConsumerWidget {
         tooltip: s.t('addTask'),
         child: const Icon(Icons.add, size: 28),
         onPressed: () async {
-          final r = await formDialog(
-              context, s.t('addTask'), [(key: 'title', label: s.t('title'), number: false)]);
+          final r = await formDialog(context, s.t('addTask'),
+              [(key: 'title', label: s.t('title'), number: false)]);
           if (r == null || r['title']!.trim().isEmpty || !context.mounted) {
             return;
           }
@@ -36,7 +36,8 @@ class PlannerPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (list) {
-          if (list.isEmpty) return const EmptyState(icon: Icons.event_note_outlined);
+          if (list.isEmpty)
+            return const EmptyState(icon: Icons.event_note_outlined);
           final pending = list.where((t) => !t.done).toList();
           final done = list.where((t) => t.done).toList();
           return ListView(
@@ -87,7 +88,8 @@ class PlannerPage extends ConsumerWidget {
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                     color: !t.done &&
-                                            startOfDay(t.dueDate!).isBefore(today)
+                                            startOfDay(t.dueDate!)
+                                                .isBefore(today)
                                         ? const Color(0xFFE53935)
                                         : N.ink.withValues(alpha: 0.7),
                                   ),

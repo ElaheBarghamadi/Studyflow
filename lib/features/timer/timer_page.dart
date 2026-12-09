@@ -18,7 +18,8 @@ class TimerPage extends ConsumerStatefulWidget {
   ConsumerState<TimerPage> createState() => _TimerPageState();
 }
 
-class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserver {
+class _TimerPageState extends ConsumerState<TimerPage>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -102,7 +103,8 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
                 ),
                 const Spacer(),
                 if (st.mode != TimerMode.stopwatch)
-                  NBadge(st.isIdle ? s.t('start') : s.t('focus'), color: N.pink),
+                  NBadge(st.isIdle ? s.t('start') : s.t('focus'),
+                      color: N.pink),
               ],
             ),
             const SizedBox(height: 10),
@@ -184,7 +186,8 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
                   items: [
                     DropdownMenuItem<int?>(
                       value: null,
-                      child: Text(s.t('none'), style: N.title.copyWith(fontSize: 15)),
+                      child: Text(s.t('none'),
+                          style: N.title.copyWith(fontSize: 15)),
                     ),
                     for (final x in subjects)
                       DropdownMenuItem<int?>(
@@ -220,7 +223,8 @@ class _TimerPageState extends ConsumerState<TimerPage> with WidgetsBindingObserv
               GestureDetector(
                 onTap: () => c.setCountdownMinutes(m),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                   decoration: BoxDecoration(
                     color: st.targetMs == m * 60000 ? N.lime : N.white,
                     borderRadius: BorderRadius.circular(N.radiusSmall),

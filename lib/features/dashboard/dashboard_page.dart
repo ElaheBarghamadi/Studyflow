@@ -38,7 +38,9 @@ class DashboardPage extends ConsumerWidget {
       ..sort((a, b) => a.examDate.compareTo(b.examDate));
 
     // Consecutive days with at least one session (today counts if it has one).
-    final daysWithStudy = <String>{for (final x in sessions) dateKey(x.startedAt)};
+    final daysWithStudy = <String>{
+      for (final x in sessions) dateKey(x.startedAt)
+    };
     var streak = 0;
     for (var i = 0; i < 7; i++) {
       if (daysWithStudy.contains(dateKey(today.subtract(Duration(days: i))))) {
@@ -49,7 +51,8 @@ class DashboardPage extends ConsumerWidget {
     }
 
     final nextExam = upcoming.isEmpty ? null : upcoming.first;
-    final nextExamDays = nextExam == null ? 0 : daysBetween(now, nextExam.examDate);
+    final nextExamDays =
+        nextExam == null ? 0 : daysBetween(now, nextExam.examDate);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
@@ -57,7 +60,8 @@ class DashboardPage extends ConsumerWidget {
         // ---- masthead ----
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('StudyFlow', style: N.hero.copyWith(fontSize: 34)),
               const SizedBox(height: 4),
               Container(
@@ -89,14 +93,16 @@ class DashboardPage extends ConsumerWidget {
           shadowColor: N.blue,
           child: Row(children: [
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s.t('timer'), style: N.title.copyWith(color: N.cream)),
-                const SizedBox(height: 2),
-                Text(
-                  s.t('focus'),
-                  style: N.display.copyWith(color: N.lime, fontSize: 30),
-                ),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.t('timer'), style: N.title.copyWith(color: N.cream)),
+                    const SizedBox(height: 2),
+                    Text(
+                      s.t('focus'),
+                      style: N.display.copyWith(color: N.lime, fontSize: 30),
+                    ),
+                  ]),
             ),
             NButton(
               label: s.t('start'),
@@ -130,7 +136,9 @@ class DashboardPage extends ConsumerWidget {
               unit: s.t('min'),
               color: N.pink,
               icon: Icons.insights,
-              footer: sessions.isEmpty ? null : '${num(sessions.length)} × ${s.t('timer')}',
+              footer: sessions.isEmpty
+                  ? null
+                  : '${num(sessions.length)} × ${s.t('timer')}',
             ),
           ),
         ]),
@@ -164,7 +172,8 @@ class DashboardPage extends ConsumerWidget {
           NBox(
             color: N.cream,
             padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 NSectionTitle(s.t('goal')),
                 const Spacer(),
@@ -202,7 +211,8 @@ class DashboardPage extends ConsumerWidget {
             GestureDetector(
               onTap: () => context.go('/exams'),
               child: Text(s.t('exams'),
-                  style: N.label.copyWith(decoration: TextDecoration.underline)),
+                  style:
+                      N.label.copyWith(decoration: TextDecoration.underline)),
             ),
         ]),
         const SizedBox(height: 12),
@@ -212,15 +222,18 @@ class DashboardPage extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             child: Row(children: [
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(nextExam.title, style: N.hero.copyWith(fontSize: 22)),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${fmtDate(nextExam.examDate, jalali: s.isFa)} · '
-                    '${num(nextExamDays)} ${s.t('daysLeft')}',
-                    style: N.body.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                ]),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(nextExam.title,
+                          style: N.hero.copyWith(fontSize: 22)),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${fmtDate(nextExam.examDate, jalali: s.isFa)} · '
+                        '${num(nextExamDays)} ${s.t('daysLeft')}',
+                        style: N.body.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ]),
               ),
               Icon(Icons.arrow_back_ios_new, color: N.ink, size: 18),
             ]),
@@ -245,7 +258,8 @@ class DashboardPage extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: NBox(
                 color: N.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 shadowOffset: const Offset(4, 4),
                 child: Row(children: [
                   GestureDetector(
@@ -274,7 +288,8 @@ class DashboardPage extends ConsumerWidget {
                   ),
                   GestureDetector(
                     onTap: () => context.go('/planner'),
-                    child: const Icon(Icons.arrow_back_ios_new, size: 15, color: N.ink),
+                    child: const Icon(Icons.arrow_back_ios_new,
+                        size: 15, color: N.ink),
                   ),
                 ]),
               ),
@@ -288,7 +303,8 @@ class DashboardPage extends ConsumerWidget {
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final x in subjects.take(6))
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
                   color: N.white,
                   borderRadius: BorderRadius.circular(999),
@@ -317,7 +333,8 @@ class DashboardPage extends ConsumerWidget {
 
 /// A slightly rotated "sticker" showing a number, poster style.
 class _Sticker extends StatelessWidget {
-  const _Sticker({required this.icon, required this.value, required this.label});
+  const _Sticker(
+      {required this.icon, required this.value, required this.label});
   final IconData icon;
   final String value;
   final String label;
@@ -383,8 +400,7 @@ class _StatCard extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text(value,
-              style: N.hero.copyWith(fontSize: 30, color: textColor)),
+          Text(value, style: N.hero.copyWith(fontSize: 30, color: textColor)),
           if (unit != null) ...[
             const SizedBox(width: 4),
             Padding(

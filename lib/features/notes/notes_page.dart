@@ -42,46 +42,53 @@ class NotesPage extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 14),
                       child: NBox(
-                        color: i % 3 == 0 ? N.lime : (i % 3 == 1 ? N.white : N.pink),
+                        color: i % 3 == 0
+                            ? N.lime
+                            : (i % 3 == 1 ? N.white : N.pink),
                         padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
                         onTap: () async {
                           final n = list[i];
-                          final r = await formDialog(context, s.t('notes'), fields,
+                          final r = await formDialog(
+                              context, s.t('notes'), fields,
                               initial: {'title': n.title, 'body': n.body});
                           if (r == null || r['title']!.trim().isEmpty) {
                             return;
                           }
-                          await repo.updateNote(n.id, r['title']!.trim(), r['body']!);
+                          await repo.updateNote(
+                              n.id, r['title']!.trim(), r['body']!);
                         },
-                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(list[i].title,
-                                    style: N.title.copyWith(fontSize: 16)),
-                                if (list[i].body.isNotEmpty)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 4),
-                                    child: Text(
-                                      list[i].body,
-                                      maxLines: 3,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: N.body.copyWith(fontSize: 13),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline, color: N.ink),
-                            tooltip: s.t('delete'),
-                            onPressed: () async {
-                              if (!await confirmDelete(context)) return;
-                              await repo.deleteNote(list[i].id);
-                            },
-                          ),
-                        ]),
+                        child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(list[i].title,
+                                        style: N.title.copyWith(fontSize: 16)),
+                                    if (list[i].body.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4),
+                                        child: Text(
+                                          list[i].body,
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: N.body.copyWith(fontSize: 13),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline,
+                                    color: N.ink),
+                                tooltip: s.t('delete'),
+                                onPressed: () async {
+                                  if (!await confirmDelete(context)) return;
+                                  await repo.deleteNote(list[i].id);
+                                },
+                              ),
+                            ]),
                       ),
                     ),
                 ],

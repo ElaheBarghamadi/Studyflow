@@ -53,13 +53,15 @@ class SettingsPage extends ConsumerWidget {
                 child: Icon(icon, size: 18, color: N.ink),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text(title, style: N.title.copyWith(fontSize: 15))),
+              Expanded(
+                  child: Text(title, style: N.title.copyWith(fontSize: 15))),
               trailing,
             ]),
           ),
         );
 
-    Widget segment(String label, bool active, VoidCallback onTap) => GestureDetector(
+    Widget segment(String label, bool active, VoidCallback onTap) =>
+        GestureDetector(
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -127,7 +129,9 @@ class SettingsPage extends ConsumerWidget {
             onTap: () async {
               final r = await formDialog(context, s.t('dailyGoal'), [
                 (key: 'goal', label: s.t('dailyGoal'), number: true),
-              ], initial: {'goal': '$goal'});
+              ], initial: {
+                'goal': '$goal'
+              });
               if (r == null) {
                 return;
               }
@@ -177,7 +181,8 @@ class SettingsPage extends ConsumerWidget {
           Center(
             child: Text(
               'StudyFlow · v0.1.0',
-              style: N.label.copyWith(fontSize: 11, color: N.ink.withValues(alpha: 0.5)),
+              style: N.label
+                  .copyWith(fontSize: 11, color: N.ink.withValues(alpha: 0.5)),
             ),
           ),
         ],

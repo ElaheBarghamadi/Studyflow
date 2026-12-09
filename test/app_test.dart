@@ -50,7 +50,8 @@ void main() {
     ]) {
       await open(tester, key);
       // The destination is selected (bold ink pill) and its page has an app bar.
-      expect(find.text(t(key)), findsWidgets, reason: '$key page should render');
+      expect(find.text(t(key)), findsWidgets,
+          reason: '$key page should render');
       expect(find.byType(Scaffold), findsWidgets);
     }
   });

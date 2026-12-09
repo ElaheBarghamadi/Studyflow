@@ -121,7 +121,8 @@ class NButton extends StatelessWidget {
             color: color,
             borderRadius: BorderRadius.circular(N.radiusSmall),
             border: Border.all(color: N.ink, width: N.border),
-            boxShadow: N.shadow(small ? const Offset(3, 3) : const Offset(5, 5)),
+            boxShadow:
+                N.shadow(small ? const Offset(3, 3) : const Offset(5, 5)),
           ),
           child: Row(
             mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
@@ -211,7 +212,8 @@ Future<Map<String, String>?> formDialog(
 }) {
   final s = S.of(context);
   final ctrls = {
-    for (final f in fields) f.key: TextEditingController(text: initial[f.key] ?? ''),
+    for (final f in fields)
+      f.key: TextEditingController(text: initial[f.key] ?? ''),
   };
   return showDialog<Map<String, String>>(
     context: context,
@@ -236,8 +238,9 @@ Future<Map<String, String>?> formDialog(
                             ? TextInputType.multiline
                             : TextInputType.text,
                     maxLines: f.key == 'body' ? 5 : 1,
-                    textInputAction:
-                        f == fields.last ? TextInputAction.done : TextInputAction.next,
+                    textInputAction: f == fields.last
+                        ? TextInputAction.done
+                        : TextInputAction.next,
                     decoration: InputDecoration(labelText: f.label),
                     validator: (v) {
                       final text = (v ?? '').trim();
@@ -253,9 +256,11 @@ Future<Map<String, String>?> formDialog(
                       return null;
                     },
                     onFieldSubmitted: (_) {
-                      if (f == fields.last && formKey.currentState!.validate()) {
+                      if (f == fields.last &&
+                          formKey.currentState!.validate()) {
                         Navigator.pop(ctx, {
-                          for (final e in ctrls.entries) e.key: e.value.text.trim(),
+                          for (final e in ctrls.entries)
+                            e.key: e.value.text.trim(),
                         });
                       }
                     },
@@ -349,7 +354,9 @@ Future<bool> confirm(
 Future<bool> confirmDelete(BuildContext context) {
   final s = S.of(context);
   return confirm(context,
-      title: s.t('delete'), message: s.t('confirmDelete'), okLabel: s.t('delete'));
+      title: s.t('delete'),
+      message: s.t('confirmDelete'),
+      okLabel: s.t('delete'));
 }
 
 /// Empty state: sticker card instead of a lonely line of text.
