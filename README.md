@@ -32,6 +32,15 @@ The release APK is signed with the debug key, so Android asks you to allow
 "install from unknown sources". For a Play Store upload, add a keystore and
 configure `android/key.properties` (already git-ignored).
 
+The APK is **~23 MB** and targets **arm64-v8a** only (every phone since ~2017).
+Flutter's default release build packs three ABIs (`arm64`, `armeabi-v7a`,
+`x86_64`) with *uncompressed* native libraries, which is what used to make the
+download 60 MB; the x86_64 copy is only useful for emulators. The remaining
+weight is the Flutter engine (`libflutter.so`), the AOT snapshot
+(`libapp.so`), sqlite3 and the bundled Vazirmatn weights. Build a universal
+APK (`flutter build appbundle`, or drop `--target-platform`) only when you need
+to publish on Google Play.
+
 ## Development
 
 The platform folders (`android/`, `windows/`) are generated, and the drift code
