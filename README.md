@@ -14,6 +14,16 @@ test/          unit + widget tests
 assets/fonts/  Vazirmatn (SIL OFL 1.1, see assets/fonts/OFL.txt)
 ```
 
+## Download the APK
+
+Every successful build publishes a GitHub Release with the installable APK:
+
+**https://github.com/ElaheBarghamadi/Studyflow/releases/latest**
+
+The release APK is signed with the debug key, so Android asks you to allow
+"install from unknown sources". For a Play Store upload, add a keystore and
+configure `android/key.properties` (already git-ignored).
+
 ## Development
 
 The platform folders (`android/`, `windows/`) are generated, and the drift code

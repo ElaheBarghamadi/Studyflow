@@ -59,7 +59,8 @@ jobs:
           Signed with the debug key: install it by allowing \"install from unknown sources\".
           For Play Store releases add a keystore and configure android/key.properties."
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.apk --clobber
+            gh release delete-asset "$TAG" "studyflow-$VERSION-android.apk" --yes || true
+            gh release upload "$TAG" dist/*.apk
             gh release edit "$TAG" --notes "$NOTES"
           else
             gh release create "$TAG" dist/*.apk --title "StudyFlow $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
