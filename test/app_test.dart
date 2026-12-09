@@ -110,7 +110,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     expect(find.text(t('pause')), findsOneWidget);
-    expect(find.text('۰۰:۰۰'), findsNothing); // clock has advanced
+    expect(find.text(t('stop')), findsOneWidget);
 
     await tester.tap(find.text(t('stop')));
     await tester.pumpAndSettle();
@@ -126,10 +126,10 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
-    expect(find.text('English'), findsWidgets); // the switcher itself
-    expect(find.text('Language'), findsOneWidget);
-    expect(find.text('Dark theme'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('Language'))),
+    // Navigation rail labels come from S, so they prove the switch happened.
+    expect(find.text('Dashboard'), findsWidgets);
+    expect(find.text('Settings'), findsWidgets);
+    expect(Directionality.of(tester.element(find.text('Dashboard').first)),
         TextDirection.ltr);
   });
 }

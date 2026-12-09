@@ -1,63 +1,103 @@
-import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studyflow/core/providers.dart';
+import 'package:studyflow/data/database.dart';
 import 'package:studyflow/features/timer/timer_controller.dart';
 import 'package:studyflow/features/timer/timer_engine.dart';
 
-import 'helpers.dart';
-
+/// Timer controller tests run on a plain container: the controller talks to the
+/// database directly, so no widget tree or fake-async clock is needed.
 void main() {
-  void test(String description, Future<void> Function(WidgetTester) body) {
-    testWidgets(description, (tester) async {
-      tester.view.physicalSize = const Size(1080, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      await body(tester);
-      await tearDownApp(tester);
-    });
-  }
+  late AppDatabase db;
+  late ProviderContainer container;
 
-  test('configuration updates the timer state', (tester) async {
-    await pumpApp(tester);
-    // Let the restore microtask run.
-    await tester.pumpAndSettle();
-
-    final container = containerOf(tester);
-    final c = container.read(timerProvider.notifier);
-    c.setMode(TimerMode.countdown);
-    c.setCountdownMinutes(15);
-    await tester.pumpAndSettle();
-
-    final st = container.read(timerProvider);
-    expect(st.mode, TimerMode.countdown);
-    expect(st.targetMs, 15 * 60 * 1000);
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    container = ProviderContainer(overrides: [
+      databaseProvider.overrideWith((ref) => db),
+    ]);
   });
 
-  test('configuration is locked while the timer is running', (tester) async {
-    await pumpApp(tester);
-    await tester.pumpAndSettle();
-
-    final container = containerOf(tester);
-    final c = container.read(timerProvider.notifier);
-
-    await c.start();
-    c.setMode(TimerMode.countdown); // must be ignored
-    expect(container.read(timerProvider).mode, TimerMode.stopwatch);
-
-    // Stop early: under 5s so nothing is recorded, and back to idle.
-    await c.stop();
-    expect(container.read(timerProvider).isIdle, isTrue);
+  tearDown(() async {
+    container.dispose();
+    await db.close();
   });
 
-  test('discard throws the timer away', (tester) async {
-    await pumpApp(tester);
-    await tester.pumpAndSettle();
+  TimerState get state => container.read(timerProvider);
+  TimerController get controller => container.read(timerProvider.notifier);
 
-    final container = containerOf(tester);
-    final c = container.read(timerProvider.notifier);
+  test('configuration is stored while idle', () {
+    controller.setMode(TimerMode.countdown);
+    expect(state.mode, TimerMode.countdown);
+    expect(state.targetMs, 25 * 60 * 1000);
 
-    await c.start();
-    expect(container.read(timerProvider).isRunning, isTrue);
-    await c.discard();
-    expect(container.read(timerProvider).isIdle, isTrue);
+    controller.setCountdownMinutes(15);
+    expect(state.targetMs, 15 * 60 * 1000);
+
+    controller.setSubject(3);
+    expect(state.subjectId, 3);
+  });
+
+  test('configuration is locked while the timer runs', () async {
+    await controller.start();
+    controller.setMode(TimerMode.countdown);
+    controller.setCountdownMinutes(5);
+    controller.setSubject(9);
+
+    expect(state.mode, TimerMode.stopwatch);
+    expect(state.subjectId, isNull);
+    expect(state.isRunning, isTrue);
+  });
+
+  test('starting twice does not reset the elapsed time', () async {
+    await controller.start();
+    final startedAt = state.startedAtMs;
+    await controller.start();
+    expect(state.startedAtMs, startedAt);
+  });
+
+  test('pause freezes the elapsed time, resume continues it', () async {
+    await controller.start();
+    await controller.pause();
+    final frozen = state.elapsedMs(DateTime.now().millisecondsSinceEpoch);
+    expect(state.isPaused, isTrue);
+    expect(frozen, greaterThanOrEqualTo(0));
+
+    await controller.start();
+    expect(state.isRunning, isTrue);
+    expect(state.accumulatedMs, frozen);
+  });
+
+  test('stop returns to idle and keeps the configuration', () async {
+    controller.setMode(TimerMode.countdown);
+    controller.setCountdownMinutes(15);
+    await controller.start();
+    await controller.stop();
+
+    expect(state.isIdle, isTrue);
+    expect(state.mode, TimerMode.countdown);
+    expect(state.targetMs, 15 * 60 * 1000);
+  });
+
+  test('discard returns to idle without recording anything', () async {
+    await controller.start();
+    await controller.discard();
+    expect(state.isIdle, isTrue);
+    expect(await db.select(db.studySessions).get(), isEmpty);
+  });
+
+  test('a stop under 5 seconds does not record a session', () async {
+    await controller.start();
+    await controller.stop();
+    expect(await db.select(db.studySessions).get(), isEmpty);
+  });
+
+  test('the snapshot is persisted while running and removed when idle', () async {
+    await controller.start();
+    expect((await db.select(db.timerSnapshots).get()).single.status, 'running');
+
+    await controller.stop();
+    expect(await db.select(db.timerSnapshots).get(), isEmpty);
   });
 }
