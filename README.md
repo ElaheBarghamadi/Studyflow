@@ -64,6 +64,15 @@ to publish on Google Play.
 تعداد جلسه، روند روزانه، تفکیک روز هفته، نقشهٔ حرارتی ساعت‌های پرتمرکز و سهم
 هر درس (نمودار دونات با رنگ خودِ درس).
 
+## آیکون و اسپلش
+
+آیکون برنامه در `assets/app_icon.png` (۱۰۲۴×۱۰۲۴) و لایهٔ شفاف آیکون تطبیقی
+اندروید در `assets/app_icon_foreground.png` است — هر دو با پایتون و از توکن‌های
+خودِ برنامه کشیده شده‌اند (`design/05-app-icon.png` پیش‌نمایش است). چون پوشهٔ
+`android/` در مخزن نیست و در CI با `flutter create` ساخته می‌شود،
+`tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
+بیلد تولید می‌کند.
+
 ## Development
 
 The platform folders (`android/`, `windows/`) are generated, and the drift code
