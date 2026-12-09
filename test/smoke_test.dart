@@ -50,12 +50,13 @@ void main() {
 
   test('subjects stream reacts to new rows', () async {
     final sub = container.listen(subjectsProvider, (_, __) {});
-    expect(await container.read(subjectsProvider.future), isEmpty);
+    expect(container.read(subjectsProvider).valueOrNull, isEmpty);
 
     await container.read(repoProvider).addSubject('Physics', 1, 0);
+    await pumpEventQueue();
 
-    final after = await container.read(subjectsProvider.future);
-    expect(after.map((e) => e.name), contains('Physics'));
+    expect(container.read(subjectsProvider).valueOrNull!.map((e) => e.name),
+        contains('Physics'));
     sub.close();
   });
 
@@ -77,7 +78,8 @@ void main() {
       seconds: 300,
       mode: 'stopwatch',
     );
-    final sessions = await container.read(weekSessionsProvider.future);
+    await pumpEventQueue();
+    final sessions = container.read(weekSessionsProvider).valueOrNull!;
     expect(sessions.map((s) => s.durationSeconds), [300]);
     sub.close();
   });

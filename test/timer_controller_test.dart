@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/features/timer/timer_controller.dart';
 import 'package:studyflow/features/timer/timer_engine.dart';
@@ -11,6 +12,10 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await body(tester);
+      // Unmount the app (disposes the provider container and its drift
+      // streams) and let drift's zero-duration cleanup timers run.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
     });
   }
 
