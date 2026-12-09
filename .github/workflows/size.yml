@@ -17,7 +17,7 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: python3 -m pip install --quiet pillow && python3 tool/apply_branding.py
-      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi
+      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi --split-debug-info=build/symbols
       - run: python3 tool/apk_report.py build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
       - name: commit the report
         run: |
