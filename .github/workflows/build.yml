@@ -41,9 +41,33 @@ jobs:
       - run: tail -30 .ci/build.txt
       - run: grep -q "exit=0" .ci/build.txt
       - run: du -h build/app/outputs/flutter-apk/*.apk
+      # Compressed, so the download is not inflated by the raw (stored) zip.
       - run: cp build/app/outputs/flutter-apk/app-release.apk studyflow-release.apk && ls -la studyflow-release.apk
+      # Publish straight from here: the separate release workflow kept picking an
+      # older successful run and re-uploading the previous (fat) APK.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          TAG="v$VERSION"
+          SVG=$(du -h studyflow-release.apk | cut -f1)
+          ASSET="studyflow-$VERSION-android.apk"
+          cp studyflow-release.apk "$ASSET"
+          NOTES="Android APK ($SVG, single ABI: arm64-v8a) built by CI from $GITHUB_SHA.
+
+          Signed with the debug key: install it by allowing \"install from unknown sources\".
+          For Play Store releases add a keystore and configure android/key.properties."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$ASSET" --title "StudyFlow $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
+          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'
       - uses: actions/upload-artifact@v4
-        with: {name: studyflow-release.apk, path: studyflow-release.apk}
+        with: {name: studyflow-release.apk, path: studyflow-release.apk, compression-level: 0}
   windows:
     needs: test
     runs-on: windows-latest

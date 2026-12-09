@@ -1,8 +1,7 @@
 name: release
 on:
-  # Temporary push trigger (workflow_dispatch needs a token permission that is
-  # not available here); harmless: the release is idempotent.
-  push: {branches: ['arena/**']}
+  # The android job in build.yml publishes the APK itself now (it always has the
+  # freshest artifact); this stays as a manual re-publish helper only.
   workflow_dispatch:
     inputs:
       run_id:
@@ -13,6 +12,7 @@ permissions:
   actions: read
 jobs:
   publish:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
