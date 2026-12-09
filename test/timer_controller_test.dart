@@ -27,7 +27,11 @@ void main() {
   TimerState state() => container.read(timerProvider);
   TimerController controller() => container.read(timerProvider.notifier);
 
-  test('configuration is stored while idle', () {
+  /// The controller restores its snapshot in a microtask; let it finish first.
+  Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  test('configuration is stored while idle', () async {
+    await settle();
     controller().setMode(TimerMode.countdown);
     expect(state().mode, TimerMode.countdown);
     expect(state().targetMs, 25 * 60 * 1000);
@@ -40,6 +44,7 @@ void main() {
   });
 
   test('configuration is locked while the timer runs', () async {
+    await settle();
     await controller().start();
     controller().setMode(TimerMode.countdown);
     controller().setCountdownMinutes(5);
@@ -51,6 +56,7 @@ void main() {
   });
 
   test('starting twice does not reset the elapsed time', () async {
+    await settle();
     await controller().start();
     final startedAt = state().startedAtMs;
     await controller().start();
@@ -58,6 +64,7 @@ void main() {
   });
 
   test('pause freezes the elapsed time, resume continues it', () async {
+    await settle();
     await controller().start();
     await controller().pause();
     final frozen = state().elapsedMs(DateTime.now().millisecondsSinceEpoch);
@@ -70,6 +77,7 @@ void main() {
   });
 
   test('stop returns to idle and keeps the configuration', () async {
+    await settle();
     controller().setMode(TimerMode.countdown);
     controller().setCountdownMinutes(15);
     await controller().start();
@@ -81,6 +89,7 @@ void main() {
   });
 
   test('discard returns to idle without recording anything', () async {
+    await settle();
     await controller().start();
     await controller().discard();
     expect(state().isIdle, isTrue);
@@ -88,6 +97,7 @@ void main() {
   });
 
   test('a stop under 5 seconds does not record a session', () async {
+    await settle();
     await controller().start();
     await controller().stop();
     expect(await db.select(db.studySessions).get(), isEmpty);

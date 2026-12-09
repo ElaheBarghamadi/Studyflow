@@ -37,9 +37,12 @@ class SettingsPage extends ConsumerWidget {
               ButtonSegment(value: 'en', label: Text('English')),
             ],
             selected: {locale.languageCode},
-            onSelectionChanged: (v) async {
+            onSelectionChanged: (v) {
+              if (v.first == locale.languageCode) {
+                return;
+              }
               ref.read(localeProvider.notifier).state = Locale(v.first);
-              await repo.setSetting('locale', v.first);
+              repo.setSetting('locale', v.first);
             },
           ),
         ),

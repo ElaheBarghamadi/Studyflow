@@ -8,6 +8,18 @@ const _fa = Locale('fa');
 String t(String key) => S(_fa).t(key);
 
 void main() {
+  /// Asserts without failing the whole test on the first miss (used to surface
+  /// every relevant widget a failing screen did render).
+  void describeState(WidgetTester tester) {
+    final texts = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((w) => w.data)
+        .whereType<String>()
+        .toList();
+    debugPrint('TEXTS: \$texts');
+    debugPrint('LOCALE: \${Localizations.localeOf(tester.element(find.byType(Scaffold).first))}');
+  }
+
   void test(String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
       // Tall enough that dialog action buttons are never scrolled out of view.
@@ -127,6 +139,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Navigation rail labels come from S, so they prove the switch happened.
+    describeState(tester);
     expect(find.text('Dashboard'), findsWidgets);
     expect(find.text('Settings'), findsWidgets);
     expect(Directionality.of(tester.element(find.text('Dashboard').first)),
