@@ -24,80 +24,80 @@ void main() {
     await db.close();
   });
 
-  TimerState get state => container.read(timerProvider);
-  TimerController get controller => container.read(timerProvider.notifier);
+  TimerState state() => container.read(timerProvider);
+  TimerController controller() => container.read(timerProvider.notifier);
 
   test('configuration is stored while idle', () {
-    controller.setMode(TimerMode.countdown);
-    expect(state.mode, TimerMode.countdown);
-    expect(state.targetMs, 25 * 60 * 1000);
+    controller().setMode(TimerMode.countdown);
+    expect(state().mode, TimerMode.countdown);
+    expect(state().targetMs, 25 * 60 * 1000);
 
-    controller.setCountdownMinutes(15);
-    expect(state.targetMs, 15 * 60 * 1000);
+    controller().setCountdownMinutes(15);
+    expect(state().targetMs, 15 * 60 * 1000);
 
-    controller.setSubject(3);
-    expect(state.subjectId, 3);
+    controller().setSubject(3);
+    expect(state().subjectId, 3);
   });
 
   test('configuration is locked while the timer runs', () async {
-    await controller.start();
-    controller.setMode(TimerMode.countdown);
-    controller.setCountdownMinutes(5);
-    controller.setSubject(9);
+    await controller().start();
+    controller().setMode(TimerMode.countdown);
+    controller().setCountdownMinutes(5);
+    controller().setSubject(9);
 
-    expect(state.mode, TimerMode.stopwatch);
-    expect(state.subjectId, isNull);
-    expect(state.isRunning, isTrue);
+    expect(state().mode, TimerMode.stopwatch);
+    expect(state().subjectId, isNull);
+    expect(state().isRunning, isTrue);
   });
 
   test('starting twice does not reset the elapsed time', () async {
-    await controller.start();
-    final startedAt = state.startedAtMs;
-    await controller.start();
-    expect(state.startedAtMs, startedAt);
+    await controller().start();
+    final startedAt = state().startedAtMs;
+    await controller().start();
+    expect(state().startedAtMs, startedAt);
   });
 
   test('pause freezes the elapsed time, resume continues it', () async {
-    await controller.start();
-    await controller.pause();
-    final frozen = state.elapsedMs(DateTime.now().millisecondsSinceEpoch);
-    expect(state.isPaused, isTrue);
+    await controller().start();
+    await controller().pause();
+    final frozen = state().elapsedMs(DateTime.now().millisecondsSinceEpoch);
+    expect(state().isPaused, isTrue);
     expect(frozen, greaterThanOrEqualTo(0));
 
-    await controller.start();
-    expect(state.isRunning, isTrue);
-    expect(state.accumulatedMs, frozen);
+    await controller().start();
+    expect(state().isRunning, isTrue);
+    expect(state().accumulatedMs, frozen);
   });
 
   test('stop returns to idle and keeps the configuration', () async {
-    controller.setMode(TimerMode.countdown);
-    controller.setCountdownMinutes(15);
-    await controller.start();
-    await controller.stop();
+    controller().setMode(TimerMode.countdown);
+    controller().setCountdownMinutes(15);
+    await controller().start();
+    await controller().stop();
 
-    expect(state.isIdle, isTrue);
-    expect(state.mode, TimerMode.countdown);
-    expect(state.targetMs, 15 * 60 * 1000);
+    expect(state().isIdle, isTrue);
+    expect(state().mode, TimerMode.countdown);
+    expect(state().targetMs, 15 * 60 * 1000);
   });
 
   test('discard returns to idle without recording anything', () async {
-    await controller.start();
-    await controller.discard();
-    expect(state.isIdle, isTrue);
+    await controller().start();
+    await controller().discard();
+    expect(state().isIdle, isTrue);
     expect(await db.select(db.studySessions).get(), isEmpty);
   });
 
   test('a stop under 5 seconds does not record a session', () async {
-    await controller.start();
-    await controller.stop();
+    await controller().start();
+    await controller().stop();
     expect(await db.select(db.studySessions).get(), isEmpty);
   });
 
   test('the snapshot is persisted while running and removed when idle', () async {
-    await controller.start();
+    await controller().start();
     expect((await db.select(db.timerSnapshots).get()).single.status, 'running');
 
-    await controller.stop();
+    await controller().stop();
     expect(await db.select(db.timerSnapshots).get(), isEmpty);
   });
 }

@@ -26,8 +26,13 @@ const List<_Tab> _tabs = [
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(routes: [
     ShellRoute(
-      builder: (c, state, child) =>
-          AppShell(location: state.uri.path, child: child),
+      // Flutter reuses the shell page across navigations, so localised copy has
+      // to rebuild when the language changes.
+      builder: (c, state, child) => AppShell(
+        key: ValueKey(Localizations.localeOf(c).languageCode),
+        location: state.uri.path,
+        child: child,
+      ),
       routes: [
         for (final t in _tabs)
           GoRoute(
