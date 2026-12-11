@@ -44,4 +44,4 @@ Analyzing Studyflow...
   error • Undefined name 'styleProvider'. Try correcting the name to one that is defined, or defining the name • tool/snapshot_test.dart:27:18 • undefined_identifier
   error • Undefined name 'routerProvider'. Try correcting the name to one that is defined, or defining the name • tool/snapshot_test.dart:31:18 • undefined_identifier
 
-43 issues found. (ran in 8.0s)
+43 issues found. (ran in 7.5s)
