@@ -132,6 +132,19 @@ certificate is therefore stable across builds, so a newer APK **updates** the
 installed app - no uninstall, no lost data. The database itself migrates in
 place (`schemaVersion` 2 adds the study log).
 
+The signing certificate (so a future build can be checked against it):
+
+```
+Owner:  CN=StudyFlow, OU=CI, O=StudyFlow, L=Tehran, C=IR
+SHA1:   4D:A7:BA:A1:E4:4B:3C:1D:BF:A6:41:83:FF:F3:AB:BC:C6:76:B0:F4
+SHA256: D8:83:99:3F:08:DE:09:D3:09:50:8D:BB:AC:BB:BE:73:4A:64:2E:CE:69:DE:EE:23:15:F8:6B:3D:4C:D0:1F:E5
+```
+
+Builds **before 0.2.0** were signed with a throwaway debug key, so the first
+0.2.0 install is the one exception: take a backup in the old app, install 0.2.0
+(it may ask to uninstall the old one), then restore the backup. From 0.2.0 on,
+every build updates in place.
+
 ## Development
 
 The platform folders (`android/`, `windows/`) are generated, and the drift code
