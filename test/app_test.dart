@@ -373,20 +373,36 @@ void main() {
     await pumpApp(tester, locale: const Locale('en'));
     FlutterError.onError = previous;
     if (captured.isNotEmpty) {
-      // Find which Row actually overflows: sum of child widths vs its own.
-      final suspects = <String>[];
+      // Find which Row actually overflows, then walk up its element tree so
+      // the log names the widget that owns it (the render creator string is
+      // truncated right where it would be useful).
+      final out = <String>[];
       for (final ro in tester.allRenderObjects) {
         if (ro is! RenderFlex) continue;
         var need = 0.0;
-        ro.visitChildren((c) {
-          if (c is RenderBox && c.hasSize) need += c.size.width;
-        });
+        Row: for (final c in ro.children) {
+          if (c is RenderBox && c.hasSize) {
+            need += c.size.width;
+          } else {
+            need = double.infinity;
+            break Row;
+          }
+        }
         if (need > ro.size.width + 0.5) {
-          suspects.add('OVERFLOW ${need.toStringAsFixed(0)} > '
-              '${ro.size.width.toStringAsFixed(0)} :: ${ro.debugCreator}');
+          final el = tester.allElements
+              .where((e) => identical(e.renderObject, ro))
+              .toList();
+          final chain = <String>[];
+          el.firstOrNull?.visitAncestorElements((a) {
+            chain.add(a.widget.runtimeType.toString());
+            return chain.length < 14;
+          });
+          out.add('OVERFLOW ${need.toStringAsFixed(0)}/${ro.size.width} :: '
+              '${chain.join(' <- ')}');
+          if (out.length >= 3) break;
         }
       }
-      fail(suspects.take(4).join('\n'));
+      fail(out.join('\n'));
     }
 
     expect(find.text('Dashboard'), findsWidgets);
