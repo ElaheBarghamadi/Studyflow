@@ -123,85 +123,102 @@ class DashboardPage extends ConsumerWidget {
               const SizedBox(height: N.gapL),
 
               // ---- 2. the numbers ----
-              Row(
-                children: [
-                  Expanded(
-                    child: _StatCard(
-                      label: s.t('thisWeek'),
-                      value: num(weekMin),
-                      unit: s.t('min'),
-                      color: N.pink,
-                      icon: Icons.insights,
-                      footer: sessions.isEmpty
-                          ? null
-                          : '${num(sessions.length)} × ${s.t('session')}',
+              NReveal(
+                delay: enterDelay(2),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _StatCard(
+                        label: s.t('thisWeek'),
+                        value: num(weekMin),
+                        unit: s.t('min'),
+                        color: N.pink,
+                        icon: Icons.insights,
+                        footer: sessions.isEmpty
+                            ? null
+                            : '${num(sessions.length)} × ${s.t('session')}',
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _StatCard(
-                      label: s.t('pending'),
-                      value: num(pending.length),
-                      color: N.blue,
-                      icon: Icons.checklist_rtl,
-                      textColor: N.white,
-                      footer: tasks.isEmpty ? null : '${num(doneCount)} ✓',
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _StatCard(
+                        label: s.t('pending'),
+                        value: num(pending.length),
+                        color: N.blue,
+                        icon: Icons.checklist_rtl,
+                        textColor: N.white,
+                        footer: tasks.isEmpty ? null : '${num(doneCount)} ✓',
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
 
               const SizedBox(height: 12),
 
-              _NextExamCard(
-                exam: nextExam,
-                daysLeft: num(nextExamDays),
-                noExam: s.isFa ? 'آزمونی در پیش نیست' : 'No exam scheduled',
-                daysLabel: s.t('daysLeft'),
-                jalali: s.isFa,
-                onTap: () => context.go('/exams'),
-                addLabel: s.t('addExam'),
+              NReveal(
+                delay: enterDelay(3),
+                child: _NextExamCard(
+                  exam: nextExam,
+                  daysLeft: num(nextExamDays),
+                  noExam: s.isFa ? 'آزمونی در پیش نیست' : 'No exam scheduled',
+                  daysLabel: s.t('daysLeft'),
+                  jalali: s.isFa,
+                  onTap: () => context.go('/exams'),
+                  addLabel: s.t('addExam'),
+                ),
               ),
 
               // ---- 3. the month at a glance ----
               const SizedBox(height: N.gapL),
-              _SectionHeader(
-                title: s.t('calendar'),
-                actionLabel: s.t('jumpToCalendar'),
-                onAction: () => context.go('/calendar'),
-              ),
-              const SizedBox(height: N.gapS),
-              GestureDetector(
-                onTap: () => context.go('/calendar'),
-                child: JalaliMonthView(
-                  compact: true,
-                  month: ref.watch(calendarMonthProvider) ??
-                      JDate.fromGregorian(DateTime.now()).monthStart,
+              NReveal(
+                delay: enterDelay(4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _SectionHeader(
+                      title: s.t('calendar'),
+                      actionLabel: s.t('jumpToCalendar'),
+                      onAction: () => context.go('/calendar'),
+                    ),
+                    const SizedBox(height: N.gapS),
+                    GestureDetector(
+                      onTap: () => context.go('/calendar'),
+                      child: JalaliMonthView(
+                        compact: true,
+                        month: ref.watch(calendarMonthProvider) ??
+                            JDate.fromGregorian(DateTime.now()).monthStart,
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
               // ---- 4. the goal of the day ----
               if (showGoalCard) ...[
                 const SizedBox(height: N.gap),
-                NBox(
-                  color: N.cream,
-                  padding: N.cardPad,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(child: NSectionTitle(s.t('goal'))),
-                          const SizedBox(width: 10),
-                          Text(
-                            '${num(todayMin)} / ${num(dailyGoal)} ${s.t('min')}',
-                            style: N.label.copyWith(fontSize: 12.5),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      NProgressBar(value: goalProgress, color: N.lime),
-                    ],
+                NReveal(
+                  delay: enterDelay(5),
+                  child: NBox(
+                    color: N.cream,
+                    padding: N.cardPad,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(child: NSectionTitle(s.t('goal'))),
+                            const SizedBox(width: 10),
+                            Text(
+                              '${num(todayMin)} / ${num(dailyGoal)} ${s.t('min')}',
+                              style: N.label.copyWith(fontSize: 12.5),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        NProgressBar(value: goalProgress, color: N.lime),
+                      ],
+                    ),
                   ),
                 ),
               ],

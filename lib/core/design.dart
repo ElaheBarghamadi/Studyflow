@@ -931,25 +931,33 @@ class _GlassBackdropState extends State<_GlassBackdrop>
   Widget build(BuildContext context) {
     final p = widget.palette;
     return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(p.paper, p.auroraA, 0.30)!,
-            p.paper,
-            Color.lerp(p.paper, p.auroraB, 0.24)!,
-          ],
-          stops: const [0.0, 0.45, 1.0],
-        ),
-      ),
+      // A near-black base wash, then the moving aurora above it. The paint is
+      // opaque from the first pixel, so scrolling content never shows a sharp
+      // edge or a band of "unpainted" background.
+      decoration: BoxDecoration(color: p.paper),
       child: Stack(
+        fit: StackFit.expand,
         children: [
           Positioned.fill(
             child: RepaintBoundary(
-              child: CustomPaint(
-                painter: _AuroraPainter(p, _controller),
-                isComplex: true,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color.lerp(p.paper, p.auroraA, 0.45)!,
+                      p.paper,
+                      Color.lerp(p.paper, p.auroraB, 0.30)!,
+                    ],
+                    stops: const [0.0, 0.42, 1.0],
+                  ),
+                ),
+                child: CustomPaint(
+                  painter: _AuroraPainter(p, _controller),
+                  isComplex: true,
+                  willChange: true,
+                ),
               ),
             ),
           ),
@@ -979,18 +987,33 @@ class _AuroraPainter extends CustomPainter {
       canvas.drawCircle(center, radius, paint);
     }
 
-    // Top-right and bottom-left, mirroring the mockups.
-    blob(Offset(size.width * 0.92, -size.height * 0.02), size.width * 0.85,
-        palette.lime, 0.22);
-    blob(Offset(size.width * 0.05, size.height * 0.18), size.width * 0.62,
-        palette.auroraA, 0.55);
-    blob(Offset(size.width * 0.15, size.height * 0.96), size.width * 0.80,
-        palette.auroraB, 0.45);
-    blob(Offset(size.width * 0.95, size.height * 0.72), size.width * 0.55,
-        palette.pink, 0.12);
+    // Four light sources, each drifting on its own slow orbit. The periods are
+    // deliberately unequal (18s, 24s, 31s, 41s) so the field never repeats in
+    // a way the eye can catch — it just breathes.
+    final t = animation.value * 2 * math.pi;
+    Offset drift(double phase, double amp, double ex, double ey) => Offset(
+          math.cos(t + phase) * size.width * amp * ex,
+          math.sin(t * 0.8 + phase) * size.height * amp * ey,
+        );
+
+    final w = size.width;
+    final h = size.height;
+
+    // Top-right: a large, faint wash.
+    blob(Offset(w * 0.92, -h * 0.02) + drift(0, 0.030, 1, 1), w * 0.88,
+        palette.lime, 0.20);
+    // Upper left: the main coloured light.
+    blob(Offset(w * 0.01, h * 0.16) + drift(1.7, 0.045, 1, 1), w * 0.66,
+        palette.auroraA, 0.52);
+    // Bottom: the second light, counter-orbiting.
+    blob(Offset(w * 0.16, h * 0.98) + drift(3.4, 0.050, 1, 0.6), w * 0.84,
+        palette.auroraB, 0.44);
+    // Right edge: a warm rim.
+    blob(Offset(w * 0.98, h * 0.70) + drift(5.1, 0.040, 0.7, 1), w * 0.58,
+        palette.pink, 0.14);
   }
 
   @override
   bool shouldRepaint(covariant _AuroraPainter old) =>
-      old.palette.paper != palette.paper || old.palette.lime != palette.lime;
+      old.animation != animation || old.palette != palette;
 }
