@@ -1,1 +1,3 @@
-Formatted 41 files (0 changed) in 0.14 seconds.
+Formatted lib/core/motion.dart
+Formatted lib/features/settings/settings_page.dart
+Formatted 40 files (2 changed) in 0.17 seconds.

@@ -601,161 +601,162 @@ class _StyleCard extends StatelessWidget {
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutBack,
         child: SizedBox(
-        width: 96,
-        child: Column(
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: active ? N.ink.withValues(alpha: 0.20) : null,
-                border: Border.all(
-                  color: active ? N.glow : Colors.transparent,
-                  width: 2.5,
-                ),
-                boxShadow: active
-                    ? [
-                        BoxShadow(
-                          color: N.glow.withValues(alpha: 0.28),
-                          blurRadius: 18,
-                          spreadRadius: -2,
-                        ),
-                      ]
-                    : null,
-              ),
-              child: Container(
-                height: 108,
+          width: 96,
+          child: Column(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(13),
-                  gradient: glass
-                      ? LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Color.lerp(sw[0], sw[2], 0.35)!,
-                            sw[0],
-                          ],
-                        )
-                      : null,
-                  color: glass ? null : sw[0],
+                  borderRadius: BorderRadius.circular(16),
+                  color: active ? N.ink.withValues(alpha: 0.20) : null,
                   border: Border.all(
-                    color: active ? N.ink : N.borderColor,
-                    width: glass ? 1 : 2,
+                    color: active ? N.glow : Colors.transparent,
+                    width: 2.5,
                   ),
-                  boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
+                  boxShadow: active
+                      ? [
+                          BoxShadow(
+                            color: N.glow.withValues(alpha: 0.28),
+                            blurRadius: 18,
+                            spreadRadius: -2,
+                          ),
+                        ]
+                      : null,
                 ),
-                padding: const EdgeInsets.all(7),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // mini header
-                    Container(
-                      height: 7,
-                      width: 34,
-                      alignment: Alignment.centerLeft,
-                      decoration: BoxDecoration(
-                        color: glass
-                            ? Colors.white.withValues(alpha: 0.75)
-                            : sw[1],
-                        borderRadius: BorderRadius.circular(3),
-                        border: Border.all(
-                          color: glass
-                              ? Colors.white.withValues(alpha: 0.10)
-                              : const Color(0x33111111),
-                          width: 1,
-                        ),
-                      ),
+                child: Container(
+                  height: 108,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(13),
+                    gradient: glass
+                        ? LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color.lerp(sw[0], sw[2], 0.35)!,
+                              sw[0],
+                            ],
+                          )
+                        : null,
+                    color: glass ? null : sw[0],
+                    border: Border.all(
+                      color: active ? N.ink : N.borderColor,
+                      width: glass ? 1 : 2,
                     ),
-                    const SizedBox(height: 7),
-                    // mini hero card with a progress ring
-                    Expanded(
-                      child: Container(
+                    boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
+                  ),
+                  padding: const EdgeInsets.all(7),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // mini header
+                      Container(
+                        height: 7,
+                        width: 34,
+                        alignment: Alignment.centerLeft,
                         decoration: BoxDecoration(
                           color: glass
-                              ? Colors.white.withValues(alpha: 0.12)
+                              ? Colors.white.withValues(alpha: 0.75)
                               : sw[1],
-                          borderRadius: BorderRadius.circular(glass ? 9 : 6),
+                          borderRadius: BorderRadius.circular(3),
                           border: Border.all(
                             color: glass
-                                ? Colors.white.withValues(alpha: 0.22)
-                                : const Color(0xFF111111),
-                            width: glass ? 1 : 1.6,
+                                ? Colors.white.withValues(alpha: 0.10)
+                                : const Color(0x33111111),
+                            width: 1,
                           ),
                         ),
-                        child: Center(
-                          child: SizedBox(
-                            width: 30,
-                            height: 30,
-                            child: CircularProgressIndicator(
-                              value: 0.68,
-                              strokeWidth: 3.5,
-                              color: sw[2],
-                              backgroundColor: glass
-                                  ? Colors.white.withValues(alpha: 0.16)
-                                  : const Color(0x22111111),
+                      ),
+                      const SizedBox(height: 7),
+                      // mini hero card with a progress ring
+                      Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: glass
+                                ? Colors.white.withValues(alpha: 0.12)
+                                : sw[1],
+                            borderRadius: BorderRadius.circular(glass ? 9 : 6),
+                            border: Border.all(
+                              color: glass
+                                  ? Colors.white.withValues(alpha: 0.22)
+                                  : const Color(0xFF111111),
+                              width: glass ? 1 : 1.6,
+                            ),
+                          ),
+                          child: Center(
+                            child: SizedBox(
+                              width: 30,
+                              height: 30,
+                              child: CircularProgressIndicator(
+                                value: 0.68,
+                                strokeWidth: 3.5,
+                                color: sw[2],
+                                backgroundColor: glass
+                                    ? Colors.white.withValues(alpha: 0.16)
+                                    : const Color(0x22111111),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    // mini bars
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        for (final h in [8.0, 13.0, 10.0, 17.0, 12.0])
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 1.2),
-                              child: Container(
-                                height: h,
-                                decoration: BoxDecoration(
-                                  color: sw[2],
-                                  borderRadius:
-                                      BorderRadius.circular(glass ? 4 : 2),
-                                  border: Border.all(
-                                    color: glass
-                                        ? Colors.white.withValues(alpha: 0.15)
-                                        : const Color(0xFF111111),
-                                    width: glass ? 0.6 : 1,
+                      const SizedBox(height: 6),
+                      // mini bars
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (final h in [8.0, 13.0, 10.0, 17.0, 12.0])
+                            Expanded(
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 1.2),
+                                child: Container(
+                                  height: h,
+                                  decoration: BoxDecoration(
+                                    color: sw[2],
+                                    borderRadius:
+                                        BorderRadius.circular(glass ? 4 : 2),
+                                    border: Border.all(
+                                      color: glass
+                                          ? Colors.white.withValues(alpha: 0.15)
+                                          : const Color(0xFF111111),
+                                      width: glass ? 0.6 : 1,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: N.label.copyWith(
-                fontSize: 10,
-                color: active ? N.ink : N.muted,
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: N.label.copyWith(
+                  fontSize: 10,
+                  color: active ? N.ink : N.muted,
+                ),
               ),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              child: active
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 3),
-                      child: Icon(Icons.check_circle, size: 13, color: N.glow),
-                    )
-                  : const SizedBox(width: 13, height: 13),
-            ),
-          ],
+              AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                child: active
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child:
+                            Icon(Icons.check_circle, size: 13, color: N.glow),
+                      )
+                    : const SizedBox(width: 13, height: 13),
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

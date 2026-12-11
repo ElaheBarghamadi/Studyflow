@@ -41,8 +41,7 @@ class NReveal extends StatefulWidget {
   State<NReveal> createState() => _NRevealState();
 }
 
-class _NRevealState extends State<NReveal>
-    with SingleTickerProviderStateMixin {
+class _NRevealState extends State<NReveal> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: kEnter,
