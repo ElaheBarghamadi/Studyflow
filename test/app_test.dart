@@ -370,6 +370,16 @@ void main() {
     final early = tester.takeException();
     if (early != null) {
       debugPrint('EARLY-LAYOUT: $early');
+      debugPrint('OVERFLOW-CREATORS: ${tester.allWidgets.length} widgets');
+      for (final w in tester.allWidgets) {
+        final desc = w.runtimeType.toString();
+        if (desc.contains('StatCard') ||
+            desc.contains('FocusCard') ||
+            desc.contains('Streak') ||
+            desc.contains('NextExam')) {
+          debugPrint('FOUND: $desc');
+        }
+      }
       fail('layout error in English: $early');
     }
 
