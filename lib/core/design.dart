@@ -30,6 +30,10 @@ class NPalette {
     required this.danger,
     required this.weekend,
     required this.hairline,
+    required this.border,
+    required this.glow,
+    required this.auroraA,
+    required this.auroraB,
   });
 
   final Brightness brightness;
@@ -73,6 +77,18 @@ class NPalette {
   /// Thin separators where a full 3 px ink border would be too heavy.
   final Color hairline;
 
+  /// Outline colour of cards and controls. In the classic themes this is the
+  /// ink itself (thick brutalist strokes); the glass themes use a 1px light
+  /// edge instead, so the tokens below carry their own values.
+  final Color border;
+
+  /// Accent used for progress, chart fills and glow.
+  final Color glow;
+
+  /// The two aurora blobs painted behind a glass screen.
+  final Color auroraA;
+  final Color auroraB;
+
   bool get isDark => brightness == Brightness.dark;
 
   static const light = NPalette(
@@ -94,6 +110,10 @@ class NPalette {
     danger: Color(0xFFE53935),
     weekend: Color(0xFFB23A48),
     hairline: Color(0xFF111111),
+    border: Color(0xFF111111),
+    glow: Color(0xFFD9F94A),
+    auroraA: Color(0xFFF3EEE1),
+    auroraB: Color(0xFFFFFDF6),
   );
 
   /// Dark theme: same brutalist grammar on a near-black ground. The lime and
@@ -118,11 +138,225 @@ class NPalette {
     danger: Color(0xFFFF6B6B),
     weekend: Color(0xFFFF9AA2),
     hairline: Color(0xFF3A3B42),
+    border: Color(0xFFF6F2E7),
+    glow: Color(0xFFD4F53F),
+    auroraA: Color(0xFF101014),
+    auroraB: Color(0xFF23242B),
   );
+
+  NPalette copyWith({
+    Color? ink,
+    Color? paper,
+    Color? paperAlt,
+    Color? cream,
+    Color? raised,
+    Color? lime,
+    Color? pink,
+    Color? blue,
+    Color? onAccent,
+    Color? spotlight,
+    Color? onSpotlight,
+    Color? spotlightMuted,
+    Color? muted,
+    Color? shadow,
+    Color? danger,
+    Color? weekend,
+    Color? hairline,
+    Color? border,
+    Color? glow,
+    Color? auroraA,
+    Color? auroraB,
+  }) =>
+      NPalette(
+        brightness: brightness,
+        ink: ink ?? this.ink,
+        paper: paper ?? this.paper,
+        paperAlt: paperAlt ?? this.paperAlt,
+        cream: cream ?? this.cream,
+        raised: raised ?? this.raised,
+        lime: lime ?? this.lime,
+        pink: pink ?? this.pink,
+        blue: blue ?? this.blue,
+        onAccent: onAccent ?? this.onAccent,
+        spotlight: spotlight ?? this.spotlight,
+        onSpotlight: onSpotlight ?? this.onSpotlight,
+        spotlightMuted: spotlightMuted ?? this.spotlightMuted,
+        muted: muted ?? this.muted,
+        shadow: shadow ?? this.shadow,
+        danger: danger ?? this.danger,
+        weekend: weekend ?? this.weekend,
+        hairline: hairline ?? this.hairline,
+        border: border ?? this.border,
+        glow: glow ?? this.glow,
+        auroraA: auroraA ?? this.auroraA,
+        auroraB: auroraB ?? this.auroraB,
+      );
 
   static NPalette of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  /// The palette of a given style. The four glass styles are dark by design;
+  /// `classic` follows the light/dark switch.
+  static NPalette forStyle(NStyle style, {Brightness brightness = Brightness.light}) =>
+      switch (style) {
+        NStyle.classic =>
+          brightness == Brightness.dark ? dark : light,
+        NStyle.glassLime => _glassLime,
+        NStyle.glassPeach => _glassPeach,
+        NStyle.glassIce => _glassIce,
+        NStyle.glassEmerald => _glassEmerald,
+      };
 }
+
+
+/// The five looks the app ships with. `classic` is the original neo-brutalist
+/// theme; the four glass ones share a layout and differ only in their colour
+/// temperature, exactly like the mockups in `design/`.
+enum NStyle {
+  classic,
+  glassLime,
+  glassPeach,
+  glassIce,
+  glassEmerald;
+
+  bool get isGlass => this != NStyle.classic;
+
+  /// String used in `app_settings` so a choice survives a restart/backup.
+  String get id => switch (this) {
+        NStyle.classic => 'classic',
+        NStyle.glassLime => 'glassLime',
+        NStyle.glassPeach => 'glassPeach',
+        NStyle.glassIce => 'glassIce',
+        NStyle.glassEmerald => 'glassEmerald',
+      };
+
+  static NStyle fromId(String? id) => NStyle.values.firstWhere(
+        (s) => s.id == id,
+        orElse: () => NStyle.classic,
+      );
+
+  /// Name shown in Settings (Persian/English live in `strings.dart`).
+  String get labelKey => switch (this) {
+        NStyle.classic => 'styleClassic',
+        NStyle.glassLime => 'styleGlassLime',
+        NStyle.glassPeach => 'styleGlassPeach',
+        NStyle.glassIce => 'styleGlassIce',
+        NStyle.glassEmerald => 'styleGlassEmerald',
+      };
+
+  /// Swatches for the picker: background, card, accent.
+  List<Color> get swatch => switch (this) {
+        NStyle.classic => const [Color(0xFFF3EEE1), Color(0xFFFFFFFF), Color(0xFFD9F94A)],
+        NStyle.glassLime => const [Color(0xFF14161A), Color(0xFF23262B), Color(0xFFD9F94A)],
+        NStyle.glassPeach => const [Color(0xFF2A1226), Color(0xFF3C1F30), Color(0xFFFF8F7A)],
+        NStyle.glassIce => const [Color(0xFF0E1726), Color(0xFF17446B), Color(0xFF7FD3FF)],
+        NStyle.glassEmerald => const [Color(0xFF0C1A16), Color(0xFF0A332A), Color(0xFFE8C56A)],
+      };
+}
+
+/// Deep-navy / charcoal glass with an acid-lime edge.
+const _glassLime = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFF1F3EC),
+  paper: Color(0xFF101216),
+  paperAlt: Color(0xFF191C21),
+  cream: Color(0xFF171A1F),
+  raised: Color(0xFF1E2228),
+  lime: Color(0xFFD9F94A),
+  pink: Color(0xFFA8E86A),
+  blue: Color(0xFF8FD3C8),
+  onAccent: Color(0xFF111111),
+  spotlight: Color(0xFF1B1F24),
+  onSpotlight: Color(0xFFF1F3EC),
+  spotlightMuted: Color(0xFF9AA095),
+  muted: Color(0xFF98A08F),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF7A6B),
+  weekend: Color(0xFFD9F94A),
+  hairline: Color(0x22FFFFFF),
+  border: Color(0x24FFFFFF),
+  glow: Color(0xFFD9F94A),
+  auroraA: Color(0xFF3E5A1E),
+  auroraB: Color(0xFF1E5A46),
+);
+
+/// Plum ground with coral and apricot light.
+const _glassPeach = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFFBEBDD),
+  paper: Color(0xFF190C18),
+  paperAlt: Color(0xFF26111F),
+  cream: Color(0xFF231220),
+  raised: Color(0xFF2E1826),
+  lime: Color(0xFFFF9A6B),
+  pink: Color(0xFFFF7B72),
+  blue: Color(0xFFCA9BE8),
+  onAccent: Color(0xFF1A0A12),
+  spotlight: Color(0xFF2C1523),
+  onSpotlight: Color(0xFFFBEBDD),
+  spotlightMuted: Color(0xFFD7B2A6),
+  muted: Color(0xFFC49A92),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF6B6B),
+  weekend: Color(0xFFFFB27A),
+  hairline: Color(0x22FFD9C2),
+  border: Color(0x2EFFD9C2),
+  glow: Color(0xFFFF9A6B),
+  auroraA: Color(0xFF7A3E51),
+  auroraB: Color(0xFF522E3F),
+);
+
+/// Icy slate blue with cyan light.
+const _glassIce = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFEAF4FF),
+  paper: Color(0xFF08111D),
+  paperAlt: Color(0xFF0F2336),
+  cream: Color(0xFF0D1E30),
+  raised: Color(0xFF123049),
+  lime: Color(0xFF7FD3FF),
+  pink: Color(0xFFB7E6FF),
+  blue: Color(0xFF3D8BE0),
+  onAccent: Color(0xFF04121E),
+  spotlight: Color(0xFF102B44),
+  onSpotlight: Color(0xFFEAF4FF),
+  spotlightMuted: Color(0xFF9EC0DA),
+  muted: Color(0xFF8FAAC4),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF7B8A),
+  weekend: Color(0xFF7FD3FF),
+  hairline: Color(0x22FFFFFF),
+  border: Color(0x2EFFFFFF),
+  glow: Color(0xFF7FD3FF),
+  auroraA: Color(0xFF1F324A),
+  auroraB: Color(0xFF246295),
+);
+
+/// Forest green with mint and gold.
+const _glassEmerald = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFF3F0E4),
+  paper: Color(0xFF07120F),
+  paperAlt: Color(0xFF0D211B),
+  cream: Color(0xFF0B1C17),
+  raised: Color(0xFF0F2A22),
+  lime: Color(0xFFE8C56A),
+  pink: Color(0xFF7DF0C4),
+  blue: Color(0xFF9BE8C6),
+  onAccent: Color(0xFF0A1512),
+  spotlight: Color(0xFF0E2D24),
+  onSpotlight: Color(0xFFF3F0E4),
+  spotlightMuted: Color(0xFFA8C7B6),
+  muted: Color(0xFF93B5A4),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF7B6B),
+  weekend: Color(0xFFE8C56A),
+  hairline: Color(0x22F3F0E4),
+  border: Color(0x2EF3F0E4),
+  glow: Color(0xFFE8C56A),
+  auroraA: Color(0xFF184231),
+  auroraB: Color(0xFF2C6B44),
+);
 
 /// The palette currently in scope.
 ///
@@ -133,7 +367,9 @@ class NPalette {
 /// which is exactly why no widget may cache a colour in a `const` expression.
 class _ActivePalette {
   static NPalette? _current;
+  static NStyle _style = NStyle.classic;
   static NPalette get current => _current ?? NPalette.light;
+  static NStyle get style => _style;
 }
 
 /// Marks the widget tree as needing a repaint when the active palette changes.
@@ -170,7 +406,10 @@ class PaletteScope extends InheritedWidget {
 class N {
   N._();
 
-  static void activate(NPalette palette) => _ActivePalette._current = palette;
+  static void activate(NPalette palette, {NStyle? style}) {
+    _ActivePalette._current = palette;
+    if (style != null) _ActivePalette._style = style;
+  }
 
   // ---- palette (theme aware) ----
   static Color get ink => _ActivePalette.current.ink;
@@ -199,15 +438,29 @@ class N {
   static Color get danger => _ActivePalette.current.danger;
   static Color get weekend => _ActivePalette.current.weekend;
   static Color get hairline => _ActivePalette.current.hairline;
+
+  /// Outline colour for anything drawn with `Border.all`.
+  static Color get borderColor => _ActivePalette.current.border;
+  static Color get glow => _ActivePalette.current.glow;
+  static Color get auroraA => _ActivePalette.current.auroraA;
+  static Color get auroraB => _ActivePalette.current.auroraB;
   static bool get isDark => _ActivePalette.current.isDark;
 
+  /// The active look. Glass styles relax the brutalist geometry: 1px edges,
+  /// bigger radii and soft blurred shadows instead of hard offset blocks.
+  static NStyle get style => _ActivePalette.style;
+  static bool get isGlass => style.isGlass;
+
   // ---- geometry ----
-  static const border = 3.0;
+  // These used to be `const`; they are now style aware, so glass screens get
+  // hairline edges and rounder corners while the classic theme keeps its
+  // chunky 3px strokes.
+  static double get border => isGlass ? 1.0 : 3.0;
 
   /// Thinner outline for dense widgets (day cells, chips).
-  static const borderThin = 2.0;
-  static const radius = 18.0;
-  static const radiusSmall = 12.0;
+  static double get borderThin => isGlass ? 1.0 : 2.0;
+  static double get radius => isGlass ? 24.0 : 18.0;
+  static double get radiusSmall => isGlass ? 16.0 : 12.0;
 
   /// Vertical rhythm. Screens use [gapS] between the label of a block and its
   /// content, [gap] between blocks inside a section and [gapL] between
@@ -230,20 +483,32 @@ class N {
     Offset offset = const Offset(5, 5),
     Color? color,
   ]) =>
-      [
-        BoxShadow(
-          color: color ?? shadowColor,
-          offset: offset,
-          blurRadius: 0,
-          spreadRadius: 0,
-        ),
-      ];
+      isGlass
+          // Glass cards float: no hard offset blocks, just a wide soft shadow
+          // (and a whisper of inner light along the top edge).
+          ? [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.35),
+                offset: Offset(0, offset.dy * 2),
+                blurRadius: 22,
+                spreadRadius: -4,
+              ),
+            ]
+          : [
+              BoxShadow(
+                color: color ?? shadowColor,
+                offset: offset,
+                blurRadius: 0,
+                spreadRadius: 0,
+              ),
+            ];
 
   /// Slightly larger shadow for "loud" surfaces (hero cards, buttons).
   static List<BoxShadow> shadowBig([Offset offset = const Offset(7, 7)]) =>
       shadow(offset);
 
-  static Border get borderSide => Border.all(color: ink, width: border);
+  static Border get borderSide =>
+      Border.all(color: N.borderColor, width: border);
 
   // ---- type scale ----
   static const _family = 'Vazirmatn';
@@ -304,9 +569,17 @@ class N {
       );
 
   /// Builds the Material theme around a palette.
-  static ThemeData theme({Brightness brightness = Brightness.light}) {
-    final p = brightness == Brightness.dark ? NPalette.dark : NPalette.light;
-    activate(p);
+  static ThemeData theme({
+    Brightness brightness = Brightness.light,
+    NStyle style = NStyle.classic,
+  }) {
+    final p = NPalette.forStyle(style, brightness: brightness);
+    activate(p, style: style);
+    final glass = style.isGlass;
+    // In glass styles the "page" is a gradient painted behind a transparent
+    // scaffold, so the Material theme itself stays transparent and the text
+    // colour comes from the palette.
+    brightness = glass ? Brightness.dark : brightness;
 
     final base = ThemeData(
       useMaterial3: true,
@@ -326,8 +599,8 @@ class N {
         outline: p.ink,
         error: p.danger,
       ),
-      scaffoldBackgroundColor: p.paper,
-      canvasColor: p.paper,
+      scaffoldBackgroundColor: glass ? Colors.transparent : p.paper,
+      canvasColor: glass ? Colors.transparent : p.paper,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       dividerColor: p.hairline,
@@ -393,7 +666,7 @@ class N {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius),
-          side: BorderSide(color: p.ink, width: border),
+          side: BorderSide(color: p.border, width: border),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -427,15 +700,15 @@ class N {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
-          borderSide: BorderSide(color: p.ink, width: border),
+          borderSide: BorderSide(color: p.border, width: border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
-          borderSide: BorderSide(color: p.ink, width: border),
+          borderSide: BorderSide(color: p.border, width: border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
-          borderSide: BorderSide(color: p.lime, width: border),
+          borderSide: BorderSide(color: p.lime, width: glass ? 2 : border),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
@@ -453,7 +726,7 @@ class N {
         insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius + 4),
-          side: BorderSide(color: p.ink, width: border),
+          side: BorderSide(color: p.border, width: border),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -488,7 +761,7 @@ class N {
       chipTheme: ChipThemeData(
         backgroundColor: p.raised,
         selectedColor: p.lime,
-        side: BorderSide(color: p.ink, width: 2),
+        side: BorderSide(color: p.border, width: glass ? 1 : 2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
         ),
@@ -511,15 +784,15 @@ class N {
         highlightElevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius),
-          side: BorderSide(color: p.ink, width: border),
+          side: BorderSide(color: p.border, width: border),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: p.cream,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          side: BorderSide(color: p.ink, width: border),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          side: BorderSide(color: p.border, width: border),
         ),
       ),
       scrollbarTheme: ScrollbarThemeData(
@@ -539,7 +812,7 @@ class N {
         ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
-          side: BorderSide(color: p.ink, width: 2),
+          side: BorderSide(color: p.border, width: glass ? 1 : 2),
         ),
       ),
       listTileTheme: ListTileThemeData(textColor: p.ink, iconColor: p.ink),
@@ -570,16 +843,91 @@ class StudyFlowTheme extends StatelessWidget {
     super.key,
     required this.child,
     required this.brightness,
+    this.style = NStyle.classic,
   });
 
   final Widget child;
   final Brightness brightness;
+  final NStyle style;
 
   @override
   Widget build(BuildContext context) {
-    final palette =
-        brightness == Brightness.dark ? NPalette.dark : NPalette.light;
-    N.activate(palette);
-    return PaletteScope(palette: palette, child: child);
+    final palette = NPalette.forStyle(style, brightness: brightness);
+    N.activate(palette, style: style);
+    return PaletteScope(
+      palette: palette,
+      child: style.isGlass
+          ? _GlassBackdrop(palette: palette, child: child)
+          : child,
+    );
   }
+}
+
+/// The aurora behind every glass screen: the palette's page colour, two large
+/// soft radial glows and a faint vignette. Painted once, behind the whole app,
+/// so pages stay transparent and cards read as frosted panes on top of light.
+class _GlassBackdrop extends StatelessWidget {
+  const _GlassBackdrop({required this.palette, required this.child});
+
+  final NPalette palette;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(palette.paper, palette.auroraA, 0.28)!,
+            palette.paper,
+            Color.lerp(palette.paper, palette.auroraB, 0.22)!,
+          ],
+          stops: const [0.0, 0.45, 1.0],
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(painter: _AuroraPainter(palette)),
+          ),
+          Positioned.fill(child: child),
+        ],
+      ),
+    );
+  }
+}
+
+class _AuroraPainter extends CustomPainter {
+  const _AuroraPainter(this.palette);
+  final NPalette palette;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    void blob(Offset center, double radius, Color color, double alpha) {
+      final paint = Paint()
+        ..shader = RadialGradient(
+          colors: [color.withValues(alpha: alpha), color.withValues(alpha: 0)],
+        ).createShader(
+          Rect.fromCircle(center: center, radius: radius),
+        );
+      canvas.drawCircle(center, radius, paint);
+    }
+
+    // Top-right and bottom-left, mirroring the mockups.
+    blob(Offset(size.width * 0.92, -size.height * 0.02),
+        size.width * 0.85, palette.lime, 0.22);
+    blob(Offset(size.width * 0.05, size.height * 0.18),
+        size.width * 0.62, palette.auroraA, 0.55);
+    blob(Offset(size.width * 0.15, size.height * 0.96),
+        size.width * 0.80, palette.auroraB, 0.45);
+    blob(Offset(size.width * 0.95, size.height * 0.72),
+        size.width * 0.55, palette.pink, 0.12);
+  }
+
+  @override
+  bool shouldRepaint(covariant _AuroraPainter old) =>
+      old.palette.paper != palette.paper ||
+      old.palette.lime != palette.lime;
 }

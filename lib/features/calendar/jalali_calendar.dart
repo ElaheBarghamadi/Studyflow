@@ -225,7 +225,7 @@ class _RoundButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: N.cream,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: N.ink, width: 2.5),
+          border: Border.all(color: N.borderColor, width: N.border),
         ),
         child: Icon(icon, size: 20, color: N.ink),
       ),
@@ -332,7 +332,10 @@ class _Grid extends StatelessWidget {
         color: base,
         borderRadius: BorderRadius.circular(compact ? 8 : 10),
         border: isToday || isSelected
-            ? Border.all(color: N.ink, width: compact ? 2 : 2.5)
+            ? Border.all(
+                color: N.borderColor,
+                width: N.isGlass ? 1 : (compact ? 2 : 2.5),
+              )
             : null,
         boxShadow: isToday ? N.shadow(const Offset(2, 2)) : null,
       ),

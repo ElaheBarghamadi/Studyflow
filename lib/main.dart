@@ -32,6 +32,7 @@ class StudyFlowApp extends ConsumerWidget {
     ref.watch(bootProvider);
     final locale = ref.watch(localeProvider);
     final mode = ref.watch(themeModeProvider);
+    final style = ref.watch(styleProvider);
     final brightness = switch (mode) {
       ThemeMode.dark => Brightness.dark,
       ThemeMode.light => Brightness.light,
@@ -40,9 +41,11 @@ class StudyFlowApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false,
-      theme: N.theme(),
-      darkTheme: N.theme(brightness: Brightness.dark),
-      themeMode: mode,
+      // One theme built for the chosen look; the Material themeMode is left on
+      // system so the glass styles (dark by design) are not overridden.
+      theme: N.theme(brightness: brightness, style: style),
+      darkTheme: N.theme(brightness: Brightness.dark, style: style),
+      themeMode: style.isGlass ? ThemeMode.dark : mode,
       locale: locale,
       supportedLocales: S.supportedLocales,
       localizationsDelegates: const [
@@ -54,6 +57,7 @@ class StudyFlowApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => StudyFlowTheme(
         brightness: brightness,
+        style: style,
         child: Directionality(
           textDirection: S.of(context).textDirection,
           child: child ?? const SizedBox.shrink(),

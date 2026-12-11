@@ -93,6 +93,27 @@ class TimerController extends Notifier<TimerState> {
   }
 
   /// Throws the running timer away without recording anything.
+  /// Records a study block the timer never saw: "I studied yesterday from 17:00
+  /// to 18:30 and forgot to start it". Writes a normal session row, so it shows
+  /// up in the calendar, the analytics and the log exactly like a timed one.
+  Future<void> addManual({
+    required int? subjectId,
+    required DateTime start,
+    required DateTime end,
+    String? note,
+  }) async {
+    final seconds = end.difference(start).inSeconds;
+    if (seconds <= 0) return;
+    await ref.read(repoProvider).addSession(
+          subjectId: subjectId,
+          start: start,
+          end: end,
+          seconds: seconds,
+          mode: 'manual',
+          note: note,
+        );
+  }
+
   Future<void> discard() async {
     if (state.isIdle) return;
     _ticker?.cancel();

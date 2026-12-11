@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../features/calendar/jalali_date_picker.dart';
@@ -32,24 +34,65 @@ class NBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = DecoratedBox(
+    final fill = color ?? N.cream;
+    // Glass styles: a translucent pane over the aurora, with a 1px light edge
+    // and a blurred shadow. A card that was given a solid accent colour (the
+    // lime "today" card, badges) keeps its colour — only neutral surfaces turn
+    // into glass, so the accent hierarchy of each screen survives.
+    final glassy = N.isGlass && (color == null || _isNeutral(fill));
+    Widget content = DecoratedBox(
       decoration: BoxDecoration(
-        color: color ?? N.cream,
+        color: glassy ? fill.withValues(alpha: 0.55) : fill,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: borderColor ?? N.ink, width: N.border),
-        boxShadow: [
-          BoxShadow(
-            color: shadowColor ?? N.shadowColor,
-            offset: shadowOffset,
-            blurRadius: 0,
-            spreadRadius: 0,
-          ),
-        ],
+        border: Border.all(
+          color: borderColor ?? (glassy ? N.borderColor : N.ink),
+          width: N.border,
+        ),
+        boxShadow: N.isGlass
+            ? (glassy
+                ? N.shadow(shadowOffset)
+                : [
+                    BoxShadow(
+                      color: N.glow.withValues(alpha: 0.22),
+                      blurRadius: 26,
+                      spreadRadius: -6,
+                    ),
+                  ])
+            : [
+                BoxShadow(
+                  color: shadowColor ?? N.shadowColor,
+                  offset: shadowOffset,
+                  blurRadius: 0,
+                  spreadRadius: 0,
+                ),
+              ],
       ),
       child: Padding(padding: padding, child: child),
     );
+    if (glassy) {
+      content = ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+          child: content,
+        ),
+      );
+    }
     if (onTap == null) return content;
     return _Pressable(onTap: onTap!, child: content);
+  }
+
+  /// Neutral surfaces (cards, sheets) become glass; accent surfaces do not.
+  static bool _isNeutral(Color c) {
+    final candidates = [N.cream, N.white, N.paperAlt, N.raised, N.paper];
+    for (final n in candidates) {
+      if ((n.r - c.r).abs() < 0.02 &&
+          (n.g - c.g).abs() < 0.02 &&
+          (n.b - c.b).abs() < 0.02) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 
@@ -122,7 +165,7 @@ class NButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: fill,
             borderRadius: BorderRadius.circular(N.radiusSmall),
-            border: Border.all(color: N.ink, width: N.border),
+            border: Border.all(color: N.borderColor, width: N.border),
             boxShadow: N.shadow(
               small ? const Offset(3, 3) : const Offset(5, 5),
             ),
@@ -171,7 +214,7 @@ class NBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: color ?? N.lime,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: N.ink, width: 2),
+        border: Border.all(color: N.borderColor, width: N.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -290,7 +333,7 @@ class NProgressBar extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: track ?? N.paperAlt,
-        border: Border.all(color: N.ink, width: 2),
+        border: Border.all(color: N.borderColor, width: N.border),
         borderRadius: BorderRadius.circular(8),
       ),
       child: ClipRRect(
@@ -321,7 +364,7 @@ class NSectionTitle extends StatelessWidget {
           decoration: BoxDecoration(
             color: color ?? N.lime,
             borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: N.ink, width: 2),
+            border: Border.all(color: N.borderColor, width: N.border),
           ),
         ),
         const SizedBox(width: 10),

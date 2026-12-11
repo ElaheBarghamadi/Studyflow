@@ -75,7 +75,7 @@ class PlannerPage extends ConsumerWidget {
                                   height: 28,
                                   decoration: BoxDecoration(
                                     color: t.done ? N.lime : N.white,
-                                    border: Border.all(color: N.ink, width: 3),
+                                    border: Border.all(color: N.borderColor, width: N.border),
                                     borderRadius: BorderRadius.circular(7),
                                   ),
                                   child: t.done

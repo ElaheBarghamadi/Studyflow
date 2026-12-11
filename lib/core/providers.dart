@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
+import 'design.dart' show NStyle;
 import 'jalali.dart';
 import 'notifier.dart';
 import '../data/repository.dart';
@@ -15,6 +16,10 @@ final repoProvider = Provider<Repo>((ref) => Repo(ref.watch(databaseProvider)));
 
 final localeProvider = StateProvider<Locale>((_) => const Locale('fa'));
 final themeModeProvider = StateProvider<ThemeMode>((_) => ThemeMode.light);
+
+/// The chosen look. Persisted as `style` in `app_settings`, so it survives a
+/// restart and travels inside a backup.
+final styleProvider = StateProvider<NStyle>((_) => NStyle.classic);
 final dailyGoalProvider = StateProvider<int>((_) => 0);
 
 /// Reminders (exam countdowns, task due dates, pomodoro transitions).
@@ -27,6 +32,7 @@ final bootProvider = FutureProvider<void>((ref) async {
   final repo = ref.read(repoProvider);
   final lang = await repo.getSetting('locale');
   final theme = await repo.getSetting('themeMode');
+  final style = await repo.getSetting('style');
   final dark = await repo.getSetting('dark'); // legacy flag
   final goal = int.tryParse(await repo.getSetting('dailyGoal') ?? '');
   final notif = await repo.getSetting('notifications');
@@ -37,6 +43,12 @@ final bootProvider = FutureProvider<void>((ref) async {
       (lang == 'fa' || lang == 'en') &&
       ref.read(localeProvider).languageCode == 'fa') {
     ref.read(localeProvider.notifier).state = Locale(lang);
+  }
+  // A glass style is a complete look of its own; it wins over the old
+  // light/dark switch, which stays available for the classic theme.
+  final savedStyle = NStyle.fromId(style);
+  if (savedStyle != NStyle.classic) {
+    ref.read(styleProvider.notifier).state = savedStyle;
   }
   final saved = ThemeMode.values.where((m) => m.name == theme).firstOrNull;
   if (saved != null && ref.read(themeModeProvider) == ThemeMode.light) {

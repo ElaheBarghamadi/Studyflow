@@ -6,10 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/design.dart';
 import '../../core/format.dart';
+import '../../core/jalali.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
+import '../../core/toast.dart';
 import '../../core/widgets.dart';
 import '../../data/database.dart';
+import '../calendar/jalali_date_picker.dart';
 import 'timer_controller.dart';
 import 'timer_engine.dart';
 
@@ -245,6 +248,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
               ),
 
               const SizedBox(height: N.gap),
+              _ManualEntry(s: s),
+              const SizedBox(height: N.gap),
               _SessionNote(note: st.note, onChanged: c.setNote, s: s),
               const SizedBox(height: N.gap),
               _TodaySessions(s: s),
@@ -268,7 +273,7 @@ class _TimerPageState extends ConsumerState<TimerPage>
                           decoration: BoxDecoration(
                             color: st.targetMs == m * 60000 ? N.lime : N.white,
                             borderRadius: BorderRadius.circular(N.radiusSmall),
-                            border: Border.all(color: N.ink, width: N.border),
+                            border: Border.all(color: N.borderColor, width: N.border),
                             boxShadow: st.targetMs == m * 60000
                                 ? N.shadow(const Offset(3, 3))
                                 : null,
@@ -308,7 +313,7 @@ class _ModeSticker extends StatelessWidget {
           decoration: BoxDecoration(
             color: active ? N.ink : N.white,
             borderRadius: BorderRadius.circular(N.radiusSmall),
-            border: Border.all(color: N.ink, width: N.border),
+            border: Border.all(color: N.borderColor, width: N.border),
             boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
           ),
           child: Text(
@@ -619,6 +624,302 @@ class _TodaySessions extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// "I forgot to start the timer."
+///
+/// A compact card that writes an ordinary session row for any day and time
+/// window, so a forgotten block still counts in the calendar, the charts and
+/// the study log. Kept inline on the timer page (not behind a menu) because
+/// the moment you realise it is exactly when you are looking at the timer.
+class _ManualEntry extends ConsumerStatefulWidget {
+  const _ManualEntry({required this.s});
+  final S s;
+
+  @override
+  ConsumerState<_ManualEntry> createState() => _ManualEntryState();
+}
+
+class _ManualEntryState extends ConsumerState<_ManualEntry> {
+  late DateTime _day = startOfDay(DateTime.now());
+  TimeOfDay _from = const TimeOfDay(hour: 17, minute: 0);
+  TimeOfDay _to = const TimeOfDay(hour: 18, minute: 0);
+  int? _subjectId;
+  bool _open = false;
+  bool _busy = false;
+
+  static const _presets = [(30, '30'), (60, '60'), (90, '90'), (120, '120')];
+
+  DateTime _at(TimeOfDay t) =>
+      DateTime(_day.year, _day.month, _day.day, t.hour, t.minute);
+
+  void _setLength(int minutes) {
+    final start = _at(_from);
+    final end = start.add(Duration(minutes: minutes));
+    setState(() => _to = TimeOfDay(hour: end.hour, minute: end.minute));
+  }
+
+  Future<void> _pick(TimeOfDay current, ValueChanged<TimeOfDay> onPicked) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: current,
+      // 24-hour dial with Persian digits, matching the rest of the app.
+      builder: (ctx, child) => MediaQuery(
+        data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true),
+        child: Theme(
+          data: Theme.of(ctx).copyWith(
+            timePickerTheme: TimePickerThemeData(
+              backgroundColor: N.cream,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(N.radius),
+                side: BorderSide(color: N.borderColor, width: N.border),
+              ),
+            ),
+          ),
+          child: child!,
+        ),
+      ),
+    );
+    if (picked != null) onPicked(picked);
+  }
+
+  Future<void> _save() async {
+    final start = _at(_from);
+    final end = _at(_to);
+    if (!end.isAfter(start)) {
+      showToast(context, widget.s.t('manualInvalidRange'));
+      return;
+    }
+    setState(() => _busy = true);
+    await ref.read(timerProvider.notifier).addManual(
+          subjectId: _subjectId,
+          start: start,
+          end: end,
+          note: null,
+        );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _open = false;
+    });
+    showToast(context, widget.s.t('manualSaved'));
+  }
+
+  String _label(TimeOfDay t) => digitsOf(
+        '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}',
+        fa: widget.s.isFa,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.s;
+    final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
+    final j = JDate.fromGregorian(_day);
+    final dayText = '${s.weekdayLong(j.weekday)} '
+        '${digitsOf('${j.day}', fa: s.isFa)} ${s.monthName(j.month)}';
+    final minutes = _at(_to).difference(_at(_from)).inMinutes;
+
+    return NBox(
+      color: N.white,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.history_toggle_off, size: 20, color: N.ink),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.t('manualEntry'),
+                      style: N.title.copyWith(fontSize: 15),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      s.t('manualHint'),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: N.body.copyWith(fontSize: 11, color: N.muted),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              NButton(
+                label: _open ? s.t('close') : s.t('addManual'),
+                icon: _open ? Icons.expand_less : Icons.add,
+                small: true,
+                color: N.cream,
+                onPressed: () => setState(() => _open = !_open),
+              ),
+            ],
+          ),
+          if (_open) ...[
+            const SizedBox(height: 14),
+            // day
+            GestureDetector(
+              onTap: () async {
+                final picked = await pickJalaliDate(
+                  context,
+                  initial: _day,
+                  title: s.t('pickDay'),
+                  allowClear: false,
+                );
+                if (picked != null) {
+                  setState(() => _day = startOfDay(picked));
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                decoration: BoxDecoration(
+                  color: N.cream,
+                  borderRadius: BorderRadius.circular(N.radiusSmall),
+                  border: Border.all(color: N.borderColor, width: N.border),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.calendar_today_outlined, size: 16, color: N.ink),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        dayText,
+                        style: N.title.copyWith(fontSize: 14),
+                      ),
+                    ),
+                    Icon(Icons.expand_more, size: 18, color: N.ink),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _TimeField(
+                    label: s.t('fromTime'),
+                    value: _label(_from),
+                    onTap: () => _pick(_from, (v) => setState(() => _from = v)),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _TimeField(
+                    label: s.t('toTime'),
+                    value: _label(_to),
+                    onTap: () => _pick(_to, (v) => setState(() => _to = v)),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (mins, label) in _presets)
+                  GestureDetector(
+                    onTap: () => _setLength(mins),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: minutes == mins ? N.lime : N.cream,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: N.borderColor,
+                          width: N.border,
+                        ),
+                      ),
+                      child: Text(
+                        '${digitsOf(label, fa: s.isFa)} ${s.t('min')}',
+                        style: N.label.copyWith(fontSize: 11),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            DropdownButtonFormField<int?>(
+              initialValue: _subjectId,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: s.t('subject')),
+              style: N.title.copyWith(fontSize: 14),
+              items: [
+                DropdownMenuItem<int?>(value: null, child: Text(s.t('none'))),
+                for (final x in subjects)
+                  DropdownMenuItem<int?>(
+                    value: x.id,
+                    child: Text(x.name, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _subjectId = v),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    minutes > 0
+                        ? '${s.t('presetMinutes')}: ${durLabel(minutes, s)}'
+                        : s.t('manualInvalidRange'),
+                    style: N.label.copyWith(
+                      fontSize: 11,
+                      color: minutes > 0 ? N.ink : N.danger,
+                    ),
+                  ),
+                ),
+                NButton(
+                  label: s.t('save'),
+                  icon: Icons.check,
+                  small: true,
+                  onPressed: _busy || minutes <= 0 ? null : _save,
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TimeField extends StatelessWidget {
+  const _TimeField({
+    required this.label,
+    required this.value,
+    required this.onTap,
+  });
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
+        decoration: BoxDecoration(
+          color: N.cream,
+          borderRadius: BorderRadius.circular(N.radiusSmall),
+          border: Border.all(color: N.borderColor, width: N.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: N.label.copyWith(fontSize: 9.5, color: N.muted)),
+            const SizedBox(height: 2),
+            Text(value, style: N.mono.copyWith(fontSize: 18)),
+          ],
+        ),
+      ),
     );
   }
 }

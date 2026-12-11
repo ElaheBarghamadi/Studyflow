@@ -15,6 +15,21 @@ class S {
   static const supportedLocales = [Locale('fa'), Locale('en')];
 
   static const _fa = {
+    'lookPicker': 'ظاهر برنامه',
+    'lookPickerHint': 'یکی را بزن؛ کل برنامه همان‌جا عوض می‌شود.',
+    'styleClassic': 'کلاسیک',
+    'styleGlassLime': 'شیشه‌ای لیمویی',
+    'styleGlassPeach': 'شیشه‌ای هلویی',
+    'styleGlassIce': 'شیشه‌ای یخی',
+    'styleGlassEmerald': 'شیشه‌ای زمردی',
+    'manualEntry': 'ثبت دستی مطالعه',
+    'addManual': 'افزودن مطالعهٔ فراموش‌شده',
+    'manualHint': 'اگر یادت رفت تایمر بزنی، اینجا روز و بازهٔ زمانی را وارد کن.',
+    'fromTime': 'از ساعت',
+    'toTime': 'تا ساعت',
+    'manualSaved': 'جلسهٔ مطالعه اضافه شد',
+    'manualInvalidRange': 'ساعت پایان باید بعد از شروع باشد',
+    'presetMinutes': 'مدت',
     'studyLog': 'دفتر مطالعه',
     'addLog': 'ثبت پارت مطالعه',
     'editLog': 'ویرایش پارت',
@@ -267,6 +282,21 @@ class S {
   String weekdayLong(int i) =>
       (isFa ? _faWeekdaysLong : _enWeekdaysLong)[i.clamp(0, 6)];
   static const _en = {
+    'lookPicker': 'Look',
+    'lookPickerHint': 'Tap one — the whole app changes instantly.',
+    'styleClassic': 'Classic',
+    'styleGlassLime': 'Glass lime',
+    'styleGlassPeach': 'Glass peach',
+    'styleGlassIce': 'Glass ice',
+    'styleGlassEmerald': 'Glass emerald',
+    'manualEntry': 'Add study manually',
+    'addManual': 'Add a forgotten session',
+    'manualHint': 'Forgot the timer? Enter the day and the time window here.',
+    'fromTime': 'From',
+    'toTime': 'To',
+    'manualSaved': 'Study session added',
+    'manualInvalidRange': 'The end time must be after the start',
+    'presetMinutes': 'Duration',
     'studyLog': 'Study log',
     'addLog': 'Log a study block',
     'editLog': 'Edit block',

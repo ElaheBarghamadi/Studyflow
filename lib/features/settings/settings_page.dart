@@ -66,9 +66,20 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
     final goal = ref.watch(dailyGoalProvider);
     final monthGoal = ref.watch(monthlyGoalProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final style = ref.watch(styleProvider);
     final notifOn = ref.watch(notificationsEnabledProvider);
 
     void toast(String msg) => showToast(context, msg);
+
+    /// Switching the look: apply immediately (the whole app rebuilds through
+    /// StudyFlowTheme), then persist. A glass style is its own dark look, so the
+    /// light/dark switch is only meaningful for `classic`.
+    Future<void> setStyle(NStyle picked) async {
+      ref.read(styleProvider.notifier).state = picked;
+      await repo.setSetting('style', picked.id);
+      if (!context.mounted) return;
+      toast(s.t(picked.labelKey));
+    }
 
     Widget group({required String title, required List<Widget> children}) =>
         Padding(
@@ -106,7 +117,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                 decoration: BoxDecoration(
                   color: N.lime,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: N.ink, width: 2.5),
+                  border: Border.all(color: N.borderColor, width: N.border),
                 ),
                 child: Icon(icon, size: 19, color: N.onAccent),
               ),
@@ -141,7 +152,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                   decoration: BoxDecoration(
                     color: N.lime,
                     borderRadius: BorderRadius.circular(9),
-                    border: Border.all(color: N.ink, width: 2.5),
+                    border: Border.all(color: N.borderColor, width: N.border),
                   ),
                   child: Icon(icon, size: 18, color: N.onAccent),
                 ),
@@ -165,7 +176,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
             decoration: BoxDecoration(
               color: active ? N.lime : N.white,
               borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: N.ink, width: 2.5),
+              border: Border.all(color: N.borderColor, width: N.border),
               boxShadow: active ? N.shadow(const Offset(2, 2)) : null,
             ),
             child: Text(
@@ -291,6 +302,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                 group(
                   title: s.t('appearance'),
                   children: [
+                    // ---- look picker: five live previews ----
+                    _StylePicker(
+                      current: style,
+                      s: s,
+                      onPick: (picked) async {
+                        await setStyle(picked);
+                      },
+                    ),
                     stackedRow(
                       icon: Icons.dark_mode_outlined,
                       title: s.t('theme'),
@@ -503,6 +522,216 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Five little "phone screens" that preview each look. Each card is painted
+/// with that style's own palette (not the current one), so the choice is made
+/// by looking, not by reading.
+class _StylePicker extends StatelessWidget {
+  const _StylePicker({
+    required this.current,
+    required this.s,
+    required this.onPick,
+  });
+
+  final NStyle current;
+  final S s;
+  final void Function(NStyle) onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          s.t('lookPicker'),
+          style: N.title.copyWith(fontSize: 15),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          s.t('lookPickerHint'),
+          style: N.body.copyWith(fontSize: 11.5, color: N.muted),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final st in NStyle.values)
+              _StyleCard(
+                style: st,
+                label: s.t(st.labelKey),
+                active: st == current,
+                onTap: () => onPick(st),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _StyleCard extends StatelessWidget {
+  const _StyleCard({
+    required this.style,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+
+  final NStyle style;
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final sw = style.swatch; // [background, card, accent]
+    final glass = style.isGlass;
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: 96,
+        child: Column(
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 160),
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: active ? N.ink : Colors.transparent,
+                  width: 2.5,
+                ),
+              ),
+              child: Container(
+                height: 108,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(13),
+                  gradient: glass
+                      ? LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color.lerp(sw[0], sw[2], 0.35)!,
+                            sw[0],
+                          ],
+                        )
+                      : null,
+                  color: glass ? null : sw[0],
+                  border: Border.all(
+                    color: active ? N.ink : N.borderColor,
+                    width: glass ? 1 : 2,
+                  ),
+                  boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
+                ),
+                padding: const EdgeInsets.all(7),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // mini header
+                    Container(
+                      height: 7,
+                      width: 34,
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: glass
+                            ? Colors.white.withValues(alpha: 0.75)
+                            : sw[1],
+                        borderRadius: BorderRadius.circular(3),
+                        border: Border.all(
+                          color: glass
+                              ? Colors.white.withValues(alpha: 0.10)
+                              : const Color(0x33111111),
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    // mini hero card with a progress ring
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: glass
+                              ? Colors.white.withValues(alpha: 0.12)
+                              : sw[1],
+                          borderRadius: BorderRadius.circular(glass ? 9 : 6),
+                          border: Border.all(
+                            color: glass
+                                ? Colors.white.withValues(alpha: 0.22)
+                                : const Color(0xFF111111),
+                            width: glass ? 1 : 1.6,
+                          ),
+                        ),
+                        child: Center(
+                          child: SizedBox(
+                            width: 30,
+                            height: 30,
+                            child: CircularProgressIndicator(
+                              value: 0.68,
+                              strokeWidth: 3.5,
+                              color: sw[2],
+                              backgroundColor: glass
+                                  ? Colors.white.withValues(alpha: 0.16)
+                                  : const Color(0x22111111),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    // mini bars
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        for (final h in [8.0, 13.0, 10.0, 17.0, 12.0])
+                          Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 1.2),
+                              child: Container(
+                                height: h,
+                                decoration: BoxDecoration(
+                                  color: sw[2],
+                                  borderRadius:
+                                      BorderRadius.circular(glass ? 4 : 2),
+                                  border: Border.all(
+                                    color: glass
+                                        ? Colors.white.withValues(alpha: 0.15)
+                                        : const Color(0xFF111111),
+                                    width: glass ? 0.6 : 1,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: N.label.copyWith(
+                fontSize: 10,
+                color: active ? N.ink : N.muted,
+              ),
+            ),
+            if (active)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Icon(Icons.check_circle, size: 13, color: N.ink),
+              ),
+          ],
+        ),
       ),
     );
   }

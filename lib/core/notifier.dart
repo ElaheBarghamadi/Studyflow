@@ -439,7 +439,7 @@ class NotifPermissionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: N.lime,
         borderRadius: BorderRadius.circular(N.radius),
-        border: Border.all(color: N.ink, width: N.border),
+        border: Border.all(color: N.borderColor, width: N.border),
         boxShadow: N.shadow(const Offset(4, 4)),
       ),
       child: Column(
@@ -468,7 +468,7 @@ class NotifPermissionCard extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: N.ink,
                 backgroundColor: N.cream,
-                side: BorderSide(color: N.ink, width: 2),
+                side: BorderSide(color: N.borderColor, width: N.border),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(N.radiusSmall),
                 ),

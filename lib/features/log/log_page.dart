@@ -251,7 +251,7 @@ class _Arrow extends StatelessWidget {
           decoration: BoxDecoration(
             color: N.cream,
             borderRadius: BorderRadius.circular(N.radiusSmall),
-            border: Border.all(color: N.ink, width: N.borderThin),
+            border: Border.all(color: N.borderColor, width: N.borderThin),
             boxShadow: N.shadow(const Offset(2, 2)),
           ),
           child: Icon(icon, size: 20, color: N.ink),
@@ -342,7 +342,7 @@ class _LogCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: subjectColor,
                   borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: N.ink, width: 2),
+                  border: Border.all(color: N.borderColor, width: N.border),
                 ),
               ),
               const SizedBox(width: 8),
@@ -441,7 +441,7 @@ class _FileChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: N.paperAlt,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: N.ink, width: N.borderThin),
+        border: Border.all(color: N.borderColor, width: N.borderThin),
       ),
       clipBehavior: Clip.antiAlias,
       child: file.isImage && exists
@@ -749,7 +749,7 @@ class _AttachmentTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: N.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: N.ink, width: N.borderThin),
+            border: Border.all(color: N.borderColor, width: N.borderThin),
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -796,7 +796,7 @@ class _AttachmentTile extends StatelessWidget {
               decoration: BoxDecoration(
                 color: N.danger,
                 shape: BoxShape.circle,
-                border: Border.all(color: N.ink, width: 2),
+                border: Border.all(color: N.borderColor, width: N.border),
               ),
               child: Icon(Icons.close, size: 12, color: N.white),
             ),
@@ -950,7 +950,7 @@ class _FileTile extends StatelessWidget {
       return Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: N.ink, width: N.borderThin),
+          border: Border.all(color: N.borderColor, width: N.borderThin),
         ),
         clipBehavior: Clip.antiAlias,
         child: Image.file(
@@ -969,7 +969,7 @@ class _FileTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: N.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: N.ink, width: N.borderThin),
+        border: Border.all(color: N.borderColor, width: N.borderThin),
       ),
       child: Row(
         children: [

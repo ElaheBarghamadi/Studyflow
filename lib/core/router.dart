@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -196,13 +198,9 @@ class _BottomBarState extends State<_BottomBar> {
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-        child: Container(
-          decoration: BoxDecoration(
-            color: N.cream,
-            borderRadius: BorderRadius.circular(N.radius + 4),
-            border: Border.all(color: N.ink, width: N.border),
-            boxShadow: N.shadow(const Offset(0, 4)),
-          ),
+        child: _GlassSurface(
+          radius: N.radius + 4,
+          child: Padding(
           padding: const EdgeInsets.all(_pad),
           child: SingleChildScrollView(
             controller: _controller,
@@ -223,6 +221,7 @@ class _BottomBarState extends State<_BottomBar> {
                   ),
               ],
             ),
+          ),
           ),
         ),
       ),
@@ -297,7 +296,7 @@ class _SideRail extends StatelessWidget {
       decoration: BoxDecoration(
         color: N.cream,
         border: Border(
-          right: BorderSide(color: N.ink, width: N.border),
+          right: BorderSide(color: N.borderColor, width: N.border),
         ),
       ),
       child: SafeArea(

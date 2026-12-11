@@ -222,7 +222,7 @@ class DashboardPage extends ConsumerWidget {
                               height: 26,
                               decoration: BoxDecoration(
                                 color: N.white,
-                                border: Border.all(color: N.ink, width: 3),
+                                border: Border.all(color: N.borderColor, width: N.border),
                                 borderRadius: BorderRadius.circular(7),
                               ),
                             ),
@@ -282,7 +282,7 @@ class DashboardPage extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: N.white,
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: N.ink, width: 2),
+                          border: Border.all(color: N.borderColor, width: N.border),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -293,7 +293,7 @@ class DashboardPage extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 color: Color(x.colorValue),
                                 shape: BoxShape.circle,
-                                border: Border.all(color: N.ink, width: 1.5),
+                                border: Border.all(color: N.borderColor, width: N.isGlass ? 1 : 1.5),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -396,7 +396,7 @@ class _TodayLogCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: entries.isEmpty ? N.paperAlt : N.pink,
               borderRadius: BorderRadius.circular(N.radiusSmall),
-              border: Border.all(color: N.ink, width: N.borderThin),
+              border: Border.all(color: N.borderColor, width: N.borderThin),
             ),
             child: Icon(Icons.edit_note, size: 20, color: N.onAccent),
           ),
@@ -640,7 +640,7 @@ class _NextExamCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: N.lime,
                 borderRadius: BorderRadius.circular(11),
-                border: Border.all(color: N.ink, width: 2.5),
+                border: Border.all(color: N.borderColor, width: N.border),
               ),
               child: Icon(Icons.event_available, size: 20, color: N.onAccent),
             ),
@@ -669,7 +669,7 @@ class _NextExamCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: N.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: N.ink, width: 2.5),
+              border: Border.all(color: N.borderColor, width: N.border),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -734,7 +734,7 @@ class _StreakSticker extends StatelessWidget {
         decoration: BoxDecoration(
           color: N.lime,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: N.ink, width: N.border),
+          border: Border.all(color: N.borderColor, width: N.border),
           boxShadow: N.shadow(const Offset(4, 4)),
         ),
         child: Column(

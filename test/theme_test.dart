@@ -137,4 +137,54 @@ void main() {
     // permission prompt must simply fail quietly instead of throwing.
     expect(await NotifierService.instance.ensurePermission(), isFalse);
   });
+
+  test('every look has a distinct palette and geometry', () {
+    // Classic keeps the brutalist geometry; all four glass looks relax it.
+    final classic = NPalette.forStyle(NStyle.classic);
+    expect(classic.brightness, Brightness.light);
+
+    final glass = [
+      NStyle.glassLime,
+      NStyle.glassPeach,
+      NStyle.glassIce,
+      NStyle.glassEmerald,
+    ];
+    final papers = <int>{};
+    for (final st in glass) {
+      final p = NPalette.forStyle(st);
+      expect(p.brightness, Brightness.dark, reason: st.id);
+      // A translucent edge is what makes a card read as glass.
+      expect(p.border.a, lessThan(0.5), reason: st.id);
+      papers.add(p.paper.toARGB32());
+    }
+    // Four colour temperatures, not four names for the same thing.
+    expect(papers, hasLength(4));
+
+    // The ids round-trip through app_settings, and an unknown value falls back.
+    for (final st in NStyle.values) {
+      expect(NStyle.fromId(st.id), st);
+    }
+    expect(NStyle.fromId('nope'), NStyle.classic);
+    expect(NStyle.fromId(null), NStyle.classic);
+  });
+
+  testWidgets('picking a glass look repaints the app with its palette',
+      (tester) async {
+    await pumpApp(tester);
+    final container = containerOf(tester);
+    expect(container.read(styleProvider), NStyle.classic);
+
+    await tester.tap(find.text(t('settings')).first);
+    await tester.pumpAndSettle();
+
+    // The picker previews every look by name.
+    expect(find.text(t('styleGlassPeach')), findsOneWidget);
+
+    container.read(styleProvider.notifier).state = NStyle.glassIce;
+    await tester.pumpAndSettle();
+
+    expect(N.isGlass, isTrue);
+    expect(N.paper, NPalette.forStyle(NStyle.glassIce).paper);
+    await tearDownApp(tester);
+  });
 }
