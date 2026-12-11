@@ -254,7 +254,8 @@ class AnalyticsPage extends ConsumerWidget {
                       ref.read(analyticsRangeProvider.notifier).state = i,
                 ),
                 const SizedBox(height: 16),
-                NReveal(delay: enterDelay(0), child: _Headline(stats: stats, s: s)),
+                NReveal(
+                    delay: enterDelay(0), child: _Headline(stats: stats, s: s)),
                 if (empty) ...[
                   const SizedBox(height: 16),
                   NBox(

@@ -145,7 +145,7 @@ class LogPage extends ConsumerWidget {
                       delay: enterDelay(i),
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: N.gapL),
-                          child: _LogCard(
+                        child: _LogCard(
                           entry: e,
                           files: perEntry[e.id] ?? const [],
                           subjectName: subjectName(e.subjectId),
