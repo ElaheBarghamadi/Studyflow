@@ -1073,8 +1073,7 @@ class _TimeInput extends StatelessWidget {
     );
   }
 
-  static bool _valid(String text) =>
-      parseClockOn(DateTime(2000), text) != null;
+  static bool _valid(String text) => parseClockOn(DateTime(2000), text) != null;
 }
 
 class _DayChip extends StatelessWidget {

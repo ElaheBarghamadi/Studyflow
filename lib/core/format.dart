@@ -104,10 +104,8 @@ Duration? parseDurationLoose(String input) {
 /// bare number is a whole hour ("18" -> 18:00). Returns null for anything that
 /// is not a time on that day.
 DateTime? parseClockOn(DateTime day, String text) {
-  final latin = toLatinDigits(text)
-      .trim()
-      .replaceAll('٫', ':')
-      .replaceAll('\u200c', '');
+  final latin =
+      toLatinDigits(text).trim().replaceAll('٫', ':').replaceAll('\u200c', '');
   if (latin.isEmpty) return null;
   if (!latin.contains(':')) {
     final h = int.tryParse(latin);
