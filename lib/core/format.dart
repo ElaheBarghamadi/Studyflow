@@ -79,6 +79,8 @@ Duration? parseDurationLoose(String input) {
   if (text.isEmpty) return null;
   if (text.contains(':')) {
     final parts = text.split(':');
+    // "::", ":" or ":30" style input has nothing to parse.
+    if (parts.every((p) => p.isEmpty)) return null;
     if (parts.length > 3) return null;
     final nums = <int>[];
     for (final p in parts) {

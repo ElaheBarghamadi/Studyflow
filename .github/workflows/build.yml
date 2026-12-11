@@ -37,7 +37,11 @@ jobs:
             git push -q origin HEAD:${{ github.ref_name }} && break || sleep 8
           done
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test
+      - name: Test
+        run: |
+          mkdir -p .ci
+          flutter test > .ci/test.txt 2>&1 || { tail -80 .ci/test.txt; exit 1; }
+          tail -3 .ci/test.txt
   android:
     needs: test
     runs-on: ubuntu-latest
