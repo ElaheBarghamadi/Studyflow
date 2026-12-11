@@ -234,8 +234,8 @@ void main() {
     expect(rows.single.minutes, 70);
     expect(rows.single.body, 'تمرین ۱ تا ۱۸');
     // Another day sees nothing.
-    expect(await r.watchLogsOn(day.add(const Duration(days: 1))).first,
-        isEmpty);
+    expect(
+        await r.watchLogsOn(day.add(const Duration(days: 1))).first, isEmpty);
     await r.db.close();
   });
 
