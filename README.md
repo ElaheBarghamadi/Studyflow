@@ -35,7 +35,7 @@ Every successful build publishes a GitHub Release with the installable APK:
 **https://github.com/ElaheBarghamadi/Studyflow/releases/latest**
 
 <p align="center">
-  <img src="design/apk-download-qr.jpg" alt="QR code for the latest StudyFlow release" width="280">
+  <img src="design/apk-download-qr.png" alt="QR code for the latest StudyFlow release" width="280">
 </p>
 
 Scan the code with the phone's camera to open the release page and download
