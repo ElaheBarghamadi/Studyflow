@@ -118,11 +118,34 @@ an update and a backup restore.
 
 A glass look is not a colour swap: [N] resolves a different palette *and*
 different geometry (1px hairline edges instead of 3px ink strokes, 24px radii,
-blurred shadows instead of hard offset blocks), neutral cards become frosted
-`BackdropFilter` panes, and every screen gets an aurora gradient painted behind
-it once (`_GlassBackdrop`). Screens keep their accent cards, so the hierarchy of
+blurred shadows instead of hard offset blocks), neutral cards become
+translucent panes over a living backdrop, and every screen gets an aurora
+painted behind it (`_GlassBackdrop`): four drifting light sources on an 18s
+orbit with a sub-1% dither layer on top so dark gradients never band. Screens keep their accent cards, so the hierarchy of
 each page survives the switch. The mockups behind the four tints are in
 `design/glass-*.jpg`.
+
+## Motion
+
+Things move, but never slowly:
+
+* Tabs cross-fade (180 ms) with a 2% lift; the nav pill springs under the
+  selected icon.
+* Tappable cards and buttons squash to 0.97-0.95 while held and settle back with
+  `easeOutBack`.
+* Dashboard, log, analytics and settings blocks ease in with a 45 ms stagger.
+* Totals count up (`AnimatedNumber`); the timer ring glows and its leading dot
+  pulses with the seconds while a session runs.
+* Photos fade in over their placeholder instead of flashing white.
+
+Everything above checks `MediaQuery.disableAnimations` (the OS "remove
+animations" switch) and renders statically when it is on.
+
+Performance rules that keep it "light": no per-card `BackdropFilter` (a
+full-screen readback per card is what makes a phone stutter while scrolling -
+the dock keeps its blur because it overlaps moving content), gradients and
+shadows are static per element, the backdrop lives in its own repaint boundary,
+and every animation is either a transform, an opacity or a paint-only repaint.
 
 ## Updating an installed build
 
