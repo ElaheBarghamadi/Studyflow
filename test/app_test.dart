@@ -364,22 +364,28 @@ void main() {
   });
 
   test('English locale renders the English copy in LTR', (tester) async {
+    // Catch the first layout error while the tree is alive: the default
+    // reporting happens at teardown, when the offending widget is gone.
+    final captured = <FlutterErrorDetails>[];
+    final previous = FlutterError.onError;
+    FlutterError.onError = captured.add;
     await pumpApp(tester, locale: const Locale('en'));
+    FlutterError.onError = previous;
+    for (final d in captured) {
+      debugPrint('ERR-CTX: ${d.context}');
+      debugPrint('ERR-MSG: ${d.exceptionAsString()}');
+      debugPrint('ERR-WIDGET: ${d.library}');
+      final chain = d.informationCollector?.call() ?? const [];
+      for (final n in chain.take(6)) {
+        debugPrint('ERR-DETAIL: ${n.toString()}');
+      }
+    }
+    captured.clear();
+    FlutterError.onError = previous;
     // Report layout errors while the tree is still alive, so the log names the
     // offending widget instead of a disposed render object.
     final early = tester.takeException();
     if (early != null) {
-      debugPrint('EARLY-LAYOUT: $early');
-      debugPrint('OVERFLOW-CREATORS: ${tester.allWidgets.length} widgets');
-      for (final w in tester.allWidgets) {
-        final desc = w.runtimeType.toString();
-        if (desc.contains('StatCard') ||
-            desc.contains('FocusCard') ||
-            desc.contains('Streak') ||
-            desc.contains('NextExam')) {
-          debugPrint('FOUND: $desc');
-        }
-      }
       fail('layout error in English: $early');
     }
 
