@@ -22,7 +22,7 @@ splash screen and notification wiring. The source of truth is `lib/`, `test/`,
 
 ## ظاهر (Neo-Brutalist)
 
-طرح انتخاب‌شده در `design/02-neo-brutalist.png` است و طراحی کامل در
+طرح انتخاب‌شده در `design/02-neo-brutalist.jpg` است و طراحی کامل در
 `lib/core/design.dart` پیاده شده: زمینهٔ کاغذی، خطوط ضخیم مشکی، سایه‌های
 آفست‌دار بدون بلور، پالت لیمویی/صورتی/آبی و وزن‌های Black/ExtraBold فونت
 وزیرمتن. ویجت‌های مشترک (`NBox`, `NButton`, `NBadge`, `NSectionTitle`) در
@@ -35,7 +35,7 @@ Every successful build publishes a GitHub Release with the installable APK:
 **https://github.com/ElaheBarghamadi/Studyflow/releases/latest**
 
 <p align="center">
-  <img src="design/apk-download-qr.png" alt="QR code for the latest StudyFlow release" width="280">
+  <img src="design/apk-download-qr.jpg" alt="QR code for the latest StudyFlow release" width="280">
 </p>
 
 Scan the code with the phone's camera to open the release page and download
@@ -97,7 +97,7 @@ symbols into a build artifact instead of the download.
 
 آیکون برنامه در `assets/app_icon.png` (۱۰۲۴×۱۰۲۴) و لایهٔ شفاف آیکون تطبیقی
 اندروید در `assets/app_icon_foreground.png` است — هر دو با پایتون و از توکن‌های
-خودِ برنامه کشیده شده‌اند (`design/05-app-icon.png` پیش‌نمایش است). چون پوشهٔ
+خودِ برنامه کشیده شده‌اند (`design/05-app-icon.jpg` پیش‌نمایش است). چون پوشهٔ
 `android/` در مخزن نیست و در CI با `flutter create` ساخته می‌شود،
 `tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
 بیلد تولید می‌کند.
@@ -122,7 +122,7 @@ blurred shadows instead of hard offset blocks), neutral cards become frosted
 `BackdropFilter` panes, and every screen gets an aurora gradient painted behind
 it once (`_GlassBackdrop`). Screens keep their accent cards, so the hierarchy of
 each page survives the switch. The mockups behind the four tints are in
-`design/glass-*.png`.
+`design/glass-*.jpg`.
 
 ## Updating an installed build
 

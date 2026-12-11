@@ -21,12 +21,12 @@
 
 | id | نام | تصویر |
 |----|-----|-------|
-| `classic` | کلاسیک (نئو-بروتالیست) | `02-neo-brutalist.png` |
-| `glassLime` | شیشه‌ای لیمویی | `glass-a-lime-midnight.png` |
-| `glassPeach` | شیشه‌ای هلویی | `glass-b-peach-plum.png` |
-| `glassIce` | شیشه‌ای یخی | `glass-c-ice-blue.png` |
-| `glassEmerald` | شیشه‌ای زمردی | `glass-d-emerald-gold.png` |
+| `classic` | کلاسیک (نئو-بروتالیست) | `02-neo-brutalist.jpg` |
+| `glassLime` | شیشه‌ای لیمویی | `glass-a-lime-midnight.jpg` |
+| `glassPeach` | شیشه‌ای هلویی | `glass-b-peach-plum.jpg` |
+| `glassIce` | شیشه‌ای یخی | `glass-c-ice-blue.jpg` |
+| `glassEmerald` | شیشه‌ای زمردی | `glass-d-emerald-gold.jpg` |
 
-`theme-01-glass.png` (بنفش/فیروزه‌ای) و `theme-03-modern.png` فقط مرجع طراحی‌اند؛
+`theme-01-glass.jpg` (بنفش/فیروزه‌ای) و `theme-03-modern.jpg` فقط مرجع طراحی‌اند؛
 تراش شیشه‌ای با همان چیدمان ولی چهار تن رنگی متفاوت پیاده شد.
-آیکون اپ هم از `icon-b-flow-book.png` (کتاب + فلش رشد) ساخته شده است.
+آیکون اپ هم از `icon-b-flow-book.jpg` (کتاب + فلش رشد) ساخته شده است.
