@@ -150,16 +150,14 @@ class BalanceReport {
     }
     // sum is 0 when every subject's share equals its weight, and at most
     // 2 * (1 - maxWeight) when it does not; normalise to 0..1.
-    return (sum / math.max(0.0001, 2 * (1 - 1 / totalWeight)))
-        .clamp(0.0, 1.0);
+    return (sum / math.max(0.0001, 2 * (1 - 1 / totalWeight))).clamp(0.0, 1.0);
   }
 
   /// 0..100, easy to show as a score.
   int get balanceScore =>
       subjects.length < 2 ? 100 : (100 * (1 - spreadIndex)).round();
 
-  SubjectBalance? get mostStudied =>
-      subjects.isEmpty ? null : subjects.first;
+  SubjectBalance? get mostStudied => subjects.isEmpty ? null : subjects.first;
 
   /// The subject that deserves the next hour: never studied first, then the
   /// one furthest under its target (importance included).
@@ -182,7 +180,8 @@ class BalanceReport {
 
   /// "Suggested next hour" as a simple split: the unfinished weight of the
   /// subjects that are behind, as minutes of a 60 minute block.
-  List<({SubjectBalance subject, int minutes})> planNextHour({int minutes = 60}) {
+  List<({SubjectBalance subject, int minutes})> planNextHour(
+      {int minutes = 60}) {
     final behind = subjects.where((s) => s.needsAttention).toList();
     if (behind.isEmpty) return const [];
     final want = behind.fold<double>(0, (a, s) => a + s.wantedSeconds);
