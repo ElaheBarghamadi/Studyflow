@@ -396,8 +396,19 @@ void main() {
             chain.add(a.widget.runtimeType.toString());
             return chain.length < 14;
           });
+          final texts = <String>[];
+          void collect(Element e) {
+            if (e.widget is Text) {
+              texts.add((e.widget as Text).data ?? '');
+            }
+            e.visitChildElements(collect);
+          }
+
+          for (final e in el) {
+            collect(e);
+          }
           out.add('OVERFLOW ${need.toStringAsFixed(0)}/${ro.size.width} :: '
-              '${chain.join(' <- ')}');
+              '${chain.take(6).join(' <- ')} :: TEXTS=${texts.join('|')}');
           if (out.length >= 3) break;
         }
       }
