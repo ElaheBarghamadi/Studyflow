@@ -1,0 +1,25 @@
+name: snapshots
+on:
+  push: {branches: ['arena/**']}
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - name: shoot
+        run: |
+          flutter create . --platforms=android,windows --project-name studyflow >/dev/null 2>&1 || true
+          rm -f test/widget_test.dart
+          flutter pub get
+          dart run build_runner build --delete-conflicting-outputs
+          flutter test tool/snapshot_test.dart > .snap-log.txt 2>&1 || true
+          tail -30 .snap-log.txt
+          ls -la build/snaps || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snaps
+          path: build/snaps
+          if-no-files-found: warn
