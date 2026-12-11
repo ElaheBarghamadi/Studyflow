@@ -4,7 +4,6 @@ Analyzing Studyflow...
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/design.dart:3:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/notifier.dart:3:1 • deprecated_member_use
    info • Unnecessary use of getter and setter to wrap a field. Try removing the getter and setter and renaming the field • lib/core/notifier.dart:105:12 • unnecessary_getters_setters
-warning • Returning a 'Future' without 'await' inside a try block. Try adding an 'await' • lib/core/notifier.dart:199:9 • unawaited_return_in_try_block
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/providers.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/router.dart:1:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/core/toast.dart:1:1 • deprecated_member_use
@@ -38,4 +37,4 @@ warning • Returning a 'Future' without 'await' inside a try block. Try adding 
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/smoke_test.dart:2:1 • deprecated_member_use
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/theme_test.dart:3:1 • deprecated_member_use
 
-37 issues found. (ran in 7.5s)
+36 issues found. (ran in 6.2s)
