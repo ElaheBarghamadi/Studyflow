@@ -110,26 +110,31 @@ jobs:
           git push -q origin HEAD:${{ github.ref_name }} || true
       # Read back what actually signed the APK. A debug-signed artifact is the
       # one thing that makes "downloaded but will not install" happen, so the
-      # build fails loudly instead of publishing it.
-      - name: Check the APK signature
-        run: |
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          { echo "build-tools: $BT"; "$BT/apksigner" verify --print-certs "$APK"; } > .ci/certs.txt 2>&1 || true
-          cat .ci/certs.txt
-          grep -qi 'CN=StudyFlow' .ci/certs.txt || { echo "::error::APK is not signed with the StudyFlow release key"; exit 1; }
-      - name: Report a bad signature
-        if: failure()
+      # build fails loudly instead of publishing it. keytool needs no build-tools
+      # path and prints the certificate owner in plain text.
+      - name: Inspect the APK signature
+        if: always()
         run: |
           mkdir -p .ci
-          { echo "--- buildTypes"; sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle.kts 2>/dev/null ||
-              sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle 2>/dev/null;
-            echo "--- files"; ls android android/app | head -30; } > .ci/gradle-signing.txt 2>&1 || true
-          git add -f .ci/gradle-signing.txt .ci/certs.txt 2>/dev/null || true
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          { echo "--- apk"; ls -l "$APK" || true;
+            echo "--- certs"; keytool -printcert -jarfile "$APK" 2>&1 || true; } > .ci/certs.txt
+          cp android/app/build.gradle.kts .ci/gradle-app.txt 2>/dev/null ||
+            cp android/app/build.gradle .ci/gradle-app.txt 2>/dev/null || true
+          cp android/key.properties .ci/key.properties 2>/dev/null || true
+          sed -i 's/=.*/=<set>/' .ci/key.properties 2>/dev/null || true
+          git add -f .ci/certs.txt .ci/gradle-app.txt .ci/key.properties 2>/dev/null || true
           git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
-              commit -q -m "ci: signing diagnostics" || true
+              commit -q -m "ci: apk signature" || true
           git pull -q --rebase origin ${{ github.ref_name }} || true
           git push -q origin HEAD:${{ github.ref_name }} || true
+      - name: Check the APK signature
+        run: |
+          if ! grep -qi 'CN=StudyFlow' .ci/certs.txt; then
+            echo "::error::APK is not signed with the StudyFlow release key"
+            cat .ci/certs.txt
+            exit 1
+          fi
       - run: du -h build/app/outputs/flutter-apk/*.apk
       # Compressed, so the download is not inflated by the raw (stored) zip.
       - run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk studyflow-release.apk && ls -la studyflow-release.apk
