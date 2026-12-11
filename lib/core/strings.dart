@@ -16,7 +16,6 @@ class S {
 
   static const _fa = {
     'studyLog': 'دفتر مطالعه',
-    'log': 'دفتر مطالعه',
     'addLog': 'ثبت پارت مطالعه',
     'editLog': 'ویرایش پارت',
     'logTitle': 'عنوان / موضوع',
@@ -149,7 +148,6 @@ class S {
     'weekdayHint': 'بلندترین ستون، پرکارترین روز هفتهٔ توست',
     'busiestHour': 'پرکارترین ساعت',
     'hourlyHintEmpty': 'هنوز داده‌ای برای ساعت‌ها نیست',
-    'bestDay': 'بهترین روز',
     'bestWeekday': 'پرکارترین روز هفته',
     'viewLog': 'دفتر مطالعه',
     'deleteLog': 'حذف پارت',
@@ -270,7 +268,6 @@ class S {
       (isFa ? _faWeekdaysLong : _enWeekdaysLong)[i.clamp(0, 6)];
   static const _en = {
     'studyLog': 'Study log',
-    'log': 'Study log',
     'addLog': 'Log a study block',
     'editLog': 'Edit block',
     'logTitle': 'Title / topic',
@@ -402,7 +399,6 @@ class S {
     'weekdayHint': 'The longest bar is your busiest weekday',
     'busiestHour': 'Busiest hour',
     'hourlyHintEmpty': 'No hourly data yet',
-    'bestDay': 'Best day',
     'bestWeekday': 'Busiest weekday',
     'viewLog': 'Study log',
     'deleteLog': 'Delete block',

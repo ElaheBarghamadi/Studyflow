@@ -372,6 +372,9 @@ class Repo {
     final List<Note> notes;
     final List<Goal> goals;
     final List<AppSetting> settings;
+    // v2: the study log. Older backups simply have no such keys.
+    final List<StudyLog> logs;
+    final List<Map<String, dynamic>> attachments;
     try {
       subjects = [for (final j in rows('subjects')) Subject.fromJson(j)];
       topics = [for (final j in rows('topics')) Topic.fromJson(j)];
