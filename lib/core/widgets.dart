@@ -50,6 +50,16 @@ class NBox extends StatelessWidget {
         // blotchy stain. Denser fill + lighter blur reads as clean frosted
         // glass instead of a smudge.
         color: glassy ? fill.withValues(alpha: 0.80) : fill,
+        gradient: glassy
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  N.white.withValues(alpha: 0.10),
+                  N.white.withValues(alpha: 0),
+                ],
+              )
+            : null,
         borderRadius: BorderRadius.circular(r),
         border: Border.all(
           color: borderColor ?? (glassy ? N.borderColor : N.ink),
@@ -77,31 +87,6 @@ class NBox extends StatelessWidget {
       child: Padding(padding: padding, child: child),
     );
     if (glassy) {
-      // A single hairline of light across the top face: this is what makes a
-      // pane read as glass rather than as a flat slab, and it costs one
-      // gradient — no blur, no extra layer.
-      content = Stack(
-        children: [
-          Positioned.fill(child: content),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(r),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.center,
-                    colors: [
-                      N.white.withValues(alpha: 0.10),
-                      N.white.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
       content = ClipRRect(
         borderRadius: BorderRadius.circular(r),
         child: BackdropFilter(
