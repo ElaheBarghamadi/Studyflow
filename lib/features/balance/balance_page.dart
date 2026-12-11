@@ -312,16 +312,20 @@ class _VerdictRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (top == null) return const SizedBox.shrink();
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+    // The two cards must be the same height, but a Row with `stretch` needs a
+    // bounded height, which a ListView does not give. IntrinsicHeight measures
+    // the taller card once and both match it, so the pair reads as one block.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         Expanded(
           child: _VerdictCard(
             icon: Icons.local_fire_department_outlined,
             kicker: s.t('mostStudied'),
             name: top!.name,
             detail: '${durLabel(top!.minutes, s)} · '
-                '${digitsOf('${(top!.actualShare * 100).round()}', fa: s.isFa)}٪',
+                '${digitsOf('${(top!.actualShare * 100).round()}', fa: s.isFa)}%',
             color: Color(top!.color),
           ),
         ),
@@ -345,8 +349,9 @@ class _VerdictRow extends StatelessWidget {
                   color: Color(needs!.color),
                   warn: true,
                 ),
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 }

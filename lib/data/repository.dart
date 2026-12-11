@@ -445,6 +445,13 @@ class Repo {
             Map<String, dynamic>.from(e as Map),
         ];
 
+    // Backups written before v3 have no `importance` on subjects. Defaulting
+    // here (rather than in the generated fromJson, which requires every
+    // non-nullable column) is what keeps an older backup restorable.
+    final subjectRows = [
+      for (final j in rows('subjects')) {...j, 'importance': j['importance'] ?? 3},
+    ];
+
     // Decode everything before touching the database so a malformed row can
     // never leave a half-imported backup behind.
     final List<Subject> subjects;
@@ -459,7 +466,7 @@ class Repo {
     final List<StudyLog> logs;
     final List<Map<String, dynamic>> attachments;
     try {
-      subjects = [for (final j in rows('subjects')) Subject.fromJson(j)];
+      subjects = [for (final j in subjectRows) Subject.fromJson(j)];
       topics = [for (final j in rows('topics')) Topic.fromJson(j)];
       sessions = [for (final j in rows('sessions')) StudySession.fromJson(j)];
       exams = [for (final j in rows('exams')) Exam.fromJson(j)];

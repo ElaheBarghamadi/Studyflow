@@ -143,20 +143,23 @@ void main() {
 
     test('changing a weight moves the target without touching the time', () {
       final rows = [
-        row(1, 'A', importance: 1, minutes: 60),
-        row(2, 'B', importance: 5, minutes: 60),
+        row(1, 'A', importance: 1, minutes: 120),
+        row(2, 'B', importance: 5, minutes: 30),
       ];
       final before = buildBalance(rows: rows);
       final after = buildBalance(rows: [
-        row(1, 'A', importance: 5, minutes: 60),
-        row(2, 'B', importance: 1, minutes: 60),
+        row(1, 'A', importance: 5, minutes: 120),
+        row(2, 'B', importance: 1, minutes: 30),
       ]);
       final a1 = before.subjects.firstWhere((s) => s.name == 'A');
       final a2 = after.subjects.firstWhere((s) => s.name == 'A');
+      // The time is untouched: only the expectation moves.
       expect(a1.seconds, a2.seconds);
-      expect(a2.expectedShare, greaterThan(a1.expectedShare));
-      expect(a1.gap, lessThan(0)); // under target before …
-      expect(a2.gap, greaterThan(0)); // … over it after
+      expect(a1.totalSeconds, 180 * 60);
+      expect(a1.expectedShare, lessThan(1 / 3)); // light subject, small share
+      expect(a2.expectedShare, greaterThan(0.6)); // important now
+      expect(a1.gap, greaterThan(0)); // over its (small) share before …
+      expect(a2.gap, closeTo(0, 0.05)); // … exactly on it after (120/150)
     });
   });
 }

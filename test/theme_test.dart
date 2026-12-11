@@ -12,6 +12,16 @@ import 'helpers.dart';
 const _fa = Locale('fa');
 String t(String key) => S(_fa).t(key);
 
+/// Taps a destination in the side rail. The rail scrolls, so a label can be
+/// built but off stage; `ensureVisible` scrolls it in before the tap.
+Future<void> openTab(WidgetTester tester, String key) async {
+  final finder = find.text(t(key)).first;
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
 /// Relative luminance and contrast, per WCAG 2.1.
 double _channel(double v) =>
     v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
@@ -84,8 +94,7 @@ void main() {
       'timer',
       'balance'
     ]) {
-      await tester.tap(find.text(t(key)).first);
-      await tester.pumpAndSettle();
+      await openTab(tester, key);
       expect(tester.takeException(), isNull, reason: '$key broke in dark');
     }
     // The palette in force really is the dark one.
@@ -96,8 +105,7 @@ void main() {
 
   widgetTest('choosing a theme repaints and is remembered', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text(t('settings')).first);
-    await tester.pumpAndSettle();
+    await openTab(tester, 'settings');
 
     // Tap the "dark" segment in the settings page, exactly like a user.
     await tester.tap(find.text(t('themeDark')));
@@ -119,8 +127,7 @@ void main() {
   widgetTest('reminders are on by default and can be turned off',
       (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text(t('settings')).first);
-    await tester.pumpAndSettle();
+    await openTab(tester, 'settings');
 
     final container = containerOf(tester);
     // No plugin host in a widget test, so startup may have mirrored an
@@ -180,8 +187,7 @@ void main() {
     final container = containerOf(tester);
     expect(container.read(styleProvider), NStyle.classic);
 
-    await tester.tap(find.text(t('settings')).first);
-    await tester.pumpAndSettle();
+    await openTab(tester, 'settings');
 
     // The picker previews every look by name.
     expect(find.text(t('styleGlassPeach')), findsOneWidget);

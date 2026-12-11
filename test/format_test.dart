@@ -170,7 +170,8 @@ void main() {
       expect(parseClockOn(day, '1:2:3:4'), isNull);
       // Words are rejected instead of quietly becoming midnight.
       expect(parseClockOn(day, 'abc:30'), isNull);
-      expect(parseClockOn(day, ':30'), isNull);
+      // Only the hour is required: "9:", "9:5" and ":30" are still being typed.
+      expect(parseClockOn(day, ':30'), DateTime(2026, 6, 2, 0, 30));
       expect(parseClockOn(day, '9:30:xx'), isNull);
     });
   });

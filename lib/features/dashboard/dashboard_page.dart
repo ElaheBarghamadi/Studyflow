@@ -623,10 +623,17 @@ class _StatCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              // Counts up on arrival instead of snapping into place.
-              _AnimatedValueText(
-                  value: value,
-                  style: N.hero.copyWith(fontSize: 32, color: fg)),
+              // Counts up on arrival instead of snapping into place. Flexible
+              // so a long number in English never pushes the card over.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _AnimatedValueText(
+                      value: value,
+                      style: N.hero.copyWith(fontSize: 32, color: fg)),
+                ),
+              ),
               if (unit != null) ...[
                 const SizedBox(width: 5),
                 Padding(

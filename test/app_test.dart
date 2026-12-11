@@ -11,6 +11,16 @@ import 'helpers.dart';
 const _fa = Locale('fa');
 String t(String key) => S(_fa).t(key);
 
+/// Taps a destination in the side rail. The rail scrolls, so a label can be
+/// built but off stage; `ensureVisible` scrolls it in before the tap.
+Future<void> openTab(WidgetTester tester, String key) async {
+  final finder = find.text(t(key)).first;
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   void test(String description, Future<void> Function(WidgetTester) body) {
     testWidgets(description, (tester) async {
@@ -31,10 +41,7 @@ void main() {
   }
 
   /// Picks a destination from the wide-layout side rail.
-  Future<void> open(WidgetTester tester, String key) async {
-    await tester.tap(find.text(t(key)).first);
-    await tester.pumpAndSettle();
-  }
+  Future<void> open(WidgetTester tester, String key) => openTab(tester, key);
 
   test('starts on the dashboard in RTL', (tester) async {
     await pumpApp(tester);
