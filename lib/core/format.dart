@@ -16,6 +16,87 @@ String toFaDigits(String input) {
   return b.toString();
 }
 
+const _faZero = 0x06F0; // ۰  (Persian)
+const _arZero = 0x0660; // ٠  (Arabic-Indic, common on Arabic keyboards)
+
+/// Turns any digit a keyboard may produce into an ASCII one, and normalises the
+/// separators people actually type. Persian and Arabic-Indic digits look right
+/// on screen but `int.parse` rejects them, so every number that comes from a
+/// text field goes through here first.
+String toLatinDigits(String input) {
+  final b = StringBuffer();
+  for (final r in input.runes) {
+    if (r >= _faZero && r <= _faZero + 9) {
+      b.writeCharCode(0x30 + (r - _faZero));
+    } else if (r >= _arZero && r <= _arZero + 9) {
+      b.writeCharCode(0x30 + (r - _arZero));
+    } else if (r == 0x066B || r == 0x066C) {
+      // Arabic decimal / thousands separators.
+      b.writeCharCode(r == 0x066B ? 0x2E : 0x2C);
+    } else if (r == 0x06F0 - 1) {
+      // Arabic thousands separator.
+      b.write(',');
+    } else {
+      b.writeCharCode(r);
+    }
+  }
+  return b.toString();
+}
+
+/// Parses a number typed on any keyboard (Persian, Arabic-Indic or Latin
+/// digits, `:` or `.` as a decimal mark). Returns null when there is nothing
+/// numeric in the text.
+num? parseLooseNumber(String input) {
+  var text = toLatinDigits(input).trim();
+  if (text.isEmpty) return null;
+  // Persian keyboard layout puts the decimal key where Latin has `/`.
+  text = text.replaceAll('٫', '.').replaceAll(',', '.').replaceAll('/', '.');
+  // Keep only the first decimal point and the digits/sign around it.
+  final match = RegExp(r'^-?\d*(\.\d*)?').firstMatch(text);
+  if (match == null || match.group(0)!.isEmpty) return null;
+  final cleaned = match.group(0)!;
+  if (cleaned == '-' || cleaned == '.' || cleaned == '-.') return null;
+  return cleaned.contains('.')
+      ? double.tryParse(cleaned)
+      : int.tryParse(cleaned);
+}
+
+/// Whole-number version of [parseLooseNumber] (minutes, reps, percentages).
+int? parseIntLoose(String input) {
+  final n = parseLooseNumber(input);
+  if (n == null) return null;
+  return n is int ? n : n.round();
+}
+
+/// Parses `h:mm`, `h:mm:ss` or a bare number of minutes from a time field.
+/// Accepts Persian/Arabic digits and Persian separators, so `۱:۳۰` and `1:30`
+/// both mean ninety minutes.
+Duration? parseDurationLoose(String input) {
+  final text = toLatinDigits(input)
+      .replaceAll('٫', '.')
+      .replaceAll('٬', '')
+      .replaceAll(RegExp(r'\s'), '');
+  if (text.isEmpty) return null;
+  if (text.contains(':')) {
+    final parts = text.split(':');
+    if (parts.length > 3) return null;
+    final nums = <int>[];
+    for (final p in parts) {
+      final v = int.tryParse(p.isEmpty ? '0' : p);
+      if (v == null || v < 0) return null;
+      nums.add(v);
+    }
+    final h = parts.length == 3 ? nums[0] : 0;
+    final m = parts.length == 3 ? nums[1] : nums[0];
+    final sec = parts.length == 3 ? nums[2] : nums[1];
+    if (m > 59 || sec > 59) return null;
+    return Duration(hours: h, minutes: m, seconds: sec);
+  }
+  final mins = parseIntLoose(text);
+  if (mins == null || mins < 0) return null;
+  return Duration(minutes: mins);
+}
+
 /// Digits used for numeric UI text (clock, minutes, counters).
 String digitsOf(String input, {required bool fa}) =>
     fa ? toFaDigits(input) : input;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../features/calendar/jalali_date_picker.dart';
 import 'design.dart';
+import 'format.dart';
 import 'motion.dart';
 import 'strings.dart';
 import 'toast.dart';
@@ -411,7 +412,7 @@ Future<Map<String, String>?> formDialog(
                         }
                         if (f.number &&
                             text.isNotEmpty &&
-                            double.tryParse(text) == null) {
+                            parseLooseNumber(text) == null) {
                           return s.t('invalidNumber');
                         }
                         return null;

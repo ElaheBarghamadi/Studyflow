@@ -132,6 +132,8 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/apksigner" verify --print-certs "$APK" > certs.txt 2>&1 || true
           cat certs.txt
+          SHA=$(grep -i 'SHA-256 digest' certs.txt | head -1 | sed 's/.*digest: *//')
+          echo "APK_CERT_SHA256=$SHA" >> "$GITHUB_ENV"
           if grep -qi 'CN=StudyFlow' certs.txt; then
             echo "signed with the StudyFlow release key"
           else
@@ -161,6 +163,7 @@ jobs:
           NOTES="Android APK ($SVG, single ABI: arm64-v8a) built by CI from $GITHUB_SHA."
           NOTES="$NOTES"$'\n\n'"Install it over the previous version: it UPDATES the app and keeps every session, note and file (allow \"install from unknown sources\" once, if a sandboxed installer complains tap \"Update anyway\")."
           NOTES="$NOTES"$'\n'"The database is upgraded in place (v2 adds the study log). A backup file is still the safest thing to keep."
+          NOTES="$NOTES"$'\n'"Signing certificate SHA-256: ${APK_CERT_SHA256:-see the build log} - the APK is re-signed with the StudyFlow release key after the build, so it installs straight over the previous version."
           ok=1
           if gh release view "$TAG" >/dev/null 2>&1; then
             for attempt in 1 2 3; do

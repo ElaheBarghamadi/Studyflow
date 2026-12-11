@@ -498,9 +498,25 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
   }
 
   Future<void> _attach() async {
-    final picked = await pickAttachments();
-    if (!mounted || picked.isEmpty) return;
-    setState(() => _newFiles.addAll(picked));
+    final s = S.of(context);
+    final result = await pickAttachments();
+    if (!mounted) return;
+    if (result.files.isNotEmpty) {
+      setState(() => _newFiles.addAll(result.files));
+    }
+    // Never silently drop something the user picked: say how many were skipped
+    // and let the file with the wrong format stay behind, not the app.
+    if (result.skipped > 0 && mounted) {
+      final why = switch (result.reason) {
+        'toobig' => s.t('attachTooBig'),
+        'empty' => s.t('attachEmpty'),
+        _ => s.t('attachSkipped'),
+      };
+      showToast(
+        context,
+        result.files.isEmpty ? why : '$why (${digitsOf('${result.skipped}', fa: s.isFa)})',
+      );
+    }
   }
 
   Future<void> _save() async {
@@ -515,7 +531,7 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
           date: widget.day,
           title: title,
           body: _body.text.trim(),
-          minutes: int.tryParse(_minutes.text.trim()) ?? 0,
+          minutes: parseIntLoose(_minutes.text) ?? 0,
           subjectId: _subjectId,
           files: _newFiles,
         );
@@ -525,7 +541,7 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
           id,
           title: title,
           body: _body.text.trim(),
-          minutes: int.tryParse(_minutes.text.trim()) ?? 0,
+          minutes: parseIntLoose(_minutes.text) ?? 0,
           subjectId: _subjectId,
         );
         for (final removedId in _removed) {
@@ -619,6 +635,11 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             labelText: s.t('minutesShort'),
+                            hintText: s.t('minutesHint'),
+                            hintStyle: N.label.copyWith(
+                              fontSize: 10,
+                              color: N.muted,
+                            ),
                           ),
                           style: N.title.copyWith(fontSize: 15),
                         ),
@@ -1008,9 +1029,14 @@ class _FadeInImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Decode with a hard cap: a 100 MP photo or a corrupt header would
+    // otherwise allocate the whole bitmap (or throw) on the UI thread. The
+    // errorBuilder below catches decoding failures, this stops them happening.
     return Image.file(
       File(filePath),
       fit: fit,
+      cacheWidth: 1200,
+      errorBuilder: (_, __, ___) => fallback(),
       frameBuilder: (context, child, frame, wasSyncLoaded) {
         if (wasSyncLoaded) return child;
         return AnimatedOpacity(
@@ -1020,7 +1046,6 @@ class _FadeInImage extends StatelessWidget {
           child: child,
         );
       },
-      errorBuilder: (_, __, ___) => fallback(),
     );
   }
 }

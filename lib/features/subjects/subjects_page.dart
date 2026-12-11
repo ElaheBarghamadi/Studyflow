@@ -35,7 +35,7 @@ class SubjectsPage extends ConsumerWidget {
       await ref.read(repoProvider).addSubject(
             name,
             _palette[count % _palette.length].toARGB32(),
-            double.tryParse(r['goal']!.trim())?.round() ?? 0,
+            parseIntLoose(r['goal']!) ?? 0,
           );
     }
 

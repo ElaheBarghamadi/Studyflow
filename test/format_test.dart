@@ -112,4 +112,36 @@ void main() {
       expect(S(const Locale('en')).t('nope'), 'nope');
     });
   });
+
+  group('number entry from any keyboard', () {
+    test('converts Persian and Arabic-Indic digits', () {
+      expect(toLatinDigits('۱۲۳'), '123');
+      expect(toLatinDigits('٤٥٦'), '456');
+      expect(toLatinDigits('۱a۲'), '1a2');
+    });
+
+    test('parses what people actually type', () {
+      expect(parseIntLoose('۴۵'), 45);
+      expect(parseIntLoose('45'), 45);
+      expect(parseIntLoose(' ٣٠ '), 30);
+      expect(parseIntLoose(''), isNull);
+      expect(parseIntLoose('abc'), isNull);
+      expect(parseLooseNumber('۱۲٫۵'), 12.5);
+      expect(parseLooseNumber('12.5'), 12.5);
+      expect(parseLooseNumber('۱۲/۵'), 12.5);
+      expect(parseIntLoose('۹۰'), 90);
+    });
+
+    test('reads a duration as h:mm, mm or h:mm:ss', () {
+      expect(parseDurationLoose('۱:۳۰'), const Duration(minutes: 90));
+      expect(parseDurationLoose('1:30'), const Duration(minutes: 90));
+      expect(parseDurationLoose('45'), const Duration(minutes: 45));
+      expect(parseDurationLoose('۰۲:۰۰:۳۰'),
+          const Duration(hours: 2, seconds: 30));
+      // Nonsense is rejected instead of silently becoming zero.
+      expect(parseDurationLoose('1:99'), isNull);
+      expect(parseDurationLoose(''), isNull);
+      expect(parseDurationLoose('::'), isNull);
+    });
+  });
 }

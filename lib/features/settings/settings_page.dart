@@ -280,7 +280,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
               initial: {'goal': '$value'},
             );
             if (r == null) return;
-            final v = double.tryParse(r['goal']!.trim())?.round();
+            final v = parseIntLoose(r['goal']!);
             if (v == null || v < 0) return;
             await onSaved(v);
           },
