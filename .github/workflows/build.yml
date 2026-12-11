@@ -65,7 +65,16 @@ jobs:
         run: |
           PR=$(gh pr list --head "${{ github.ref_name }}" --json number -q '.[0].number' || true)
           if [ -z "$PR" ]; then exit 0; fi
-          { echo '```'; tail -c 12000 .ci/test.txt; echo '```'; } > /tmp/comment.md
+          {
+            echo 'First failures:'
+            echo '```'
+            grep -n -A14 -m3 'The following .* was thrown\|EXCEPTION CAUGHT' .ci/test.txt | head -c 6000
+            echo '```'
+            echo 'Tail:'
+            echo '```'
+            tail -c 6000 .ci/test.txt
+            echo '```'
+          } > /tmp/comment.md
           gh pr comment "$PR" --body-file /tmp/comment.md || true
       - name: Upload reports
         if: always()
