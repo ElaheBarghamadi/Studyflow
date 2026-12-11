@@ -213,10 +213,11 @@ jobs:
           SVG=$(du -h studyflow-release.apk | cut -f1)
           ASSET="studyflow-$VERSION-android.apk"
           cp studyflow-release.apk "$ASSET"
-          NOTES="Android APK ($SVG, single ABI: arm64-v8a) built by CI from $GITHUB_SHA."
-          NOTES="$NOTES"$'\n\n'"Install it over the previous version: it UPDATES the app and keeps every session, note and file (allow \"install from unknown sources\" once, if a sandboxed installer complains tap \"Update anyway\")."
-          NOTES="$NOTES"$'\n'"The database is upgraded in place (v2 adds the study log). A backup file is still the safest thing to keep."
-          NOTES="$NOTES"$'\n'"Signing certificate SHA-256: ${APK_CERT_SHA256:-see the build log} - the APK is re-signed with the StudyFlow release key after the build, so it installs straight over the previous version."
+          NOTES="Android APK ($SVG، فقط arm64-v8a) ساخته‌شده در CI از $GITHUB_SHA."
+          NOTES="$NOTES"$'\n\n'"**نصب روی نسخهٔ قبلی:** همین فایل برنامه را به‌روزرسانی می‌کند و همهٔ پارت‌ها، درس‌ها، یادداشت‌ها و فایل‌ها سر جایشان می‌مانند. اگر گوشی یک‌بار اجازهٔ «نصب از منبع ناشناس» خواست، همان‌جا تأیید کنید؛ در بعضی نصب‌کننده‌ها دکمهٔ «Update anyway» را بزنید."
+          NOTES="$NOTES"$'\n\n'"**در این نسخه:** صفحهٔ «تعادل دروس» با ضریب اهمیت هر درس، ویرایش نام و هدف هفتگی درس‌ها، تاریخچهٔ روزهایی که هر درس پارت داشته، ثبت خودکار پارت‌های تایمر در دفترچهٔ لاگ (با زمان قفل‌شده اما عنوان و یادداشت و پیوست آزاد)، نوشتن مدت مطالعه به‌صورت «یک ساعت و بیست دقیقه» و «۴۵ ثانیه» برای پارت‌های کوتاه، و ظاهر تازهٔ «مینیمال» در کنار پنج ظاهر قبلی."
+          NOTES="$NOTES"$'\n\n'"همهٔ داده‌ها در همان‌جا ارتقا داده می‌شوند (نسخهٔ ۴ پایگاه‌داده فقط پیوند پارت‌ها به دفترچه را اضافه می‌کند)؛ با این حال یک فایل پشتیبان گرفتن همیشه مطمئن‌ترین کار است."
+          NOTES="$NOTES"$'\n\n'"اثر انگشت گواهی امضا (SHA-256): ${APK_CERT_SHA256:-در گزارش ساخت} — APK با همان کلید نسخه‌های قبلی امضا می‌شود، پس مستقیم روی برنامهٔ نصب‌شده می‌نشیند."
           ok=1
           if gh release view "$TAG" >/dev/null 2>&1; then
             for attempt in 1 2 3; do

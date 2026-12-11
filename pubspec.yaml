@@ -1,7 +1,7 @@
 name: studyflow
 description: Offline-first study manager for Windows and Android.
 publish_to: none
-version: 0.2.2+4
+version: 0.3.0+5
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
