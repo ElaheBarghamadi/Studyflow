@@ -365,28 +365,21 @@ void main() {
 
   test('English locale renders the English copy in LTR', (tester) async {
     // Catch the first layout error while the tree is alive: the default
-    // reporting happens at teardown, when the offending widget is gone.
+    // reporting happens at teardown, when the offending widget is already gone.
     final captured = <FlutterErrorDetails>[];
     final previous = FlutterError.onError;
     FlutterError.onError = captured.add;
     await pumpApp(tester, locale: const Locale('en'));
     FlutterError.onError = previous;
-    for (final d in captured) {
-      debugPrint('ERR-CTX: ${d.context}');
-      debugPrint('ERR-MSG: ${d.exceptionAsString()}');
-      debugPrint('ERR-WIDGET: ${d.library}');
-      final chain = d.informationCollector?.call() ?? const [];
-      for (final n in chain.take(6)) {
-        debugPrint('ERR-DETAIL: ${n.toString()}');
-      }
-    }
-    captured.clear();
-    FlutterError.onError = previous;
-    // Report layout errors while the tree is still alive, so the log names the
-    // offending widget instead of a disposed render object.
-    final early = tester.takeException();
-    if (early != null) {
-      fail('layout error in English: $early');
+    if (captured.isNotEmpty) {
+      final detail = captured
+          .map((d) => [
+                d.exceptionAsString(),
+                for (final n in d.informationCollector?.call() ?? const [])
+                  n.toString(),
+              ].join('\n'))
+          .join('\n----\n');
+      fail(detail.length > 3000 ? detail.substring(0, 3000) : detail);
     }
 
     expect(find.text('Dashboard'), findsWidgets);
