@@ -118,9 +118,8 @@ DateTime? parseClockOn(DateTime day, String text) {
   // number. A missing minute ("9:") is fine while the user is still typing.
   final h = parts[0].isEmpty ? 0 : int.tryParse(parts[0]);
   final m = parts[1].isEmpty ? 0 : int.tryParse(parts[1]);
-  final s = parts.length == 3
-      ? (parts[2].isEmpty ? 0 : int.tryParse(parts[2]))
-      : 0;
+  final s =
+      parts.length == 3 ? (parts[2].isEmpty ? 0 : int.tryParse(parts[2])) : 0;
   if (h == null || m == null || s == null) return null;
   if (h > 23 || m > 59 || s > 59) return null;
   return DateTime(day.year, day.month, day.day, h, m, s);
