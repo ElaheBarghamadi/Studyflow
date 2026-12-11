@@ -137,7 +137,8 @@ class SubjectsPage extends ConsumerWidget {
                                       decoration: BoxDecoration(
                                         color: Color(list[i].colorValue)
                                             .withValues(alpha: 0.18),
-                                        borderRadius: BorderRadius.circular(999),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
                                         border: Border.all(
                                           color: Color(list[i].colorValue)
                                               .withValues(alpha: 0.7),

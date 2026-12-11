@@ -209,33 +209,33 @@ class Repo {
         )
         .watch()
         .asyncMap((_) async {
-      final subjects = await watchSubjectsFirst();
-      final sessions = await allSessionsOnce();
-      final logs = await allLogsOnce();
-      final out = <BalanceRow>[];
-      for (final x in subjects) {
-        final mine = sessions.where((s) => s.subjectId == x.id);
-        final myLogs = logs.where((l) => l.subjectId == x.id);
-        DateTime? last;
-        for (final s in mine) {
-          if (last == null || s.startedAt.isAfter(last)) last = s.startedAt;
-        }
-        for (final l in myLogs) {
-          if (last == null || l.date.isAfter(last)) last = l.date;
-        }
-        out.add((
-          id: x.id,
-          name: x.name,
-          color: x.colorValue,
-          importance: x.importance,
-          seconds: mine.fold<int>(0, (a, s) => a + s.durationSeconds) +
-              myLogs.fold<int>(0, (a, l) => a + l.minutes * 60),
-          sessions: mine.length + myLogs.length,
-          lastStudied: last,
-        ));
-      }
-      return out;
-    });
+          final subjects = await watchSubjectsFirst();
+          final sessions = await allSessionsOnce();
+          final logs = await allLogsOnce();
+          final out = <BalanceRow>[];
+          for (final x in subjects) {
+            final mine = sessions.where((s) => s.subjectId == x.id);
+            final myLogs = logs.where((l) => l.subjectId == x.id);
+            DateTime? last;
+            for (final s in mine) {
+              if (last == null || s.startedAt.isAfter(last)) last = s.startedAt;
+            }
+            for (final l in myLogs) {
+              if (last == null || l.date.isAfter(last)) last = l.date;
+            }
+            out.add((
+              id: x.id,
+              name: x.name,
+              color: x.colorValue,
+              importance: x.importance,
+              seconds: mine.fold<int>(0, (a, s) => a + s.durationSeconds) +
+                  myLogs.fold<int>(0, (a, l) => a + l.minutes * 60),
+              sessions: mine.length + myLogs.length,
+              lastStudied: last,
+            ));
+          }
+          return out;
+        });
   }
 
   Future<List<Subject>> watchSubjectsFirst() => (db.select(db.subjects)
@@ -244,10 +244,9 @@ class Repo {
       .get();
 
   /// Every session, read once (the balance screen needs the whole history).
-  Future<List<StudySession>> allSessionsOnce() =>
-      (db.select(db.studySessions)
-            ..orderBy([(s) => OrderingTerm.asc(s.startedAt)]))
-          .get();
+  Future<List<StudySession>> allSessionsOnce() => (db.select(db.studySessions)
+        ..orderBy([(s) => OrderingTerm.asc(s.startedAt)]))
+      .get();
 
   /// Every study-log entry, read once.
   Future<List<StudyLog>> allLogsOnce() => db.select(db.studyLogs).get();

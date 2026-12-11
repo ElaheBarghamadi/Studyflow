@@ -57,7 +57,8 @@ class _EmptyBalance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(N.pagePad, 20, N.pagePad, N.listBottom),
+      padding:
+          const EdgeInsets.fromLTRB(N.pagePad, 20, N.pagePad, N.listBottom),
       child: Column(
         children: [
           NBox(
@@ -311,8 +312,7 @@ class _VerdictRow extends StatelessWidget {
             icon: Icons.local_fire_department_outlined,
             kicker: s.t('mostStudied'),
             name: top!.name,
-            detail:
-                '${durLabel(top!.minutes, s)} · '
+            detail: '${durLabel(top!.minutes, s)} · '
                 '${digitsOf('${(top!.actualShare * 100).round()}', fa: s.isFa)}٪',
             color: Color(top!.color),
           ),
@@ -986,9 +986,7 @@ Future<void> showWeightSheet(
                           height: 46,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: value == i
-                                ? _weightColor(i)
-                                : N.paperAlt,
+                            color: value == i ? _weightColor(i) : N.paperAlt,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: value == i ? N.ink : N.borderColor,

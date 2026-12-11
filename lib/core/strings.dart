@@ -25,7 +25,8 @@ class S {
     'balanceShare': 'سهم هر درس',
     'balanceShareHint': 'خط تیره یعنی «با توجه به ضریب، این‌جا باید باشی».',
     'balanceEmpty': 'هنوز درسی ثبت نشده',
-    'balanceEmptyHint': 'درس‌ها را اضافه کن و ضریب مهم بودن هر کدام را بده؛ این صفحه نشان می‌دهد وقتت کجا می‌رود.',
+    'balanceEmptyHint':
+        'درس‌ها را اضافه کن و ضریب مهم بودن هر کدام را بده؛ این صفحه نشان می‌دهد وقتت کجا می‌رود.',
     'addSubject': 'افزودن درس',
     'subjectsCount': 'درس',
     'mostStudied': 'بیشترین وقت',
@@ -37,7 +38,8 @@ class S {
     'neglected': 'این درس‌ها مدت‌هاست وقت نگرفته‌اند',
     'daysAgo': 'روز پیش',
     'importance': 'ضریب',
-    'importanceHint': 'این درس چقدر برایت مهم است؟ ۰ یعنی «خیلی کم»، ۵ یعنی «همه‌چیز».',
+    'importanceHint':
+        'این درس چقدر برایت مهم است؟ ۰ یعنی «خیلی کم»، ۵ یعنی «همه‌چیز».',
     'weight0': 'خیلی کم، فقط وقت اضافه',
     'weight1': 'کم، مرور گاهی',
     'weight2': 'کمتر از متوسط',
@@ -48,7 +50,8 @@ class S {
     'untaggedTime': 'وقت بدون درس',
     'planNextHour': 'یک ساعت بعدی را این‌طور بگذار',
     'howWeightsWork': 'ضریب چطور حساب می‌شود؟',
-    'weightsExplained': 'سهم هر درس از کل وقت به نسبت ضریبش حساب می‌شود و ضریب ۳ نقطهٔ تعادل است. درسی با ضریب ۵ که خیلی کمتر از سهمش وقت گرفته، زیر خط تیره می‌ایستد و «بیشتر وقت می‌خواهد» می‌شود.',
+    'weightsExplained':
+        'سهم هر درس از کل وقت به نسبت ضریبش حساب می‌شود و ضریب ۳ نقطهٔ تعادل است. درسی با ضریب ۵ که خیلی کمتر از سهمش وقت گرفته، زیر خط تیره می‌ایستد و «بیشتر وقت می‌خواهد» می‌شود.',
     'weeklyGoal': 'هدف هفتگی (دقیقه)',
     'lookPicker': 'ظاهر برنامه',
     'lookPickerHint': 'یکی را بزن؛ کل برنامه همان‌جا عوض می‌شود.',
@@ -337,9 +340,11 @@ class S {
     'balanceOkay': 'A little lopsided',
     'balanceBad': 'Very one-sided',
     'balanceShare': 'Share per subject',
-    'balanceShareHint': 'The dark tick shows where a subject should be, given its weight.',
+    'balanceShareHint':
+        'The dark tick shows where a subject should be, given its weight.',
     'balanceEmpty': 'No subjects yet',
-    'balanceEmptyHint': 'Add your subjects and give each one an importance weight; this screen then shows where your time actually goes.',
+    'balanceEmptyHint':
+        'Add your subjects and give each one an importance weight; this screen then shows where your time actually goes.',
     'addSubject': 'Add a subject',
     'subjectsCount': 'subjects',
     'mostStudied': 'Most time',
@@ -351,7 +356,8 @@ class S {
     'neglected': 'These have had no time in ages',
     'daysAgo': 'days ago',
     'importance': 'Weight',
-    'importanceHint': 'How much does this subject matter? 0 is barely, 5 is everything.',
+    'importanceHint':
+        'How much does this subject matter? 0 is barely, 5 is everything.',
     'weight0': 'Barely - spare time only',
     'weight1': 'Low - an occasional review',
     'weight2': 'Below average',
@@ -362,7 +368,8 @@ class S {
     'untaggedTime': 'Time without a subject',
     'planNextHour': 'Your next hour, split like this',
     'howWeightsWork': 'How the weights work',
-    'weightsExplained': 'Each subject gets a share of your time in proportion to its weight, with 3 as the neutral middle. A weight-5 subject that has had far less than its share sits below the tick and shows up as needs more time.',
+    'weightsExplained':
+        'Each subject gets a share of your time in proportion to its weight, with 3 as the neutral middle. A weight-5 subject that has had far less than its share sits below the tick and shows up as needs more time.',
     'weeklyGoal': 'Weekly goal (minutes)',
     'lookPicker': 'Look',
     'lookPickerHint': 'Tap one — the whole app changes instantly.',
