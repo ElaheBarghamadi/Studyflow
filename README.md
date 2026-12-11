@@ -149,6 +149,10 @@ and every animation is either a transform, an opacity or a paint-only repaint.
 
 ## Updating an installed build
 
+The current release is **v0.2.1** (`studyflow-0.2.1-android.apk`, 21,217,775
+bytes / 20.23 MiB) - install it over 0.2.0 and everything carries over.
+
+
 The APK is signed with a keystore that the Android job keeps in the Actions
 cache (`tool/apply_signing.py` wires it into the generated Gradle project). The
 certificate is therefore stable across builds, so a newer APK **updates** the
