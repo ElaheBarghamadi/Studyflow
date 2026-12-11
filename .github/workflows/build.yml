@@ -36,19 +36,32 @@ jobs:
             git rebase origin/${{ github.ref_name }} >/dev/null 2>&1 || git rebase --abort || true
             git push -q origin HEAD:${{ github.ref_name }} && break || sleep 8
           done
+      # The reports are published as annotations and as an artifact. Committing
+      # them back to the branch used to fight with the format commit and left
+      # stale files behind, which is exactly how a red build hid its reason.
       - name: Analyze
         run: |
           mkdir -p .ci
+          # `flutter analyze` exits non-zero on infos too, so the exit code is
+          # ignored and only real errors fail the build.
           flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
           cat .ci/analyze.txt
+          grep -E '^ *(error|warning) •' .ci/analyze.txt | while read -r line; do
+            echo "::error title=Analyzer::$line"
+          done
           if grep -qE '^ *error •' .ci/analyze.txt; then exit 1; fi
-          # `flutter analyze` exits non-zero on any issue, including infos, so
-          # its exit code is ignored above and this line ends the step green.
       - name: Test
         run: |
           mkdir -p .ci
           flutter test > .ci/test.txt 2>&1 || { tail -80 .ci/test.txt; exit 1; }
           tail -3 .ci/test.txt
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: .ci/
+          if-no-files-found: ignore
   android:
     needs: test
     runs-on: ubuntu-latest
