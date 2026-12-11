@@ -180,6 +180,11 @@ void main() {
     // The picker previews every look by name.
     expect(find.text(t('styleGlassPeach')), findsOneWidget);
 
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+    );
     container.read(styleProvider.notifier).state = NStyle.glassIce;
     await tester.pumpAndSettle();
 
@@ -202,6 +207,13 @@ void main() {
       tester.view.physicalSize = const Size(390 * 3, 844 * 3);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
+      // The glass backdrop breathes forever; tests ask for "reduce motion" so
+      // pumpAndSettle has a fixed point (and we still exercise layout).
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
       await pumpApp(tester);
       containerOf(tester).read(styleProvider.notifier).state = st;
       await tester.pumpAndSettle();

@@ -202,6 +202,17 @@ class _PulseGlowState extends State<PulseGlow>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Honour "reduce motion" and give tests a fixed point.
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _c.stop();
+    } else if (widget.active && !_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
   void didUpdateWidget(covariant PulseGlow old) {
     super.didUpdateWidget(old);
     if (widget.active && !_c.isAnimating) {

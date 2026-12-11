@@ -908,11 +908,15 @@ class _GlassBackdropState extends State<_GlassBackdrop>
   );
 
   @override
-  void initState() {
-    super.initState();
-    // Respect the OS "reduce motion" switch: a still aurora is still pretty.
-    if (!WidgetsBinding
-        .instance.platformDispatcher.accessibilityFeatures.disableAnimations) {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Respect "reduce motion" (the OS accessibility switch or a platform-level
+    // override): a still aurora is still pretty, and a paused one lets widget
+    // tests reach a fixed point.
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (reduce) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
       _controller.repeat();
     }
   }
