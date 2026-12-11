@@ -150,4 +150,26 @@ void main() {
     await controller().discard();
     expect(state().note, isEmpty);
   });
+
+  test('a forgotten session can be written with an explicit time window',
+      () async {
+    await settle();
+    await controller().addManual(
+      subjectId: null,
+      start: DateTime(2026, 6, 2, 17),
+      end: DateTime(2026, 6, 2, 18, 30),
+    );
+    final rows = await db.select(db.studySessions).get();
+    expect(rows, hasLength(1));
+    expect(rows.single.durationSeconds, 90 * 60);
+    expect(rows.single.startedAt, DateTime(2026, 6, 2, 17));
+    expect(rows.single.mode, 'manual');
+    // A backwards window writes nothing instead of a negative session.
+    await controller().addManual(
+      subjectId: null,
+      start: DateTime(2026, 6, 3, 18),
+      end: DateTime(2026, 6, 3, 17),
+    );
+    expect(await db.select(db.studySessions).get(), hasLength(1));
+  });
 }

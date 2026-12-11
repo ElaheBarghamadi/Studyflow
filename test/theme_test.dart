@@ -187,4 +187,35 @@ void main() {
     expect(N.paper, NPalette.forStyle(NStyle.glassIce).paper);
     await tearDownApp(tester);
   });
+
+  // Every glass look must lay out on a phone: the tokens change (1px edges,
+  // bigger radii, blurred shadows) and a mismatch there shows up as an
+  // overflow long before it shows up as an ugly screenshot.
+  for (final st in [
+    NStyle.glassLime,
+    NStyle.glassPeach,
+    NStyle.glassIce,
+    NStyle.glassEmerald,
+  ]) {
+    testWidgets('${st.id} lays out on a phone without overflow',
+        (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await pumpApp(tester);
+      containerOf(tester).read(styleProvider.notifier).state = st;
+      await tester.pumpAndSettle();
+      expect(N.style, st);
+
+      for (final key in ['dashboard', 'timer', 'log', 'analytics', 'settings']) {
+        final item = find.text(t(key)).first;
+        await tester.ensureVisible(item);
+        await tester.pumpAndSettle();
+        await tester.tap(item, warnIfMissed: false);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$key in ${st.id}');
+      }
+      await tearDownApp(tester);
+    });
+  }
 }
