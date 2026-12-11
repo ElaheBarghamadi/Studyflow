@@ -507,11 +507,13 @@ class N {
           // Glass cards float: no hard offset blocks, just a wide soft shadow
           // (and a whisper of inner light along the top edge).
           ? [
+              // A wide, very soft drop: the contact shadow of a floating pane.
+              // Lighter than before (0.35 read as a grey smear under each card).
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
-                offset: Offset(0, offset.dy * 2),
-                blurRadius: 22,
-                spreadRadius: -4,
+                color: Colors.black.withValues(alpha: 0.22),
+                offset: Offset(0, offset.dy * 1.6),
+                blurRadius: 26,
+                spreadRadius: -6,
               ),
             ]
           : [

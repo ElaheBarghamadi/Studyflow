@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 
 import '../features/calendar/jalali_date_picker.dart';
@@ -49,7 +47,7 @@ class NBox extends StatelessWidget {
         // 0.55 was milky: whatever was behind the card showed through as a
         // blotchy stain. Denser fill + lighter blur reads as clean frosted
         // glass instead of a smudge.
-        color: glassy ? fill.withValues(alpha: 0.80) : fill,
+        color: glassy ? fill.withValues(alpha: 0.86) : fill,
         gradient: glassy
             ? LinearGradient(
                 begin: Alignment.topCenter,
@@ -86,15 +84,11 @@ class NBox extends StatelessWidget {
       ),
       child: Padding(padding: padding, child: child),
     );
-    if (glassy) {
-      content = ClipRRect(
-        borderRadius: BorderRadius.circular(r),
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: content,
-        ),
-      );
-    }
+    // No per-card BackdropFilter on purpose: at 0.86 opacity the blur behind a
+    // card is invisible, yet it costs a full-screen readback for every card on
+    // screen — that is exactly what makes scrolling stutter on a mid-range
+    // phone. The light fill + rim + soft shadow read as glass on their own;
+    // the real blur is kept for the few surfaces that need it (the dock).
     if (onTap == null) return content;
     // Every tappable card answers the finger with a small squash instead of
     // sitting perfectly still until the next screen appears.
