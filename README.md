@@ -149,8 +149,8 @@ and every animation is either a transform, an opacity or a paint-only repaint.
 
 ## Updating an installed build
 
-The current release is **v0.2.1** (`studyflow-0.2.1-android.apk`, 21,217,775
-bytes / 20.23 MiB) - install it over 0.2.0 and everything carries over.
+The current release is **v0.2.2** - the first build signed with the committed
+release key, so it installs cleanly and every later build updates in place.
 
 
 The APK is signed with a keystore that the Android job keeps in the Actions
@@ -159,18 +159,27 @@ certificate is therefore stable across builds, so a newer APK **updates** the
 installed app - no uninstall, no lost data. The database itself migrates in
 place (`schemaVersion` 2 adds the study log).
 
-The signing certificate (so a future build can be checked against it):
+The signing certificate (so a build can be checked against it):
 
 ```
 Owner:  CN=StudyFlow, OU=CI, O=StudyFlow, L=Tehran, C=IR
-SHA1:   4D:A7:BA:A1:E4:4B:3C:1D:BF:A6:41:83:FF:F3:AB:BC:C6:76:B0:F4
-SHA256: D8:83:99:3F:08:DE:09:D3:09:50:8D:BB:AC:BB:BE:73:4A:64:2E:CE:69:DE:EE:23:15:F8:6B:3D:4C:D0:1F:E5
+SHA256: 52:07:10:EF:F1:2B:13:9C:AF:6B:55:A4:B8:7E:F1:79:56:DD:BD:68:38:60:DF:0C:10:27:B5:59:A3:D6:7C:16
 ```
 
-Builds **before 0.2.0** were signed with a throwaway debug key, so the first
-0.2.0 install is the one exception: take a backup in the old app, install 0.2.0
-(it may ask to uninstall the old one), then restore the backup. From 0.2.0 on,
-every build updates in place.
+The key itself is committed at `tool/release/studyflow.p12` (PKCS#12, password
+`studyflow-ci`), and `tool/setup_signing.py` turns it into
+`android/studyflow.jks` for a local build. Why commit a key? Because the
+alternative is worse: the earlier setup generated a **new** key on the runner
+whenever the Actions cache was cold, so each release was signed by a different
+key and Android refused to install it over the previous one ("downloaded but
+will not install", `INSTALL_FAILED_UPDATE_INCOMPATIBLE`). The build now fails
+rather than publishing an APK that is not signed with this certificate.
+
+**Dated note (2026-12):** releases 0.1.0, 0.2.0 and 0.2.1 were each signed with
+a throwaway key, so the first install of 0.2.2 and later is the one exception:
+take a backup in the old app, install the new version once (Android may ask to
+uninstall the old one), then restore the backup. From then on every build
+updates in place.
 
 ## Development
 
