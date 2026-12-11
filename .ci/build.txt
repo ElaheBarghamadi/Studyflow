@@ -10,8 +10,8 @@
   10s compiling builders/aot
   11s compiling builders/aot
   12s compiling builders/aot
-  13s compiling builders/aot
   14s compiling builders/aot
+  15s compiling builders/aot
   16s compiling builders/aot
   17s compiling builders/aot
   18s compiling builders/aot
@@ -24,12 +24,18 @@
   25s compiling builders/aot
   26s compiling builders/aot
   27s compiling builders/aot
+  28s compiling builders/aot
+  29s compiling builders/aot
+  30s compiling builders/aot
+  31s compiling builders/aot
+  32s compiling builders/aot
 W These options have been removed and were ignored: --delete-conflicting-outputs
   0s drift_dev on 156 inputs; lib/core/backup.dart
 W SDK language version 3.14.0 is newer than `analyzer` language version 3.12.0. Run `flutter packages upgrade`.
-  5s drift_dev on 156 inputs: 1 output; spent 3s analyzing, 1s sdk; lib/core/design.dart
-  8s drift_dev on 156 inputs: 2 output; spent 5s analyzing, 1s sdk, 1s resolving; lib/core/files.dart
-  10s drift_dev on 156 inputs: 30 output; spent 7s analyzing, 1s resolving, 1s sdk; test/app_test.dart
+  7s drift_dev on 156 inputs: 1 output; spent 4s analyzing, 2s sdk; lib/core/design.dart
+  10s drift_dev on 156 inputs: 2 output; spent 6s analyzing, 2s sdk, 1s resolving; lib/core/files.dart
+  11s drift_dev on 156 inputs: 10 output; spent 7s analyzing, 2s resolving, 2s sdk; lib/core/strings.dart
+  12s drift_dev on 156 inputs: 31 output; spent 9s analyzing, 2s resolving, 2s sdk; test/backup_test.dart
 W drift_dev on lib/data/database.dart:
   line 19, column 28 of package:studyflow/data/database.dart: This parameter should be a simple class name
      ╷
@@ -78,7 +84,7 @@ W drift_dev on lib/data/database.dart:
   127 │         Subjects,
       │         ^^^^^^^^
       ╵
-  11s drift_dev on 156 inputs: 39 skipped, 77 output, 40 no-op; spent 8s analyzing, 2s resolving, 1s sdk
+  13s drift_dev on 156 inputs: 39 skipped, 77 output, 40 no-op; spent 9s analyzing, 2s resolving, 2s sdk
   0s source_gen:combining_builder on 78 inputs; lib/core/backup.dart
   0s source_gen:combining_builder on 78 inputs: 39 skipped, 1 output, 38 no-op
-  Built with build_runner/aot in 38s; wrote 78 outputs.
+  Built with build_runner/aot in 46s; wrote 78 outputs.
