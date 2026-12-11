@@ -27,6 +27,7 @@ class NBox extends StatelessWidget {
   final Color? color;
   final EdgeInsets padding;
   final VoidCallback? onTap;
+
   /// Null means "the current style's radius" (brutalist 18 or glass 24).
   final double? radius;
   final Offset shadowOffset;

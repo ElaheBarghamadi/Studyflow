@@ -1,9 +1,2 @@
-Formatted lib/core/design.dart
-Formatted lib/core/router.dart
-Formatted lib/core/strings.dart
-Formatted lib/features/analytics/analytics_page.dart
-Formatted lib/features/calendar/jalali_date_picker.dart
-Formatted lib/features/dashboard/dashboard_page.dart
-Formatted lib/features/planner/planner_page.dart
-Formatted lib/features/timer/timer_page.dart
-Formatted 39 files (8 changed) in 0.21 seconds.
+Formatted lib/core/widgets.dart
+Formatted 39 files (1 changed) in 0.21 seconds.
