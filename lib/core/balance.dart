@@ -141,16 +141,22 @@ class BalanceReport {
   /// 0 = perfect, 1 = all of it in one subject. Weighted by importance, so
   /// over-studying a light subject counts as imbalance too.
   double get spreadIndex {
-    if (totalWeight <= 0 || totalSeconds <= 0) return 0;
+    if (totalWeight <= 0 || totalSeconds <= 0 || subjects.isEmpty) return 0;
     var sum = 0.0;
+    var squares = 0.0;
+    var worstSingle = 0.0;
     for (final s in subjects) {
       final w = s.weight / totalWeight;
       final share = s.seconds / totalSeconds;
       sum += w * (share - w).abs();
+      squares += w * w;
+      // The score of putting *all* the time into this one subject.
+      worstSingle = math.max(worstSingle, w - w * w);
     }
-    // sum is 0 when every subject's share equals its weight, and at most
-    // 2 * (1 - maxWeight) when it does not; normalise to 0..1.
-    return (sum / math.max(0.0001, 2 * (1 - 1 / totalWeight))).clamp(0.0, 1.0);
+    // Everything in one subject is the worst case; that is the 1.0 mark, so a
+    // one-sided history scores 0 instead of a reassuring 50.
+    final worst = squares + worstSingle;
+    return worst <= 0 ? 0 : (sum / worst).clamp(0.0, 1.0);
   }
 
   /// 0..100, easy to show as a score.
@@ -201,4 +207,48 @@ class BalanceReport {
     }
     return out;
   }
+}
+
+/// Folds the raw rows into the report the screen draws.
+///
+/// Pure and total: every number below is derived here, so the UI never does
+/// arithmetic and a test can check the rules directly.
+BalanceReport buildBalance({
+  required List<BalanceRow> rows,
+  int untaggedSeconds = 0,
+}) {
+  final weighted = [
+    for (final r in rows)
+      (row: r, weight: importanceWeight(r.importance)),
+  ];
+  final totalWeight = weighted.fold<double>(0, (a, x) => a + x.weight);
+  final subjectSeconds =
+      rows.fold<int>(0, (a, r) => a + math.max(0, r.seconds));
+  final total = subjectSeconds + math.max(0, untaggedSeconds);
+
+  final subjects = <SubjectBalance>[
+    for (final x in weighted)
+      SubjectBalance(
+        id: x.row.id,
+        name: x.row.name,
+        color: x.row.color,
+        importance: x.row.importance,
+        seconds: math.max(0, x.row.seconds),
+        sessions: x.row.sessions,
+        lastStudied: x.row.lastStudied,
+        expectedShare: totalWeight <= 0 ? 0 : x.weight / totalWeight,
+        actualShare: total <= 0 ? 0 : math.max(0, x.row.seconds) / total,
+        totalSeconds: total,
+      ),
+  ]..sort((a, b) {
+      final byTime = b.seconds.compareTo(a.seconds);
+      return byTime != 0 ? byTime : a.name.compareTo(b.name);
+    });
+
+  return BalanceReport(
+    subjects: subjects,
+    totalSeconds: total,
+    totalWeight: totalWeight,
+    untaggedSeconds: math.max(0, untaggedSeconds),
+  );
 }

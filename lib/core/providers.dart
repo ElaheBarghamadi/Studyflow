@@ -194,11 +194,3 @@ final balanceProvider = StreamProvider.autoDispose<BalanceReport>((ref) {
   // (new sessions, old subjects) for a frame.
   return repo.watchBalanceRows().map((rows) => buildBalance(rows: rows));
 });
-
-DateTime? _latest(Iterable<DateTime> dates) {
-  DateTime? best;
-  for (final d in dates) {
-    if (best == null || d.isAfter(best)) best = d;
-  }
-  return best;
-}
