@@ -114,12 +114,15 @@ DateTime? parseClockOn(DateTime day, String text) {
   }
   final parts = latin.split(':');
   if (parts.length < 2 || parts.length > 3) return null;
-  final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
-  final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);
+  // "abc:30" and ":30" are mistakes, not midnight: the hour part must be a
+  // number. A missing minute ("9:") is fine while the user is still typing.
+  final h = parts[0].isEmpty ? 0 : int.tryParse(parts[0]);
+  final m = parts[1].isEmpty ? 0 : int.tryParse(parts[1]);
   final s = parts.length == 3
-      ? int.tryParse(parts[2].isEmpty ? '0' : parts[2]) ?? 0
+      ? (parts[2].isEmpty ? 0 : int.tryParse(parts[2]))
       : 0;
-  if (h == null || m == null || h > 23 || m > 59 || s > 59) return null;
+  if (h == null || m == null || s == null) return null;
+  if (h > 23 || m > 59 || s > 59) return null;
   return DateTime(day.year, day.month, day.day, h, m, s);
 }
 

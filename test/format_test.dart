@@ -168,6 +168,10 @@ void main() {
       expect(parseClockOn(day, ''), isNull);
       expect(parseClockOn(day, 'abc'), isNull);
       expect(parseClockOn(day, '1:2:3:4'), isNull);
+      // Words are rejected instead of quietly becoming midnight.
+      expect(parseClockOn(day, 'abc:30'), isNull);
+      expect(parseClockOn(day, ':30'), isNull);
+      expect(parseClockOn(day, '9:30:xx'), isNull);
     });
   });
 }

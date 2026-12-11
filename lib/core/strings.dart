@@ -52,7 +52,6 @@ class S {
     'howWeightsWork': 'ضریب چطور حساب می‌شود؟',
     'weightsExplained':
         'سهم هر درس از کل وقت به نسبت ضریبش حساب می‌شود و ضریب ۳ نقطهٔ تعادل است. درسی با ضریب ۵ که خیلی کمتر از سهمش وقت گرفته، زیر خط تیره می‌ایستد و «بیشتر وقت می‌خواهد» می‌شود.',
-    'weeklyGoal': 'هدف هفتگی (دقیقه)',
     'lookPicker': 'ظاهر برنامه',
     'lookPickerHint': 'یکی را بزن؛ کل برنامه همان‌جا عوض می‌شود.',
     'styleClassic': 'کلاسیک',
@@ -370,7 +369,6 @@ class S {
     'howWeightsWork': 'How the weights work',
     'weightsExplained':
         'Each subject gets a share of your time in proportion to its weight, with 3 as the neutral middle. A weight-5 subject that has had far less than its share sits below the tick and shows up as needs more time.',
-    'weeklyGoal': 'Weekly goal (minutes)',
     'lookPicker': 'Look',
     'lookPickerHint': 'Tap one — the whole app changes instantly.',
     'styleClassic': 'Classic',
