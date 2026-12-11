@@ -719,17 +719,21 @@ class _BalanceBarState extends State<_BalanceBar>
           const SizedBox(height: 6),
           Row(
             children: [
-              Text(
-                r.neverStudied
-                    ? s.t('neverStudied')
-                    : '${durLabel(r.minutes, s)} · '
-                        '${digitsOf('${(r.actualShare * 100).round()}', fa: s.isFa)}٪',
-                style: N.label.copyWith(
-                  fontSize: 10,
-                  color: r.neverStudied ? N.danger : N.ink,
+              Expanded(
+                child: Text(
+                  r.neverStudied
+                      ? s.t('neverStudied')
+                      : '${durLabel(r.minutes, s)} · '
+                          '${digitsOf('${(r.actualShare * 100).round()}', fa: s.isFa)}٪',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: N.label.copyWith(
+                    fontSize: 10,
+                    color: r.neverStudied ? N.danger : N.ink,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 '${s.t('shouldBe')}: '
                 '${digitsOf('${(r.expectedShare * 100).round()}', fa: s.isFa)}٪',
@@ -776,7 +780,13 @@ class _PlanCard extends StatelessWidget {
             children: [
               Icon(Icons.auto_awesome, size: 18, color: N.ink),
               const SizedBox(width: 8),
-              Text(s.t('planNextHour'), style: N.title.copyWith(fontSize: 15)),
+              Expanded(
+                child: Text(
+                  s.t('planNextHour'),
+                  maxLines: 2,
+                  style: N.title.copyWith(fontSize: 15),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -846,17 +856,17 @@ class _LegendCard extends StatelessWidget {
         children: [
           Text(s.t('howWeightsWork'), style: N.title.copyWith(fontSize: 14)),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
             children: [
-              for (var i = 0; i <= kImportanceMax; i++) ...[
+              for (var i = 0; i <= kImportanceMax; i++)
                 _WeightPill(
                   importance: i,
                   color: _weightColor(i),
                   label: '',
                   fa: s.isFa,
                 ),
-                if (i < kImportanceMax) const SizedBox(width: 6),
-              ],
             ],
           ),
           const SizedBox(height: 10),
@@ -899,9 +909,13 @@ class _WeightPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (label.isNotEmpty) ...[
-            Text(
-              label,
-              style: N.label.copyWith(fontSize: 9, color: N.muted),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: N.label.copyWith(fontSize: 9, color: N.muted),
+              ),
             ),
             const SizedBox(width: 5),
           ],

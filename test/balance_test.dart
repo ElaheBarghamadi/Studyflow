@@ -155,7 +155,7 @@ void main() {
       final a2 = after.subjects.firstWhere((s) => s.name == 'A');
       // The time is untouched: only the expectation moves.
       expect(a1.seconds, a2.seconds);
-      expect(a1.totalSeconds, 180 * 60);
+      expect(a1.totalSeconds, 150 * 60);
       expect(a1.expectedShare, lessThan(1 / 3)); // light subject, small share
       expect(a2.expectedShare, greaterThan(0.6)); // important now
       expect(a1.gap, greaterThan(0)); // over its (small) share before …

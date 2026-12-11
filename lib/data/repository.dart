@@ -440,16 +440,26 @@ class Repo {
     }
     // Typed up front: `decoded` is not promoted inside the closure below.
     final Map<dynamic, dynamic> doc = decoded;
-    List<Map<String, dynamic>> rows(String k) => [
-          for (final e in (doc[k] as List? ?? const []))
-            Map<String, dynamic>.from(e as Map),
+    List<Map<String, dynamic>> rows(String k) {
+      final raw = doc[k];
+      if (raw == null) return const [];
+      // A key that is not a list of objects is malformed data, not a crash.
+      if (raw is! List) throw const FormatException('bad rows');
+      try {
+        return [
+          for (final e in raw) Map<String, dynamic>.from(e as Map),
         ];
+      } catch (_) {
+        throw const FormatException('bad rows');
+      }
+    }
 
     // Backups written before v3 have no `importance` on subjects. Defaulting
     // here (rather than in the generated fromJson, which requires every
     // non-nullable column) is what keeps an older backup restorable.
     final subjectRows = [
-      for (final j in rows('subjects')) {...j, 'importance': j['importance'] ?? 3},
+      for (final j in rows('subjects'))
+        {...j, 'importance': j['importance'] ?? 3},
     ];
 
     // Decode everything before touching the database so a malformed row can
