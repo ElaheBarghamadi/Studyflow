@@ -1,3 +1,1 @@
-Formatted lib/features/analytics/analytics_page.dart
-Formatted lib/features/log/log_page.dart
-Formatted 40 files (2 changed) in 0.18 seconds.
+Formatted 40 files (0 changed) in 0.17 seconds.
