@@ -115,15 +115,16 @@ jobs:
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          "$BT/apksigner" verify --print-certs "$APK" > .ci/certs.txt 2>&1 || true
+          { echo "build-tools: $BT"; "$BT/apksigner" verify --print-certs "$APK"; } > .ci/certs.txt 2>&1 || true
           cat .ci/certs.txt
           grep -qi 'CN=StudyFlow' .ci/certs.txt || { echo "::error::APK is not signed with the StudyFlow release key"; exit 1; }
       - name: Report a bad signature
         if: failure()
         run: |
           mkdir -p .ci
-          (sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle.kts 2>/dev/null ||
-             sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle 2>/dev/null) > .ci/gradle-signing.txt || true
+          { echo "--- buildTypes"; sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle.kts 2>/dev/null ||
+              sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle 2>/dev/null;
+            echo "--- files"; ls android android/app | head -30; } > .ci/gradle-signing.txt 2>&1 || true
           git add -f .ci/gradle-signing.txt .ci/certs.txt 2>/dev/null || true
           git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
               commit -q -m "ci: signing diagnostics" || true
