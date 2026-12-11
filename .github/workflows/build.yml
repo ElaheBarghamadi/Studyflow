@@ -125,7 +125,9 @@ jobs:
           sed -i 's/=.*/=<set>/' .ci/key.properties 2>/dev/null || true
           git add -f .ci/certs.txt .ci/gradle-app.txt .ci/key.properties 2>/dev/null || true
           git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
-              commit -q -m "ci: apk signature" || true
+              commit -q -m "ci: apk signature" 2>&1 | tail -3 || true
+          echo "--- committed? ---"; git log --oneline -1; git status --short | head -5
+          echo "--- cert head ---"; head -5 .ci/certs.txt
           # The other workflows push to this branch at the same time.
           for i in 1 2 3 4 5; do
             git fetch -q origin
