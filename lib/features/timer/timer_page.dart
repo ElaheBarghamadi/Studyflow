@@ -744,7 +744,14 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
   DateTime? get _to => _parse(_toCtrl.text);
 
   DateTime? _parse(String text) {
-    final parts = toLatinDigits(text).trim().split(':');
+    final latin = toLatinDigits(text).trim();
+    // A bare number is a whole hour: "18" means 18:00.
+    if (!latin.contains(':')) {
+      final h = int.tryParse(latin);
+      if (h == null || h > 23) return null;
+      return DateTime(_day.year, _day.month, _day.day, h);
+    }
+    final parts = latin.split(':');
     if (parts.length < 2 || parts.length > 3) return null;
     final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
     final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);
@@ -1084,7 +1091,12 @@ class _TimeInput extends StatelessWidget {
   }
 
   static bool _valid(String text) {
-    final parts = toLatinDigits(text).trim().split(':');
+    final latin = toLatinDigits(text).trim();
+    if (!latin.contains(':')) {
+      final h = int.tryParse(latin);
+      return h != null && h <= 23;
+    }
+    final parts = latin.split(':');
     if (parts.length < 2 || parts.length > 3) return false;
     final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
     final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);

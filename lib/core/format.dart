@@ -70,7 +70,8 @@ int? parseIntLoose(String input) {
 
 /// Parses `h:mm`, `h:mm:ss` or a bare number of minutes from a time field.
 /// Accepts Persian/Arabic digits and Persian separators, so `۱:۳۰` and `1:30`
-/// both mean ninety minutes.
+/// both mean ninety minutes (hours:minutes is what people write for a study
+/// block; a bare number is read as minutes).
 Duration? parseDurationLoose(String input) {
   final text = toLatinDigits(input)
       .replaceAll('٫', '.')
@@ -79,18 +80,17 @@ Duration? parseDurationLoose(String input) {
   if (text.isEmpty) return null;
   if (text.contains(':')) {
     final parts = text.split(':');
-    // "::", ":" or ":30" style input has nothing to parse.
-    if (parts.every((p) => p.isEmpty)) return null;
-    if (parts.length > 3) return null;
+    if (parts.length < 2 || parts.length > 3) return null;
     final nums = <int>[];
     for (final p in parts) {
-      final v = int.tryParse(p.isEmpty ? '0' : p);
+      if (p.isEmpty) return null;
+      final v = int.tryParse(p);
       if (v == null || v < 0) return null;
       nums.add(v);
     }
-    final h = parts.length == 3 ? nums[0] : 0;
-    final m = parts.length == 3 ? nums[1] : nums[0];
-    final sec = parts.length == 3 ? nums[2] : nums[1];
+    final h = nums[0];
+    final m = nums[1];
+    final sec = parts.length == 3 ? nums[2] : 0;
     if (m > 59 || sec > 59) return null;
     return Duration(hours: h, minutes: m, seconds: sec);
   }
