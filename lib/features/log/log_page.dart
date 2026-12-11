@@ -890,11 +890,43 @@ class _LogDetailSheet extends ConsumerWidget {
                       ),
                   ],
                   const SizedBox(height: 10),
-                  NButton(
-                    label: s.t('close'),
-                    color: N.white,
-                    expanded: true,
-                    onPressed: () => Navigator.pop(context),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: NButton(
+                          label: s.t('close'),
+                          color: N.white,
+                          expanded: true,
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: NButton(
+                          label: s.t('deleteLog'),
+                          icon: Icons.delete_outline,
+                          color: N.pink,
+                          expanded: true,
+                          onPressed: () async {
+                            final ok = await confirm(
+                              context,
+                              title: s.t('deleteLog'),
+                              message: s.t('confirmDeleteLog'),
+                              okLabel: s.t('delete'),
+                            );
+                            if (!ok || !context.mounted) return;
+                            final removed =
+                                await ref.read(repoProvider).deleteLog(entry.id);
+                            for (final f in removed) {
+                              await deleteFileQuietly(f.path);
+                            }
+                            if (!context.mounted) return;
+                            Navigator.pop(context);
+                            showToast(context, s.t('logDeleted'));
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
