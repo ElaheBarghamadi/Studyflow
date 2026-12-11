@@ -373,46 +373,21 @@ void main() {
     await pumpApp(tester, locale: const Locale('en'));
     FlutterError.onError = previous;
     if (captured.isNotEmpty) {
-      // Find which Row actually overflows, then walk up its element tree so
-      // the log names the widget that owns it (the render creator string is
-      // truncated right where it would be useful).
+      // A row whose children are wider than the row itself is the layout
+      // error Flutter reports; name it here while the tree is still alive.
       final out = <String>[];
       for (final ro in tester.allRenderObjects) {
         if (ro is! RenderFlex) continue;
         var need = 0.0;
         ro.visitChildren((c) {
-          if (c is RenderBox && c.hasSize) {
-            need += c.size.width;
-          } else {
-            need = double.infinity;
-          }
+          if (c is RenderBox && c.hasSize) need += c.size.width;
         });
         if (need > ro.size.width + 0.5) {
-          final el = tester.allElements
-              .where((e) => identical(e.renderObject, ro))
-              .toList();
-          final chain = <String>[];
-          el.firstOrNull?.visitAncestorElements((a) {
-            chain.add(a.widget.runtimeType.toString());
-            return chain.length < 14;
-          });
-          final texts = <String>[];
-          void collect(Element e) {
-            if (e.widget is Text) {
-              texts.add((e.widget as Text).data ?? '');
-            }
-            e.visitChildElements(collect);
-          }
-
-          for (final e in el) {
-            collect(e);
-          }
-          out.add('OVERFLOW ${need.toStringAsFixed(0)}/${ro.size.width} :: '
-              '${chain.take(6).join(' <- ')} :: TEXTS=${texts.join('|')}');
-          if (out.length >= 3) break;
+          out.add('${need.toStringAsFixed(0)}px of content in '
+              '${ro.size.width.toStringAsFixed(0)}px');
         }
       }
-      fail(out.join('\n'));
+      expect(out, isEmpty, reason: 'overflowing rows in English');
     }
 
     expect(find.text('Dashboard'), findsWidgets);

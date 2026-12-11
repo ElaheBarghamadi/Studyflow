@@ -331,7 +331,7 @@ class S {
   String weekdayLong(int i) =>
       (isFa ? _faWeekdaysLong : _enWeekdaysLong)[i.clamp(0, 6)];
   static const _en = {
-    'balance': 'Subject balance',
+    'balance': 'Balance',
     'balanceShort': 'Balance',
     'balanceScore': 'Balance score',
     'balanceStudied': 'studied',
