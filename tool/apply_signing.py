@@ -36,6 +36,14 @@ def env(path: Path) -> dict[str, str]:
     return out
 
 
+def _show(text: str) -> None:
+    """Print the buildTypes block: the one place a debug key can sneak back in."""
+    start = text.find("buildTypes {")
+    if start >= 0:
+        print("--- buildTypes ---")
+        print(text[start : start + 600])
+
+
 def main() -> int:
     values = env(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".ci" / "sign.env")
     store = values.get("STUDYFLOW_STORE_PASSWORD", "")
@@ -89,14 +97,17 @@ def main() -> int:
         )
         # The template's release type already points at the debug key, and it
         # sits *after* our block, so it wins. Android then rejects the APK when
-        # installed over a build signed with the release key. Drop the line.
+        # installed over a build signed with the release key. Drop the line -
+        # the template spells it two ways depending on the Flutter version.
         text = re.sub(
-            r"\n[ \t]*signingConfig[ \t]*=[ \t]*signingConfigs\.debug[ \t]*",
+            r"\n[ \t]*signingConfig[ \t]*=[ \t]*signingConfigs"
+            r"(\.debug|(\.)?getByName\(\"debug\"\))",
             "",
             text,
         )
         kts.write_text(text)
         print("signing config added (kotlin dsl)")
+        _show(text)
         return 0
 
     if groovy.exists():
@@ -132,12 +143,13 @@ def main() -> int:
             1,
         )
         text = re.sub(
-            r"\n[ \t]*signingConfig[ \t]+signingConfigs\.debug[ \t]*",
+            r"\n[ \t]*signingConfig[ \t]+signingConfigs(\.debug|.*getByName\('debug'\))",
             "",
             text,
         )
         groovy.write_text(text)
         print("signing config added (groovy)")
+        _show(text)
         return 0
 
     print("no app build file found", file=sys.stderr)

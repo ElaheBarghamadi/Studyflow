@@ -118,6 +118,16 @@ jobs:
           "$BT/apksigner" verify --print-certs "$APK" > .ci/certs.txt 2>&1 || true
           cat .ci/certs.txt
           grep -qi 'CN=StudyFlow' .ci/certs.txt || { echo "::error::APK is not signed with the StudyFlow release key"; exit 1; }
+      - name: Report a bad signature
+        if: failure()
+        run: |
+          mkdir -p .ci
+          (sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle.kts 2>/dev/null ||
+             sed -n '/buildTypes {/,/^    }/p' android/app/build.gradle 2>/dev/null) > .ci/gradle-signing.txt || true
+          git add -f .ci/gradle-signing.txt .ci/certs.txt 2>/dev/null || true
+          git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
+              commit -q -m "ci: signing diagnostics" || true
+          git push -q origin HEAD:${{ github.ref_name }} || true
       - run: du -h build/app/outputs/flutter-apk/*.apk
       # Compressed, so the download is not inflated by the raw (stored) zip.
       - run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk studyflow-release.apk && ls -la studyflow-release.apk
