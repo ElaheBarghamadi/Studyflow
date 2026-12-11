@@ -18,6 +18,7 @@ Usage:
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -86,6 +87,14 @@ def main() -> int:
             "        }",
             1,
         )
+        # The template's release type already points at the debug key, and it
+        # sits *after* our block, so it wins. Android then rejects the APK when
+        # installed over a build signed with the release key. Drop the line.
+        text = re.sub(
+            r"\n[ \t]*signingConfig[ \t]*=[ \t]*signingConfigs\.debug[ \t]*",
+            "",
+            text,
+        )
         kts.write_text(text)
         print("signing config added (kotlin dsl)")
         return 0
@@ -121,6 +130,11 @@ def main() -> int:
             "            signingConfig signingConfigs.release\n"
             "        }",
             1,
+        )
+        text = re.sub(
+            r"\n[ \t]*signingConfig[ \t]+signingConfigs\.debug[ \t]*",
+            "",
+            text,
         )
         groovy.write_text(text)
         print("signing config added (groovy)")
