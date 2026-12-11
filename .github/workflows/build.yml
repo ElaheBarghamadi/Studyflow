@@ -1,5 +1,5 @@
 name: build
-permissions: {contents: write}
+permissions: {contents: write, pull-requests: write}
 on:
   push: {branches: [main, 'arena/**']}
   pull_request:
@@ -55,12 +55,18 @@ jobs:
           mkdir -p .ci
           flutter test > .ci/test.txt 2>&1 || { tail -80 .ci/test.txt; exit 1; }
           tail -3 .ci/test.txt
-      # The job log is not always reachable from outside, so every failing test
-      # is lifted into an annotation: name plus the expected/actual lines.
-      - name: Report test failures
+      # Job logs are sometimes not reachable, and annotations are capped, so a
+      # failing run drops the tail of the test log onto the pull request where
+      # it can actually be read.
+      - name: Comment the test log
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          awk '/\[E\]$/{p=1} p{print} /^$/{if(p){p=0; print "----"}}' .ci/test.txt             | head -c 20000 | grep -E '\[E\]|Expected|Actual|Which|Error|----'             | while IFS= read -r line; do echo "::error title=Test::$line"; done
+          PR=$(gh pr list --head "${{ github.ref_name }}" --json number -q '.[0].number' || true)
+          if [ -z "$PR" ]; then exit 0; fi
+          { echo '```'; tail -c 12000 .ci/test.txt; echo '```'; } > /tmp/comment.md
+          gh pr comment "$PR" --body-file /tmp/comment.md || true
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
