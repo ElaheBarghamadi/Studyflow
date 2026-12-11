@@ -1,22 +1,22 @@
 
 ::group::✅ Passing tests
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: starting an already running timer is a no-op
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
-✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
@@ -69,7 +69,6 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot ignores garbage settings instead of crashing
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -102,6 +101,7 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -217,11 +217,11 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout no screen overflows at phone width
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassPeach lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassIce lays out on a phone without overflow
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassEmerald lays out on a phone without overflow
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
