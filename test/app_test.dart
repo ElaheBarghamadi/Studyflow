@@ -380,14 +380,13 @@ void main() {
       for (final ro in tester.allRenderObjects) {
         if (ro is! RenderFlex) continue;
         var need = 0.0;
-        Row: for (final c in ro.children) {
+        ro.visitChildren((c) {
           if (c is RenderBox && c.hasSize) {
             need += c.size.width;
           } else {
             need = double.infinity;
-            break Row;
           }
-        }
+        });
         if (need > ro.size.width + 0.5) {
           final el = tester.allElements
               .where((e) => identical(e.renderObject, ro))
