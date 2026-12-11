@@ -108,23 +108,34 @@ jobs:
           git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
               commit -q -m "ci: android build log" || true
           git push -q origin HEAD:${{ github.ref_name }} || true
-      # Read back what actually signed the APK. A debug-signed artifact is the
-      # one thing that makes "downloaded but will not install" happen, so the
-      # build fails loudly instead of publishing it. keytool needs no build-tools
-      # path and prints the certificate owner in plain text.
-      # Read back what actually signed the APK. A debug-signed artifact is the
-      # one thing that makes "downloaded but will not install" happen, so the
-      # build fails loudly (with the certificate in the annotation, which is
-      # visible without a log download) instead of publishing it.
+      # Sign the finished APK ourselves instead of trusting the Gradle
+      # template: its release type can still carry `signingConfigs.debug`, and a
+      # debug-signed APK is exactly what Android refuses to install over the
+      # release-signed app ("downloaded but will not install").
+      - name: Sign the APK with the release key
+        run: |
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/apksigner" sign \
+            --ks android/studyflow.jks --ks-key-alias studyflow \
+            --ks-pass pass:studyflow-ci --key-pass pass:studyflow-ci \
+            --v1-signing-enabled true --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out signed.apk "$APK"
+          mv signed.apk "$APK"
+      # Prove it: print the certificate and fail the build (with the owner in
+      # the annotation, visible without a log download) if it is not ours.
       - name: Check the APK signature
         run: |
           APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          keytool -printcert -jarfile "$APK" > certs.txt 2>&1 || true
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" > certs.txt 2>&1 || true
           cat certs.txt
           if grep -qi 'CN=StudyFlow' certs.txt; then
             echo "signed with the StudyFlow release key"
           else
-            OWNER=$(grep -m1 '^Owner:' certs.txt || echo 'no certificate found')
+            OWNER=$(grep -m1 'certificate DN' certs.txt || head -3 certs.txt)
             echo "::error title=bad APK signature::$OWNER"
             exit 1
           fi
