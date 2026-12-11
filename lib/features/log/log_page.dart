@@ -915,8 +915,9 @@ class _LogDetailSheet extends ConsumerWidget {
                               okLabel: s.t('delete'),
                             );
                             if (!ok || !context.mounted) return;
-                            final removed =
-                                await ref.read(repoProvider).deleteLog(entry.id);
+                            final removed = await ref
+                                .read(repoProvider)
+                                .deleteLog(entry.id);
                             for (final f in removed) {
                               await deleteFileQuietly(f.path);
                             }
