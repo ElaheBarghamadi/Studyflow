@@ -28,6 +28,7 @@ class DashboardPage extends ConsumerWidget {
     final today = startOfDay(now);
     final dailyGoal = ref.watch(dailyGoalProvider);
     final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
+    final todayLogs = ref.watch(todayLogsProvider).valueOrNull ?? const [];
 
     String num(int n) => digitsOf('$n', fa: s.isFa);
     int minutes(Iterable<int> secs) => secs.fold<int>(0, (a, b) => a + b) ~/ 60;
@@ -93,6 +94,21 @@ class DashboardPage extends ConsumerWidget {
                 progress: goalProgress,
                 startLabel: s.t('start'),
                 onStart: () => context.go('/timer'),
+              ),
+
+              const SizedBox(height: N.gap),
+
+              // ---- 1b. what today actually looked like ----
+              _TodayLogCard(
+                entries: todayLogs,
+                minutes: num(todayLogs.fold<int>(0, (a, b) => a + b.minutes)),
+                minuteUnit: s.t('min'),
+                s: s,
+                onOpen: () {
+                  final nowDay = DateTime(now.year, now.month, now.day);
+                  ref.read(logDayProvider.notifier).state = nowDay;
+                  context.go('/log');
+                },
               ),
 
               const SizedBox(height: N.gapL),
@@ -339,6 +355,80 @@ class _SectionHeader extends StatelessWidget {
 }
 
 /// The loud card at the top: today's minutes on the inverted surface.
+/// The day's study log, condensed: the latest line the user wrote and how many
+/// blocks today holds. Tapping it opens the log on today.
+class _TodayLogCard extends StatelessWidget {
+  const _TodayLogCard({
+    required this.entries,
+    required this.minutes,
+    required this.minuteUnit,
+    required this.s,
+    required this.onOpen,
+  });
+  final List<StudyLog> entries;
+  final String minutes;
+  final String minuteUnit;
+  final S s;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final latest = entries.isEmpty ? null : entries.first;
+    final title = latest?.title ?? s.t('logEmpty');
+    final sub = latest == null
+        ? s.t('addLog')
+        : [
+            latest.body.replaceAll('\n', ' '),
+            '${digitsOf('${entries.length}', fa: s.isFa)} ${s.t('entries')}',
+            '$minutes $minuteUnit',
+          ].where((x) => x.trim().isNotEmpty).join('  ·  ');
+    return NBox(
+      color: N.white,
+      onTap: onOpen,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      shadowOffset: const Offset(4, 4),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: entries.isEmpty ? N.paperAlt : N.pink,
+              borderRadius: BorderRadius.circular(N.radiusSmall),
+              border: Border.all(color: N.ink, width: N.borderThin),
+            ),
+            child: Icon(Icons.edit_note, size: 20, color: N.onAccent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: N.title.copyWith(fontSize: 14.5),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  sub,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: N.body.copyWith(fontSize: 11.5, color: N.muted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          Icon(Icons.chevron_left, size: 20, color: N.ink),
+        ],
+      ),
+    );
+  }
+}
+
 class _FocusCard extends StatelessWidget {
   const _FocusCard({
     required this.minutes,

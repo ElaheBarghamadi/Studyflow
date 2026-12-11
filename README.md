@@ -129,6 +129,16 @@ flutter test
   state instead of a guessed one. Windows toasts work without a prompt.
 * The timer has a note box that is editable before, during and after a session;
   the text is saved with the session row.
+* **Study log** (`/log`): one card per study block with the text, the minutes,
+  the subject and any files — pictures of a page, a scanned handout, a
+  screenshot. Files are copied into `<documents>/StudyFlow Attachments`, are
+  embedded (base64) in the backup and come back on restore, so a restored
+  database never points at a path that no longer exists. The calendar has a
+  "study log" button for any day and the dashboard shows today's latest line.
+* Analytics uses a real value axis (`_Axis` in `analytics_page.dart`): steps of
+  5/10/15/30 min or 1/2/3 h with labelled gridlines, minutes below 90 and hours
+  above, a scrollable chart for long ranges, and tapping a bar jumps to that
+  day's log.
 * `dailyGoal`, `locale` and `dark` are stored in the `app_settings` table and are
   included in backups.
 * CI (`.github/workflows/build.yml`) runs format check, analyze and tests before

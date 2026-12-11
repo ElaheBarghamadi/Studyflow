@@ -131,6 +131,13 @@ final logDayProvider = StateProvider<DateTime>((ref) {
   return DateTime(now.year, now.month, now.day);
 });
 
+/// The dashboard's own view of today, independent of the day the log page is
+/// browsing.
+final todayLogsProvider = StreamProvider.autoDispose<List<StudyLog>>((ref) {
+  final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+  return ref.watch(repoProvider).watchLogsOn(now);
+});
+
 final logEntriesProvider = StreamProvider.autoDispose<List<StudyLog>>((ref) {
   final day = ref.watch(logDayProvider);
   return ref.watch(repoProvider).watchLogsOn(day);
