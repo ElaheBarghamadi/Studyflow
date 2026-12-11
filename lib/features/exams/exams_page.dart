@@ -92,8 +92,10 @@ class ExamsPage extends ConsumerWidget {
                                 }
                                 await repo.setExamScore(
                                   e.id,
-                                  parseLooseNumber(r['score']!.trim())?.toDouble(),
-                                  parseLooseNumber(r['max']!.trim())?.toDouble(),
+                                  parseLooseNumber(r['score']!.trim())
+                                      ?.toDouble(),
+                                  parseLooseNumber(r['max']!.trim())
+                                      ?.toDouble(),
                                 );
                               },
                               child: Row(

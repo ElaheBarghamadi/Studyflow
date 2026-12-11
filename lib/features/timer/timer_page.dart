@@ -795,8 +795,7 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
     if (picked != null) setState(() => _day = startOfDay(picked));
   }
 
-  Future<void> _pickTime(
-      TextEditingController ctrl, DateTime fallback) async {
+  Future<void> _pickTime(TextEditingController ctrl, DateTime fallback) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(_parse(ctrl.text) ?? fallback),
@@ -1006,8 +1005,9 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
                             label: s.t('save'),
                             icon: Icons.check,
                             small: true,
-                            onPressed:
-                                _busy || _badTime || minutes == null ? null : _save,
+                            onPressed: _busy || _badTime || minutes == null
+                                ? null
+                                : _save,
                           ),
                         ],
                       ),

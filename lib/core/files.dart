@@ -17,9 +17,30 @@ const kMaxAttachmentBytes = 25 * 1024 * 1024;
 /// Extensions the picker offers. Deliberately broad (handouts, slides, phone
 /// screenshots), but every file is still validated by content, not by name.
 const attachmentExtensions = [
-  'jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'heic', 'heif',
-  'pdf', 'txt', 'md', 'csv', 'doc', 'docx', 'xls', 'xlsx',
-  'ppt', 'pptx', 'odt', 'rtf', 'zip', 'mp3', 'm4a', 'wav',
+  'jpg',
+  'jpeg',
+  'png',
+  'gif',
+  'webp',
+  'bmp',
+  'heic',
+  'heif',
+  'pdf',
+  'txt',
+  'md',
+  'csv',
+  'doc',
+  'docx',
+  'xls',
+  'xlsx',
+  'ppt',
+  'pptx',
+  'odt',
+  'rtf',
+  'zip',
+  'mp3',
+  'm4a',
+  'wav',
 ];
 
 const _imageExtensions = {
@@ -73,7 +94,8 @@ Future<AttachResult> pickAttachments() async {
   try {
     chosen = await openFiles(
       acceptedTypeGroups: [
-        XTypeGroup(label: 'StudyFlow attachments', extensions: attachmentExtensions),
+        XTypeGroup(
+            label: 'StudyFlow attachments', extensions: attachmentExtensions),
       ],
     );
   } catch (_) {

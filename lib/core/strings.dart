@@ -26,7 +26,7 @@ class S {
     'addManual': 'افزودن مطالعهٔ فراموش‌شده',
     'manualHint':
         'اگر یادت رفت تایمر بزنی، ساعت را همین‌جا تایپ کن؛ عدد فارسی و انگلیسی '
-        'هر دو قبول است.',
+            'هر دو قبول است.',
     'fromTime': 'از ساعت',
     'toTime': 'تا ساعت',
     'manualSaved': 'جلسهٔ مطالعه اضافه شد',
@@ -305,7 +305,7 @@ class S {
     'addManual': 'Add a forgotten session',
     'manualHint':
         'Forgot the timer? Type the time here - Persian and English digits both '
-        'work.',
+            'work.',
     'fromTime': 'From',
     'toTime': 'To',
     'manualSaved': 'Study session added',

@@ -514,7 +514,9 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
       };
       showToast(
         context,
-        result.files.isEmpty ? why : '$why (${digitsOf('${result.skipped}', fa: s.isFa)})',
+        result.files.isEmpty
+            ? why
+            : '$why (${digitsOf('${result.skipped}', fa: s.isFa)})',
       );
     }
   }
