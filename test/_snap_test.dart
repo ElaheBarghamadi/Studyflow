@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/design.dart';
 import 'package:studyflow/core/providers.dart';
+import 'package:studyflow/core/router.dart';
 
 import 'helpers.dart';
 
