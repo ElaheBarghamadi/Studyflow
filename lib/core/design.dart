@@ -207,6 +207,7 @@ class NPalette {
         NStyle.glassPeach => _glassPeach,
         NStyle.glassIce => _glassIce,
         NStyle.glassEmerald => _glassEmerald,
+        NStyle.minimal => _minimal,
       };
 }
 
@@ -218,9 +219,14 @@ enum NStyle {
   glassLime,
   glassPeach,
   glassIce,
-  glassEmerald;
+  glassEmerald,
+  minimal;
 
-  bool get isGlass => this != NStyle.classic;
+  bool get isGlass =>
+      this != NStyle.classic && this != NStyle.minimal;
+
+  /// The quiet look: paper, hairlines, no decoration.
+  bool get isMinimal => this == NStyle.minimal;
 
   /// String used in `app_settings` so a choice survives a restart/backup.
   String get id => switch (this) {
@@ -229,6 +235,7 @@ enum NStyle {
         NStyle.glassPeach => 'glassPeach',
         NStyle.glassIce => 'glassIce',
         NStyle.glassEmerald => 'glassEmerald',
+        NStyle.minimal => 'minimal',
       };
 
   static NStyle fromId(String? id) => NStyle.values.firstWhere(
@@ -243,6 +250,7 @@ enum NStyle {
         NStyle.glassPeach => 'styleGlassPeach',
         NStyle.glassIce => 'styleGlassIce',
         NStyle.glassEmerald => 'styleGlassEmerald',
+        NStyle.minimal => 'styleMinimal',
       };
 
   /// Swatches for the picker: background, card, accent.
@@ -271,6 +279,11 @@ enum NStyle {
             Color(0xFF0C1A16),
             Color(0xFF0A332A),
             Color(0xFFE8C56A)
+          ],
+        NStyle.minimal => const [
+            Color(0xFFFCFCFA),
+            Color(0xFFFFFFFF),
+            Color(0xFF14140F)
           ],
       };
 }
@@ -379,6 +392,35 @@ const _glassEmerald = NPalette(
   auroraB: Color(0xFF2C6B44),
 );
 
+/// Plain white paper, one grey, one ink. Deliberately *not* glass: the minimal
+/// look is the absence of decoration — no aurora, no tinted cards, no shadow
+/// stack, just type on paper with thin rules. Everything else in the app reads
+/// through [N], so the whole app quiets down the moment this palette is active.
+const _minimal = NPalette(
+  brightness: Brightness.light,
+  ink: Color(0xFF14140F),
+  paper: Color(0xFFFCFCFA),
+  paperAlt: Color(0xFFF2F2EE),
+  cream: Color(0xFFFFFFFF),
+  raised: Color(0xFFFFFFFF),
+  lime: Color(0xFF14140F),
+  pink: Color(0xFF14140F),
+  blue: Color(0xFF5B5B52),
+  onAccent: Color(0xFFFFFFFF),
+  spotlight: Color(0xFFFFFFFF),
+  onSpotlight: Color(0xFF14140F),
+  spotlightMuted: Color(0xFF8A8A80),
+  muted: Color(0xFF8A8A80),
+  shadow: Color(0x00000000),
+  danger: Color(0xFFB03A2E),
+  weekend: Color(0xFFB03A2E),
+  hairline: Color(0xFFDCDCD4),
+  border: Color(0xFFD9D9D2),
+  glow: Color(0xFFF2F2EE),
+  auroraA: Color(0xFFFCFCFA),
+  auroraB: Color(0xFFF2F2EE),
+);
+
 /// The palette currently in scope.
 ///
 /// [N] is a *static* API used from several thousand places (`N.ink`,
@@ -471,17 +513,19 @@ class N {
   /// bigger radii and soft blurred shadows instead of hard offset blocks.
   static NStyle get style => _ActivePalette.style;
   static bool get isGlass => style.isGlass;
+  static bool get isMinimal => style.isMinimal;
 
   // ---- geometry ----
   // These used to be `const`; they are now style aware, so glass screens get
   // hairline edges and rounder corners while the classic theme keeps its
   // chunky 3px strokes.
-  static double get border => isGlass ? 1.0 : 3.0;
+  static double get border => isMinimal ? 1.0 : (isGlass ? 1.0 : 3.0);
 
   /// Thinner outline for dense widgets (day cells, chips).
-  static double get borderThin => isGlass ? 1.0 : 2.0;
-  static double get radius => isGlass ? 24.0 : 18.0;
-  static double get radiusSmall => isGlass ? 16.0 : 12.0;
+  static double get borderThin => (isGlass || isMinimal) ? 1.0 : 2.0;
+  static double get radius => isMinimal ? 14.0 : (isGlass ? 24.0 : 18.0);
+  static double get radiusSmall =>
+      isMinimal ? 10.0 : (isGlass ? 16.0 : 12.0);
 
   /// Vertical rhythm. Screens use [gapS] between the label of a block and its
   /// content, [gap] between blocks inside a section and [gapL] between
@@ -504,7 +548,9 @@ class N {
     Offset offset = const Offset(5, 5),
     Color? color,
   ]) =>
-      isGlass
+      isMinimal
+          ? const []
+          : isGlass
           // Glass cards float: no hard offset blocks, just a wide soft shadow
           // (and a whisper of inner light along the top edge).
           ? [

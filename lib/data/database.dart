@@ -111,6 +111,16 @@ class StudyLogs extends Table {
   TextColumn get title => text()();
   TextColumn get body => text().withDefault(const Constant(''))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  /// The timer session this entry was written for, when it was written for one.
+  /// Set on the automatic entry every finished session creates, so the log can
+  /// lock its duration (it is the timer's own number, not a typo the user can
+  /// fix) while the title, note and attachments stay editable.
+  IntColumn get sessionId => integer().nullable().references(
+        StudySessions,
+        #id,
+        onDelete: KeyAction.setNull,
+      )();
 }
 
 /// A file attached to a [StudyLogs] row. Only the path is stored: pictures and
@@ -162,7 +172,7 @@ class AppDatabase extends _$AppDatabase {
       : super(e ?? driftDatabase(name: 'studyflow'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -184,6 +194,11 @@ class AppDatabase extends _$AppDatabase {
           // and nothing the user already has is changed by the upgrade.
           if (from < 3) {
             await m.addColumn(subjects, subjects.importance);
+          }
+          // v4: log entries can belong to a timer session. Old entries keep
+          // NULL and behave exactly as before.
+          if (from < 4) {
+            await m.addColumn(studyLogs, studyLogs.sessionId);
           }
         },
       );

@@ -281,7 +281,7 @@ class _Totals extends StatelessWidget {
   Widget build(BuildContext context) {
     String n(int v) => digitsOf('$v', fa: s.isFa);
     final parts = <String>[
-      '${n(minutes)} ${s.t('min')}',
+      durLabel(minutes, s),
       '${n(entryCount)} ${s.t('entries')}',
       if (fileCount > 0) '${n(fileCount)} ${s.t('files')}',
     ];
@@ -361,8 +361,9 @@ class _LogCard extends StatelessWidget {
               const SizedBox(width: 8),
               if (entry.minutes > 0)
                 NBadge(
-                  '${digitsOf('${entry.minutes}', fa: s.isFa)} ${s.t('min')}',
+                  durLabel(entry.minutes, s),
                   color: N.lime,
+                  icon: entry.sessionId == null ? null : Icons.timer_outlined,
                 ),
             ],
           ),
@@ -482,6 +483,11 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
   late final _minutes = TextEditingController(
     text: (widget.edit?.minutes ?? 0) > 0 ? '${widget.edit!.minutes}' : '',
   );
+
+  /// A block the timer wrote keeps the timer's duration: the number is the
+  /// record of what actually happened, not a value to be retyped. Title, note,
+  /// subject and attachments stay editable.
+  bool get _locked => widget.edit?.sessionId != null;
   late int? _subjectId = widget.edit?.subjectId;
   late final List<PickedFile> _newFiles = [];
   final Set<int> _removed = {};
@@ -543,7 +549,8 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
           id,
           title: title,
           body: _body.text.trim(),
-          minutes: parseIntLoose(_minutes.text) ?? 0,
+          // A locked block keeps its recorded duration.
+          minutes: _locked ? null : (parseIntLoose(_minutes.text) ?? 0),
           subjectId: _subjectId,
         );
         for (final removedId in _removed) {
@@ -605,6 +612,24 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                     widget.edit == null ? s.t('addLog') : s.t('editLog'),
                     style: N.hero.copyWith(fontSize: 22),
                   ),
+                  if (_locked) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Icon(Icons.lock_clock, size: 16, color: N.muted),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            s.t('durationLocked'),
+                            style: N.body.copyWith(
+                              fontSize: 11.5,
+                              color: N.muted,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   TextField(
                     controller: _title,
@@ -634,6 +659,9 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                         width: 110,
                         child: TextField(
                           controller: _minutes,
+                          // Locked blocks show the timer's own number, greyed
+                          // out and not editable, so nothing can drift.
+                          enabled: !_locked,
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             labelText: s.t('minutesShort'),
@@ -887,8 +915,8 @@ class _LogDetailSheet extends ConsumerWidget {
                           '${digitsOf('${j.day}', fa: s.isFa)} '
                           '${s.monthName(j.month)}',
                       subjectName(entry.subjectId),
-                      if (entry.minutes > 0)
-                        '${digitsOf('${entry.minutes}', fa: s.isFa)} ${s.t('min')}',
+                      if (entry.minutes > 0) durLabel(entry.minutes, s),
+                      if (entry.sessionId != null) s.t('fromTimer'),
                     ].join('  ·  '),
                     style: N.label.copyWith(
                       fontSize: 11,

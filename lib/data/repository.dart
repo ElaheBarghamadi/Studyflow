@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../core/balance.dart' show BalanceRow;
 import '../core/files.dart' show attachmentPathFor;
+import '../core/format.dart' show dateKey;
 import 'database.dart';
 
 class Repo {
@@ -122,6 +123,7 @@ class Repo {
     String body = '',
     int minutes = 0,
     int? subjectId,
+    int? sessionId,
     List<({String path, String name, bool isImage})> files = const [],
   }) =>
       db.transaction(() async {
@@ -132,6 +134,7 @@ class Repo {
                 body: Value(body),
                 minutes: Value(minutes),
                 subjectId: Value(subjectId),
+                sessionId: Value(sessionId),
               ),
             );
         for (final f in files) {
@@ -147,21 +150,54 @@ class Repo {
         return id;
       });
 
+  /// Edits an entry. [minutes] is optional on purpose: an entry written for a
+  /// timer session keeps the timer's duration, so its text can change without
+  /// the recorded study time drifting.
   Future<void> updateLog(
     int id, {
     required String title,
     required String body,
-    required int minutes,
+    int? minutes,
     int? subjectId,
   }) =>
       (db.update(db.studyLogs)..where((l) => l.id.equals(id))).write(
         StudyLogsCompanion(
           title: Value(title),
           body: Value(body),
-          minutes: Value(minutes),
+          minutes: minutes == null ? const Value.absent() : Value(minutes),
           subjectId: Value(subjectId),
         ),
       );
+
+  /// The study-log entry a session writes, created once per session.
+  ///
+  /// A finished timer block is study time the user will want to write about
+  /// ("chapter 4", "past paper 2019"), so it is logged automatically instead of
+  /// asking them to retype it. The duration is the session's own number.
+  Future<void> logSession({
+    required int sessionId,
+    required int subjectId,
+    required DateTime start,
+    required int seconds,
+    String? note,
+  }) async {
+    final minutes = (seconds / 60).round();
+    final existing = await (db.select(db.studyLogs)
+          ..where((l) => l.sessionId.equals(sessionId)))
+        .getSingleOrNull();
+    if (existing != null) return;
+    final subject = await (db.select(db.subjects)
+          ..where((s) => s.id.equals(subjectId)))
+        .getSingleOrNull();
+    await addLog(
+      date: start,
+      title: subject?.name ?? '',
+      body: (note ?? '').trim(),
+      minutes: minutes < 1 ? 1 : minutes,
+      subjectId: subjectId,
+      sessionId: sessionId,
+    );
+  }
 
   /// Removes an entry and reports the files that belonged to it, so the caller
   /// can delete them from disk too.
@@ -211,7 +247,13 @@ class Repo {
         .asyncMap((_) async {
           final subjects = await watchSubjectsFirst();
           final sessions = await allSessionsOnce();
-          final logs = await allLogsOnce();
+          // An auto-created entry mirrors a session: its minutes are already
+          // counted as that session's seconds, so only hand-written entries
+          // (no session link) add time here.
+          final logs = [
+            for (final l in await allLogsOnce())
+              if (l.sessionId == null) l,
+          ];
           final out = <BalanceRow>[];
           for (final x in subjects) {
             final mine = sessions.where((s) => s.subjectId == x.id);
@@ -238,6 +280,45 @@ class Repo {
         });
   }
 
+  /// Every day a subject was studied on, with its minutes, oldest first.
+  ///
+  /// Two sources make up a study day: timer sessions (one row each) and the
+  /// hand-written log entries that have no session behind them. Entries created
+  /// automatically for a session are skipped, because their minutes are the
+  /// session's seconds and counting both would double the day.
+  Future<List<({DateTime day, int minutes, int blocks})>> subjectHistory(
+    int subjectId,
+  ) async {
+    final sessions = await (db.select(db.studySessions)
+          ..where((s) => s.subjectId.equals(subjectId)))
+        .get();
+    final logs = await (db.select(db.studyLogs)
+          ..where((l) => l.subjectId.equals(subjectId) & l.sessionId.isNull()))
+        .get();
+    final perDay = <String, ({DateTime day, int minutes, int blocks})>{};
+    void add(DateTime at, int minutes) {
+      final day = DateTime(at.year, at.month, at.day);
+      final key = dateKey(day);
+      final prev = perDay[key];
+      perDay[key] = (
+        day: day,
+        minutes: (prev?.minutes ?? 0) + minutes,
+        blocks: (prev?.blocks ?? 0) + 1,
+      );
+    }
+
+    for (final s in sessions) {
+      final minutes = (s.durationSeconds / 60).round();
+      if (minutes > 0) add(s.startedAt, minutes);
+    }
+    for (final l in logs) {
+      if (l.minutes > 0) add(l.date, l.minutes);
+    }
+    final out = perDay.values.toList()
+      ..sort((a, b) => a.day.compareTo(b.day));
+    return out;
+  }
+
   Future<List<Subject>> watchSubjectsFirst() => (db.select(db.subjects)
         ..where((s) => s.archived.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.name)]))
@@ -256,7 +337,7 @@ class Repo {
             ..where((s) => s.startedAt.isBiggerOrEqualValue(since))
             ..orderBy([(s) => OrderingTerm.desc(s.startedAt)]))
           .watch();
-  Future<void> addSession({
+  Future<int> addSession({
     required int? subjectId,
     required DateTime start,
     required DateTime end,

@@ -104,7 +104,7 @@ class TimerController extends Notifier<TimerState> {
   }) async {
     final seconds = end.difference(start).inSeconds;
     if (seconds <= 0) return;
-    await ref.read(repoProvider).addSession(
+    final id = await ref.read(repoProvider).addSession(
           subjectId: subjectId,
           start: start,
           end: end,
@@ -112,6 +112,39 @@ class TimerController extends Notifier<TimerState> {
           mode: 'manual',
           note: note,
         );
+    // A typed-in block is a study block like any other: it goes to the log too,
+    // so the day's notebook is the whole story and not half of it.
+    if (subjectId != null) {
+      await _logBlock(
+        sessionId: id,
+        subjectId: subjectId,
+        start: start,
+        seconds: seconds,
+        note: note,
+      );
+    }
+  }
+
+  /// Writes the log entry that belongs to a finished session. Never throws: a
+  /// notebook entry failing must not take the recorded session with it.
+  Future<void> _logBlock({
+    required int sessionId,
+    required int subjectId,
+    required DateTime start,
+    required int seconds,
+    String? note,
+  }) async {
+    try {
+      await ref.read(repoProvider).logSession(
+            sessionId: sessionId,
+            subjectId: subjectId,
+            start: start,
+            seconds: seconds,
+            note: note,
+          );
+    } catch (_) {
+      // The session is already saved; the log entry is a convenience.
+    }
   }
 
   Future<void> discard() async {
@@ -157,15 +190,28 @@ class TimerController extends Notifier<TimerState> {
   Future<void> _record(int ms) async {
     if (ms < _minSessionMs) return;
     final end = DateTime.now();
+    final start = end.subtract(Duration(milliseconds: ms));
+    final subjectId = state.subjectId;
+    // The note is cleared when the state goes idle, so take it now.
+    final note = state.note;
     try {
-      await ref.read(repoProvider).addSession(
-            subjectId: state.subjectId,
-            start: end.subtract(Duration(milliseconds: ms)),
+      final id = await ref.read(repoProvider).addSession(
+            subjectId: subjectId,
+            start: start,
             end: end,
             seconds: ms ~/ 1000,
             mode: state.mode.name,
-            note: state.note,
+            note: note,
           );
+      if (subjectId != null) {
+        await _logBlock(
+          sessionId: id,
+          subjectId: subjectId,
+          start: start,
+          seconds: ms ~/ 1000,
+          note: note,
+        );
+      }
     } catch (_) {
       // Never let a failed write kill the timer.
     }

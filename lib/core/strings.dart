@@ -15,6 +15,22 @@ class S {
   static const supportedLocales = [Locale('fa'), Locale('en')];
 
   static const _fa = {
+    'secondsShort': 'ثانیه',
+    'and': 'و',
+    'editSubject': 'ویرایش درس',
+    'subjectName': 'نام درس',
+    'weeklyGoalMin': 'هدف هفتگی (دقیقه)',
+    'subjectHistory': 'تاریخچه مطالعه',
+    'subjectHistoryHint': 'روزهایی که این درس پارت مطالعه داشته',
+    'subjectNever': 'این درس هنوز یک پارت مطالعه هم نداشته',
+    'subjectTotal': 'کل مطالعه',
+    'subjectDays': 'روز فعال',
+    'subjectSessions': 'پارت',
+    'fromTimer': 'ثبت خودکار از تایمر',
+    'durationLocked': 'زمان این پارت از تایمر آمده و تغییر نمی‌کند؛ عنوان، یادداشت و پیوست آزادند.',
+    'logWritten': 'پارت مطالعه در دفترچه ثبت شد',
+    'freshMinimal': 'مینیمال',
+    'styleMinimal': 'مینیمال روشن',
     'balance': 'تعادل دروس',
     'balanceShort': 'تعادل',
     'balanceScore': 'امتیاز تعادل',
@@ -331,6 +347,23 @@ class S {
   String weekdayLong(int i) =>
       (isFa ? _faWeekdaysLong : _enWeekdaysLong)[i.clamp(0, 6)];
   static const _en = {
+    'secondsShort': 's',
+    'and': 'and',
+    'editSubject': 'Edit subject',
+    'subjectName': 'Subject name',
+    'weeklyGoalMin': 'Weekly goal (minutes)',
+    'subjectHistory': 'Study history',
+    'subjectHistoryHint': 'Days this subject had a study block',
+    'subjectNever': 'This subject has no study block yet',
+    'subjectTotal': 'Total studied',
+    'subjectDays': 'Active days',
+    'subjectSessions': 'blocks',
+    'fromTimer': 'Logged automatically from the timer',
+    'durationLocked':
+        'This block has the duration the timer recorded, so it stays fixed; the title, note and attachments are yours.',
+    'logWritten': 'Study block saved to the log',
+    'freshMinimal': 'Minimal',
+    'styleMinimal': 'Minimal light',
     'balance': 'Balance',
     'balanceShort': 'Balance',
     'balanceScore': 'Balance score',

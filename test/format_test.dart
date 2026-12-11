@@ -175,4 +175,31 @@ void main() {
       expect(parseClockOn(day, '9:30:xx'), isNull);
     });
   });
+
+  group('durations are spoken, not dumped', () {
+    const s = S(Locale('fa'));
+    test('over an hour it says hours and minutes', () {
+      expect(durLabel(60, s), '۱ ساعت');
+      expect(durLabel(80, s), '۱ ساعت و ۲۰ دقیقه');
+      expect(durLabel(125, s), '۲ ساعت و ۵ دقیقه');
+    });
+
+    test('under an hour it stays in minutes', () {
+      expect(durLabel(1, s), '۱ دقیقه');
+      expect(durLabel(59, s), '۵۹ دقیقه');
+    });
+
+    test('under a minute it switches to seconds instead of saying zero', () {
+      expect(durLabel(0, s, seconds: 35), '۳۵ ثانیه');
+      expect(durLabel(0, s, seconds: 5), '۵ ثانیه');
+      // Seconds win when both are given: they are the more precise number.
+      expect(durLabel(2, s, seconds: 45), '۴۵ ثانیه');
+    });
+
+    test('English says the same thing without the digits swap', () {
+      const en = S(Locale('en'));
+      expect(durLabel(80, en), '1 h and 20 min');
+      expect(durLabel(0, en, seconds: 40), '40 s');
+    });
+  });
 }

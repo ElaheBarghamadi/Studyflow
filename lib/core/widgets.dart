@@ -43,6 +43,9 @@ class NBox extends StatelessWidget {
     // lime "today" card, badges) keeps its colour — only neutral surfaces turn
     // into glass, so the accent hierarchy of each screen survives.
     final glassy = N.isGlass && (color == null || _isNeutral(fill));
+    // The minimal look keeps the card grid (it is what makes the app tidy) but
+    // drops the decoration: one hairline, no shadow, no tint.
+    final flat = N.isMinimal;
     Widget content = DecoratedBox(
       decoration: BoxDecoration(
         // 0.55 was milky: whatever was behind the card showed through as a
@@ -61,27 +64,29 @@ class NBox extends StatelessWidget {
             : null,
         borderRadius: BorderRadius.circular(r),
         border: Border.all(
-          color: borderColor ?? (glassy ? N.borderColor : N.ink),
+          color: borderColor ?? ((glassy || flat) ? N.borderColor : N.ink),
           width: N.border,
         ),
-        boxShadow: N.isGlass
-            ? (glassy
-                ? N.shadow(shadowOffset)
+        boxShadow: flat
+            ? const []
+            : N.isGlass
+                ? (glassy
+                    ? N.shadow(shadowOffset)
+                    : [
+                        BoxShadow(
+                          color: N.glow.withValues(alpha: 0.22),
+                          blurRadius: 26,
+                          spreadRadius: -6,
+                        ),
+                      ])
                 : [
                     BoxShadow(
-                      color: N.glow.withValues(alpha: 0.22),
-                      blurRadius: 26,
-                      spreadRadius: -6,
+                      color: shadowColor ?? N.shadowColor,
+                      offset: shadowOffset,
+                      blurRadius: 0,
+                      spreadRadius: 0,
                     ),
-                  ])
-            : [
-                BoxShadow(
-                  color: shadowColor ?? N.shadowColor,
-                  offset: shadowOffset,
-                  blurRadius: 0,
-                  spreadRadius: 0,
-                ),
-              ],
+                  ],
       ),
       child: Padding(padding: padding, child: child),
     );

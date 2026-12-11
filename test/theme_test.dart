@@ -173,6 +173,16 @@ void main() {
     // Four colour temperatures, not four names for the same thing.
     expect(papers, hasLength(4));
 
+    // The sixth look is the quiet one: light paper, no decoration, and it is
+    // deliberately outside the glass family.
+    final minimal = NPalette.forStyle(NStyle.minimal);
+    expect(minimal.brightness, Brightness.light);
+    expect(NStyle.minimal.isGlass, isFalse);
+    expect(NStyle.minimal.isMinimal, isTrue);
+    expect(minimal.lime, minimal.ink); // accents collapse into the ink
+    expect(minimal.shadow.a, 0); // shadows are switched off
+    expect(NStyle.fromId('minimal'), NStyle.minimal);
+
     // The ids round-trip through app_settings, and an unknown value falls back.
     for (final st in NStyle.values) {
       expect(NStyle.fromId(st.id), st);

@@ -168,15 +168,25 @@ int daysBetween(DateTime from, DateTime to) {
   return b.difference(a).inDays;
 }
 
-/// A duration written the way a person says it: "۴۵ دقیقه", "۲ ساعت",
-/// "۲:۱۵ ساعت". One helper so the timer, the log and the charts never disagree.
-String durLabel(int minutes, S s) {
+/// A duration written the way a person says it: "۴۵ دقیقه", "۱ ساعت و ۲۰ دقیقه",
+/// "۳۵ ثانیه". One helper so the timer, the log and the charts never disagree.
+///
+/// Minutes are the unit the app stores, so anything at or above a minute is
+/// spoken in minutes and hours; a shorter block is spoken in seconds instead
+/// of rounding down to a bare "۰ دقیقه".
+String durLabel(int minutes, S s, {int seconds = 0}) {
   String n(int v) => digitsOf('$v', fa: s.isFa);
-  if (minutes < 60) return '${n(minutes)} ${s.t('min')}';
-  final h = minutes ~/ 60;
-  final m = minutes % 60;
-  return m == 0
-      ? '${n(h)} ${s.t('hoursShort')}'
-      : '${n(h)}:${digitsOf(m.toString().padLeft(2, '0'), fa: s.isFa)} '
-          '${s.t('hoursShort')}';
+  final (totalSeconds, h, m, sec) = durationParts(minutes, seconds: seconds);
+  if (totalSeconds < 60) return '${n(totalSeconds)} ${s.t('secondsShort')}';
+  if (h == 0) return '${n(m)} ${s.t('min')}';
+  final hours = '${n(h)} ${s.t('hoursShort')}';
+  if (m == 0) return hours;
+  return '${hours} ${s.t('and')} ${n(m)} ${s.t('min')}';
+}
+
+/// [durLabel] split into (totalSeconds, hours, minutes, seconds). Shared with
+/// tests so the rounding rules are stated once.
+(int, int, int, int) durationParts(int minutes, {int seconds = 0}) {
+  final total = seconds > 0 ? seconds : minutes * 60;
+  return (total, total ~/ 3600, (total % 3600) ~/ 60, total % 60);
 }

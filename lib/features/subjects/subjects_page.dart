@@ -8,7 +8,9 @@ import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
+import '../../data/database.dart';
 import '../balance/balance_page.dart' show showWeightSheet;
+import 'subject_history.dart';
 
 List<Color> get _palette => [
       N.lime,
@@ -41,6 +43,47 @@ class SubjectsPage extends ConsumerWidget {
             parseIntLoose(r['goal']!) ?? 0,
             importance: 3,
           );
+    }
+
+    Future<void> edit(Subject subject) async {
+      final r = await formDialog(
+        context,
+        s.t('editSubject'),
+        [
+          (key: 'name', label: s.t('subjectName'), number: false),
+          (key: 'goal', label: s.t('weeklyGoalMin'), number: true),
+        ],
+        initial: {
+          'name': subject.name,
+          'goal': subject.weeklyGoalMinutes > 0
+              ? '${subject.weeklyGoalMinutes}'
+              : '',
+        },
+      );
+      if (r == null) return;
+      final name = r['name']!.trim();
+      if (name.isEmpty) return;
+      await ref.read(repoProvider).updateSubject(
+            subject.id,
+            name: name,
+            weeklyGoal: parseIntLoose(r['goal']!) ?? 0,
+          );
+    }
+
+    Future<void> history(Subject subject) async {
+      final days = await ref.read(repoProvider).subjectHistory(subject.id);
+      if (!context.mounted) return;
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        barrierColor: N.ink.withValues(alpha: 0.5),
+        builder: (_) => SubjectHistorySheet(
+          name: subject.name,
+          color: Color(subject.colorValue),
+          days: days,
+        ),
+      );
     }
 
     return Scaffold(
@@ -80,6 +123,7 @@ class SubjectsPage extends ConsumerWidget {
                                 10,
                                 14,
                               ),
+                              onTap: () => edit(list[i]),
                               child: Row(
                                 children: [
                                   Container(
@@ -107,8 +151,7 @@ class SubjectsPage extends ConsumerWidget {
                                         if (list[i].weeklyGoalMinutes > 0)
                                           Text(
                                             '${s.t('goal')}: '
-                                            '${digitsOf('${list[i].weeklyGoalMinutes}', fa: s.isFa)} '
-                                            '${s.t('min')}',
+                                            '${durLabel(list[i].weeklyGoalMinutes, s)}',
                                             style: N.body.copyWith(
                                               fontSize: 12,
                                             ),
@@ -152,6 +195,14 @@ class SubjectsPage extends ConsumerWidget {
                                         style: N.label.copyWith(fontSize: 10),
                                       ),
                                     ),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.history,
+                                      color: N.ink,
+                                    ),
+                                    tooltip: s.t('subjectHistory'),
+                                    onPressed: () => history(list[i]),
                                   ),
                                   IconButton(
                                     icon: Icon(
