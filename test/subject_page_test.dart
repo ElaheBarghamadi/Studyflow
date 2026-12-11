@@ -6,6 +6,7 @@ import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/router.dart';
 import 'package:studyflow/core/strings.dart';
 import 'package:studyflow/features/subjects/subject_history.dart';
+import 'package:studyflow/features/timer/timer_controller.dart';
 
 import 'helpers.dart';
 
