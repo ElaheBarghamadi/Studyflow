@@ -223,6 +223,7 @@ void main() {
     NStyle.glassPeach,
     NStyle.glassIce,
     NStyle.glassEmerald,
+    NStyle.minimal,
   ]) {
     testWidgets('${st.id} lays out on a phone without overflow',
         (tester) async {

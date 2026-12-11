@@ -73,6 +73,13 @@ jobs:
             echo '```'
           } > /tmp/comment.md
           gh pr comment "$PR" --body-file /tmp/comment.md || true
+      # Annotations are readable from the API even when the job log is not, so
+      # the pass count is always visible without opening the run.
+      - name: Report the test count
+        if: always()
+        run: |
+          line=$(grep -E 'tests passed|Some tests failed' .ci/test.txt | tail -1 || true)
+          echo "::notice title=Tests::${line:-unknown}"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
