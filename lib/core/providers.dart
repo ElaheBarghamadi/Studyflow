@@ -131,8 +131,7 @@ final logDayProvider = StateProvider<DateTime>((ref) {
   return DateTime(now.year, now.month, now.day);
 });
 
-final logEntriesProvider =
-    StreamProvider.autoDispose<List<StudyLog>>((ref) {
+final logEntriesProvider = StreamProvider.autoDispose<List<StudyLog>>((ref) {
   final day = ref.watch(logDayProvider);
   return ref.watch(repoProvider).watchLogsOn(day);
 });
@@ -149,8 +148,8 @@ final allAttachmentsProvider =
 });
 
 /// Files of one log entry (auto-disposed with the sheet that shows them).
-final logAttachmentsProvider = StreamProvider.autoDispose
-    .family<List<LogAttachment>, int>(
+final logAttachmentsProvider =
+    StreamProvider.autoDispose.family<List<LogAttachment>, int>(
   (ref, logId) => ref.watch(repoProvider).watchAttachments(logId),
 );
 

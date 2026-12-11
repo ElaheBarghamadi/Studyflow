@@ -22,8 +22,10 @@ class S {
     'logTitle': 'عنوان / موضوع',
     'logTitleHint': 'مثلاً: فصل ۳ ریاضی — مشتق',
     'logBody': 'چی کار کردی؟',
-    'logBodyHint': 'ریز به ریز بنویس: چه صفحه‌هایی، چه تمرین‌هایی، کجا گیر کردی…',
-    'logEmpty': 'برای این روز هنوز چیزی ننوشتی. هر پارت مطالعه‌ات را اینجا ثبت کن.',
+    'logBodyHint':
+        'ریز به ریز بنویس: چه صفحه‌هایی، چه تمرین‌هایی، کجا گیر کردی…',
+    'logEmpty':
+        'برای این روز هنوز چیزی ننوشتی. هر پارت مطالعه‌ات را اینجا ثبت کن.',
     'logSaved': 'پارت مطالعه ذخیره شد',
     'logUpdated': 'پارت مطالعه به‌روز شد',
     'logSaveFailed': 'ذخیره نشد؛ دوباره امتحان کن',
@@ -34,7 +36,8 @@ class S {
     'entries': 'پارت',
     'files': 'فایل‌ها',
     'attachments': 'پیوست‌ها',
-    'attachmentsHint': 'عکس صفحهٔ کتاب، جزوه یا اسکرین‌شات را بچسبان. فایل‌ها داخل اپ نگه داشته می‌شوند و در پشتیبان هم می‌آیند.',
+    'attachmentsHint':
+        'عکس صفحهٔ کتاب، جزوه یا اسکرین‌شات را بچسبان. فایل‌ها داخل اپ نگه داشته می‌شوند و در پشتیبان هم می‌آیند.',
     'addFile': 'افزودن فایل',
     'minutesShort': 'دقیقه',
     'openTimer': 'برو به تایمر',
@@ -273,7 +276,8 @@ class S {
     'logTitle': 'Title / topic',
     'logTitleHint': 'e.g. Calculus ch. 3 — derivatives',
     'logBody': 'What did you do?',
-    'logBodyHint': 'Write it out: which pages, which exercises, where you got stuck…',
+    'logBodyHint':
+        'Write it out: which pages, which exercises, where you got stuck…',
     'logEmpty': 'Nothing written for this day yet. Log each study block here.',
     'logSaved': 'Study block saved',
     'logUpdated': 'Study block updated',
@@ -285,7 +289,8 @@ class S {
     'entries': 'blocks',
     'files': 'Files',
     'attachments': 'Attachments',
-    'attachmentsHint': 'Add a photo of the page, a handout or a screenshot. Files are kept inside the app and are included in the backup.',
+    'attachmentsHint':
+        'Add a photo of the page, a handout or a screenshot. Files are kept inside the app and are included in the backup.',
     'addFile': 'Add file',
     'minutesShort': 'Minutes',
     'openTimer': 'Open the timer',

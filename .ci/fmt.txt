@@ -1,0 +1,6 @@
+Formatted lib/core/providers.dart
+Formatted lib/core/strings.dart
+Formatted lib/data/database.dart
+Formatted lib/features/analytics/analytics_page.dart
+Formatted lib/features/log/log_page.dart
+Formatted 39 files (5 changed) in 0.21 seconds.

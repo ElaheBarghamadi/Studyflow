@@ -112,8 +112,8 @@ class StudyLogs extends Table {
 /// handouts live in the app's documents folder (and inside the backup file).
 class LogAttachments extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get logId => integer()
-      .references(StudyLogs, #id, onDelete: KeyAction.cascade)();
+  IntColumn get logId =>
+      integer().references(StudyLogs, #id, onDelete: KeyAction.cascade)();
   TextColumn get path => text()();
   TextColumn get name => text()();
   BoolColumn get isImage => boolean().withDefault(const Constant(false))();

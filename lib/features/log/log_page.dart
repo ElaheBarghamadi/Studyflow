@@ -455,7 +455,9 @@ class _FileChip extends StatelessWidget {
 
   Widget _broken() => Center(
         child: Icon(
-          file.isImage ? Icons.broken_image_outlined : Icons.description_outlined,
+          file.isImage
+              ? Icons.broken_image_outlined
+              : Icons.description_outlined,
           size: big ? 26 : 18,
           color: N.ink.withValues(alpha: 0.7),
         ),
@@ -502,7 +504,8 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
 
   Future<void> _save() async {
     final s = S.of(context);
-    final title = _title.text.trim().isEmpty ? s.t('logUntitled') : _title.text.trim();
+    final title =
+        _title.text.trim().isEmpty ? s.t('logUntitled') : _title.text.trim();
     setState(() => _busy = true);
     final repo = ref.read(repoProvider);
     try {
@@ -624,7 +627,8 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                         child: DropdownButtonFormField<int?>(
                           initialValue: _subjectId,
                           isExpanded: true,
-                          decoration: InputDecoration(labelText: s.t('subject')),
+                          decoration:
+                              InputDecoration(labelText: s.t('subject')),
                           style: N.title.copyWith(fontSize: 14),
                           items: [
                             DropdownMenuItem<int?>(
@@ -691,8 +695,7 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                             name: f.name,
                             isImage: f.isImage,
                           ),
-                          onRemove: () =>
-                              setState(() => _newFiles.remove(f)),
+                          onRemove: () => setState(() => _newFiles.remove(f)),
                         ),
                     ],
                   ),
@@ -704,7 +707,8 @@ class _LogEditorSheetState extends ConsumerState<_LogEditorSheet> {
                           label: s.t('cancel'),
                           color: N.white,
                           expanded: true,
-                          onPressed: _busy ? null : () => Navigator.pop(context),
+                          onPressed:
+                              _busy ? null : () => Navigator.pop(context),
                         ),
                       ),
                       const SizedBox(width: 12),

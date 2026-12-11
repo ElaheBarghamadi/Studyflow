@@ -54,8 +54,23 @@ class _Axis {
     // Pick the unit first: hours once a session day passes an hour.
     final inHours = top > 90;
     final value = inHours ? top / 60 : top.toDouble();
-    const steps = [5.0, 10.0, 15.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0,
-        180.0, 240.0, 300.0, 360.0, 480.0, 720.0];
+    const steps = [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      45.0,
+      60.0,
+      90.0,
+      120.0,
+      180.0,
+      240.0,
+      300.0,
+      360.0,
+      480.0,
+      720.0
+    ];
     var step = steps.last;
     for (final c in steps) {
       if (value / c <= 4) {
@@ -389,9 +404,8 @@ class _Headline extends StatelessWidget {
         ? digitsOf('$hours', fa: s.isFa)
         : digitsOf('$mins', fa: s.isFa);
     final unit = hours > 0 ? s.t('hoursShort') : s.t('min');
-    final rest = hours > 0
-        ? '${digitsOf('$mins', fa: s.isFa)} ${s.t('min')}'
-        : null;
+    final rest =
+        hours > 0 ? '${digitsOf('$mins', fa: s.isFa)} ${s.t('min')}' : null;
     final perDay = stats.activeDays == 0
         ? 0
         : (stats.totalMinutes / stats.activeDays).round();
@@ -604,8 +618,7 @@ class _DailyBars extends StatelessWidget {
                   BarChartRodData(
                     toY: values[i],
                     width: barWidth,
-                    color:
-                        dateKey(stats.days[i]) == todayKey ? N.pink : N.lime,
+                    color: dateKey(stats.days[i]) == todayKey ? N.pink : N.lime,
                     borderSide: BorderSide(color: N.ink, width: 2),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(3),
@@ -667,11 +680,12 @@ class _Records extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final best = stats.bestDay;
-    final bestMinutes = best == null ? 0 : (stats.perDay[dateKey(best)] ?? 0) ~/ 60;
+    final bestMinutes =
+        best == null ? 0 : (stats.perDay[dateKey(best)] ?? 0) ~/ 60;
     final weekdayMinutes = [for (final v in stats.perWeekday) v ~/ 60];
-    final maxWeekday =
-        weekdayMinutes.fold<int>(0, (a, b) => b > a ? b : a);
-    final bestWeekday = maxWeekday == 0 ? -1 : weekdayMinutes.indexOf(maxWeekday);
+    final maxWeekday = weekdayMinutes.fold<int>(0, (a, b) => b > a ? b : a);
+    final bestWeekday =
+        maxWeekday == 0 ? -1 : weekdayMinutes.indexOf(maxWeekday);
 
     Widget card(String label, String value, String hint, Color color) => NBox(
           color: color,
