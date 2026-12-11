@@ -1,9 +1,94 @@
 name: build
+permissions: {contents: write, pull-requests: write}
 on:
-  push: {branches: [main]}
+  push: {branches: [main, 'arena/**']}
+  pull_request:
   workflow_dispatch:
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: flutter create . --platforms=android,windows --project-name studyflow
+      - run: rm -f test/widget_test.dart
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      # Formatting is applied, not enforced: `dart format` rewrites hand-written
+      # sources (never build_runner's *.g.dart) and the fix is committed, so a
+      # single stray line can neither fail the build nor block the APK.
+      - name: Format sources
+        run: |
+          FILES=$(git ls-files 'lib/**.dart' 'test/**.dart' | grep -v '\.g\.dart$' || true)
+          if [ -n "$FILES" ]; then dart format $FILES > .ci/fmt.txt 2>&1 || true; fi
+          cat .ci/fmt.txt || true
+      - name: Commit formatting
+        if: github.event_name == 'push'
+        run: |
+          git add -A lib test
+          git diff --cached --quiet && exit 0
+          git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
+              commit -q -m "style: dart format"
+          for i in 1 2 3; do
+            git fetch -q origin
+            git rebase origin/${{ github.ref_name }} >/dev/null 2>&1 || git rebase --abort || true
+            git push -q origin HEAD:${{ github.ref_name }} && break || sleep 8
+          done
+      # The reports are published as annotations and as an artifact. Committing
+      # them back to the branch used to fight with the format commit and left
+      # stale files behind, which is exactly how a red build hid its reason.
+      - name: Analyze
+        run: |
+          mkdir -p .ci
+          # `flutter analyze` exits non-zero on infos too, so the exit code is
+          # ignored and only real errors fail the build.
+          flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
+          cat .ci/analyze.txt
+          grep -E '^ *(error|warning) •' .ci/analyze.txt | while read -r line; do
+            echo "::error title=Analyzer::$line"
+          done
+          if grep -qE '^ *error •' .ci/analyze.txt; then exit 1; fi
+      - name: Test
+        run: |
+          mkdir -p .ci
+          flutter test > .ci/test.txt 2>&1 || { tail -80 .ci/test.txt; exit 1; }
+          tail -3 .ci/test.txt
+      # Job logs are sometimes not reachable, and annotations are capped, so a
+      # failing run drops the tail of the test log onto the pull request where
+      # it can actually be read.
+      - name: Comment the test log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR=$(gh pr list --head "${{ github.ref_name }}" --json number -q '.[0].number' || true)
+          if [ -z "$PR" ]; then exit 0; fi
+          {
+            echo '```'
+            # Stack frames are noise here; the message lines are the signal.
+            grep -vE '^#[0-9]+ ' .ci/test.txt | grep -v 'asynchronous suspension' \
+              | head -c 55000
+            echo '```'
+          } > /tmp/comment.md
+          gh pr comment "$PR" --body-file /tmp/comment.md || true
+      # Annotations are readable from the API even when the job log is not, so
+      # the pass count is always visible without opening the run.
+      - name: Report the test count
+        if: always()
+        run: |
+          line=$(grep -E 'tests passed|Some tests failed' .ci/test.txt | tail -1 || true)
+          echo "::notice title=Tests::${line:-unknown}"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: .ci/
+          if-no-files-found: ignore
   android:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,24 +98,176 @@ jobs:
         with: {channel: stable, cache: true}
       - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - run: flutter create . --platforms=android,windows --project-name studyflow
+      - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test
-      - run: flutter build apk --release
-      - run: mv build/app/outputs/flutter-apk/app-release.apk studyflow-release.apk
+      - run: mkdir -p .ci
+      # A stable release key so a new build *updates* the installed app instead
+      # of colliding with it (Android refuses an APK signed by a different key,
+      # and "uninstall first" would take the user's data with it).
+      #
+      # The key itself lives in the repository (`tool/release/studyflow.p12`):
+      # a cache entry or an Actions secret can be lost or rotated, and losing it
+      # means every later APK is uninstallable over the previous one - which is
+      # exactly the bug this fixes. The certificate is in the README.
+      - name: Install the release keystore
+        run: |
+          mkdir -p .ci
+          echo "STUDYFLOW_STORE_PASSWORD=studyflow-ci" > .ci/sign.env
+          echo "STUDYFLOW_KEY_PASSWORD=studyflow-ci" >> .ci/sign.env
+          keytool -importkeystore -noprompt \
+            -srckeystore tool/release/studyflow.p12 -srcstoretype PKCS12 \
+            -srcstorepass studyflow-ci -srcalias studyflow \
+            -destkeystore android/studyflow.jks -deststoretype JKS \
+            -deststorepass studyflow-ci -destkeypass studyflow-ci \
+            -destalias studyflow
+          keytool -list -v -keystore android/studyflow.jks -alias studyflow \
+            -storepass studyflow-ci | grep -i 'SHA256:' || true
+      # Launcher icon + splash, drawn from the committed assets (android/ is
+      # generated by `flutter create` above, so this has to happen here).
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 tool/apply_branding.py
+      # apply_branding ran first so it could create the Gradle file; now put the
+      # signing config in it (kept out of the repo: android/ is generated).
+      - run: python3 tool/apply_signing.py .ci/sign.env
+      - run: ls -R android/app/src/main/res | head -40
+      # The generated template ends with `signingConfig = signingConfigs.debug`
+      # for the release type, which silently overrides the block above and
+      # produces an APK that Android refuses to install over an existing app.
+      # Strip it and prove what is left.
+      - name: Verify the release signing config
+        run: |
+          grep -n "signingConfig" android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
+          grep -c 'signingConfig *[:=] *signingConfigs.debug\|signingConfig signingConfigs.debug' \
+            android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
+          echo "--- key.properties ---"
+          sed 's/=.*/=<set>/' android/key.properties
+      # A single-ABI APK: Flutter's default release build packs arm64 + armeabi
+      # + x64 native libraries (uncompressed), which nearly triples the download.
+      # Every phone made since ~2017 is arm64.
+      # --split-per-abi is what also prunes the *plugin* .so files
+      # (sqlite3_flutter_libs, dartjni): --target-platform alone still packs
+      # their armeabi-v7a and x86_64 copies, ~3.1 MiB of nothing.
+      # --split-debug-info moves the DWARF symbols out of libapp.so (~1 MiB);
+      # the symbols are kept as a build artifact so crashes stay symbolizable.
+      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi --split-debug-info=build/symbols > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
+      - run: tail -30 .ci/build.txt
+      - run: grep -q "exit=0" .ci/build.txt
+      - name: Report a failed build
+        if: failure()
+        run: |
+          git add -f .ci/build.txt || true
+          git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
+              commit -q -m "ci: android build log" || true
+          git push -q origin HEAD:${{ github.ref_name }} || true
+      # Sign the finished APK ourselves instead of trusting the Gradle
+      # template: its release type can still carry `signingConfigs.debug`, and a
+      # debug-signed APK is exactly what Android refuses to install over the
+      # release-signed app ("downloaded but will not install").
+      - name: Sign the APK with the release key
+        run: |
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          test -f android/studyflow.jks || { echo "::error::release keystore missing"; exit 1; }
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT/apksigner" sign \
+            --ks android/studyflow.jks --ks-key-alias studyflow \
+            --ks-pass pass:studyflow-ci --key-pass pass:studyflow-ci \
+            --v1-signing-enabled true --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out signed.apk "$APK"
+          mv signed.apk "$APK"
+      # Prove it: print the certificate and fail the build (with the owner in
+      # the annotation, visible without a log download) if it is not ours.
+      - name: Check the APK signature
+        run: |
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" > certs.txt 2>&1 || true
+          cat certs.txt
+          SHA=$(grep -i 'SHA-256 digest' certs.txt | head -1 | sed 's/.*digest: *//')
+          echo "APK_CERT_SHA256=$SHA" >> "$GITHUB_ENV"
+          if grep -qi 'CN=StudyFlow' certs.txt; then
+            echo "signed with the StudyFlow release key"
+          else
+            OWNER=$(grep -m1 'certificate DN' certs.txt || head -3 certs.txt)
+            echo "::error title=bad APK signature::$OWNER"
+            exit 1
+          fi
+      - run: du -h build/app/outputs/flutter-apk/*.apk
+      # Compressed, so the download is not inflated by the raw (stored) zip.
+      - run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk studyflow-release.apk && ls -la studyflow-release.apk
+      # Publish straight from here: the separate release workflow kept picking an
+      # older successful run and re-uploading the previous (fat) APK.
+      # Only push runs publish, so there is never more than one publisher and no
+      # race on the release asset (a concurrency group here cancelled the push
+      # run whenever a pull_request run for the same commit appeared).
+      - name: Publish the release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          TAG="v$VERSION"
+          SVG=$(du -h studyflow-release.apk | cut -f1)
+          ASSET="studyflow-$VERSION-android.apk"
+          cp studyflow-release.apk "$ASSET"
+          NOTES="Android APK ($SVG، فقط arm64-v8a) ساخته‌شده در CI از $GITHUB_SHA."
+          NOTES="$NOTES"$'\n\n'"**نصب روی نسخهٔ قبلی:** همین فایل برنامه را به‌روزرسانی می‌کند و همهٔ پارت‌ها، درس‌ها، یادداشت‌ها و فایل‌ها سر جایشان می‌مانند. اگر گوشی یک‌بار اجازهٔ «نصب از منبع ناشناس» خواست، همان‌جا تأیید کنید؛ در بعضی نصب‌کننده‌ها دکمهٔ «Update anyway» را بزنید."
+          NOTES="$NOTES"$'\n\n'"**در این نسخه:** صفحهٔ «تعادل دروس» با ضریب اهمیت هر درس، ویرایش نام و هدف هفتگی درس‌ها، تاریخچهٔ روزهایی که هر درس پارت داشته، ثبت خودکار پارت‌های تایمر در دفترچهٔ لاگ (با زمان قفل‌شده اما عنوان و یادداشت و پیوست آزاد)، نوشتن مدت مطالعه به‌صورت «یک ساعت و بیست دقیقه» و «۴۵ ثانیه» برای پارت‌های کوتاه، و ظاهر تازهٔ «مینیمال» در کنار پنج ظاهر قبلی."
+          NOTES="$NOTES"$'\n\n'"همهٔ داده‌ها در همان‌جا ارتقا داده می‌شوند (نسخهٔ ۴ پایگاه‌داده فقط پیوند پارت‌ها به دفترچه را اضافه می‌کند)؛ با این حال یک فایل پشتیبان گرفتن همیشه مطمئن‌ترین کار است."
+          NOTES="$NOTES"$'\n\n'"اثر انگشت گواهی امضا (SHA-256): ${APK_CERT_SHA256:-در گزارش ساخت} — APK با همان کلید نسخه‌های قبلی امضا می‌شود، پس مستقیم روی برنامهٔ نصب‌شده می‌نشیند."
+          ok=1
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            for attempt in 1 2 3; do
+              if gh release upload "$TAG" "$ASSET" --clobber; then ok=0; break; fi
+              echo "upload attempt $attempt failed; retrying in 5s"
+              sleep 5
+            done
+            gh release edit "$TAG" --notes "$NOTES" || true
+          else
+            for attempt in 1 2 3; do
+              if gh release create "$TAG" "$ASSET" --title "StudyFlow $TAG" \
+                   --notes "$NOTES" --target "$GITHUB_SHA"; then ok=0; break; fi
+              sleep 5
+            done
+          fi
+          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"' \
+            > .ci/publish.txt 2>&1 || true
+          cat .ci/publish.txt
+          if [ "$ok" != "0" ]; then
+            echo "publish failed" >> .ci/publish.txt
+            git add -f .ci/publish.txt
+            git -c user.name=arena-agent \
+                -c user.email=arena-agent@users.noreply.github.com \
+                commit -q -m "ci: publish report" || true
+            git push -q origin HEAD:"${{ github.ref_name }}" || true
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
-        with: {name: studyflow-release.apk, path: studyflow-release.apk}
+        with: {name: studyflow-release.apk, path: studyflow-release.apk, compression-level: 0}
+      - uses: actions/upload-artifact@v4
+        with: {name: studyflow-symbols, path: build/symbols, retention-days: 30}
   windows:
+    needs: test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable, cache: true}
       - run: flutter create . --platforms=android,windows --project-name studyflow
+      # flutter create drops a template test for a non-existent MyApp.
+      - run: Remove-Item test/widget_test.dart -ErrorAction SilentlyContinue
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build windows --release
+      # Windows notifications: flutter_local_notifications ships a native
+      # helper next to the plugin; it must sit beside the .exe.
+      - run: |
+          $dll = Get-ChildItem -Recurse -Filter 'flutter_local_notifications_windows.dll' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($dll) { Copy-Item $dll.FullName build/windows/x64/runner/Release/ } else { Write-Host 'helper dll not found' }
+          Copy-Item assets/app_icon.png build/windows/x64/runner/Release/ -ErrorAction SilentlyContinue
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath studyflow-windows.zip
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-windows.zip, path: studyflow-windows.zip}

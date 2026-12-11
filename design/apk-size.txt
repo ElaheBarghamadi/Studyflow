@@ -1,0 +1,41 @@
+APK: app-arm64-v8a-release.apk — 18.97 MiB on disk
+
+== biggest 20 entries (compressed) ==
+  10.82 MiB  raw   10.82  stored   lib/arm64-v8a/libflutter.so
+   5.44 MiB  raw    5.44  stored   lib/arm64-v8a/libapp.so
+   1.46 MiB  raw    1.46  stored   lib/arm64-v8a/libsqlite3.so
+   0.24 MiB  raw    0.52  deflate  classes.dex
+   0.13 MiB  raw    0.13  stored   lib/arm64-v8a/libdartjni.so
+   0.10 MiB  raw    0.10  deflate  assets/flutter_assets/NOTICES.Z
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-ExtraBold.ttf
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Light.ttf
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Bold.ttf
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-SemiBold.ttf
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Medium.ttf
+   0.07 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Black.ttf
+   0.06 MiB  raw    0.12  deflate  assets/flutter_assets/assets/fonts/Vazirmatn-Regular.ttf
+   0.05 MiB  raw    0.05  stored   res/CH.png
+   0.03 MiB  raw    0.03  stored   res/BM.png
+   0.03 MiB  raw    0.03  stored   res/o-.png
+   0.02 MiB  raw    0.02  stored   res/RJ.png
+   0.02 MiB  raw    0.02  stored   res/tP.png
+   0.02 MiB  raw    0.02  stored   res/dW.png
+   0.01 MiB  raw    0.01  stored   res/yi.png
+
+== by category (compressed) ==
+  17.84 MiB   94.4%  lib/ native (arm64-v8a)
+   0.46 MiB    2.4%  assets: Vazirmatn (7 weights)
+   0.24 MiB    1.3%  classes.dex
+   0.23 MiB    1.2%  res/ (icon + splash + xml)
+   0.11 MiB    0.6%  assets: other flutter_assets
+   0.01 MiB    0.1%  other
+   0.01 MiB    0.0%  resources.arsc
+   0.00 MiB    0.0%  assets: MaterialIcons font
+   0.00 MiB    0.0%  AndroidManifest.xml
+   0.00 MiB    0.0%  META-INF (signature)
+
+== native libraries stored uncompressed ==
+  10.82 MiB  lib/arm64-v8a/libflutter.so
+   5.44 MiB  lib/arm64-v8a/libapp.so
+   1.46 MiB  lib/arm64-v8a/libsqlite3.so
+   0.13 MiB  lib/arm64-v8a/libdartjni.so
