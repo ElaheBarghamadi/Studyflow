@@ -144,7 +144,8 @@ class S {
     'restoreMerge': 'ادغام با داده‌های فعلی',
     'restoreMergeHint': 'موارد هم‌شناسه بازنویسی می‌شوند، بقیه دست نمی‌خورند.',
     'restoreReplace': 'پاک‌کردن و بازیابی کامل',
-    'restoreReplaceHint': 'همهٔ داده‌های فعلی پاک می‌شوند و فقط محتوای فایل می‌ماند.',
+    'restoreReplaceHint':
+        'همهٔ داده‌های فعلی پاک می‌شوند و فقط محتوای فایل می‌ماند.',
     'restoreSummary': 'این فایل شامل',
     'restoredMerged': 'بازیابی (ادغام) انجام شد',
     'restoredReplaced': 'بازیابی کامل انجام شد',
@@ -337,7 +338,8 @@ class S {
     'noExam': 'No exam scheduled',
     'todayShort': 'Today',
     'notifGranted': 'Notifications are allowed',
-    'notifBlocked': 'Android blocked notifications; allow them in system settings',
+    'notifBlocked':
+        'Android blocked notifications; allow them in system settings',
     'notifUnknown': 'Permission state unknown',
     'openSystemSettings': 'System notification settings',
     'testNotif': 'Send a test notification',
@@ -349,9 +351,11 @@ class S {
         'A JSON file is written to the app documents folder; move it with WhatsApp, Drive or email.',
     'restoreMode': 'How should the restore work?',
     'restoreMerge': 'Merge with current data',
-    'restoreMergeHint': 'Rows with the same id are overwritten, everything else stays.',
+    'restoreMergeHint':
+        'Rows with the same id are overwritten, everything else stays.',
     'restoreReplace': 'Erase and restore everything',
-    'restoreReplaceHint': 'All current data is deleted; only the file content remains.',
+    'restoreReplaceHint':
+        'All current data is deleted; only the file content remains.',
     'restoreSummary': 'This file contains',
     'restoredMerged': 'Restored (merged)',
     'restoredReplaced': 'Full restore done',

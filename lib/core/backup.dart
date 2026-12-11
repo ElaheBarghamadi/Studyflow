@@ -28,7 +28,8 @@ Future<File> writeBackup(String json, String fileName) async {
 /// Offers the backup to the OS share sheet (phone: Drive/WhatsApp/email, which
 /// also means "save to Downloads"). On Windows it opens the folder instead, so
 /// the file is one drag away from a USB stick or OneDrive.
-Future<void> shareBackup(File file, {String subject = 'StudyFlow backup'}) async {
+Future<void> shareBackup(File file,
+    {String subject = 'StudyFlow backup'}) async {
   if (Platform.isAndroid || Platform.isIOS) {
     await Share.shareXFiles([XFile(file.path)], subject: subject);
     return;

@@ -49,7 +49,8 @@ class NotifierService {
 
   /// Android and Windows (toasts). iOS is not built, but the plugin supports
   /// it if it ever is.
-  bool get isSupported => Platform.isAndroid || Platform.isIOS || Platform.isWindows;
+  bool get isSupported =>
+      Platform.isAndroid || Platform.isIOS || Platform.isWindows;
 
   /// Whether the OS currently lets us post notifications. `null` = unknown
   /// (e.g. the plugin could not be started at all).

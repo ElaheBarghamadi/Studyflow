@@ -175,7 +175,8 @@ void main() {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     expect(r.exportFileName, startsWith('studyflow-backup-'));
     expect(r.exportFileName, endsWith('.json'));
-    expect(r.exportFileName, hasLength('studyflow-backup-YYYYMMDD-HHMM.json'.length));
+    expect(r.exportFileName,
+        hasLength('studyflow-backup-YYYYMMDD-HHMM.json'.length));
     await r.db.close();
   });
 
