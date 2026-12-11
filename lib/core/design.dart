@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
@@ -909,6 +910,10 @@ class _GlassBackdropState extends State<_GlassBackdrop>
     duration: const Duration(seconds: 18),
   );
 
+  /// Built once per app run (see [_buildGrainTile]).
+  static ui.Image? _grain;
+  ui.Image? get _tile => _grain ??= _buildGrainTile();
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -964,12 +969,71 @@ class _GlassBackdropState extends State<_GlassBackdrop>
             ),
           ),
           Positioned.fill(
+            child: RepaintBoundary(
+              child: IgnorePointer(
+                child: CustomPaint(painter: _GrainPainter(_tile)),
+              ),
+            ),
+          ),
+          Positioned.fill(
             child: RepaintBoundary(child: widget.child),
           ),
         ],
       ),
     );
   }
+}
+
+/// A faint, static grain layer.
+///
+/// Dark gradients over big areas show 8-bit banding — the eye reads those steps
+/// as smudges/"لک" on the glass themes. A sub-1% dither of random dots breaks
+/// the steps up without being visible as texture. It is built once, painted in
+/// its own layer, and never repaints.
+class _GrainPainter extends CustomPainter {
+  _GrainPainter(this.tile);
+  final ui.Image? tile;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final image = tile;
+    if (image == null) return;
+    final shader = ImageShader(
+      image,
+      TileMode.repeated,
+      TileMode.repeated,
+      Matrix4.identity().storage,
+    );
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = shader
+        ..color = Colors.white.withValues(alpha: 0.055),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _GrainPainter old) => old.tile != tile;
+}
+
+/// Builds one 96x96 tile of white noise (alpha-only), used by [_GrainPainter].
+ui.Image _buildGrainTile() {
+  const size = 96;
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  final random = math.Random(7); // fixed seed: the same grain every launch
+  final paint = Paint();
+  for (var i = 0; i < 2600; i++) {
+    final v = 0.35 + random.nextDouble() * 0.65;
+    paint.color = Colors.white.withValues(alpha: v);
+    final r = 0.6 + random.nextDouble() * 0.9;
+    canvas.drawCircle(
+      Offset(random.nextDouble() * size, random.nextDouble() * size),
+      r,
+      paint,
+    );
+  }
+  return recorder.endRecording().toImageSync(size, size);
 }
 
 class _AuroraPainter extends CustomPainter {
