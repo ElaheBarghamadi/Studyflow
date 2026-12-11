@@ -126,8 +126,12 @@ jobs:
           git add -f .ci/certs.txt .ci/gradle-app.txt .ci/key.properties 2>/dev/null || true
           git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
               commit -q -m "ci: apk signature" || true
-          git pull -q --rebase origin ${{ github.ref_name }} || true
-          git push -q origin HEAD:${{ github.ref_name }} || true
+          # The other workflows push to this branch at the same time.
+          for i in 1 2 3 4 5; do
+            git fetch -q origin
+            git rebase origin/${{ github.ref_name }} >/dev/null 2>&1 || git rebase --abort || true
+            git push -q origin HEAD:${{ github.ref_name }} && break || sleep 8
+          done
       - name: Check the APK signature
         run: |
           if ! grep -qi 'CN=StudyFlow' .ci/certs.txt; then
