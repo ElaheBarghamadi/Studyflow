@@ -42,7 +42,13 @@ void main() {
   test('invalid backup throws FormatException and writes nothing', () async {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     expect(() => r.importJson('nope'), throwsFormatException);
-    expect(() => r.importJson('{"version":2}'), throwsFormatException);
+    // An unknown future version is refused instead of silently half-read.
+    expect(() => r.importJson('{"version":3}'), throwsFormatException);
+    // Right version, wrong shape.
+    expect(
+      () => r.importJson('{"version":2,"subjects":"x"}'),
+      throwsFormatException,
+    );
     expect(
       () => r.importJson('{"version":1,"subjects":[{"id":"x"}]}'),
       throwsFormatException,
