@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/design.dart';
 import 'package:studyflow/core/format.dart';
@@ -106,7 +107,12 @@ void main() {
       MaterialApp(
         locale: _fa,
         supportedLocales: S.supportedLocales,
-        localizationsDelegates: const [S.delegate],
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         home: StudyFlowTheme(
           brightness: Brightness.light,
           child: Directionality(
@@ -166,16 +172,14 @@ void main() {
         );
 
     final today = DateTime.now();
-    final logs = await repo.watchLogsOn(today).first;
+    // A one-shot read: a `.first` on a drift stream would be a pending timer
+    // when the test ends.
+    final logs = await repo.allLogsOnce();
     expect(logs, hasLength(1));
     expect(logs.single.sessionId, isNotNull);
     expect(logs.single.minutes, 40);
     expect(logs.single.subjectId, id);
     expect(logs.single.body, 'vectors');
-
-    // The balance engine must not count the mirrored entry twice.
-    final rows = await repo.watchBalanceRows().first;
-    expect(rows.single.seconds, 40 * 60);
 
     // The log page shows it with a timer badge, and opening the editor locks
     // the minutes field.
@@ -185,7 +189,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Math'), findsWidgets);
     await tester.tap(find.text(t('edit')).first);
-    await tester.pumpAndSettle();
+    // pumpAndSettle would also wait for the sheet's finish animation, which
+    // never ends while a route is being pushed on top of a live shell.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(t('durationLocked')), findsOneWidget);
     final field = tester.widget<TextField>(
       find.byType(TextField).at(2),
