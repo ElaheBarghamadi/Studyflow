@@ -16,7 +16,9 @@ jobs:
       - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format --output=none --set-exit-if-changed lib test
+      # Only the files we actually wrote: build_runner's *.g.dart output is
+      # generated, unformatted, and would fail this check every time.
+      - run: dart format --output=none --set-exit-if-changed $(git ls-files 'lib/**.dart' 'test/**.dart' | grep -v '\.g\.dart$')
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
   android:
