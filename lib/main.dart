@@ -13,6 +13,13 @@ Future<void> main() async {
   await NotifierService.instance.init();
   NotifierService.instance.enabled = true;
   runApp(const ProviderScope(child: StudyFlowApp()));
+  // Android 13+ only shows the notification dialog when the app asks from a
+  // live activity, so ask right after the first frame instead of waiting for
+  // the user to find the settings page. Refusing is fine: the reminders simply
+  // stay silent and Settings shows the real OS state.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    NotifierService.instance.ensurePermission();
+  });
 }
 
 class StudyFlowApp extends ConsumerWidget {

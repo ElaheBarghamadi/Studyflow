@@ -165,8 +165,9 @@ class NotifierService {
     }
   }
 
-  /// Asks for POST_NOTIFICATIONS / the iOS alert permission exactly once.
-  /// Returns whether notifications may be shown.
+  /// Asks for POST_NOTIFICATIONS / the iOS alert permission.
+  /// Called once at startup and again (with `force`) from Settings.
+  /// Returns whether notifications may be shown right now.
   Future<bool> ensurePermission({bool force = false}) async {
     if (!isSupported) {
       _granted = false;

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
 import 'jalali.dart';
+import 'notifier.dart';
 import '../data/repository.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
@@ -50,6 +51,12 @@ final bootProvider = FutureProvider<void>((ref) async {
   }
   // Notifications default to on; only an explicit "0" turns them off.
   if (notif == '0' && ref.read(notificationsEnabledProvider)) {
+    ref.read(notificationsEnabledProvider.notifier).state = false;
+  }
+  // Mirror the real OS state: if the user refused the permission (or revoked
+  // it later), the switch reflects that instead of pretending to be on.
+  final osAllowed = await NotifierService.instance.ensurePermission();
+  if (!osAllowed) {
     ref.read(notificationsEnabledProvider.notifier).state = false;
   }
   if (monthGoal != null &&

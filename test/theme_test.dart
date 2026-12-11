@@ -117,12 +117,22 @@ void main() {
     await tester.pumpAndSettle();
 
     final container = containerOf(tester);
-    expect(container.read(notificationsEnabledProvider), isTrue);
+    // No plugin host in a widget test, so startup may have mirrored an
+    // "unavailable" OS state; only the switch behaviour matters here.
+    expect(NotifierService.instance.granted, isNot(true));
 
+    // Scroll the reminders switch into view (the page is long).
+    await tester.ensureVisible(find.byType(Switch).first);
+    await tester.pumpAndSettle();
+    final before = tester.widget<Switch>(find.byType(Switch).first).value;
     await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
 
-    expect(container.read(notificationsEnabledProvider), isFalse);
+    // Tapping always flips what the switch showed.
+    expect(
+      container.read(notificationsEnabledProvider),
+      isNot(before),
+    );
     // Consent state is part of the app state; without a plugin host the
     // permission prompt must simply fail quietly instead of throwing.
     expect(await NotifierService.instance.ensurePermission(), isFalse);
