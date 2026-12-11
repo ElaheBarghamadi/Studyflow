@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 
+import '../core/balance.dart' show BalanceRow;
 import '../core/files.dart' show attachmentPathFor;
 import 'database.dart';
 
@@ -15,14 +16,40 @@ class Repo {
         ..where((s) => s.archived.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.name)]))
       .watch();
-  Future<void> addSubject(String name, int color, int weeklyGoal) =>
+  Future<void> addSubject(
+    String name,
+    int color,
+    int weeklyGoal, {
+    int importance = 3,
+  }) =>
       db.into(db.subjects).insert(
             SubjectsCompanion.insert(
               name: name,
               colorValue: Value(color),
               weeklyGoalMinutes: Value(weeklyGoal),
+              importance: Value(importance.clamp(0, 5)),
             ),
           );
+
+  /// Renames/recolours a subject, or sets its weekly goal and weight.
+  Future<void> updateSubject(
+    int id, {
+    String? name,
+    int? color,
+    int? weeklyGoal,
+    int? importance,
+  }) =>
+      (db.update(db.subjects)..where((s) => s.id.equals(id))).write(
+        SubjectsCompanion(
+          name: name == null ? const Value.absent() : Value(name),
+          colorValue: color == null ? const Value.absent() : Value(color),
+          weeklyGoalMinutes:
+              weeklyGoal == null ? const Value.absent() : Value(weeklyGoal),
+          importance: importance == null
+              ? const Value.absent()
+              : Value(importance.clamp(0, 5)),
+        ),
+      );
 
   /// Deletes a subject and detaches it from everything that referenced it.
   /// Done explicitly so it never depends on SQLite's `foreign_keys` pragma.
@@ -168,6 +195,63 @@ class Repo {
   }
 
   // Sessions
+  /// Weighted balance rows: one per subject with its total seconds, session
+  /// count and last-studied date, plus the untagged total as a null subject.
+  ///
+  /// Implemented as a single watch over the three tables: re-reading on every
+  /// change is simpler than a SQL join and the dataset is tiny (a few thousand
+  /// rows at most), while the UI never sees a half-updated picture.
+  Stream<List<BalanceRow>> watchBalanceRows() {
+    return db
+        .customSelect(
+          'SELECT 1',
+          readsFrom: {db.subjects, db.studySessions, db.studyLogs},
+        )
+        .watch()
+        .asyncMap((_) async {
+      final subjects = await watchSubjectsFirst();
+      final sessions = await allSessionsOnce();
+      final logs = await allLogsOnce();
+      final out = <BalanceRow>[];
+      for (final x in subjects) {
+        final mine = sessions.where((s) => s.subjectId == x.id);
+        final myLogs = logs.where((l) => l.subjectId == x.id);
+        DateTime? last;
+        for (final s in mine) {
+          if (last == null || s.startedAt.isAfter(last)) last = s.startedAt;
+        }
+        for (final l in myLogs) {
+          if (last == null || l.date.isAfter(last)) last = l.date;
+        }
+        out.add((
+          id: x.id,
+          name: x.name,
+          color: x.colorValue,
+          importance: x.importance,
+          seconds: mine.fold<int>(0, (a, s) => a + s.durationSeconds) +
+              myLogs.fold<int>(0, (a, l) => a + l.minutes * 60),
+          sessions: mine.length + myLogs.length,
+          lastStudied: last,
+        ));
+      }
+      return out;
+    });
+  }
+
+  Future<List<Subject>> watchSubjectsFirst() => (db.select(db.subjects)
+        ..where((s) => s.archived.equals(false))
+        ..orderBy([(s) => OrderingTerm.asc(s.name)]))
+      .get();
+
+  /// Every session, read once (the balance screen needs the whole history).
+  Future<List<StudySession>> allSessionsOnce() =>
+      (db.select(db.studySessions)
+            ..orderBy([(s) => OrderingTerm.asc(s.startedAt)]))
+          .get();
+
+  /// Every study-log entry, read once.
+  Future<List<StudyLog>> allLogsOnce() => db.select(db.studyLogs).get();
+
   Stream<List<StudySession>> watchSessionsSince(DateTime since) =>
       (db.select(db.studySessions)
             ..where((s) => s.startedAt.isBiggerOrEqualValue(since))

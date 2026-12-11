@@ -6,6 +6,7 @@ import 'design.dart' show NStyle;
 import 'jalali.dart';
 import 'notifier.dart';
 import '../data/repository.dart';
+import 'balance.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
@@ -174,3 +175,30 @@ final logAttachmentsProvider =
 
 /// Minutes studied per day, loaded from settings (0 = no goal).
 final monthlyGoalProvider = StateProvider<int>((_) => 0);
+
+// ---------------------------------------------------------------------------
+// Subject balance
+// ---------------------------------------------------------------------------
+
+/// Study time per subject, over everything ever recorded, with the importance
+/// weight applied. Timer sessions and hand-written log minutes both count: a
+/// 90-minute block typed into the manual entry is study time like any other,
+/// and leaving it out would make the balance screen lie.
+///
+/// `allSessionsProvider` and `subjectsProvider` are drift streams, so this
+/// recomputes the moment anything is added, edited or restored.
+final balanceProvider = StreamProvider.autoDispose<BalanceReport>((ref) {
+  final repo = ref.watch(repoProvider);
+  // One stream that fires whenever any of the three tables changes. Watching
+  // them separately and combining by hand would emit a half-updated report
+  // (new sessions, old subjects) for a frame.
+  return repo.watchBalanceRows().map((rows) => buildBalance(rows: rows));
+});
+
+DateTime? _latest(Iterable<DateTime> dates) {
+  DateTime? best;
+  for (final d in dates) {
+    if (best == null || d.isAfter(best)) best = d;
+  }
+  return best;
+}

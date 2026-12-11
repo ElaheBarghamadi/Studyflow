@@ -9,6 +9,11 @@ class Subjects extends Table {
   IntColumn get colorValue =>
       integer().withDefault(const Constant(0xFF2F80ED))();
   IntColumn get weeklyGoalMinutes => integer().withDefault(const Constant(0))();
+
+  /// How much this subject matters compared to the others (0 = "I barely care",
+  /// 5 = the exam that decides everything). Time is compared against these
+  /// weights, which is what the balance screen is built on.
+  IntColumn get importance => integer().withDefault(const Constant(3))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
@@ -157,7 +162,7 @@ class AppDatabase extends _$AppDatabase {
       : super(e ?? driftDatabase(name: 'studyflow'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -173,6 +178,12 @@ class AppDatabase extends _$AppDatabase {
           if (from < 2) {
             await m.createTable(studyLogs);
             await m.createTable(logAttachments);
+          }
+          // v3: subjects get an importance weight. Existing subjects start at
+          // the middle of the scale, so the balance screen works immediately
+          // and nothing the user already has is changed by the upgrade.
+          if (from < 3) {
+            await m.addColumn(subjects, subjects.importance);
           }
         },
       );

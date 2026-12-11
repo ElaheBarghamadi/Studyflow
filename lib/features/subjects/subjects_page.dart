@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/balance.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
+import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
+import '../balance/balance_page.dart' show showWeightSheet;
 
 List<Color> get _palette => [
       N.lime,
@@ -36,6 +39,7 @@ class SubjectsPage extends ConsumerWidget {
             name,
             _palette[count % _palette.length].toARGB32(),
             parseIntLoose(r['goal']!) ?? 0,
+            importance: 3,
           );
     }
 
@@ -110,6 +114,42 @@ class SubjectsPage extends ConsumerWidget {
                                             ),
                                           ),
                                       ],
+                                    ),
+                                  ),
+                                  // The weight is a first-class value: tapping
+                                  // the pill opens the same picker the balance
+                                  // screen uses.
+                                  PressScale(
+                                    onTap: () => showWeightSheet(
+                                      context,
+                                      ref: ref,
+                                      subjectId: list[i].id,
+                                      name: list[i].name,
+                                      color: Color(list[i].colorValue),
+                                      importance: list[i].importance,
+                                      s: s,
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Color(list[i].colorValue)
+                                            .withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(999),
+                                        border: Border.all(
+                                          color: Color(list[i].colorValue)
+                                              .withValues(alpha: 0.7),
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '${s.t('importance')} '
+                                        '${digitsOf('${list[i].importance}', fa: s.isFa)}'
+                                        '/${digitsOf('$kImportanceMax', fa: s.isFa)}',
+                                        style: N.label.copyWith(fontSize: 10),
+                                      ),
                                     ),
                                   ),
                                   IconButton(

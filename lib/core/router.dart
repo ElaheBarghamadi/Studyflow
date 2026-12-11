@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/analytics/analytics_page.dart';
+import '../features/balance/balance_page.dart';
 import '../features/calendar/calendar_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/exams/exams_page.dart';
@@ -26,6 +27,7 @@ const List<_Tab> _tabs = [
   ('timer', '/timer', Icons.timer_outlined, TimerPage()),
   ('planner', '/planner', Icons.event_note_outlined, PlannerPage()),
   ('analytics', '/analytics', Icons.bar_chart_outlined, AnalyticsPage()),
+  ('balance', '/balance', Icons.donut_large_outlined, BalancePage()),
   ('subjects', '/subjects', Icons.menu_book_outlined, SubjectsPage()),
   ('exams', '/exams', Icons.quiz_outlined, ExamsPage()),
   ('notes', '/notes', Icons.sticky_note_2_outlined, NotesPage()),
@@ -42,6 +44,7 @@ const _destinations = [
   ('timer', Icons.timer_outlined, Icons.timer),
   ('planner', Icons.event_note_outlined, Icons.event_note),
   ('analytics', Icons.bar_chart_outlined, Icons.bar_chart),
+  ('balance', Icons.donut_large_outlined, Icons.donut_large),
   ('subjects', Icons.menu_book_outlined, Icons.menu_book),
   ('exams', Icons.quiz_outlined, Icons.quiz),
   ('notes', Icons.sticky_note_2_outlined, Icons.sticky_note_2),
