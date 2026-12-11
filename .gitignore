@@ -21,3 +21,4 @@ key.properties
 
 # One-shot CI helpers
 .ci/
+.ci/*.png

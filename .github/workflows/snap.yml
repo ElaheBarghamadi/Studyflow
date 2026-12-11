@@ -18,8 +18,14 @@ jobs:
           flutter test tool/snapshot_test.dart > .snap-log.txt 2>&1 || true
           tail -30 .snap-log.txt
           ls -la build/snaps || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: snaps
-          path: build/snaps
-          if-no-files-found: warn
+      - name: publish
+        run: |
+          git config user.name arena-agent
+          git config user.email arena-agent@users.noreply.github.com
+          mkdir -p .ci
+          [ -d build/snaps ] && cp build/snaps/*.png .ci/ 2>/dev/null || true
+          cp .snap-log.txt .ci/snap-log.txt
+          git add -f .ci/*.png .ci/snap-log.txt
+          git diff --cached --quiet || git commit -m "ci: snapshots"
+          git pull --rebase -q origin ${{ github.ref_name }} || true
+          git push -q origin HEAD:${{ github.ref_name }} || true
