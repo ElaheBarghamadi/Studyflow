@@ -1,23 +1,23 @@
 
 ::group::✅ Passing tests
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: stopwatch derives elapsed from timestamps and survives pause/resume
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: countdown finishes at target and remaining never goes negative
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: clock going backwards never yields negative elapsed
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro: long break after the 4th focus, then back to focus
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pomodoro breaks do not count as study time
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: starting an already running timer is a no-op
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: pausing a timer that is not running is a no-op
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
-✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms persian digits when asked
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate gregorian
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtDate jalali with persian digits
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween counts calendar days, not 24h spans
+✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween negative when the target is in the past
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween same day is zero regardless of the time
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: daysBetween survives a DST change (23-hour day)
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: toFaDigits only touches ASCII digits
@@ -36,7 +36,6 @@
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a note typed during a session is saved with the session
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: the note survives pause and resume
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: database creates and stores a subject
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -101,6 +100,7 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -205,173 +205,14 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: study time shows up in the dashboard, calendar and analytics
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding an exam opens the Jalali date picker
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: reminders are on by default and can be turned off
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: every look has a distinct palette and geometry
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout all nine tabs are reachable from the scrolling bar (failed)
-══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
-The following assertion was thrown during layout:
-A RenderFlex overflowed by 68 pixels on the right.
-
-The overflowing RenderFlex has an orientation of Axis.horizontal.
-The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
-black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
-Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
-RenderFlex to fit within the available space instead of being sized to their natural size.
-This is considered an error condition because it indicates that there is content that cannot be
-seen. If the content is legitimately bigger than the available space, consider clipping it with a
-ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
-like a ListView.
-The specific RenderFlex in question is: RenderFlex#6d1d7 DISPOSED OVERFLOWING:
-  needs compositing
-  creator: MultiChildRenderObjectElement#64e7b(DEFUNCT) ← MultiChildRenderObjectElement#a486b(DEFUNCT)
-    ← SingleChildRenderObjectElement#4f366(DEFUNCT) ← SingleChildRenderObjectElement#656e5(DEFUNCT) ←
-    StatelessElement#ac0c2(DEFUNCT) ← ConsumerStatefulElement#ac773(DEFUNCT) ←
-    SingleChildRenderObjectElement#7d96b(DEFUNCT) ← SingleChildRenderObjectElement#e3c8f(DEFUNCT) ←
-    StatefulElement#f903f(DEFUNCT) ← _NotificationElement<KeepAliveNotification>#a7f0f(DEFUNCT) ←
-    ParentDataElement<KeepAliveParentDataMixin>#d6d45(DEFUNCT) ← StatefulElement#8843d(DEFUNCT) ← ⋯
-  parentData: offset=Offset(0.0, 0.0); flex=null; fit=null (can use size)
-  constraints: BoxConstraints(0.0<=w<=326.0, 0.0<=h<=Infinity)
-  size: Size(326.0, 300.0)
-  direction: horizontal
-  mainAxisAlignment: start
-  mainAxisSize: max
-  crossAxisAlignment: center
-  textDirection: rtl
-  verticalDirection: down
-  spacing: 0.0
-◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
-════════════════════════════════════════════════════════════════════════════════════════════════════
-══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
-The following assertion was thrown:
-Looking up a deactivated widget's ancestor is unsafe.
-At this point the state of the widget's element tree is no longer stable.
-To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
-calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
-
-When the exception was thrown, this was the stack:
-#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
-#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
-#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
-#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
-#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
-#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
-#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
-#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2938:68)
-#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1267:63)
-#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
-#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
-#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
-#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
-<asynchronous suspension>
-(elided 6 frames from dart:async and package:stack_trace)
-
-This exception was caught while trying to describe the user-relevant code of another error.
-════════════════════════════════════════════════════════════════════════════════════════════════════
-══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
-The following assertion was thrown:
-Looking up a deactivated widget's ancestor is unsafe.
-At this point the state of the widget's element tree is no longer stable.
-To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
-calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
-
-When the exception was thrown, this was the stack:
-#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5067:9)
-#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5081:6)
-#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5192:12)
-#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4292:13)
-#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4211:12)
-#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4190:21)
-#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1301:31)
-#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2934:45)
-#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1304:14)
-#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1134:14)
-#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1031:13)
-#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
-#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1729:28)
-<asynchronous suspension>
-(elided 6 frames from dart:async and package:stack_trace)
-
-This exception was caught while trying to describe the user-relevant code of another error.
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: all nine tabs are reachable from the scrolling bar
-
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: picking a glass look repaints the app with its palette (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: true
-  Actual: <false>
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart:186:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/theme_test.dart line 186
-The test description was:
-  picking a glass look repaints the app with its palette
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: picking a glass look repaints the app with its palette
-
-::endgroup::
-::group::❌ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout no screen overflows at phone width (failed)
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: null
-  Actual: FlutterError:<A RenderFlex overflowed by 68 pixels on the right.>
-timer overflowed
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:277:9)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart line 277
-The test description was:
-  no screen overflows at phone width
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: no screen overflows at phone width
-
-::endgroup::
-::group::✅ Passing tests
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:288:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: picking a glass look repaints the app with its palette
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout all nine tabs are reachable from the scrolling bar
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout no screen overflows at phone width
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -410,25 +251,6 @@ Here is the stacktrace from when the database was opened a second time:
 This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: invalid backup throws FormatException and writes nothing
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a malformed row anywhere leaves the database untouched
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:302:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: importing replaces rows with the same id
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: large weekly goal values are stored as-is (no overflow / truncation)
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a full restore removes rows the backup does not contain
@@ -471,6 +293,7 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: the backup file name is dated and unambiguous
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a session keeps the note it was saved with
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a study log entry keeps its text, minutes and day
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: log entries survive a backup round trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -506,44 +329,8 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:315:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:329:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian Nowruz maps to 1 Farvardin
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian the day before Nowruz is the last day of Esfand
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian handles 31-day and 30-day months
@@ -555,63 +342,10 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addDays walks across month and year boundaries
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addMonths clamps the day to the shorter month
 ✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic monthStart and dayOfYear
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:345:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:360:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
-WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
-Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
-Here is the stacktrace from when the database was opened a second time:
-#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
-#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
-#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
-#3      new _$AppDatabase (package:studyflow/data/database.g.dart:3567:36)
-#4      new AppDatabase (package:studyflow/data/database.dart:157:9)
-#5      pumpApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:21:14)
-#6      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:371:11)
-#7      main.test.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/app_test.dart:23:17)
-#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
-<asynchronous suspension>
-#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#10     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-This warning will only appear on debug builds.
 ::endgroup::
 
-::error::86 tests passed, 3 failed.
+🎉 89 tests passed.
