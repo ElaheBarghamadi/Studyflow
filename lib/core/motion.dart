@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'design.dart';
@@ -39,63 +41,55 @@ class NReveal extends StatefulWidget {
   State<NReveal> createState() => _NRevealState();
 }
 
-class _NRevealState extends State<NReveal> {
-  bool _shown = false;
+class _NRevealState extends State<NReveal>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: kEnter,
+  );
+  Timer? _timer;
+  bool _armed = false;
 
   @override
-  void initState() {
-    super.initState();
-    if (!widget.enabled) {
-      _shown = true;
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_armed) return;
+    _armed = true;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (!widget.enabled || reduce) {
+      _c.value = 1;
       return;
     }
-    // One frame later, so the first paint has the "before" state.
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (widget.delay > Duration.zero) {
-        await Future<void>.delayed(widget.delay);
-      }
-      if (mounted) setState(() => _shown = true);
+    _timer = Timer(widget.delay, () {
+      if (mounted) _c.forward();
     });
   }
 
   @override
+  void dispose() {
+    _timer?.cancel();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (reduce || !widget.enabled) return widget.child;
-    final curved = CurvedAnimation(
-      parent: _Always(_shown ? 1 : 0),
-      curve: Curves.easeOutCubic,
-    );
     return AnimatedBuilder(
-      animation: curved,
-      builder: (_, child) => Opacity(
-        opacity: curved.value,
-        child: Transform.translate(
-          offset: Offset(0, (1 - curved.value) * widget.offset),
-          child: child,
-        ),
-      ),
+      animation: _c,
+      builder: (context, child) {
+        // Plain deceleration: a hair of overshoot on text reads as wobble.
+        final t = Curves.easeOutCubic.transform(_c.value);
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, (1 - t) * widget.offset),
+            child: child,
+          ),
+        );
+      },
       child: widget.child,
     );
   }
-}
-
-/// A 0/1 "animation" driven by a bool, so [AnimatedBuilder] can interpolate a
-/// single step without an AnimationController per row.
-class _Always extends Animation<double> {
-  _Always(this.value);
-  @override
-  final double value;
-  @override
-  void addListener(VoidCallback listener) {}
-  @override
-  void removeListener(VoidCallback listener) {}
-  @override
-  void addStatusListener(AnimationStatusListener listener) {}
-  @override
-  void removeStatusListener(AnimationStatusListener listener) {}
-  @override
-  AnimationStatus get status => AnimationStatus.completed;
 }
 
 /// Squashes on press: scales to [pressedScale] and back with a springy curve.

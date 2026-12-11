@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/backup.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
+import '../../core/motion.dart';
 import '../../core/notifier.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
@@ -591,21 +592,38 @@ class _StyleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final sw = style.swatch; // [background, card, accent]
     final glass = style.isGlass;
-    return GestureDetector(
+    // PressScale + a livelier selected state: picking a look now visibly
+    // "lifts" it off the shelf instead of just moving a border.
+    return PressScale(
       onTap: onTap,
-      child: SizedBox(
+      child: AnimatedScale(
+        scale: active ? 1.0 : 0.97,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutBack,
+        child: SizedBox(
         width: 96,
         child: Column(
           children: [
             AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
+                color: active ? N.ink.withValues(alpha: 0.20) : null,
                 border: Border.all(
-                  color: active ? N.ink : Colors.transparent,
+                  color: active ? N.glow : Colors.transparent,
                   width: 2.5,
                 ),
+                boxShadow: active
+                    ? [
+                        BoxShadow(
+                          color: N.glow.withValues(alpha: 0.28),
+                          blurRadius: 18,
+                          spreadRadius: -2,
+                        ),
+                      ]
+                    : null,
               ),
               child: Container(
                 height: 108,
@@ -725,13 +743,19 @@ class _StyleCard extends StatelessWidget {
                 color: active ? N.ink : N.muted,
               ),
             ),
-            if (active)
-              Padding(
-                padding: const EdgeInsets.only(top: 3),
-                child: Icon(Icons.check_circle, size: 13, color: N.ink),
-              ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              child: active
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Icon(Icons.check_circle, size: 13, color: N.glow),
+                    )
+                  : const SizedBox(width: 13, height: 13),
+            ),
           ],
         ),
+      ),
       ),
     );
   }
