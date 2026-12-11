@@ -40,6 +40,10 @@ lib/core/strings.dart:334:16: Context: While analyzing:
 .
 
 ::endgroup::
+lib/core/balance.dart:8:1: Error: The library directive must appear before all other directives.
+Try moving the library directive before any other directives.
+library;
+^^^^^^^
 ::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart (failed)
 Error: The Dart compiler exited unexpectedly.
 package:flutter_tools/src/base/common.dart 36:3  throwToolExit
@@ -67,10 +71,6 @@ dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps mode and countdown target
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: toIdle keeps the chosen subject
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_engine_test.dart: idle targets: stopwatch has none, countdown defaults to 25 min
-lib/core/balance.dart:8:1: Error: The library directive must appear before all other directives.
-Try moving the library directive before any other directives.
-library;
-^^^^^^^
 lib/core/providers.dart:195:48: Error: Method not found: 'buildBalance'.
   return repo.watchBalanceRows().map((rows) => buildBalance(rows: rows));
                                                ^^^^^^^^^^^^

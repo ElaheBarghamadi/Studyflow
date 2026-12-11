@@ -5,4 +5,4 @@ line 8, column 1 of lib/core/balance.dart: The library directive must appear bef
 8 │ library;
   │ ^^^^^^^
   ╵
-Formatted 44 files (0 changed) in 0.19 seconds.
+Formatted 44 files (0 changed) in 0.18 seconds.
