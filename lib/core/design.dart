@@ -1004,11 +1004,12 @@ class _GrainPainter extends CustomPainter {
       TileMode.repeated,
       Matrix4.identity().storage,
     );
+    // Kept below 8% so it reads as "smooth surface", never as visible texture.
     canvas.drawRect(
       Offset.zero & size,
       Paint()
         ..shader = shader
-        ..color = Colors.white.withValues(alpha: 0.055),
+        ..color = Colors.white.withValues(alpha: 0.07),
     );
   }
 
