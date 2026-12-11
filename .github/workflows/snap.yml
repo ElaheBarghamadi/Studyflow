@@ -23,9 +23,9 @@ jobs:
           git config user.name arena-agent
           git config user.email arena-agent@users.noreply.github.com
           mkdir -p .ci
-          [ -d build/snaps ] && cp build/snaps/*.png .ci/ 2>/dev/null || true
-          cp .snap-log.txt .ci/snap-log.txt
-          git add -f .ci/*.png .ci/snap-log.txt
+          if [ -d build/snaps ]; then cp build/snaps/*.png .ci/ || true; fi
+          cp .snap-log.txt .ci/snap-log.txt || echo "(no test log)" > .ci/snap-log.txt
+          git add -A -f .ci || true
           git diff --cached --quiet || git commit -m "ci: snapshots"
           # The fmt workflow pushes to this branch at the same time; retry.
           for i in 1 2 3 4 5; do
