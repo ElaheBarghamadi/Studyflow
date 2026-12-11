@@ -50,6 +50,13 @@ jobs:
       - run: flutter build apk --release --target-platform android-arm64 --split-per-abi --split-debug-info=build/symbols > .ci/build.txt 2>&1; echo "exit=$?" >> .ci/build.txt
       - run: tail -30 .ci/build.txt
       - run: grep -q "exit=0" .ci/build.txt
+      - name: Report a failed build
+        if: failure()
+        run: |
+          git add -f .ci/build.txt || true
+          git -c user.name=arena-agent -c user.email=arena-agent@users.noreply.github.com \
+              commit -q -m "ci: android build log" || true
+          git push -q origin HEAD:${{ github.ref_name }} || true
       - run: du -h build/app/outputs/flutter-apk/*.apk
       # Compressed, so the download is not inflated by the raw (stored) zip.
       - run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk studyflow-release.apk && ls -la studyflow-release.apk
