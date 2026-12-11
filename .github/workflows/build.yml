@@ -36,7 +36,11 @@ jobs:
             git rebase origin/${{ github.ref_name }} >/dev/null 2>&1 || git rebase --abort || true
             git push -q origin HEAD:${{ github.ref_name }} && break || sleep 8
           done
-      - run: flutter analyze --no-fatal-infos
+      - name: Analyze
+        run: |
+          mkdir -p .ci
+          flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || { cat .ci/analyze.txt; exit 1; }
+          tail -2 .ci/analyze.txt
       - name: Test
         run: |
           mkdir -p .ci
