@@ -62,7 +62,7 @@ What the download is actually made of (`design/apk-size.txt`, produced by
 | `libflutter.so` (Flutter engine, arm64) | 10.8 MB |
 | `libapp.so` (our Dart code, AOT) | 5.4 MB |
 | `libsqlite3.so` (drift) | 1.5 MB |
-| Vazirmatn, 7 weights | 0.5 MB |
+| Vazirmatn, 3 weights | 0.5 MB |
 | `classes.dex` + resources + icons + splash | 0.6 MB |
 
 None of the native libraries are compressed inside the APK (Android loads them
@@ -119,8 +119,16 @@ flutter test
 
 * Elapsed time in the timer always comes from timestamps, so it survives
   backgrounding, app kills and restarts (state is persisted in `timer_snapshots`).
-* Backup/restore goes through the clipboard as JSON, so it needs no file picker.
-  Restores decode and validate everything before writing, inside one transaction.
+* Backup writes `studyflow-backup-YYYYMMDD-HHMM.json` into
+  `<documents>/StudyFlow Backups` and opens the share sheet so the file can be
+  moved off the phone. Restore opens a file picker, shows what the file contains
+  (per-table counts) and offers *merge* or *replace*; everything is decoded and
+  validated before a single row is written, inside one transaction.
+* Notifications ask Android 13+ for `POST_NOTIFICATIONS` the first time the app
+  opens (and again from Settings if it was refused), then report the real OS
+  state instead of a guessed one. Windows toasts work without a prompt.
+* The timer has a note box that is editable before, during and after a session;
+  the text is saved with the session row.
 * `dailyGoal`, `locale` and `dark` are stored in the `app_settings` table and are
   included in backups.
 * CI (`.github/workflows/build.yml`) runs format check, analyze and tests before
