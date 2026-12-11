@@ -222,7 +222,8 @@ class DashboardPage extends ConsumerWidget {
                               height: 26,
                               decoration: BoxDecoration(
                                 color: N.white,
-                                border: Border.all(color: N.borderColor, width: N.border),
+                                border: Border.all(
+                                    color: N.borderColor, width: N.border),
                                 borderRadius: BorderRadius.circular(7),
                               ),
                             ),
@@ -282,7 +283,8 @@ class DashboardPage extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: N.white,
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: N.borderColor, width: N.border),
+                          border:
+                              Border.all(color: N.borderColor, width: N.border),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -293,7 +295,9 @@ class DashboardPage extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 color: Color(x.colorValue),
                                 shape: BoxShape.circle,
-                                border: Border.all(color: N.borderColor, width: N.isGlass ? 1 : 1.5),
+                                border: Border.all(
+                                    color: N.borderColor,
+                                    width: N.isGlass ? 1 : 1.5),
                               ),
                             ),
                             const SizedBox(width: 8),

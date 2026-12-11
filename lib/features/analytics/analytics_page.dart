@@ -623,7 +623,8 @@ class _DailyBars extends StatelessWidget {
                     toY: values[i],
                     width: barWidth,
                     color: dateKey(stats.days[i]) == todayKey ? N.pink : N.lime,
-                    borderSide: BorderSide(color: N.borderColor, width: N.border),
+                    borderSide:
+                        BorderSide(color: N.borderColor, width: N.border),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(3),
                       topRight: Radius.circular(3),
@@ -789,7 +790,8 @@ class _WeekdayBreakdown extends StatelessWidget {
                         height: 16,
                         decoration: BoxDecoration(
                           color: N.paperAlt,
-                          border: Border.all(color: N.borderColor, width: N.isGlass ? 1 : 1.5),
+                          border: Border.all(
+                              color: N.borderColor, width: N.isGlass ? 1 : 1.5),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: FractionallySizedBox(
@@ -799,7 +801,9 @@ class _WeekdayBreakdown extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: i == best ? N.pink : N.lime,
                               border: Border(
-                                left: BorderSide(color: N.borderColor, width: N.isGlass ? 1 : 1.5),
+                                left: BorderSide(
+                                    color: N.borderColor,
+                                    width: N.isGlass ? 1 : 1.5),
                               ),
                             ),
                           ),
@@ -976,7 +980,8 @@ class _SubjectShare extends StatelessWidget {
                               : colorOf(entries[i].key)),
                       radius: 28,
                       showTitle: false,
-                      borderSide: BorderSide(color: N.borderColor, width: N.border),
+                      borderSide:
+                          BorderSide(color: N.borderColor, width: N.border),
                     ),
                 ],
               ),
@@ -1001,7 +1006,9 @@ class _SubjectShare extends StatelessWidget {
                                 : (colorOf(entries[i].key) == N.paperAlt
                                     ? _palette[i % _palette.length]
                                     : colorOf(entries[i].key)),
-                            border: Border.all(color: N.borderColor, width: N.isGlass ? 1 : 1.5),
+                            border: Border.all(
+                                color: N.borderColor,
+                                width: N.isGlass ? 1 : 1.5),
                             borderRadius: BorderRadius.circular(3),
                           ),
                         ),

@@ -122,7 +122,8 @@ class _JalaliDatePickerState extends ConsumerState<JalaliDatePicker> {
                           decoration: BoxDecoration(
                             color: N.white,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: N.borderColor, width: N.border),
+                            border: Border.all(
+                                color: N.borderColor, width: N.border),
                           ),
                           child: Icon(Icons.close, size: 18, color: N.ink),
                         ),
@@ -188,7 +189,8 @@ class _JalaliDatePickerState extends ConsumerState<JalaliDatePicker> {
                             decoration: BoxDecoration(
                               color: N.white,
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: N.borderColor, width: N.border),
+                              border: Border.all(
+                                  color: N.borderColor, width: N.border),
                             ),
                             child: Text(
                               s.t(key),

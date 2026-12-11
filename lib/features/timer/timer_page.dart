@@ -273,7 +273,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
                           decoration: BoxDecoration(
                             color: st.targetMs == m * 60000 ? N.lime : N.white,
                             borderRadius: BorderRadius.circular(N.radiusSmall),
-                            border: Border.all(color: N.borderColor, width: N.border),
+                            border: Border.all(
+                                color: N.borderColor, width: N.border),
                             boxShadow: st.targetMs == m * 60000
                                 ? N.shadow(const Offset(3, 3))
                                 : null,
@@ -661,7 +662,8 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
     setState(() => _to = TimeOfDay(hour: end.hour, minute: end.minute));
   }
 
-  Future<void> _pick(TimeOfDay current, ValueChanged<TimeOfDay> onPicked) async {
+  Future<void> _pick(
+      TimeOfDay current, ValueChanged<TimeOfDay> onPicked) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: current,
@@ -775,7 +777,8 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
                 }
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
                 decoration: BoxDecoration(
                   color: N.cream,
                   borderRadius: BorderRadius.circular(N.radiusSmall),

@@ -197,17 +197,16 @@ class NPalette {
 
   /// The palette of a given style. The four glass styles are dark by design;
   /// `classic` follows the light/dark switch.
-  static NPalette forStyle(NStyle style, {Brightness brightness = Brightness.light}) =>
+  static NPalette forStyle(NStyle style,
+          {Brightness brightness = Brightness.light}) =>
       switch (style) {
-        NStyle.classic =>
-          brightness == Brightness.dark ? dark : light,
+        NStyle.classic => brightness == Brightness.dark ? dark : light,
         NStyle.glassLime => _glassLime,
         NStyle.glassPeach => _glassPeach,
         NStyle.glassIce => _glassIce,
         NStyle.glassEmerald => _glassEmerald,
       };
 }
-
 
 /// The five looks the app ships with. `classic` is the original neo-brutalist
 /// theme; the four glass ones share a layout and differ only in their colour
@@ -246,11 +245,31 @@ enum NStyle {
 
   /// Swatches for the picker: background, card, accent.
   List<Color> get swatch => switch (this) {
-        NStyle.classic => const [Color(0xFFF3EEE1), Color(0xFFFFFFFF), Color(0xFFD9F94A)],
-        NStyle.glassLime => const [Color(0xFF14161A), Color(0xFF23262B), Color(0xFFD9F94A)],
-        NStyle.glassPeach => const [Color(0xFF2A1226), Color(0xFF3C1F30), Color(0xFFFF8F7A)],
-        NStyle.glassIce => const [Color(0xFF0E1726), Color(0xFF17446B), Color(0xFF7FD3FF)],
-        NStyle.glassEmerald => const [Color(0xFF0C1A16), Color(0xFF0A332A), Color(0xFFE8C56A)],
+        NStyle.classic => const [
+            Color(0xFFF3EEE1),
+            Color(0xFFFFFFFF),
+            Color(0xFFD9F94A)
+          ],
+        NStyle.glassLime => const [
+            Color(0xFF14161A),
+            Color(0xFF23262B),
+            Color(0xFFD9F94A)
+          ],
+        NStyle.glassPeach => const [
+            Color(0xFF2A1226),
+            Color(0xFF3C1F30),
+            Color(0xFFFF8F7A)
+          ],
+        NStyle.glassIce => const [
+            Color(0xFF0E1726),
+            Color(0xFF17446B),
+            Color(0xFF7FD3FF)
+          ],
+        NStyle.glassEmerald => const [
+            Color(0xFF0C1A16),
+            Color(0xFF0A332A),
+            Color(0xFFE8C56A)
+          ],
       };
 }
 
@@ -916,18 +935,17 @@ class _AuroraPainter extends CustomPainter {
     }
 
     // Top-right and bottom-left, mirroring the mockups.
-    blob(Offset(size.width * 0.92, -size.height * 0.02),
-        size.width * 0.85, palette.lime, 0.22);
-    blob(Offset(size.width * 0.05, size.height * 0.18),
-        size.width * 0.62, palette.auroraA, 0.55);
-    blob(Offset(size.width * 0.15, size.height * 0.96),
-        size.width * 0.80, palette.auroraB, 0.45);
-    blob(Offset(size.width * 0.95, size.height * 0.72),
-        size.width * 0.55, palette.pink, 0.12);
+    blob(Offset(size.width * 0.92, -size.height * 0.02), size.width * 0.85,
+        palette.lime, 0.22);
+    blob(Offset(size.width * 0.05, size.height * 0.18), size.width * 0.62,
+        palette.auroraA, 0.55);
+    blob(Offset(size.width * 0.15, size.height * 0.96), size.width * 0.80,
+        palette.auroraB, 0.45);
+    blob(Offset(size.width * 0.95, size.height * 0.72), size.width * 0.55,
+        palette.pink, 0.12);
   }
 
   @override
   bool shouldRepaint(covariant _AuroraPainter old) =>
-      old.palette.paper != palette.paper ||
-      old.palette.lime != palette.lime;
+      old.palette.paper != palette.paper || old.palette.lime != palette.lime;
 }

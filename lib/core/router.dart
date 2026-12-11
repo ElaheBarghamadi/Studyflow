@@ -201,27 +201,27 @@ class _BottomBarState extends State<_BottomBar> {
         child: _GlassSurface(
           radius: N.radius + 4,
           child: Padding(
-          padding: const EdgeInsets.all(_pad),
-          child: SingleChildScrollView(
-            controller: _controller,
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final d in _destinations)
-                  SizedBox(
-                    width: _itemWidth,
-                    child: _NavItem(
-                      label: widget.s.t(d.$1),
-                      icon: activeKey == d.$1 ? d.$3 : d.$2,
-                      active: activeKey == d.$1,
-                      onTap: () => widget.onSelect(
-                        _tabs.firstWhere((t) => t.$1 == d.$1).$2,
+            padding: const EdgeInsets.all(_pad),
+            child: SingleChildScrollView(
+              controller: _controller,
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final d in _destinations)
+                    SizedBox(
+                      width: _itemWidth,
+                      child: _NavItem(
+                        label: widget.s.t(d.$1),
+                        icon: activeKey == d.$1 ? d.$3 : d.$2,
+                        active: activeKey == d.$1,
+                        onTap: () => widget.onSelect(
+                          _tabs.firstWhere((t) => t.$1 == d.$1).$2,
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
           ),
         ),
       ),
