@@ -36,6 +36,7 @@
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a note typed during a session is saved with the session
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: the note survives pause and resume
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a forgotten session can be written with an explicit time window
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: database creates and stores a subject
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: boot applies persisted settings
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
@@ -101,7 +102,6 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: starts on the dashboard in RTL
 ✅ /home/runner/work/Studyflow/Studyflow/test/smoke_test.dart: subjects stream reacts to new rows
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -198,32 +198,32 @@ Here is the stacktrace from when the database was opened a second time:
 #25     Invoker._onRun.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/invoker.dart:457:21)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the dark palette is not just a dimmed light one
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: every destination is reachable from the side rail
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the calendar opens on the current Jalali month
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: moving the calendar back a month keeps the grid consistent
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: analytics can switch ranges without errors
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the dark palette is not just a dimmed light one
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: study time shows up in the dashboard, calendar and analytics
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding an exam opens the Jalali date picker
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout all nine tabs are reachable from the scrolling bar
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: reminders are on by default and can be turned off
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: every look has a distinct palette and geometry
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: picking a glass look repaints the app with its palette
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout all nine tabs are reachable from the scrolling bar
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassLime lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout no screen overflows at phone width
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassPeach lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassLime lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassIce lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassEmerald lays out on a phone without overflow
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassPeach lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassIce lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassEmerald lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: export then import restores data into a fresh database
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
@@ -302,9 +302,20 @@ Here is the stacktrace from when the database was opened a second time:
 <asynchronous suspension>
 This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a backup can be inspected before restoring it
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian Nowruz maps to 1 Farvardin
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: the backup file name is dated and unambiguous
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian the day before Nowruz is the last day of Esfand
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian handles 31-day and 30-day months
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a session keeps the note it was saved with
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian round-trips every day of a leap and a common year
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: a study log entry keeps its text, minutes and day
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years first six months are 31 days, next five 30
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years Esfand has 30 days in a leap year only
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years year lengths match the month lengths
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: weekday starts on Saturday
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addDays walks across month and year boundaries
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addMonths clamps the day to the shorter month
+✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic monthStart and dayOfYear
 ✅ /home/runner/work/Studyflow/Studyflow/test/backup_test.dart: log entries survive a backup round trip
 WARNING (drift): It looks like you've created the database class AppDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
 Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
@@ -340,28 +351,184 @@ Here is the stacktrace from when the database was opened a second time:
 #8      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
 <asynchronous suspension>
 This warning will only appear on debug builds.
-test/_snap_test.dart:46:18: Error: Undefined name 'routerProvider'.
-  container.read(routerProvider).go(route);
-                 ^^^^^^^^^^^^^^
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian Nowruz maps to 1 Farvardin
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian the day before Nowruz is the last day of Esfand
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian handles 31-day and 30-day months
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: JDate.fromGregorian round-trips every day of a leap and a common year
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years first six months are 31 days, next five 30
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years Esfand has 30 days in a leap year only
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: lengths and leap years year lengths match the month lengths
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: weekday starts on Saturday
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addDays walks across month and year boundaries
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic addMonths clamps the day to the shorter month
-✅ /home/runner/work/Studyflow/Studyflow/test/jalali_test.dart: arithmetic monthStart and dayOfYear
 ::endgroup::
-::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart (failed)
-Failed to load "/home/runner/work/Studyflow/Studyflow/test/_snap_test.dart":
-Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: test/_snap_test.dart:46:18: Error: Undefined name 'routerProvider'.
-  container.read(routerProvider).go(route);
-                 ^^^^^^^^^^^^^^
-.
+::group::❌ /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: snap glassLime dashboard (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+::endgroup::
+::group::❌ /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: snap glassLime timer (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassLime timer
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassLime timer
+
+::endgroup::
+::group::❌ /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: snap glassIce dashboard (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassIce dashboard
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassIce dashboard
+
+::endgroup::
+::group::❌ /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: snap glassIce timer (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassIce timer
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassIce timer
 
 ::endgroup::
 
-::error::94 tests passed, 1 failed.
+::error::94 tests passed, 4 failed.

@@ -1,14 +1,181 @@
 
-test/_snap_test.dart:46:18: Error: Undefined name 'routerProvider'.
-  container.read(routerProvider).go(route);
-                 ^^^^^^^^^^^^^^
-::group::❌ loading /home/runner/work/Studyflow/Studyflow/test/_snap_test.dart (failed)
-Failed to load "/home/runner/work/Studyflow/Studyflow/test/_snap_test.dart":
-Compilation failed for testPath=/home/runner/work/Studyflow/Studyflow/test/_snap_test.dart: test/_snap_test.dart:46:18: Error: Undefined name 'routerProvider'.
-  container.read(routerProvider).go(route);
-                 ^^^^^^^^^^^^^^
-.
+::group::❌ snap glassLime dashboard (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+::endgroup::
+::group::❌ snap glassLime timer (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassLime timer
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassLime timer
+
+::endgroup::
+::group::❌ snap glassIce dashboard (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassIce dashboard
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassIce dashboard
+
+::endgroup::
+::group::❌ snap glassIce timer (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+Guarded function conflict.
+You must use "await" with all Future-returning test APIs.
+The guarded method "pumpWidget" from class WidgetTester was called from
+file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart on line 65.
+Then, the "pump" method from class AutomatedTestWidgetsFlutterBinding was called from
+package:flutter_test/src/binding.dart on line 1962.
+The first method (WidgetTester.pumpWidget) had not yet finished executing at the time that the
+second method (AutomatedTestWidgetsFlutterBinding.pump) was called. Since both are guarded, and the
+second was not a nested call inside the first, the first must complete its execution before the
+second can be called. Typically, this is achieved by putting an "await" statement in front of the
+call to the first.
+
+When the first method (WidgetTester.pumpWidget) was called, this was the stack:
+#0      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:72:42)
+#1      WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#2      tearDownApp (file:///home/runner/work/Studyflow/Studyflow/test/helpers.dart:65:16)
+#3      _shoot (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:62:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///home/runner/work/Studyflow/Studyflow/test/_snap_test.dart:73:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+When the exception was thrown, this was the stack:
+#0      TestAsyncUtils.guardSync (package:flutter_test/src/test_async_utils.dart:312:5)
+#1      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:66:5)
+#2      AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1962:11)
+#5      TestWidgetsFlutterBinding._runTest (package:flutter_test/src/binding.dart:1942:10)
+#6      AutomatedTestWidgetsFlutterBinding.runTest.<anonymous closure> (package:flutter_test/src/binding.dart:2598:24)
+#7      FakeAsync.run.<anonymous closure>.<anonymous closure> (package:fake_async/fake_async.dart:182:47)
+#10     withClock (package:clock/src/default.dart:52:10)
+#11     FakeAsync.run.<anonymous closure> (package:fake_async/fake_async.dart:182:15)
+#14     FakeAsync.run (package:fake_async/fake_async.dart:181:52)
+#15     AutomatedTestWidgetsFlutterBinding.runTest (package:flutter_test/src/binding.dart:2595:15)
+#16     testWidgets.<anonymous closure> (package:flutter_test/src/widget_tester.dart:184:24)
+#17     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#18     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#19     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+(elided 5 frames from dart:async)
+
+The test description was:
+  snap glassIce timer
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: snap glassIce timer
 
 ::endgroup::
 
-::error::0 tests passed, 1 failed.
+::error::0 tests passed, 4 failed.
