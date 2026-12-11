@@ -55,6 +55,12 @@ jobs:
           mkdir -p .ci
           flutter test > .ci/test.txt 2>&1 || { tail -80 .ci/test.txt; exit 1; }
           tail -3 .ci/test.txt
+      # The job log is not always reachable from outside, so every failing test
+      # is lifted into an annotation: name plus the expected/actual lines.
+      - name: Report test failures
+        if: failure()
+        run: |
+          awk '/\[E\]$/{p=1} p{print} /^$/{if(p){p=0; print "----"}}' .ci/test.txt             | head -c 20000 | grep -E '\[E\]|Expected|Actual|Which|Error|----'             | while IFS= read -r line; do echo "::error title=Test::$line"; done
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
