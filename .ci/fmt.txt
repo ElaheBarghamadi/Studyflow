@@ -1,2 +1,1 @@
-Formatted test/backup_test.dart
-Formatted 39 files (1 changed) in 0.20 seconds.
+Formatted 39 files (0 changed) in 0.20 seconds.
