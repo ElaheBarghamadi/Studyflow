@@ -102,6 +102,36 @@ symbols into a build artifact instead of the download.
 `tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
 بیلد تولید می‌کند.
 
+## Looks (themes)
+
+Five looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
+choice is stored in `app_settings` (`style`) and therefore survives a restart,
+an update and a backup restore.
+
+| id | name | what it is |
+|----|------|------------|
+| `classic` | کلاسیک | the original neo-brutalist theme (light/dark/system switch still applies) |
+| `glassLime` | شیشه‌ای لیمویی | charcoal ground, acid-lime aurora |
+| `glassPeach` | شیشه‌ای هلویی | plum ground, coral and apricot light |
+| `glassIce` | شیشه‌ای یخی | slate navy, cyan light |
+| `glassEmerald` | شیشه‌ای زمردی | forest ground, mint and gold |
+
+A glass look is not a colour swap: [N] resolves a different palette *and*
+different geometry (1px hairline edges instead of 3px ink strokes, 24px radii,
+blurred shadows instead of hard offset blocks), neutral cards become frosted
+`BackdropFilter` panes, and every screen gets an aurora gradient painted behind
+it once (`_GlassBackdrop`). Screens keep their accent cards, so the hierarchy of
+each page survives the switch. The mockups behind the four tints are in
+`design/glass-*.png`.
+
+## Updating an installed build
+
+The APK is signed with a keystore that the Android job keeps in the Actions
+cache (`tool/apply_signing.py` wires it into the generated Gradle project). The
+certificate is therefore stable across builds, so a newer APK **updates** the
+installed app - no uninstall, no lost data. The database itself migrates in
+place (`schemaVersion` 2 adds the study log).
+
 ## Development
 
 The platform folders (`android/`, `windows/`) are generated, and the drift code
@@ -129,6 +159,10 @@ flutter test
   state instead of a guessed one. Windows toasts work without a prompt.
 * The timer has a note box that is editable before, during and after a session;
   the text is saved with the session row.
+* **Forgot the timer?** The timer page has an "add study manually" card: pick the
+  day, a start and an end time (plus a 30/60/90/120 min preset) and a subject,
+  and it writes a normal session row (`mode: manual`) that counts everywhere -
+  calendar, charts, goals.
 * **Study log** (`/log`): one card per study block with the text, the minutes,
   the subject and any files — pictures of a page, a scanned handout, a
   screenshot. Files are copied into `<documents>/StudyFlow Attachments`, are
