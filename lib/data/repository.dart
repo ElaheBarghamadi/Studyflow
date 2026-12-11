@@ -236,19 +236,16 @@ class Repo {
     await db.transaction(() async {
       if (!merge) {
         // Children before parents, and no WHERE clause: a restore must not
-        // leave rows behind that the backup does not contain.
-        for (final t in [
-          db.studySessions,
-          db.topics,
-          db.exams,
-          db.tasks,
-          db.notes,
-          db.goals,
-          db.subjects,
-          db.appSettings,
-        ]) {
-          await db.delete(t).go();
-        }
+        // leave rows behind that the backup does not contain. Written out
+        // table by table because each `delete` is typed to its own table.
+        await db.delete(db.studySessions).go();
+        await db.delete(db.topics).go();
+        await db.delete(db.exams).go();
+        await db.delete(db.tasks).go();
+        await db.delete(db.notes).go();
+        await db.delete(db.goals).go();
+        await db.delete(db.subjects).go();
+        await db.delete(db.appSettings).go();
       }
       for (final r in subjects) {
         await db.into(db.subjects).insertOnConflictUpdate(r);

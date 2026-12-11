@@ -439,6 +439,31 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                   ],
                 ),
 
+                // ---- goals ----
+                group(
+                  title: s.t('goal'),
+                  children: [
+                    goalRow(
+                      title: s.t('dailyGoal'),
+                      value: goal,
+                      color: N.lime,
+                      onSaved: (v) async {
+                        ref.read(dailyGoalProvider.notifier).state = v;
+                        await repo.setSetting('dailyGoal', '$v');
+                      },
+                    ),
+                    goalRow(
+                      title: s.t('monthlyGoal'),
+                      value: monthGoal,
+                      color: N.pink,
+                      onSaved: (v) async {
+                        ref.read(monthlyGoalProvider.notifier).state = v;
+                        await repo.setSetting('monthlyGoal', '$v');
+                      },
+                    ),
+                  ],
+                ),
+
                 // ---- backup ----
                 group(
                   title: s.t('backup'),

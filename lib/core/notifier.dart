@@ -89,7 +89,8 @@ class NotifierService {
       if (Platform.isAndroid) {
         final android = _plugin.resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>();
-        return await android?.openAppNotificationSettings() ?? false;
+        final opened = await android?.openAppNotificationSettings();
+        return opened ?? false;
       }
     } catch (_) {}
     return false;
