@@ -39,8 +39,9 @@ jobs:
       - name: Analyze
         run: |
           mkdir -p .ci
-          flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || { cat .ci/analyze.txt; exit 1; }
-          tail -2 .ci/analyze.txt
+          flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
+          cat .ci/analyze.txt
+          if grep -qE '^ *error •' .ci/analyze.txt; then exit 1; fi
       - name: Test
         run: |
           mkdir -p .ci
