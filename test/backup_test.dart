@@ -213,4 +213,53 @@ void main() {
     expect(rows.map((x) => x.note), contains(null));
     await r.db.close();
   });
+
+  test('a study log entry keeps its text, minutes and day', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    final day = DateTime(2026, 4, 12);
+    final id = await r.addLog(
+      date: day,
+      title: 'حل تمرین فصل ۴',
+      body: 'تمرین ۱ تا ۱۲',
+      minutes: 55,
+    );
+    await r.updateLog(
+      id,
+      title: 'حل تمرین فصل ۴',
+      body: 'تمرین ۱ تا ۱۸',
+      minutes: 70,
+    );
+    final rows = await r.watchLogsOn(day).first;
+    expect(rows, hasLength(1));
+    expect(rows.single.minutes, 70);
+    expect(rows.single.body, 'تمرین ۱ تا ۱۸');
+    // Another day sees nothing.
+    expect(await r.watchLogsOn(day.add(const Duration(days: 1))).first,
+        isEmpty);
+    await r.db.close();
+  });
+
+  test('log entries survive a backup round trip', () async {
+    final a = Repo(AppDatabase(NativeDatabase.memory()));
+    await a.addLog(
+      date: DateTime(2026, 5, 1),
+      title: 'ریاضی',
+      body: 'مشتق',
+      minutes: 40,
+    );
+    final json = await a.exportJson();
+    final b = Repo(AppDatabase(NativeDatabase.memory()));
+    await b.importJson(json, merge: false);
+    final rows = await b.watchAllLogs().first;
+    expect(rows, hasLength(1));
+    expect(rows.single.title, 'ریاضی');
+    expect(rows.single.minutes, 40);
+    // The old (v1) shape still restores; it simply has no logs.
+    final c = Repo(AppDatabase(NativeDatabase.memory()));
+    await c.importJson(jsonEncode({'version': 1}));
+    expect(await c.watchAllLogs().first, isEmpty);
+    await a.db.close();
+    await b.db.close();
+    await c.db.close();
+  });
 }

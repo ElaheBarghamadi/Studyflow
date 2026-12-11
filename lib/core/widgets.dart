@@ -180,7 +180,16 @@ class NBadge extends StatelessWidget {
             Icon(icon, size: 13, color: N.onAccent),
             const SizedBox(width: 4),
           ],
-          Text(text, style: N.label.copyWith(fontSize: 12, color: N.onAccent)),
+          // Badges also sit inside shrink-wrapped rows on narrow phones; a
+          // flexible label shrinks instead of overflowing the row.
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: N.label.copyWith(fontSize: 12, color: N.onAccent),
+            ),
+          ),
         ],
       ),
     );

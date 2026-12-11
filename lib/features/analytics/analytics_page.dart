@@ -476,9 +476,13 @@ class _Headline extends StatelessWidget {
                 '${digitsOf('${stats.activeDays}', fa: s.isFa)} ${s.t('days')}',
                 color: N.blue,
               ),
-              NBadge(
-                '${durLabel(perDay, s)} / ${s.t('perActiveDay')}',
-                color: N.lime,
+              NBadge(durLabel(perDay, s), color: N.lime),
+              Text(
+                s.t('perActiveDay'),
+                style: N.label.copyWith(
+                  fontSize: 10,
+                  color: N.onSpotlight.withValues(alpha: 0.8),
+                ),
               ),
             ],
           ),

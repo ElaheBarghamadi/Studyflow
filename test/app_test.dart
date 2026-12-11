@@ -226,7 +226,7 @@ void main() {
       await pumpApp(tester);
     }
 
-    testWidgets('all eight tabs are reachable from the scrolling bar', (
+    testWidgets('all nine tabs are reachable from the scrolling bar', (
       tester,
     ) async {
       await pumpPhone(tester);
@@ -234,6 +234,7 @@ void main() {
 
       for (final key in [
         'calendar',
+        'log',
         'timer',
         'planner',
         'analytics',
@@ -258,6 +259,7 @@ void main() {
     testWidgets('no screen overflows at phone width', (tester) async {
       await pumpPhone(tester);
       for (final key in [
+        'log',
         'planner',
         'timer',
         'analytics',
