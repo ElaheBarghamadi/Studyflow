@@ -99,6 +99,32 @@ Duration? parseDurationLoose(String input) {
   return Duration(minutes: mins);
 }
 
+/// Reads a wall-clock time typed by the user as `H`, `H:M` or `H:M:S` on the
+/// calendar day of [day]. Persian, Arabic-Indic and Latin digits all work, and a
+/// bare number is a whole hour ("18" -> 18:00). Returns null for anything that
+/// is not a time on that day.
+DateTime? parseClockOn(DateTime day, String text) {
+  final latin = toLatinDigits(text)
+      .trim()
+      .replaceAll('٫', ':')
+      .replaceAll('\u200c', '');
+  if (latin.isEmpty) return null;
+  if (!latin.contains(':')) {
+    final h = int.tryParse(latin);
+    if (h == null || h > 23) return null;
+    return DateTime(day.year, day.month, day.day, h);
+  }
+  final parts = latin.split(':');
+  if (parts.length < 2 || parts.length > 3) return null;
+  final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
+  final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);
+  final s = parts.length == 3
+      ? int.tryParse(parts[2].isEmpty ? '0' : parts[2]) ?? 0
+      : 0;
+  if (h == null || m == null || h > 23 || m > 59 || s > 59) return null;
+  return DateTime(day.year, day.month, day.day, h, m, s);
+}
+
 /// Digits used for numeric UI text (clock, minutes, counters).
 String digitsOf(String input, {required bool fa}) =>
     fa ? toFaDigits(input) : input;

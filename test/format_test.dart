@@ -144,4 +144,30 @@ void main() {
       expect(parseDurationLoose('::'), isNull);
     });
   });
+
+  group('wall-clock entry', () {
+    final day = DateTime(2026, 6, 2);
+    test('accepts Persian, Arabic-Indic and Latin digits', () {
+      expect(parseClockOn(day, '۹:۳۰'), DateTime(2026, 6, 2, 9, 30));
+      expect(parseClockOn(day, '٩:٣٠'), DateTime(2026, 6, 2, 9, 30));
+      expect(parseClockOn(day, '9:30'), DateTime(2026, 6, 2, 9, 30));
+      expect(parseClockOn(day, ' 9:30 '), DateTime(2026, 6, 2, 9, 30));
+    });
+
+    test('a bare number is a whole hour', () {
+      expect(parseClockOn(day, '۱۸'), DateTime(2026, 6, 2, 18));
+      expect(parseClockOn(day, '18'), DateTime(2026, 6, 2, 18));
+      expect(parseClockOn(day, '24'), isNull);
+      expect(parseClockOn(day, '99'), isNull);
+    });
+
+    test('seconds and half-written values behave predictably', () {
+      expect(parseClockOn(day, '۰۹:۳۰:۱۵'), DateTime(2026, 6, 2, 9, 30, 15));
+      expect(parseClockOn(day, '9:'), DateTime(2026, 6, 2, 9));
+      expect(parseClockOn(day, '9:75'), isNull);
+      expect(parseClockOn(day, ''), isNull);
+      expect(parseClockOn(day, 'abc'), isNull);
+      expect(parseClockOn(day, '1:2:3:4'), isNull);
+    });
+  });
 }

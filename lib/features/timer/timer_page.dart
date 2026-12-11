@@ -743,24 +743,7 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
   DateTime? get _from => _parse(_fromCtrl.text);
   DateTime? get _to => _parse(_toCtrl.text);
 
-  DateTime? _parse(String text) {
-    final latin = toLatinDigits(text).trim();
-    // A bare number is a whole hour: "18" means 18:00.
-    if (!latin.contains(':')) {
-      final h = int.tryParse(latin);
-      if (h == null || h > 23) return null;
-      return DateTime(_day.year, _day.month, _day.day, h);
-    }
-    final parts = latin.split(':');
-    if (parts.length < 2 || parts.length > 3) return null;
-    final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
-    final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);
-    final sec = parts.length == 3
-        ? int.tryParse(parts[2].isEmpty ? '0' : parts[2]) ?? 0
-        : 0;
-    if (h == null || m == null || h > 23 || m > 59 || sec > 59) return null;
-    return DateTime(_day.year, _day.month, _day.day, h, m, sec);
-  }
+  DateTime? _parse(String text) => parseClockOn(_day, text);
 
   /// Length of the block in minutes, or null when the window is not usable.
   int? get _minutes {
@@ -1090,18 +1073,8 @@ class _TimeInput extends StatelessWidget {
     );
   }
 
-  static bool _valid(String text) {
-    final latin = toLatinDigits(text).trim();
-    if (!latin.contains(':')) {
-      final h = int.tryParse(latin);
-      return h != null && h <= 23;
-    }
-    final parts = latin.split(':');
-    if (parts.length < 2 || parts.length > 3) return false;
-    final h = int.tryParse(parts[0].isEmpty ? '0' : parts[0]);
-    final m = int.tryParse(parts[1].isEmpty ? '0' : parts[1]);
-    return h != null && m != null && h <= 23 && m <= 59;
-  }
+  static bool _valid(String text) =>
+      parseClockOn(DateTime(2000), text) != null;
 }
 
 class _DayChip extends StatelessWidget {

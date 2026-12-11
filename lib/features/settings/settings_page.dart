@@ -9,6 +9,7 @@ import '../../core/notifier.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/toast.dart';
+import '../../core/version.dart';
 import '../../core/widgets.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
@@ -515,7 +516,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                 ),
                 Center(
                   child: Text(
-                    'StudyFlow · v0.1.0',
+                    'StudyFlow · v$kAppVersion',
                     style: N.label.copyWith(fontSize: 11, color: N.muted),
                   ),
                 ),
