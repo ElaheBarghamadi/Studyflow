@@ -752,12 +752,26 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
                 ),
               ),
               const SizedBox(width: 8),
-              NButton(
-                label: _open ? s.t('close') : s.t('addManual'),
-                icon: _open ? Icons.expand_less : Icons.add,
-                small: true,
-                color: N.cream,
-                onPressed: () => setState(() => _open = !_open),
+              // A compact square toggle: the full label ("afzudan-e
+              // motale'e-ye faramush-shode") does not fit next to the two-line
+              // description on a 390 px phone.
+              GestureDetector(
+                onTap: () => setState(() => _open = !_open),
+                child: Container(
+                  width: 38,
+                  height: 38,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: _open ? N.cream : N.lime,
+                    borderRadius: BorderRadius.circular(N.radiusSmall),
+                    border: Border.all(color: N.borderColor, width: N.border),
+                  ),
+                  child: Icon(
+                    _open ? Icons.expand_less : Icons.add,
+                    size: 20,
+                    color: N.onAccent,
+                  ),
+                ),
               ),
             ],
           ),

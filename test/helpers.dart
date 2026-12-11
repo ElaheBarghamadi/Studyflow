@@ -24,8 +24,12 @@ Future<void> pumpApp(
       overrides: [databaseProvider.overrideWith((ref) => db)],
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
-          theme: N.theme(),
-          darkTheme: N.theme(brightness: Brightness.dark),
+          // The chosen look drives the whole theme, exactly like main.dart.
+          theme: N.theme(style: ref.watch(styleProvider)),
+          darkTheme: N.theme(
+            brightness: Brightness.dark,
+            style: ref.watch(styleProvider),
+          ),
           themeMode: themeMode ?? ref.watch(themeModeProvider),
           locale: locale,
           supportedLocales: S.supportedLocales,
@@ -40,6 +44,7 @@ Future<void> pumpApp(
           routerConfig: ref.watch(routerProvider),
           builder: (context, child) => StudyFlowTheme(
             brightness: Theme.of(context).brightness,
+            style: ref.watch(styleProvider),
             child: Directionality(
               textDirection: S.of(context).textDirection,
               child: child ?? const SizedBox.shrink(),
