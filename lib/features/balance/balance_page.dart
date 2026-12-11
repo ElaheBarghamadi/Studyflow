@@ -153,9 +153,16 @@ class _BalanceBody extends StatelessWidget {
         // ---- 4. the weighted race ----
         NReveal(
           delay: enterDelay(3),
-          child: _SectionHeaderRow(
-            title: s.t('balanceShare'),
-            hint: s.t('balanceShareHint'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NSectionTitle(s.t('balanceShare')),
+              const SizedBox(height: 4),
+              Text(
+                s.t('balanceShareHint'),
+                style: N.body.copyWith(fontSize: 11.5, color: N.muted),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: N.gapS),
