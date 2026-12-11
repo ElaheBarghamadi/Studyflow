@@ -96,8 +96,12 @@ void main() {
     containerOf(tester).read(routerProvider).go('/balance');
     await tester.pumpAndSettle();
 
-    // Open the weight sheet from the bar and pick 5.
-    await tester.tap(find.text('Chem').first);
+    // Open the weight sheet by tapping the subject's bar. The bar sits below
+    // the score card, so scroll it on stage first.
+    final bar = find.text('Chem').first;
+    await tester.ensureVisible(bar);
+    await tester.pumpAndSettle();
+    await tester.tap(bar);
     await tester.pumpAndSettle();
     expect(find.text(t('importanceHint')), findsOneWidget);
     await tester.tap(find.text('۵').last);
