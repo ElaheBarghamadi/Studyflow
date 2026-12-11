@@ -17,7 +17,7 @@ class NBox extends StatelessWidget {
     this.color,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
-    this.radius = N.radius,
+    this.radius,
     this.shadowOffset = const Offset(5, 5),
     this.shadowColor,
     this.borderColor,
@@ -27,7 +27,8 @@ class NBox extends StatelessWidget {
   final Color? color;
   final EdgeInsets padding;
   final VoidCallback? onTap;
-  final double radius;
+  /// Null means "the current style's radius" (brutalist 18 or glass 24).
+  final double? radius;
   final Offset shadowOffset;
   final Color? shadowColor;
   final Color? borderColor;
@@ -35,6 +36,7 @@ class NBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fill = color ?? N.cream;
+    final r = radius ?? N.radius;
     // Glass styles: a translucent pane over the aurora, with a 1px light edge
     // and a blurred shadow. A card that was given a solid accent colour (the
     // lime "today" card, badges) keeps its colour — only neutral surfaces turn
@@ -43,7 +45,7 @@ class NBox extends StatelessWidget {
     Widget content = DecoratedBox(
       decoration: BoxDecoration(
         color: glassy ? fill.withValues(alpha: 0.55) : fill,
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(r),
         border: Border.all(
           color: borderColor ?? (glassy ? N.borderColor : N.ink),
           width: N.border,
@@ -71,7 +73,7 @@ class NBox extends StatelessWidget {
     );
     if (glassy) {
       content = ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(r),
         child: BackdropFilter(
           filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: content,
@@ -84,7 +86,7 @@ class NBox extends StatelessWidget {
 
   /// Neutral surfaces (cards, sheets) become glass; accent surfaces do not.
   static bool _isNeutral(Color c) {
-    final candidates = [N.cream, N.white, N.paperAlt, N.raised, N.paper];
+    final candidates = [N.cream, N.white, N.paperAlt, N.paper];
     for (final n in candidates) {
       if ((n.r - c.r).abs() < 0.02 &&
           (n.g - c.g).abs() < 0.02 &&

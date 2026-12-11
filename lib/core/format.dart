@@ -1,4 +1,5 @@
 import 'jalali.dart';
+import 'strings.dart';
 
 const _faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 
@@ -56,4 +57,17 @@ int daysBetween(DateTime from, DateTime to) {
   final a = DateTime.utc(from.year, from.month, from.day);
   final b = DateTime.utc(to.year, to.month, to.day);
   return b.difference(a).inDays;
+}
+
+/// A duration written the way a person says it: "۴۵ دقیقه", "۲ ساعت",
+/// "۲:۱۵ ساعت". One helper so the timer, the log and the charts never disagree.
+String durLabel(int minutes, S s) {
+  String n(int v) => digitsOf('$v', fa: s.isFa);
+  if (minutes < 60) return '${n(minutes)} ${s.t('min')}';
+  final h = minutes ~/ 60;
+  final m = minutes % 60;
+  return m == 0
+      ? '${n(h)} ${s.t('hoursShort')}'
+      : '${n(h)}:${digitsOf(m.toString().padLeft(2, '0'), fa: s.isFa)} '
+          '${s.t('hoursShort')}';
 }

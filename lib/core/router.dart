@@ -229,6 +229,49 @@ class _BottomBarState extends State<_BottomBar> {
   }
 }
 
+/// Neutral container that turns into a frosted pane in the glass styles and
+/// stays a plain cream card in the classic theme.
+class _GlassSurface extends StatelessWidget {
+  const _GlassSurface({required this.child, this.radius = 0});
+  final Widget child;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!N.isGlass) {
+      return Container(
+        decoration: BoxDecoration(
+          color: N.cream,
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: N.borderColor, width: N.border),
+          boxShadow: N.shadow(const Offset(0, 4)),
+        ),
+        child: child,
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: N.shadow(const Offset(0, 2)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: N.cream.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: N.borderColor, width: N.border),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.label,

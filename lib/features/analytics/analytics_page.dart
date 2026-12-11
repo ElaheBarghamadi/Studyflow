@@ -93,17 +93,6 @@ class _Axis {
 }
 
 /// The unit a single value should be written in ("45 دقیقه", "۲ ساعت").
-String durLabel(int minutes, S s) {
-  final n = (int v) => digitsOf('$v', fa: s.isFa);
-  if (minutes < 60) return '${n(minutes)} ${s.t('min')}';
-  final h = minutes ~/ 60;
-  final m = minutes % 60;
-  return m == 0
-      ? '${n(h)} ${s.t('hoursShort')}'
-      : '${n(h)}:${digitsOf(m.toString().padLeft(2, '0'), fa: s.isFa)} '
-          '${s.t('hoursShort')}';
-}
-
 _Range _rangeOf(int i) => switch (i) {
       1 => _Range.month,
       2 => _Range.thisMonth,
