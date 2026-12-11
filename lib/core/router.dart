@@ -6,6 +6,7 @@ import '../features/analytics/analytics_page.dart';
 import '../features/calendar/calendar_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/exams/exams_page.dart';
+import '../features/log/log_page.dart';
 import '../features/notes/notes_page.dart';
 import '../features/planner/planner_page.dart';
 import '../features/settings/settings_page.dart';
@@ -19,6 +20,7 @@ typedef _Tab = (String, String, IconData, Widget);
 const List<_Tab> _tabs = [
   ('dashboard', '/', Icons.home_outlined, DashboardPage()),
   ('calendar', '/calendar', Icons.calendar_month_outlined, CalendarPage()),
+  ('log', '/log', Icons.edit_note, LogPage()),
   ('timer', '/timer', Icons.timer_outlined, TimerPage()),
   ('planner', '/planner', Icons.event_note_outlined, PlannerPage()),
   ('analytics', '/analytics', Icons.bar_chart_outlined, AnalyticsPage()),
@@ -34,6 +36,7 @@ const List<_Tab> _tabs = [
 const _destinations = [
   ('dashboard', Icons.home_outlined, Icons.home),
   ('calendar', Icons.calendar_month_outlined, Icons.calendar_month),
+  ('log', Icons.edit_note, Icons.edit_note),
   ('timer', Icons.timer_outlined, Icons.timer),
   ('planner', Icons.event_note_outlined, Icons.event_note),
   ('analytics', Icons.bar_chart_outlined, Icons.bar_chart),

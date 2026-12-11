@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 
+import '../core/files.dart' show attachmentPathFor;
 import 'database.dart';
 
 class Repo {
@@ -25,6 +27,17 @@ class Repo {
   /// Deletes a subject and detaches it from everything that referenced it.
   /// Done explicitly so it never depends on SQLite's `foreign_keys` pragma.
   Future<void> deleteSubject(int id) => db.transaction(() async {
+        final logIds = await (db.select(db.studyLogs)
+              ..where((l) => l.subjectId.equals(id)))
+            .map((l) => l.id)
+            .get();
+        if (logIds.isNotEmpty) {
+          await (db.delete(db.logAttachments)
+                ..where((a) => a.logId.isIn(logIds)))
+              .go();
+        }
+        await (db.update(db.studyLogs)..where((l) => l.subjectId.equals(id)))
+            .write(const StudyLogsCompanion(subjectId: Value(null)));
         await (db.update(db.studySessions)
               ..where((s) => s.subjectId.equals(id)))
             .write(const StudySessionsCompanion(subjectId: Value(null)));
@@ -41,6 +54,118 @@ class Repo {
         await (db.delete(db.goals)..where((g) => g.subjectId.equals(id))).go();
         await (db.delete(db.subjects)..where((s) => s.id.equals(id))).go();
       });
+
+  // Study log
+  /// Every entry of the day [day], newest first, with its attachment count.
+  Stream<List<StudyLog>> watchLogsOn(DateTime day) {
+    final start = DateTime(day.year, day.month, day.day);
+    final end = start.add(const Duration(days: 1));
+    return (db.select(db.studyLogs)
+          ..where((l) =>
+              l.date.isBiggerOrEqualValue(start) &
+              l.date.isSmallerThanValue(end))
+          ..orderBy([
+            (l) => OrderingTerm.desc(l.createdAt),
+            (l) => OrderingTerm.desc(l.id),
+          ]))
+        .watch();
+  }
+
+  /// Every entry ever written (the log page derives thumbnails from it).
+  Stream<List<StudyLog>> watchAllLogs() => db.select(db.studyLogs).watch();
+
+  /// One entry and its files, for the detail sheet.
+  Stream<List<StudyLog>> watchLog(int id) =>
+      (db.select(db.studyLogs)..where((l) => l.id.equals(id))).watch();
+
+  Stream<List<LogAttachment>> watchAttachments(int logId) =>
+      (db.select(db.logAttachments)
+            ..where((a) => a.logId.equals(logId))
+            ..orderBy([(a) => OrderingTerm.asc(a.id)]))
+          .watch();
+
+  /// Ids of every attachment (used to keep the files folder and the database
+  /// in sync, and to bundle the files into a backup).
+  Future<List<LogAttachment>> allAttachments() =>
+      db.select(db.logAttachments).get();
+
+  Future<int> addLog({
+    required DateTime date,
+    required String title,
+    String body = '',
+    int minutes = 0,
+    int? subjectId,
+    List<({String path, String name, bool isImage})> files = const [],
+  }) =>
+      db.transaction(() async {
+        final id = await db.into(db.studyLogs).insert(
+              StudyLogsCompanion.insert(
+                date: DateTime(date.year, date.month, date.day),
+                title: title,
+                body: Value(body),
+                minutes: Value(minutes),
+                subjectId: Value(subjectId),
+              ),
+            );
+        for (final f in files) {
+          await db.into(db.logAttachments).insert(
+                LogAttachmentsCompanion.insert(
+                  logId: id,
+                  path: f.path,
+                  name: f.name,
+                  isImage: Value(f.isImage),
+                ),
+              );
+        }
+        return id;
+      });
+
+  Future<void> updateLog(
+    int id, {
+    required String title,
+    required String body,
+    required int minutes,
+    int? subjectId,
+  }) =>
+      (db.update(db.studyLogs)..where((l) => l.id.equals(id))).write(
+        StudyLogsCompanion(
+          title: Value(title),
+          body: Value(body),
+          minutes: Value(minutes),
+          subjectId: Value(subjectId),
+        ),
+      );
+
+  /// Removes an entry and reports the files that belonged to it, so the caller
+  /// can delete them from disk too.
+  Future<List<LogAttachment>> deleteLog(int id) => db.transaction(() async {
+        final files = await (db.select(db.logAttachments)
+              ..where((a) => a.logId.equals(id)))
+            .get();
+        await (db.delete(db.logAttachments)..where((a) => a.logId.equals(id)))
+            .go();
+        await (db.delete(db.studyLogs)..where((l) => l.id.equals(id))).go();
+        return files;
+      });
+
+  Future<void> deleteAttachment(int id) =>
+      (db.delete(db.logAttachments)..where((a) => a.id.equals(id))).go();
+
+  Future<void> attachFiles(
+    int logId,
+    List<({String path, String name, bool isImage})> files,
+  ) async {
+    for (final f in files) {
+      await db.into(db.logAttachments).insert(
+            LogAttachmentsCompanion.insert(
+              logId: logId,
+              path: f.path,
+              name: f.name,
+              isImage: Value(f.isImage),
+            ),
+          );
+    }
+  }
 
   // Sessions
   Stream<List<StudySession>> watchSessionsSince(DateTime since) =>
@@ -136,7 +261,7 @@ class Repo {
 
   // Backup (JSON, no file-picker dependency so it works on every platform)
   Future<String> exportJson() async => jsonEncode({
-        'version': 1,
+        'version': 2,
         'subjects': [
           for (final r in await db.select(db.subjects).get()) r.toJson(),
         ],
@@ -153,7 +278,32 @@ class Repo {
         'settings': [
           for (final r in await db.select(db.appSettings).get()) r.toJson(),
         ],
+        'logs': [
+          for (final r in await db.select(db.studyLogs).get()) r.toJson(),
+        ],
+        // Attachments are embedded as base64 so a single .json file really is
+        // the whole library: pictures and handouts travel with it, and a
+        // restore on another device recreates the files.
+        'attachments': [
+          for (final r in await db.select(db.logAttachments).get())
+            {
+              ...r.toJson(),
+              'data': await _readBase64(r.path),
+            },
+        ],
       });
+
+  /// Base64 of a file, or null when it is no longer on disk (a moved or
+  /// deleted image must not break the whole backup).
+  Future<String?> _readBase64(String path) async {
+    try {
+      final f = File(path);
+      if (!await f.exists()) return null;
+      return base64Encode(await f.readAsBytes());
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// Backups are plain JSON so they survive anything that can read a file.
   /// [exportJson] is the readable form; [exportFileName] the suggested name.
@@ -169,7 +319,10 @@ class Repo {
   Future<Map<String, int>?> inspectJson(String text) async {
     try {
       final decoded = jsonDecode(text);
-      if (decoded is! Map || decoded['version'] != 1) return null;
+      if (decoded is! Map ||
+          (decoded['version'] != 1 && decoded['version'] != 2)) {
+        return null;
+      }
       final out = <String, int>{};
       for (final entry in decoded.entries) {
         if (entry.key == 'version') continue;
@@ -198,7 +351,8 @@ class Repo {
     } catch (_) {
       throw const FormatException('not json');
     }
-    if (decoded is! Map || decoded['version'] != 1) {
+    if (decoded is! Map ||
+        (decoded['version'] != 1 && decoded['version'] != 2)) {
       throw const FormatException('bad backup');
     }
     // Typed up front: `decoded` is not promoted inside the closure below.
@@ -227,6 +381,8 @@ class Repo {
       notes = [for (final j in rows('notes')) Note.fromJson(j)];
       goals = [for (final j in rows('goals')) Goal.fromJson(j)];
       settings = [for (final j in rows('settings')) AppSetting.fromJson(j)];
+      logs = [for (final j in rows('logs')) StudyLog.fromJson(j)];
+      attachments = rows('attachments');
     } on FormatException {
       rethrow;
     } catch (_) {
@@ -243,6 +399,8 @@ class Repo {
         await db.delete(db.exams).go();
         await db.delete(db.tasks).go();
         await db.delete(db.notes).go();
+        await db.delete(db.logAttachments).go();
+        await db.delete(db.studyLogs).go();
         await db.delete(db.goals).go();
         await db.delete(db.subjects).go();
         await db.delete(db.appSettings).go();
@@ -264,6 +422,38 @@ class Repo {
       }
       for (final r in notes) {
         await db.into(db.notes).insertOnConflictUpdate(r);
+      }
+      for (final r in logs) {
+        await db.into(db.studyLogs).insertOnConflictUpdate(r);
+      }
+      // Files first, then the rows that point at them: a row whose picture
+      // failed to decode is dropped instead of showing a broken image.
+      final written = <LogAttachment>[];
+      for (final j in attachments) {
+        try {
+          final row = LogAttachment.fromJson(j);
+          final data = j['data'];
+          if (data is String && data.isNotEmpty) {
+            final file = File(await attachmentPathFor(row.name));
+            await file.writeAsBytes(base64Decode(data), flush: true);
+            written.add(
+              LogAttachment(
+                id: row.id,
+                logId: row.logId,
+                path: file.path,
+                name: row.name,
+                isImage: row.isImage,
+              ),
+            );
+          } else {
+            written.add(row);
+          }
+        } catch (_) {
+          // Skip a file that cannot be decoded; the entry itself is kept.
+        }
+      }
+      for (final r in written) {
+        await db.into(db.logAttachments).insertOnConflictUpdate(r);
       }
       for (final r in goals) {
         await db.into(db.goals).insertOnConflictUpdate(r);

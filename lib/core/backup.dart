@@ -44,7 +44,7 @@ Future<void> shareBackup(File file,
 Future<({String text, String name})?> pickBackupFile() async {
   const group = XTypeGroup(
     label: 'StudyFlow backup',
-    extensions: ['json', 'txt'],
+    extensions: ['json'],
     mimeTypes: ['application/json', 'text/plain'],
   );
   final file = await openFile(acceptedTypeGroups: const [group]);

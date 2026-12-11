@@ -91,6 +91,34 @@ class Notes extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
+/// One hand-written entry in a day's study log ("what did I actually do").
+/// The timer writes study sessions; this is the diary next to them, with
+/// attachments (screenshots, photos of a notebook, a scanned handout).
+class StudyLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get subjectId => integer().nullable().references(
+        Subjects,
+        #id,
+        onDelete: KeyAction.setNull,
+      )();
+  DateTimeColumn get date => dateTime()();
+  IntColumn get minutes => integer().withDefault(const Constant(0))();
+  TextColumn get title => text()();
+  TextColumn get body => text().withDefault(const Constant(''))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// A file attached to a [StudyLogs] row. Only the path is stored: pictures and
+/// handouts live in the app's documents folder (and inside the backup file).
+class LogAttachments extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get logId => integer()
+      .references(StudyLogs, #id, onDelete: KeyAction.cascade)();
+  TextColumn get path => text()();
+  TextColumn get name => text()();
+  BoolColumn get isImage => boolean().withDefault(const Constant(false))();
+}
+
 class Goals extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get kind => text()(); // daily | weekly
@@ -118,6 +146,8 @@ class AppSettings extends Table {
     Exams,
     Tasks,
     Notes,
+    StudyLogs,
+    LogAttachments,
     Goals,
     AppSettings,
   ],
@@ -127,7 +157,7 @@ class AppDatabase extends _$AppDatabase {
       : super(e ?? driftDatabase(name: 'studyflow'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -138,7 +168,12 @@ class AppDatabase extends _$AppDatabase {
         },
         onCreate: (m) => m.createAll(),
         onUpgrade: (m, from, to) async {
-          // Add stepwise migrations here as schemaVersion grows.
+          // v2: the daily study log (entries + attachments). Existing installs
+          // get the two tables added; everything else is untouched.
+          if (from < 2) {
+            await m.createTable(studyLogs);
+            await m.createTable(logAttachments);
+          }
         },
       );
 }

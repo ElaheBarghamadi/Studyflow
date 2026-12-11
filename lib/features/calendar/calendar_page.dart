@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/design.dart';
 import '../../core/format.dart';
@@ -87,6 +88,18 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                   children: [
                     NSectionTitle(dateTitle),
                     const Spacer(),
+                    NButton(
+                      label: s.t('viewLog'),
+                      icon: Icons.edit_note,
+                      small: true,
+                      color: N.cream,
+                      onPressed: () {
+                        ref.read(logDayProvider.notifier).state =
+                            startOfDay(_selected);
+                        context.go('/log');
+                      },
+                    ),
+                    const SizedBox(width: 8),
                     NBadge(
                       '${num(dayMinutes)} ${s.t('min')}',
                       color: dayMinutes > 0 ? N.lime : N.paperAlt,

@@ -198,6 +198,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
     /// Creates the backup file, says where it is, and offers to share it (the
     /// only reliable way to get it off a phone).
     Future<void> backup() async {
+      // Attachments travel inside the JSON as base64: one file really is the
+      // whole library, pictures included.
       final json = await repo.exportJson();
       final file = await writeBackup(json, repo.exportFileName);
       if (!context.mounted) return;

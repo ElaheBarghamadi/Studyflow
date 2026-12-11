@@ -125,5 +125,34 @@ final calendarMonthProvider = StateProvider<JDate>((_) {
 /// 3 = everything.
 final analyticsRangeProvider = StateProvider<int>((_) => 0);
 
+/// The day the study-log page is showing (always start-of-day).
+final logDayProvider = StateProvider<DateTime>((ref) {
+  final now = DateTime.now();
+  return DateTime(now.year, now.month, now.day);
+});
+
+final logEntriesProvider =
+    StreamProvider.autoDispose<List<StudyLog>>((ref) {
+  final day = ref.watch(logDayProvider);
+  return ref.watch(repoProvider).watchLogsOn(day);
+});
+
+/// Every attachment row (the log page shows thumbnails without one query per
+/// entry).
+final allAttachmentsProvider =
+    StreamProvider.autoDispose<List<LogAttachment>>((ref) async* {
+  final repo = ref.watch(repoProvider);
+  // Re-emit whenever an entry changes, since attachments hang off entries.
+  await for (final _ in repo.watchAllLogs()) {
+    yield await repo.allAttachments();
+  }
+});
+
+/// Files of one log entry (auto-disposed with the sheet that shows them).
+final logAttachmentsProvider = StreamProvider.autoDispose
+    .family<List<LogAttachment>, int>(
+  (ref, logId) => ref.watch(repoProvider).watchAttachments(logId),
+);
+
 /// Minutes studied per day, loaded from settings (0 = no goal).
 final monthlyGoalProvider = StateProvider<int>((_) => 0);

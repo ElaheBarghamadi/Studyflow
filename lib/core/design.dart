@@ -278,7 +278,9 @@ class N {
         fontFamily: _family,
         fontWeight: FontWeight.w500,
         fontSize: 14,
-        height: 1.55,
+        // Persian needs more air than Latin between lines; 1.55 clipped the
+        // descenders of words like «گچ» against the line below.
+        height: 1.7,
         color: ink,
       );
 
@@ -396,16 +398,15 @@ class N {
       ),
       dividerTheme: DividerThemeData(
         color: p.hairline,
-        thickness: 2,
-        space: 24,
+        thickness: 1,
+        space: 22,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: p.raised,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
+        // Roomier inputs: text used to sit close to the 3 px border, which read
+        // as cramped next to the airy cards.
+        contentPadding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
         labelStyle: TextStyle(
           fontFamily: _family,
           fontWeight: FontWeight.w700,
@@ -418,7 +419,12 @@ class N {
           fontSize: 13,
           color: p.ink,
         ),
-        hintStyle: TextStyle(fontFamily: _family, fontSize: 14, color: p.muted),
+        hintStyle: TextStyle(
+          fontFamily: _family,
+          fontSize: 13.5,
+          height: 1.5,
+          color: p.muted,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSmall),
           borderSide: BorderSide(color: p.ink, width: border),
@@ -444,8 +450,9 @@ class N {
         backgroundColor: p.cream,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: BorderRadius.circular(radius + 4),
           side: BorderSide(color: p.ink, width: border),
         ),
       ),
@@ -514,6 +521,12 @@ class N {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           side: BorderSide(color: p.ink, width: border),
         ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thickness: const WidgetStatePropertyAll(6),
+        radius: const Radius.circular(3),
+        thumbColor: WidgetStatePropertyAll(p.ink.withValues(alpha: 0.28)),
+        crossAxisMargin: 2,
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: p.raised,
