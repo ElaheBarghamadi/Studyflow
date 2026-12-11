@@ -104,8 +104,6 @@ void main() {
     await tester.tap(bar);
     await tester.pumpAndSettle();
     expect(find.text(t('importanceHint')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('diag-weight')));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('۵').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text(t('save')).last);

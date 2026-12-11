@@ -125,22 +125,6 @@ class _BalanceBody extends StatelessWidget {
         // ---- 1. the score ----
         NReveal(
           delay: enterDelay(0),
-          child: TextButton(
-            key: const ValueKey('diag-weight'), // TEMP diagnostic
-            onPressed: () => showWeightSheet(
-              context,
-              ref: ref,
-              subjectId: report.subjects.first.id,
-              name: report.subjects.first.name,
-              color: Color(report.subjects.first.color),
-              importance: report.subjects.first.importance,
-              s: s,
-            ),
-            child: const Text('diag'),
-          ),
-        ),
-        NReveal(
-          delay: enterDelay(0),
           child: _ScoreCard(report: report, s: s),
         ),
         const SizedBox(height: N.gap),

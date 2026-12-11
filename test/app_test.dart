@@ -365,6 +365,13 @@ void main() {
 
   test('English locale renders the English copy in LTR', (tester) async {
     await pumpApp(tester, locale: const Locale('en'));
+    // Report layout errors while the tree is still alive, so the log names the
+    // offending widget instead of a disposed render object.
+    final early = tester.takeException();
+    if (early != null) {
+      debugPrint('EARLY-LAYOUT: $early');
+      fail('layout error in English: $early');
+    }
 
     expect(find.text('Dashboard'), findsWidgets);
     expect(find.text('Settings'), findsWidgets);
