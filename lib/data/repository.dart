@@ -54,6 +54,7 @@ class Repo {
     required DateTime end,
     required int seconds,
     required String mode,
+    String? note,
   }) =>
       db.into(db.studySessions).insert(
             StudySessionsCompanion.insert(
@@ -62,8 +63,24 @@ class Repo {
               durationSeconds: seconds,
               subjectId: Value(subjectId),
               mode: Value(mode),
+              note: Value(
+                (note ?? '').trim().isEmpty ? null : note!.trim(),
+              ),
             ),
           );
+
+  /// Sessions written today, newest first — the timer page shows them so a
+  /// note taken during a session is visible afterwards.
+  Stream<List<StudySession>> watchSessionsOn(DateTime day) {
+    final start = DateTime(day.year, day.month, day.day);
+    final end = start.add(const Duration(days: 1));
+    return (db.select(db.studySessions)
+          ..where((s) =>
+              s.startedAt.isBiggerOrEqualValue(start) &
+              s.startedAt.isSmallerThanValue(end))
+          ..orderBy([(s) => OrderingTerm.desc(s.startedAt)]))
+        .watch();
+  }
 
   // Tasks
   Stream<List<Task>> watchTasks() => (db.select(db.tasks)
@@ -138,10 +155,43 @@ class Repo {
         ],
       });
 
-  /// Merges a backup into the database (same ids are overwritten).
+  /// Backups are plain JSON so they survive anything that can read a file.
+  /// [exportJson] is the readable form; [exportFileName] the suggested name.
+  String get exportFileName {
+    final now = DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return 'studyflow-backup-${now.year}${two(now.month)}${two(now.day)}'
+        '-${two(now.hour)}${two(now.minute)}.json';
+  }
+
+  /// How many rows a backup file holds (for the "restore?" confirmation), or
+  /// null when the text is not a valid backup.
+  Future<Map<String, int>?> inspectJson(String text) async {
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is! Map || decoded['version'] != 1) return null;
+      final out = <String, int>{};
+      for (final entry in decoded.entries) {
+        if (entry.key == 'version') continue;
+        if (entry.value is List) {
+          out['${entry.key}'] = (entry.value as List).length;
+        }
+      }
+      return out;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Restores a backup.
+  ///
+  /// [merge] keeps the current rows and only overwrites ids that appear in the
+  /// backup (the old behaviour). [merge] = false first empties the database so
+  /// the restore is exact, which is what "restore my backup" normally means.
+  ///
   /// Throws FormatException on invalid input; nothing is written in that case
   /// (rows are decoded first, then written inside a single transaction).
-  Future<void> importJson(String text) async {
+  Future<void> importJson(String text, {bool merge = true}) async {
     final Object? decoded;
     try {
       decoded = jsonDecode(text);
@@ -184,6 +234,22 @@ class Repo {
     }
 
     await db.transaction(() async {
+      if (!merge) {
+        // Children before parents, and no WHERE clause: a restore must not
+        // leave rows behind that the backup does not contain.
+        for (final t in [
+          db.studySessions,
+          db.topics,
+          db.exams,
+          db.tasks,
+          db.notes,
+          db.goals,
+          db.subjects,
+          db.appSettings,
+        ]) {
+          await db.delete(t).go();
+        }
+      }
       for (final r in subjects) {
         await db.into(db.subjects).insertOnConflictUpdate(r);
       }

@@ -32,6 +32,7 @@ class TimerState {
     this.targetMs,
     this.phase = PomodoroPhase.focus,
     this.cycle = 0,
+    this.note = '',
   });
 
   factory TimerState.idle({
@@ -58,6 +59,10 @@ class TimerState {
   final int? targetMs;
   final PomodoroPhase phase;
   final int cycle;
+
+  /// What this session is about. Kept in memory (not in the crash snapshot):
+  /// it is written to the session row when the timer finishes.
+  final String note;
 
   bool get isIdle => status == TimerStatus.idle;
   bool get isRunning => status == TimerStatus.running;
@@ -107,11 +112,27 @@ class TimerState {
           targetMs: targetMs,
           phase: phase,
           cycle: cycle,
+          note: note,
         );
 
+  /// A copy with a different note (the only field the UI edits in place).
+  TimerState withNote(String value) => TimerState(
+        mode: mode,
+        status: status,
+        subjectId: subjectId,
+        startedAtMs: startedAtMs,
+        accumulatedMs: accumulatedMs,
+        targetMs: targetMs,
+        phase: phase,
+        cycle: cycle,
+        note: value,
+      );
+
   /// Back to idle, keeping mode, subject and (for countdown) the target.
-  TimerState toIdle() =>
-      TimerState.idle(mode: mode, targetMs: targetMs, subjectId: subjectId);
+  /// The note is cleared unless one is passed in.
+  TimerState toIdle({String note = ''}) =>
+      TimerState.idle(mode: mode, targetMs: targetMs, subjectId: subjectId)
+          .withNote(note);
 
   /// Pomodoro: the running state of the phase that follows the current one.
   TimerState nextPomodoro(int nowMs) {

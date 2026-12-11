@@ -118,4 +118,91 @@ void main() {
       await r.db.close();
     },
   );
+
+  test('a full restore removes rows the backup does not contain', () async {
+    // The bug: restoring used to merge, so anything created after the backup
+    // survived and the user ended up with a mixture of two states.
+    final a = Repo(AppDatabase(NativeDatabase.memory()));
+    await a.addSubject('Math', 1, 0);
+    await a.addTask('keep me', null);
+    final json = await a.exportJson();
+
+    final b = Repo(AppDatabase(NativeDatabase.memory()));
+    await b.addSubject('Chemistry', 1, 0);
+    await b.addTask('delete me', null);
+    await b.addNote('stale', 'x');
+
+    await b.importJson(json, merge: false);
+    expect(
+      (await b.db.select(b.db.subjects).get()).map((r) => r.name),
+      ['Math'],
+    );
+    expect(
+      (await b.db.select(b.db.tasks).get()).map((r) => r.title),
+      ['keep me'],
+    );
+    expect(await b.db.select(b.db.notes).get(), isEmpty);
+    await a.db.close();
+    await b.db.close();
+  });
+
+  test('a merge restore keeps rows that are not in the backup', () async {
+    final a = Repo(AppDatabase(NativeDatabase.memory()));
+    await a.addTask('from backup', null);
+    final json = await a.exportJson();
+
+    final b = Repo(AppDatabase(NativeDatabase.memory()));
+    await b.addTask('already here', null);
+    await b.importJson(json); // merge is the default
+    expect((await b.db.select(b.db.tasks).get()).length, 2);
+    await a.db.close();
+    await b.db.close();
+  });
+
+  test('a backup can be inspected before restoring it', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    await r.addSubject('Math', 1, 0);
+    await r.addTask('t1', null);
+    await r.addTask('t2', null);
+    final counts = await r.inspectJson(await r.exportJson());
+    expect(counts, {'subjects': 1, 'topics': 0, 'tasks': 2});
+    expect(await r.inspectJson('nonsense'), isNull);
+    expect(await r.inspectJson('{"version":9}'), isNull);
+    await r.db.close();
+  });
+
+  test('the backup file name is dated and unambiguous', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    expect(r.exportFileName, startsWith('studyflow-backup-'));
+    expect(r.exportFileName, endsWith('.json'));
+    expect(r.exportFileName, hasLength('studyflow-backup-YYYYMMDD-HHMM.json'.length));
+    await r.db.close();
+  });
+
+  test('a session keeps the note it was saved with', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    final start = DateTime(2026, 3, 4, 9);
+    await r.addSession(
+      subjectId: null,
+      start: start,
+      end: start.add(const Duration(minutes: 25)),
+      seconds: 1500,
+      mode: 'pomodoro',
+      note: '  فصل ۳  ',
+    );
+    await r.addSession(
+      subjectId: null,
+      start: start.add(const Duration(hours: 1)),
+      end: start.add(const Duration(hours: 2)),
+      seconds: 3600,
+      mode: 'stopwatch',
+      note: '   ',
+    );
+    final rows = await r.watchSessionsOn(start).first;
+    expect(rows, hasLength(2));
+    expect(rows.map((x) => x.note), contains('فصل ۳'));
+    // An empty/whitespace note is stored as null, not as an empty string.
+    expect(rows.map((x) => x.note), contains(null));
+    await r.db.close();
+  });
 }

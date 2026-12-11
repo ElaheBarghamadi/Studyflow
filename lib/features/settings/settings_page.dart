@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/backup.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/notifier.dart';
@@ -10,11 +10,56 @@ import '../../core/strings.dart';
 import '../../core/toast.dart';
 import '../../core/widgets.dart';
 
-class SettingsPage extends ConsumerWidget {
+class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends ConsumerState<SettingsPage>
+    with WidgetsBindingObserver {
+  /// null until the OS has been asked; then exactly what it said.
+  bool? granted;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Ask the OS straight away (Android 13+ only shows this dialog in
+    // response to a request; nothing happens while the user has to find a
+    // button first).
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!ref.read(notificationsEnabledProvider)) return;
+      final ok = await NotifierService.instance.ensurePermission();
+      if (!mounted) return;
+      setState(() => granted = ok);
+    });
+    _refresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Coming back from the system settings must update the status line.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final ok = await NotifierService.instance.refreshStatus();
+    if (!mounted) return;
+    setState(() => granted = ok);
+  }
+
+  void onPermissionChanged(bool ok) => setState(() => granted = ok);
+
+  @override
+  Widget build(BuildContext context) {
     final s = S.of(context);
     final repo = ref.read(repoProvider);
     final locale = ref.watch(localeProvider);
@@ -139,10 +184,60 @@ class SettingsPage extends ConsumerWidget {
       ref.read(notificationsEnabledProvider.notifier).state = on;
       NotifierService.instance.enabled = on;
       await repo.setSetting('notifications', on ? '1' : '0');
-      if (on) {
-        final ok = await NotifierService.instance.ensurePermission();
+      if (!on) {
+        await NotifierService.instance.cancelAll();
+        return;
+      }
+      final ok = await NotifierService.instance.ensurePermission(force: true);
+      if (!context.mounted) return;
+      onPermissionChanged(ok);
+      toast(ok ? s.t('notifGranted') : s.t('notifBlocked'));
+      if (!ok) await NotifierService.instance.openSystemSettings();
+    }
+
+    /// Creates the backup file, says where it is, and offers to share it (the
+    /// only reliable way to get it off a phone).
+    Future<void> backup() async {
+      final json = await repo.exportJson();
+      final file = await writeBackup(json, repo.exportFileName);
+      if (!context.mounted) return;
+      toast(s.t('backupSaved'));
+      await shareBackup(file, subject: 'StudyFlow backup');
+    }
+
+    /// Picks a file, shows what is inside, asks merge vs. replace, restores.
+    Future<void> restore() async {
+      final picked = await pickBackupFile();
+      if (!context.mounted) return;
+      if (picked == null) {
+        toast(s.t('restorePickCancelled'));
+        return;
+      }
+      final counts = await repo.inspectJson(picked.text);
+      if (!context.mounted) return;
+      if (counts == null) {
+        toast(s.t('importError'));
+        return;
+      }
+      final summary = counts.entries
+          .where((e) => e.value > 0)
+          .map((e) => '${s.t(e.key)}: ${digitsOf('${e.value}', fa: s.isFa)}')
+          .join(' · ');
+      final replace = await confirm(
+        context,
+        title: s.t('restoreMode'),
+        message: '${s.t('restoreSummary')} $summary\n\n'
+            '${s.t('restoreReplaceHint')}',
+        okLabel: s.t('restoreReplace'),
+      );
+      if (!context.mounted) return;
+      try {
+        await repo.importJson(picked.text, merge: !replace);
         if (!context.mounted) return;
-        toast(ok ? s.t('notifOn') : s.t('notifDenied'));
+        toast(s.t(replace ? 'restoredReplaced' : 'restoredMerged'));
+      } on FormatException {
+        if (!context.mounted) return;
+        toast(s.t('importError'));
       }
     }
 
@@ -237,44 +332,109 @@ class SettingsPage extends ConsumerWidget {
                 ),
 
                 // ---- reminders ----
-                NotifPermissionCard(
-                  title: s.t('notifications'),
-                  body: notifOn
-                      ? s.t('notificationsBody')
-                      : s.t('notificationsOff'),
-                  enabled: notifOn,
-                  onChanged: toggleNotifications,
-                  buttonLabel: s.t('allowNotifications'),
-                  onAsk: () async {
-                    final ok =
-                        await NotifierService.instance.ensurePermission();
-                    if (!context.mounted) return;
-                    toast(ok ? s.t('notifOn') : s.t('notifDenied'));
-                  },
-                ),
-                const SizedBox(height: N.gapL),
-
-                // ---- goals ----
                 group(
-                  title: s.t('goal'),
+                  title: s.t('notifications'),
                   children: [
-                    goalRow(
-                      title: s.t('dailyGoal'),
-                      value: goal,
-                      color: N.lime,
-                      onSaved: (v) async {
-                        ref.read(dailyGoalProvider.notifier).state = v;
-                        await repo.setSetting('dailyGoal', '$v');
-                      },
+                    NBox(
+                      color: notifOn ? N.lime : N.cream,
+                      padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  s.t('notifications'),
+                                  style: N.title.copyWith(fontSize: 15),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  notifOn
+                                      ? s.t('notificationsBody')
+                                      : s.t('notificationsOff'),
+                                  style: N.body.copyWith(
+                                    fontSize: 12,
+                                    color: N.ink.withValues(alpha: 0.75),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: notifOn,
+                            onChanged: toggleNotifications,
+                          ),
+                        ],
+                      ),
                     ),
-                    goalRow(
-                      title: s.t('monthlyGoal'),
-                      value: monthGoal,
-                      color: N.pink,
-                      onSaved: (v) async {
-                        ref.read(monthlyGoalProvider.notifier).state = v;
-                        await repo.setSetting('monthlyGoal', '$v');
-                      },
+                    // What the OS reports, not what we hope.
+                    NBox(
+                      color: N.white,
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                granted == true
+                                    ? Icons.notifications_active
+                                    : Icons.notifications_off,
+                                size: 18,
+                                color: granted == true ? N.ink : N.danger,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  granted == null
+                                      ? s.t('notifUnknown')
+                                      : granted!
+                                          ? s.t('notifGranted')
+                                          : s.t('notifBlocked'),
+                                  style: N.body.copyWith(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              NButton(
+                                label: s.t('openSystemSettings'),
+                                icon: Icons.settings_outlined,
+                                small: true,
+                                color: N.white,
+                                onPressed: () async {
+                                  await NotifierService.instance
+                                      .openSystemSettings();
+                                },
+                              ),
+                              NButton(
+                                label: s.t('testNotif'),
+                                icon: Icons.notifications_none,
+                                small: true,
+                                color: N.pink,
+                                onPressed: () async {
+                                  final ok = await NotifierService.instance
+                                      .ensurePermission(force: true);
+                                  await NotifierService.instance.testReminder();
+                                  if (!context.mounted) return;
+                                  onPermissionChanged(ok);
+                                  toast(ok
+                                      ? s.t('testNotifSent')
+                                      : s.t('notifBlocked'));
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -283,35 +443,26 @@ class SettingsPage extends ConsumerWidget {
                 group(
                   title: s.t('backup'),
                   children: [
-                    NButton(
-                      label: s.t('export'),
-                      icon: Icons.upload_outlined,
-                      expanded: true,
-                      color: N.white,
-                      onPressed: () async {
-                        final text = await repo.exportJson();
-                        await Clipboard.setData(ClipboardData(text: text));
-                        toast(s.t('copied'));
-                      },
+                    Text(
+                      s.t('backupHint'),
+                      style: N.body.copyWith(
+                        fontSize: 12.5,
+                        color: N.muted,
+                      ),
                     ),
                     NButton(
-                      label: s.t('import'),
-                      icon: Icons.download_outlined,
+                      label: s.t('backupToFile'),
+                      icon: Icons.save_alt,
+                      expanded: true,
+                      color: N.lime,
+                      onPressed: backup,
+                    ),
+                    NButton(
+                      label: s.t('restoreFromFile'),
+                      icon: Icons.folder_open,
                       expanded: true,
                       color: N.pink,
-                      onPressed: () async {
-                        String msg;
-                        try {
-                          final clip = await Clipboard.getData(
-                            Clipboard.kTextPlain,
-                          );
-                          await repo.importJson(clip?.text ?? '');
-                          msg = s.t('imported');
-                        } on FormatException {
-                          msg = s.t('importError');
-                        }
-                        toast(msg);
-                      },
+                      onPressed: restore,
                     ),
                   ],
                 ),

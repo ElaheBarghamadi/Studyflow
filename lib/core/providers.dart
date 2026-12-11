@@ -101,6 +101,14 @@ final allSessionsProvider = StreamProvider.autoDispose<List<StudySession>>((
   yield* ref.watch(repoProvider).watchSessionsSince(DateTime(2000));
 });
 
+/// Sessions from today (local midnight to midnight), newest first. Used by the
+/// timer page to show the notes written during the day.
+final todaySessionsProvider =
+    StreamProvider.autoDispose<List<StudySession>>((ref) {
+  final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+  return ref.watch(repoProvider).watchSessionsOn(now);
+});
+
 /// The Jalali month the calendar page is showing (persisted across restarts).
 final calendarMonthProvider = StateProvider<JDate>((_) {
   return JDate.fromGregorian(DateTime.now()).monthStart;

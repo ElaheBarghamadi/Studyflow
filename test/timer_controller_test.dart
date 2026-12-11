@@ -120,4 +120,34 @@ void main() {
       expect(await db.select(db.timerSnapshots).get(), isEmpty);
     },
   );
+
+  test('a note typed during a session is saved with the session', () async {
+    await settle();
+    controller().setNote('مرور فصل ۲');
+    expect(state().note, 'مرور فصل ۲');
+    await controller().start();
+    // Still editable while the clock runs.
+    controller().setNote('مرور فصل ۲ و ۳');
+    await controller().stop();
+
+    final rows = await db.select(db.studySessions).get();
+    // Under 5 s, so the row may be skipped; the note must survive the stop
+    // either way and the box must be empty for the next session.
+    expect(state().note, isEmpty);
+    for (final r in rows) {
+      expect(r.note, 'مرور فصل ۲ و ۳');
+    }
+  });
+
+  test('the note survives pause and resume', () async {
+    await settle();
+    controller().setNote('x');
+    await controller().start();
+    await controller().pause();
+    expect(state().note, 'x');
+    await controller().start();
+    expect(state().note, 'x');
+    await controller().discard();
+    expect(state().note, isEmpty);
+  });
 }

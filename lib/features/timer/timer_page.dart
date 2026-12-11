@@ -9,6 +9,7 @@ import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
+import '../../data/database.dart';
 import 'timer_controller.dart';
 import 'timer_engine.dart';
 
@@ -243,6 +244,11 @@ class _TimerPageState extends ConsumerState<TimerPage>
                 ),
               ),
 
+              const SizedBox(height: N.gap),
+              _SessionNote(note: st.note, onChanged: c.setNote, s: s),
+              const SizedBox(height: N.gap),
+              _TodaySessions(s: s),
+
               if (st.mode == TimerMode.countdown && st.isIdle) ...[
                 const SizedBox(height: N.gapL),
                 NSectionTitle(s.t('countdown')),
@@ -458,4 +464,161 @@ class _TickingClockState extends State<_TickingClock> {
   @override
   Widget build(BuildContext context) =>
       widget.builder(DateTime.now().millisecondsSinceEpoch);
+}
+
+/// The note attached to the current session. Always available: type before
+/// starting, during a run, or after pausing - it is saved with the session.
+class _SessionNote extends StatefulWidget {
+  const _SessionNote({
+    required this.note,
+    required this.onChanged,
+    required this.s,
+  });
+
+  final String note;
+  final ValueChanged<String> onChanged;
+  final S s;
+
+  @override
+  State<_SessionNote> createState() => _SessionNoteState();
+}
+
+class _SessionNoteState extends State<_SessionNote> {
+  late final _controller = TextEditingController(text: widget.note);
+
+  @override
+  void didUpdateWidget(covariant _SessionNote old) {
+    super.didUpdateWidget(old);
+    // Clearing the note after a session must clear the field too, but a
+    // keystroke must never fight the controller.
+    if (widget.note.isEmpty && _controller.text.isNotEmpty) {
+      _controller.clear();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return NBox(
+      color: N.white,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.edit_note, size: 20, color: N.ink),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  widget.s.t('sessionNote'),
+                  style: N.title.copyWith(fontSize: 15),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _controller,
+            minLines: 2,
+            maxLines: 5,
+            textInputAction: TextInputAction.newline,
+            style: N.body.copyWith(fontSize: 13.5),
+            decoration: InputDecoration(
+              hintText: widget.s.t('noteSavedWithSession'),
+            ),
+            onChanged: widget.onChanged,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Today's finished sessions, with the note that was written for each one.
+/// This is what makes a note useful afterwards: it is visible next to the
+/// minutes it belongs to, without leaving the timer page.
+class _TodaySessions extends ConsumerWidget {
+  const _TodaySessions({required this.s});
+  final S s;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sessions =
+        ref.watch(todaySessionsProvider).valueOrNull ?? const <StudySession>[];
+    if (sessions.isEmpty) return const SizedBox.shrink();
+    final subjects = ref.watch(subjectsProvider).valueOrNull ?? const [];
+    String nameOf(int? id) {
+      for (final x in subjects) {
+        if (x.id == id) return x.name;
+      }
+      return s.t('none');
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NSectionTitle(s.t('sessionsToday')),
+        const SizedBox(height: N.gapS),
+        for (final x in sessions.take(8))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: NBox(
+              color: N.cream,
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              shadowOffset: const Offset(3, 3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          nameOf(x.subjectId),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: N.title.copyWith(fontSize: 14),
+                        ),
+                      ),
+                      NBadge(
+                        '${digitsOf('${x.durationSeconds ~/ 60}', fa: s.isFa)} '
+                        '${s.t('min')}',
+                        color: N.lime,
+                      ),
+                    ],
+                  ),
+                  if (x.note != null && x.note!.trim().isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.sticky_note_2_outlined,
+                            size: 14, color: N.muted),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            x.note!.trim(),
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: N.body.copyWith(
+                              fontSize: 12.5,
+                              color: N.ink.withValues(alpha: 0.8),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }

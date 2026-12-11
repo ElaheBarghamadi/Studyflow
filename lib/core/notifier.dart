@@ -45,9 +45,54 @@ class NotifierService {
 
   static const _phaseChannel = 'studyflow_timer';
   static const _planChannel = 'studyflow_plans';
+  static const _taskChannel = 'studyflow_tasks';
 
-  bool get isSupported =>
-      !Platform.isWindows && (Platform.isAndroid || Platform.isIOS);
+  /// Android and Windows (toasts). iOS is not built, but the plugin supports
+  /// it if it ever is.
+  bool get isSupported => Platform.isAndroid || Platform.isIOS || Platform.isWindows;
+
+  /// Whether the OS currently lets us post notifications. `null` = unknown
+  /// (e.g. the plugin could not be started at all).
+  bool? _granted;
+  bool? get granted => _granted;
+
+  /// True when notifications can actually be delivered right now. Recomputed
+  /// on demand, so returning from the system settings app is picked up.
+  Future<bool> refreshStatus() async {
+    if (!isSupported) {
+      _granted = false;
+      return false;
+    }
+    try {
+      if (Platform.isAndroid) {
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+        final allowed = await android?.areNotificationsEnabled();
+        _granted = allowed ?? false;
+      } else {
+        // Windows and iOS deliver without a per-app prompt.
+        _granted = _inited;
+      }
+    } catch (_) {
+      _granted = false;
+    }
+    return _granted ?? false;
+  }
+
+  /// Opens the OS page where the user can allow notifications for StudyFlow.
+  /// Needed because Android only shows the in-app prompt once; after a denial
+  /// the system settings are the only way back.
+  Future<bool> openSystemSettings() async {
+    if (!isSupported) return false;
+    try {
+      if (Platform.isAndroid) {
+        final android = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+        return await android?.openAppNotificationSettings() ?? false;
+      }
+    } catch (_) {}
+    return false;
+  }
 
   /// True when a real notification host is present (false in widget tests and
   /// when the platform has no plugin implementation).
@@ -64,6 +109,14 @@ class NotifierService {
         description: 'Focus and break transitions',
         importance: Importance.high,
         playSound: true,
+      );
+
+  AndroidNotificationChannel get _taskChannelDetails =>
+      const AndroidNotificationChannel(
+        _taskChannel,
+        'StudyFlow · tasks',
+        description: 'Tasks that are due',
+        importance: Importance.defaultImportance,
       );
 
   AndroidNotificationChannel get _planChannelDetails =>
@@ -94,10 +147,14 @@ class NotifierService {
       _inited = ok ?? false;
       if (!_inited) return;
 
-      final androidImpl = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-      await androidImpl?.createNotificationChannel(_phaseChannelDetails);
-      await androidImpl?.createNotificationChannel(_planChannelDetails);
+      if (Platform.isAndroid) {
+        final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+        await androidImpl?.createNotificationChannel(_phaseChannelDetails);
+        await androidImpl?.createNotificationChannel(_planChannelDetails);
+        await androidImpl?.createNotificationChannel(_taskChannelDetails);
+      }
+      await refreshStatus();
     } catch (_) {
       // No plugin host (tests, desktop without support): stay disabled.
       _inited = false;
@@ -106,22 +163,39 @@ class NotifierService {
 
   /// Asks for POST_NOTIFICATIONS / the iOS alert permission exactly once.
   /// Returns whether notifications may be shown.
-  Future<bool> ensurePermission() async {
-    if (!isSupported || !_inited) return false;
-    if (_permissionAsked) return true;
+  Future<bool> ensurePermission({bool force = false}) async {
+    if (!isSupported) {
+      _granted = false;
+      return false;
+    }
+    if (!_inited) {
+      // The very first run can race the plugin start; try once more.
+      await init();
+      if (!_inited) {
+        _granted = false;
+        return false;
+      }
+    }
+    if (!force && _permissionAsked) return refreshStatus();
     _permissionAsked = true;
     try {
       if (Platform.isAndroid) {
         final android = _plugin.resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>();
-        await android?.requestNotificationsPermission();
+        final asked = await android?.requestNotificationsPermission();
+        // `asked` is the user's answer for the dialog. When Android has
+        // already decided (>1 denial) it returns false without showing
+        // anything; either way the authoritative state is the system one.
+        final allowed = await refreshStatus();
+        return allowed || (asked ?? false);
       } else {
-        final ios = _plugin.resolvePlatformSpecificImplementation<
+        final mac = _plugin.resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin>();
-        await ios?.requestPermissions(alert: true, badge: true, sound: true);
+        await mac?.requestPermissions(alert: true, badge: true, sound: true);
+        return refreshStatus();
       }
-      return true;
     } catch (_) {
+      _granted = false;
       return false;
     }
   }
@@ -284,6 +358,15 @@ class NotifierService {
       if (i > 20) break;
     }
   }
+
+  /// A one-off confirmation ("saved", "reminder test") so the user can see
+  /// that notifications really work on this device.
+  Future<void> testReminder() => show(
+        NotifKind.taskDue,
+        'StudyFlow',
+        'اعلان‌ها کار می‌کنند ✅',
+        id: 999,
+      );
 
   /// Timer transitions, called from the timer controller with the state that
   /// just finished. Copy and title depend on the mode and on which pomodoro

@@ -116,6 +116,12 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build windows --release
+      # Windows notifications: flutter_local_notifications ships a native
+      # helper next to the plugin; it must sit beside the .exe.
+      - run: |
+          $dll = Get-ChildItem -Recurse -Filter 'flutter_local_notifications_windows.dll' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($dll) { Copy-Item $dll.FullName build/windows/x64/runner/Release/ } else { Write-Host 'helper dll not found' }
+          Copy-Item assets/app_icon.png build/windows/x64/runner/Release/ -ErrorAction SilentlyContinue
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath studyflow-windows.zip
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-windows.zip, path: studyflow-windows.zip}

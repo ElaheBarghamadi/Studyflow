@@ -38,6 +38,12 @@ class TimerController extends Notifier<TimerState> {
     unawaited(_persist());
   }
 
+  /// The session note. Editable at any time (also while the clock runs), and
+  /// stored with the session when it is saved.
+  void setNote(String note) {
+    state = state.withNote(note);
+  }
+
   void setSubject(int? id) {
     if (!state.isIdle) return;
     state = TimerState.idle(
@@ -79,9 +85,11 @@ class TimerController extends Notifier<TimerState> {
   Future<void> stop() async {
     if (state.isIdle) return;
     final elapsed = state.elapsedMs(_now);
+    final note = state.note;
     if (state.isCountable) await _record(elapsed);
     _ticker?.cancel();
-    state = state.toIdle();
+    // Record what was written, then start a fresh, empty session.
+    state = state.toIdle(note: note);
     await _persist();
   }
 
@@ -136,6 +144,7 @@ class TimerController extends Notifier<TimerState> {
             end: end,
             seconds: ms ~/ 1000,
             mode: state.mode.name,
+            note: state.note,
           );
     } catch (_) {
       // Never let a failed write kill the timer.
