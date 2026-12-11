@@ -5,7 +5,6 @@ import 'dart:math' as math;
 ///
 /// Kept pure (no Flutter, no database) so every rule below is unit tested and
 /// the screen stays a thin layer of paint.
-library;
 
 /// Importance runs 0..5. 3 is the neutral middle: "normal subject".
 const kImportanceMax = 5;
@@ -69,6 +68,10 @@ class SubjectBalance {
 
   /// What part of the total it actually got.
   final double actualShare;
+
+  /// Everything studied (with or without a subject) that the shares are
+  /// measured against.
+  final int totalSeconds;
 
   int get minutes => seconds ~/ 60;
 
