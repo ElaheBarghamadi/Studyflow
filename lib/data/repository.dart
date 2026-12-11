@@ -174,9 +174,11 @@ class Repo {
   /// A finished timer block is study time the user will want to write about
   /// ("chapter 4", "past paper 2019"), so it is logged automatically instead of
   /// asking them to retype it. The duration is the session's own number.
+  /// [subjectId] may be null: a block studied without a subject still deserves
+  /// an entry, it simply stays untagged (the balance screen never judges those).
   Future<void> logSession({
     required int sessionId,
-    required int subjectId,
+    required int? subjectId,
     required DateTime start,
     required int seconds,
     String? note,
@@ -186,11 +188,15 @@ class Repo {
           ..where((l) => l.sessionId.equals(sessionId)))
         .getSingleOrNull();
     if (existing != null) return;
-    final subject = await (db.select(db.subjects)
-          ..where((s) => s.id.equals(subjectId)))
-        .getSingleOrNull();
+    final subject = subjectId == null
+        ? null
+        : await (db.select(db.subjects)
+              ..where((s) => s.id.equals(subjectId)))
+            .getSingleOrNull();
     await addLog(
       date: start,
+      // An untagged block is titled "study block" so the sheet is never blank;
+      // the title is editable like any other.
       title: subject?.name ?? '',
       body: (note ?? '').trim(),
       minutes: minutes < 1 ? 1 : minutes,

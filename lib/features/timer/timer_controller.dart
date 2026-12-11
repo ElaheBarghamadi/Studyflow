@@ -114,22 +114,20 @@ class TimerController extends Notifier<TimerState> {
         );
     // A typed-in block is a study block like any other: it goes to the log too,
     // so the day's notebook is the whole story and not half of it.
-    if (subjectId != null) {
-      await _logBlock(
-        sessionId: id,
-        subjectId: subjectId,
-        start: start,
-        seconds: seconds,
-        note: note,
-      );
-    }
+    await _logBlock(
+      sessionId: id,
+      subjectId: subjectId,
+      start: start,
+      seconds: seconds,
+      note: note,
+    );
   }
 
   /// Writes the log entry that belongs to a finished session. Never throws: a
   /// notebook entry failing must not take the recorded session with it.
   Future<void> _logBlock({
     required int sessionId,
-    required int subjectId,
+    required int? subjectId,
     required DateTime start,
     required int seconds,
     String? note,
@@ -203,15 +201,13 @@ class TimerController extends Notifier<TimerState> {
             mode: state.mode.name,
             note: note,
           );
-      if (subjectId != null) {
-        await _logBlock(
-          sessionId: id,
-          subjectId: subjectId,
-          start: start,
-          seconds: ms ~/ 1000,
-          note: note,
-        );
-      }
+      await _logBlock(
+        sessionId: id,
+        subjectId: subjectId,
+        start: start,
+        seconds: ms ~/ 1000,
+        note: note,
+      );
     } catch (_) {
       // Never let a failed write kill the timer.
     }

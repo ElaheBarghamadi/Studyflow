@@ -145,4 +145,30 @@ void main() {
     expect((await r.watchLogsOn(DateTime(2026, 6, 4)).first).single.minutes, 90);
     await r.db.close();
   });
+
+  test('a block studied without a subject still reaches the log', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    final start = DateTime(2026, 6, 3, 9);
+    final id = await r.addSession(
+      subjectId: null,
+      start: start,
+      end: start.add(const Duration(seconds: 40)),
+      seconds: 40,
+      mode: 'stopwatch',
+    );
+    await r.logSession(
+      sessionId: id,
+      subjectId: null,
+      start: start,
+      seconds: 40,
+    );
+
+    final logs = await r.watchLogsOn(start).first;
+    expect(logs, hasLength(1));
+    // Under a minute it is still a whole minute in the notebook, and the
+    // spoken label says seconds.
+    expect(logs.single.minutes, 1);
+    expect(logs.single.subjectId, isNull);
+    expect(logs.single.sessionId, id);
+  });
 }
