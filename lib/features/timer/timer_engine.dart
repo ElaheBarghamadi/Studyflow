@@ -88,17 +88,21 @@ class TimerState {
       isRunning && targetMs != null && elapsedMs(nowMs) >= targetMs!;
 
   /// Starts from idle, or resumes from paused.
-  TimerState start(int nowMs) => TimerState(
-        mode: mode,
-        status: TimerStatus.running,
-        subjectId: subjectId,
-        startedAtMs: nowMs,
-        accumulatedMs: accumulatedMs,
-        targetMs: targetMs,
-        phase: phase,
-        cycle: cycle,
-        note: note,
-      );
+  /// Starting an already running timer is a no-op (double taps must not reset
+  /// the elapsed clock).
+  TimerState start(int nowMs) => isRunning
+      ? this
+      : TimerState(
+          mode: mode,
+          status: TimerStatus.running,
+          subjectId: subjectId,
+          startedAtMs: nowMs,
+          accumulatedMs: accumulatedMs,
+          targetMs: targetMs,
+          phase: phase,
+          cycle: cycle,
+          note: note,
+        );
 
   TimerState pause(int nowMs) => !isRunning
       ? this

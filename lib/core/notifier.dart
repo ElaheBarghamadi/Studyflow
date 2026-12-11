@@ -196,7 +196,8 @@ class NotifierService {
         final mac = _plugin.resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin>();
         await mac?.requestPermissions(alert: true, badge: true, sound: true);
-        return refreshStatus();
+        await refreshStatus();
+        return _granted ?? false;
       }
     } catch (_) {
       _granted = false;
