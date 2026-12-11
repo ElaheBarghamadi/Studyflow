@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/core/format.dart';
@@ -372,14 +373,20 @@ void main() {
     await pumpApp(tester, locale: const Locale('en'));
     FlutterError.onError = previous;
     if (captured.isNotEmpty) {
-      final detail = captured
-          .map((d) => [
-                d.exceptionAsString(),
-                for (final n in d.informationCollector?.call() ?? const [])
-                  n.toString(),
-              ].join('\n'))
-          .join('\n----\n');
-      fail(detail.length > 3000 ? detail.substring(0, 3000) : detail);
+      // Find which Row actually overflows: sum of child widths vs its own.
+      final suspects = <String>[];
+      for (final ro in tester.allRenderObjects) {
+        if (ro is! RenderFlex) continue;
+        var need = 0.0;
+        ro.visitChildren((c) {
+          if (c is RenderBox && c.hasSize) need += c.size.width;
+        });
+        if (need > ro.size.width + 0.5) {
+          suspects.add('OVERFLOW ${need.toStringAsFixed(0)} > '
+              '${ro.size.width.toStringAsFixed(0)} :: ${ro.debugCreator}');
+        }
+      }
+      fail(suspects.take(4).join('\n'));
     }
 
     expect(find.text('Dashboard'), findsWidgets);
