@@ -207,7 +207,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(N.style, st);
 
-      for (final key in ['dashboard', 'timer', 'log', 'analytics', 'settings']) {
+      for (final key in [
+        'dashboard',
+        'timer',
+        'log',
+        'analytics',
+        'settings'
+      ]) {
         final item = find.text(t(key)).first;
         await tester.ensureVisible(item);
         await tester.pumpAndSettle();
