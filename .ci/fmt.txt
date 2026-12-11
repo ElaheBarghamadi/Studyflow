@@ -1,0 +1,5 @@
+Formatted lib/core/design.dart
+Formatted lib/core/motion.dart
+Formatted lib/features/dashboard/dashboard_page.dart
+Formatted lib/features/timer/timer_page.dart
+Formatted 40 files (4 changed) in 0.19 seconds.

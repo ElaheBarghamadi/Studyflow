@@ -911,8 +911,8 @@ class _GlassBackdropState extends State<_GlassBackdrop>
   void initState() {
     super.initState();
     // Respect the OS "reduce motion" switch: a still aurora is still pretty.
-    if (!WidgetsBinding.instance.platformDispatcher.accessibilityFeatures
-        .disableAnimations) {
+    if (!WidgetsBinding
+        .instance.platformDispatcher.accessibilityFeatures.disableAnimations) {
       _controller.repeat();
     }
   }

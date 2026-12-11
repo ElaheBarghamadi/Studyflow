@@ -477,8 +477,8 @@ class _RingPainter extends CustomPainter {
 
     // Leading dot: the end of the arc, gently pulsing.
     final angle = start + sweep;
-    final dot = center +
-        Offset(math.cos(angle) * radius, math.sin(angle) * radius);
+    final dot =
+        center + Offset(math.cos(angle) * radius, math.sin(angle) * radius);
     final dotRadius = (glass ? 7.0 : 5.0) + (glass ? beat * 2.2 : 0);
     canvas.drawCircle(
       dot,

@@ -607,7 +607,9 @@ class _StatCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // Counts up on arrival instead of snapping into place.
-              _AnimatedValueText(value: value, style: N.hero.copyWith(fontSize: 32, color: fg)),
+              _AnimatedValueText(
+                  value: value,
+                  style: N.hero.copyWith(fontSize: 32, color: fg)),
               if (unit != null) ...[
                 const SizedBox(width: 5),
                 Padding(

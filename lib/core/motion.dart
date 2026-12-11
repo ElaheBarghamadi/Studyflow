@@ -231,7 +231,8 @@ class _PulseGlowState extends State<PulseGlow>
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: (widget.color ?? N.glow).withValues(alpha: 0.10 + 0.16 * t),
+                color:
+                    (widget.color ?? N.glow).withValues(alpha: 0.10 + 0.16 * t),
                 blurRadius: 20 + 26 * t,
                 spreadRadius: 2 + 6 * t,
               ),
