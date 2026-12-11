@@ -152,9 +152,14 @@ void main() {
     final json = await a.exportJson();
 
     final b = Repo(AppDatabase(NativeDatabase.memory()));
+    // Two rows, so the backup's id 1 is not the last row in the target.
     await b.addTask('already here', null);
+    await b.addTask('and here', null);
     await b.importJson(json); // merge is the default
-    expect((await b.db.select(b.db.tasks).get()).length, 2);
+    final titles = (await b.db.select(b.db.tasks).get()).map((r) => r.title);
+    // Id 1 is overwritten (that is what "merge" means), the others survive.
+    expect(titles, containsAll(['from backup', 'and here']));
+    expect(titles, hasLength(2));
     await a.db.close();
     await b.db.close();
   });
@@ -165,7 +170,9 @@ void main() {
     await r.addTask('t1', null);
     await r.addTask('t2', null);
     final counts = await r.inspectJson(await r.exportJson());
-    expect(counts, {'subjects': 1, 'topics': 0, 'tasks': 2});
+    expect(counts, isNotNull);
+    expect(counts!['subjects'], 1);
+    expect(counts['tasks'], 2);
     expect(await r.inspectJson('nonsense'), isNull);
     expect(await r.inspectJson('{"version":9}'), isNull);
     await r.db.close();

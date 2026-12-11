@@ -85,15 +85,17 @@ class NotifierService {
   /// the system settings are the only way back.
   Future<bool> openSystemSettings() async {
     if (!isSupported) return false;
+    var opened = false;
     try {
       if (Platform.isAndroid) {
         final android = _plugin.resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>();
-        final opened = await android?.openAppNotificationSettings();
-        return opened ?? false;
+        opened = await android?.openAppNotificationSettings() ?? false;
       }
-    } catch (_) {}
-    return false;
+    } catch (_) {
+      opened = false;
+    }
+    return opened;
   }
 
   /// True when a real notification host is present (false in widget tests and

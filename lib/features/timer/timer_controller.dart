@@ -85,11 +85,10 @@ class TimerController extends Notifier<TimerState> {
   Future<void> stop() async {
     if (state.isIdle) return;
     final elapsed = state.elapsedMs(_now);
-    final note = state.note;
     if (state.isCountable) await _record(elapsed);
     _ticker?.cancel();
-    // Record what was written, then start a fresh, empty session.
-    state = state.toIdle(note: note);
+    // The note now belongs to the saved session, so the next one starts clean.
+    state = state.toIdle();
     await _persist();
   }
 
