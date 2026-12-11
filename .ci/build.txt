@@ -23,13 +23,13 @@
   24s compiling builders/aot
   25s compiling builders/aot
   26s compiling builders/aot
-  27s compiling builders/aot
+  26s compiling builders/aot
 W These options have been removed and were ignored: --delete-conflicting-outputs
   0s drift_dev on 160 inputs; lib/core/backup.dart
 W SDK language version 3.14.0 is newer than `analyzer` language version 3.12.0. Run `flutter packages upgrade`.
-  6s drift_dev on 160 inputs: 1 output; spent 3s analyzing, 1s sdk; lib/core/design.dart
+  5s drift_dev on 160 inputs: 1 output; spent 3s analyzing, 1s sdk; lib/core/design.dart
   8s drift_dev on 160 inputs: 2 output; spent 5s analyzing, 1s sdk, 1s resolving; lib/core/files.dart
-  10s drift_dev on 160 inputs: 30 output; spent 7s analyzing, 1s resolving, 1s sdk; test/app_test.dart
+  9s drift_dev on 160 inputs: 30 output; spent 6s analyzing, 1s resolving, 1s sdk; test/app_test.dart
 W drift_dev on lib/data/database.dart:
   line 19, column 28 of package:studyflow/data/database.dart: This parameter should be a simple class name
      ╷
@@ -78,7 +78,8 @@ W drift_dev on lib/data/database.dart:
   127 │         Subjects,
       │         ^^^^^^^^
       ╵
-  11s drift_dev on 160 inputs: 40 skipped, 79 output, 41 no-op; spent 8s analyzing, 2s resolving, 1s sdk
+  10s drift_dev on 160 inputs: 13 skipped, 79 output, 15 no-op; spent 7s analyzing, 2s resolving, 1s sdk; lib/data/database.dart.types.temp.dart
+  10s drift_dev on 160 inputs: 40 skipped, 79 output, 41 no-op; spent 7s analyzing, 2s resolving, 1s sdk
   0s source_gen:combining_builder on 80 inputs; lib/core/backup.dart
   0s source_gen:combining_builder on 80 inputs: 40 skipped, 1 output, 39 no-op
-  Built with build_runner/aot in 38s; wrote 80 outputs.
+  Built with build_runner/aot in 37s; wrote 80 outputs.
