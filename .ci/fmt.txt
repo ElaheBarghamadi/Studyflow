@@ -1,2 +1,0 @@
-Formatted lib/features/log/log_page.dart
-Formatted 39 files (1 changed) in 0.19 seconds.
