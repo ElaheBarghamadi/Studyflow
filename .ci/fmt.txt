@@ -1,5 +1,1 @@
-Formatted lib/core/backup.dart
-Formatted lib/core/notifier.dart
-Formatted lib/core/strings.dart
-Formatted test/backup_test.dart
-Formatted 37 files (4 changed) in 0.13 seconds.
+Formatted 37 files (0 changed) in 0.13 seconds.
