@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/jalali.dart';
+import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
@@ -253,7 +254,7 @@ class AnalyticsPage extends ConsumerWidget {
                       ref.read(analyticsRangeProvider.notifier).state = i,
                 ),
                 const SizedBox(height: 16),
-                _Headline(stats: stats, s: s),
+                NReveal(delay: enterDelay(0), child: _Headline(stats: stats, s: s)),
                 if (empty) ...[
                   const SizedBox(height: 16),
                   NBox(
@@ -285,13 +286,17 @@ class AnalyticsPage extends ConsumerWidget {
                   const SizedBox(height: 20),
                   NSectionTitle(s.t('dailyBars')),
                   const SizedBox(height: 12),
-                  _DailyBars(
-                    stats: stats,
-                    s: s,
-                    onTapDay: (day) {
-                      ref.read(logDayProvider.notifier).state = startOfDay(day);
-                      context.go('/log');
-                    },
+                  NReveal(
+                    delay: enterDelay(1),
+                    child: _DailyBars(
+                      stats: stats,
+                      s: s,
+                      onTapDay: (day) {
+                        ref.read(logDayProvider.notifier).state =
+                            startOfDay(day);
+                        context.go('/log');
+                      },
+                    ),
                   ),
                   const SizedBox(height: 20),
                   _Records(stats: stats, s: s),
@@ -419,11 +424,14 @@ class _Headline extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    big,
-                    style: N.display.copyWith(
-                      color: N.onSpotlight,
-                      fontSize: 46,
+                  child: AnimatedNumber(
+                    int.tryParse(big.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0,
+                    builder: (_, v) => Text(
+                      digitsOf('$v', fa: s.isFa),
+                      style: N.display.copyWith(
+                        color: N.onSpotlight,
+                        fontSize: 46,
+                      ),
                     ),
                   ),
                 ),

@@ -140,17 +140,20 @@ class LogPage extends ConsumerWidget {
                     ),
                   )
                 else
-                  for (final e in entries)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: N.gapL),
-                      child: _LogCard(
-                        entry: e,
-                        files: perEntry[e.id] ?? const [],
-                        subjectName: subjectName(e.subjectId),
-                        subjectColor: subjectColor(e.subjectId),
-                        s: s,
-                        onTap: () => _openDetail(context, ref, e),
-                        onEdit: () => addEntry(edit: e),
+                  for (final (i, e) in entries.indexed)
+                    NReveal(
+                      delay: enterDelay(i),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: N.gapL),
+                          child: _LogCard(
+                          entry: e,
+                          files: perEntry[e.id] ?? const [],
+                          subjectName: subjectName(e.subjectId),
+                          subjectColor: subjectColor(e.subjectId),
+                          s: s,
+                          onTap: () => _openDetail(context, ref, e),
+                          onEdit: () => addEntry(edit: e),
+                        ),
                       ),
                     ),
                 const SizedBox(height: N.gapS),
