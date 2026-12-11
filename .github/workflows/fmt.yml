@@ -21,8 +21,6 @@ jobs:
           dart format lib test > .ci/fmt.txt 2>&1 || true
           flutter analyze --no-fatal-infos > .ci/analyze.txt 2>&1 || true
           flutter test > .ci/test.txt 2>&1 || true
-          flutter test test/_snap_test.dart > .ci/snap.txt 2>&1 || true
-          ls .ci/snap-* 2>/dev/null | head
       - name: publish
         run: |
           git config user.name arena-agent
