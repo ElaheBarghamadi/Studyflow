@@ -223,8 +223,9 @@ BalanceReport buildBalance({
   ];
   final totalWeight = weighted.fold<double>(0, (a, x) => a + x.weight);
   final subjectSeconds =
-      rows.fold<int>(0, (a, r) => a + math.max(0, r.seconds));
-  final total = subjectSeconds + math.max(0, untaggedSeconds);
+      rows.fold<int>(0, (a, r) => a + (r.seconds > 0 ? r.seconds : 0));
+  final extra = untaggedSeconds > 0 ? untaggedSeconds : 0;
+  final total = subjectSeconds + extra;
 
   final subjects = <SubjectBalance>[
     for (final x in weighted)
@@ -233,11 +234,12 @@ BalanceReport buildBalance({
         name: x.row.name,
         color: x.row.color,
         importance: x.row.importance,
-        seconds: math.max(0, x.row.seconds),
+        seconds: x.row.seconds > 0 ? x.row.seconds : 0,
         sessions: x.row.sessions,
         lastStudied: x.row.lastStudied,
         expectedShare: totalWeight <= 0 ? 0 : x.weight / totalWeight,
-        actualShare: total <= 0 ? 0 : math.max(0, x.row.seconds) / total,
+        actualShare:
+            total <= 0 ? 0 : (x.row.seconds > 0 ? x.row.seconds : 0) / total,
         totalSeconds: total,
       ),
   ]..sort((a, b) {
@@ -249,6 +251,6 @@ BalanceReport buildBalance({
     subjects: subjects,
     totalSeconds: total,
     totalWeight: totalWeight,
-    untaggedSeconds: math.max(0, untaggedSeconds),
+    untaggedSeconds: extra,
   );
 }
