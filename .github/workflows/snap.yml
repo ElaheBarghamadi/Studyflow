@@ -27,5 +27,9 @@ jobs:
           cp .snap-log.txt .ci/snap-log.txt
           git add -f .ci/*.png .ci/snap-log.txt
           git diff --cached --quiet || git commit -m "ci: snapshots"
-          git pull --rebase -q origin ${{ github.ref_name }} || true
-          git push -q origin HEAD:${{ github.ref_name }} || true
+          # The fmt workflow pushes to this branch at the same time; retry.
+          for i in 1 2 3 4 5; do
+            git fetch -q origin
+            git rebase -q origin/${{ github.ref_name }} || git rebase --abort
+            git push -q origin HEAD:${{ github.ref_name }} && break || sleep 10
+          done
