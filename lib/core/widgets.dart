@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../features/calendar/jalali_date_picker.dart';
 import 'design.dart';
+import 'motion.dart';
 import 'strings.dart';
 import 'toast.dart';
 
@@ -45,7 +46,10 @@ class NBox extends StatelessWidget {
     final glassy = N.isGlass && (color == null || _isNeutral(fill));
     Widget content = DecoratedBox(
       decoration: BoxDecoration(
-        color: glassy ? fill.withValues(alpha: 0.55) : fill,
+        // 0.55 was milky: whatever was behind the card showed through as a
+        // blotchy stain. Denser fill + lighter blur reads as clean frosted
+        // glass instead of a smudge.
+        color: glassy ? fill.withValues(alpha: 0.80) : fill,
         borderRadius: BorderRadius.circular(r),
         border: Border.all(
           color: borderColor ?? (glassy ? N.borderColor : N.ink),
@@ -76,13 +80,15 @@ class NBox extends StatelessWidget {
       content = ClipRRect(
         borderRadius: BorderRadius.circular(r),
         child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+          filter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: content,
         ),
       );
     }
     if (onTap == null) return content;
-    return _Pressable(onTap: onTap!, child: content);
+    // Every tappable card answers the finger with a small squash instead of
+    // sitting perfectly still until the next screen appears.
+    return PressScale(onTap: onTap, child: content);
   }
 
   /// Neutral surfaces (cards, sheets) become glass; accent surfaces do not.
@@ -96,37 +102,6 @@ class NBox extends StatelessWidget {
       }
     }
     return false;
-  }
-}
-
-/// Shrinks/pushes the child onto its own shadow when pressed.
-class _Pressable extends StatefulWidget {
-  const _Pressable({required this.onTap, required this.child});
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  State<_Pressable> createState() => _PressableState();
-}
-
-class _PressableState extends State<_Pressable> {
-  bool _down = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _down = true),
-      onTapCancel: () => setState(() => _down = false),
-      onTapUp: (_) {
-        setState(() => _down = false);
-        widget.onTap();
-      },
-      child: AnimatedPadding(
-        duration: const Duration(milliseconds: 90),
-        padding: EdgeInsets.only(top: _down ? 4 : 0, left: _down ? 4 : 0),
-        child: widget.child,
-      ),
-    );
   }
 }
 
@@ -156,8 +131,9 @@ class NButton extends StatelessWidget {
     final enabled = onPressed != null;
     final fill = color ?? N.lime;
     final fg = foreground ?? N.onAccent;
-    final button = _Pressable(
+    final button = PressScale(
       onTap: enabled ? onPressed! : () {},
+      pressedScale: 0.95,
       child: Opacity(
         opacity: enabled ? 1 : 0.45,
         child: Container(

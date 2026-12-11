@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
@@ -883,25 +884,57 @@ class StudyFlowTheme extends StatelessWidget {
 }
 
 /// The aurora behind every glass screen: the palette's page colour, two large
-/// soft radial glows and a faint vignette. Painted once, behind the whole app,
-/// so pages stay transparent and cards read as frosted panes on top of light.
-class _GlassBackdrop extends StatelessWidget {
+/// soft radial glows and a faint vignette.
+///
+/// It moves — very slowly — so the glass never looks like a still image, and it
+/// runs on its own [TickerProvider] instead of rebuilding the app: the whole
+/// tree paints once, and only this painter is repainted every frame. That is
+/// what keeps the animation cheap enough to feel fluid on a phone.
+class _GlassBackdrop extends StatefulWidget {
   const _GlassBackdrop({required this.palette, required this.child});
 
   final NPalette palette;
   final Widget child;
 
   @override
+  State<_GlassBackdrop> createState() => _GlassBackdropState();
+}
+
+class _GlassBackdropState extends State<_GlassBackdrop>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 18),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Respect the OS "reduce motion" switch: a still aurora is still pretty.
+    if (!WidgetsBinding.instance.platformDispatcher.accessibilityFeatures
+        .disableAnimations) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final p = widget.palette;
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color.lerp(palette.paper, palette.auroraA, 0.28)!,
-            palette.paper,
-            Color.lerp(palette.paper, palette.auroraB, 0.22)!,
+            Color.lerp(p.paper, p.auroraA, 0.30)!,
+            p.paper,
+            Color.lerp(p.paper, p.auroraB, 0.24)!,
           ],
           stops: const [0.0, 0.45, 1.0],
         ),
@@ -909,9 +942,16 @@ class _GlassBackdrop extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(painter: _AuroraPainter(palette)),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _AuroraPainter(p, _controller),
+                isComplex: true,
+              ),
+            ),
           ),
-          Positioned.fill(child: child),
+          Positioned.fill(
+            child: RepaintBoundary(child: widget.child),
+          ),
         ],
       ),
     );
@@ -919,8 +959,9 @@ class _GlassBackdrop extends StatelessWidget {
 }
 
 class _AuroraPainter extends CustomPainter {
-  const _AuroraPainter(this.palette);
+  _AuroraPainter(this.palette, this.animation) : super(repaint: animation);
   final NPalette palette;
+  final Animation<double> animation;
 
   @override
   void paint(Canvas canvas, Size size) {

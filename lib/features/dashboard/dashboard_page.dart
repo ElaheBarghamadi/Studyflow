@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/jalali.dart';
+import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/widgets.dart';
@@ -84,31 +85,39 @@ class DashboardPage extends ConsumerWidget {
             ),
             children: [
               // ---- 1. today, loud ----
-              _FocusCard(
-                minutes: num(todayMin),
-                unit: s.t('min'),
-                label: s.t('todayFocus'),
-                goalLabel: dailyGoal > 0
-                    ? '${num((goalProgress * 100).round())}٪ ${s.t('goal')}'
-                    : null,
-                progress: goalProgress,
-                startLabel: s.t('start'),
-                onStart: () => context.go('/timer'),
+              // The blocks ease in one after another; a page that assembles
+              // itself reads as light, a page that appears all at once does not.
+              NReveal(
+                delay: enterDelay(0),
+                child: _FocusCard(
+                  minutes: num(todayMin),
+                  unit: s.t('min'),
+                  label: s.t('todayFocus'),
+                  goalLabel: dailyGoal > 0
+                      ? '${num((goalProgress * 100).round())}٪ ${s.t('goal')}'
+                      : null,
+                  progress: goalProgress,
+                  startLabel: s.t('start'),
+                  onStart: () => context.go('/timer'),
+                ),
               ),
 
               const SizedBox(height: N.gap),
 
               // ---- 1b. what today actually looked like ----
-              _TodayLogCard(
-                entries: todayLogs,
-                minutes: num(todayLogs.fold<int>(0, (a, b) => a + b.minutes)),
-                minuteUnit: s.t('min'),
-                s: s,
-                onOpen: () {
-                  final nowDay = DateTime(now.year, now.month, now.day);
-                  ref.read(logDayProvider.notifier).state = nowDay;
-                  context.go('/log');
-                },
+              NReveal(
+                delay: enterDelay(1),
+                child: _TodayLogCard(
+                  entries: todayLogs,
+                  minutes: num(todayLogs.fold<int>(0, (a, b) => a + b.minutes)),
+                  minuteUnit: s.t('min'),
+                  s: s,
+                  onOpen: () {
+                    final nowDay = DateTime(now.year, now.month, now.day);
+                    ref.read(logDayProvider.notifier).state = nowDay;
+                    context.go('/log');
+                  },
+                ),
               ),
 
               const SizedBox(height: N.gapL),
@@ -528,6 +537,29 @@ class _FocusCard extends StatelessWidget {
 }
 
 /// One stat sticker: label, number, and an optional footnote.
+/// A number that counts up to its text value (digits are localised, so the
+/// animation runs on the numeric part and falls back to a plain fade when the
+/// value is not a number).
+class _AnimatedValueText extends StatelessWidget {
+  const _AnimatedValueText({required this.value, required this.style});
+  final String value;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = int.tryParse(value.replaceAll(RegExp(r'[^0-9]'), ''));
+    if (n == null) return Text(value, style: style);
+    final fa = S.of(context).isFa;
+    return AnimatedNumber(
+      n,
+      builder: (_, v) => Text(
+        digitsOf('$v', fa: fa),
+        style: style,
+      ),
+    );
+  }
+}
+
 class _StatCard extends StatelessWidget {
   const _StatCard({
     required this.label,
@@ -574,7 +606,8 @@ class _StatCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(value, style: N.hero.copyWith(fontSize: 32, color: fg)),
+              // Counts up on arrival instead of snapping into place.
+              _AnimatedValueText(value: value, style: N.hero.copyWith(fontSize: 32, color: fg)),
               if (unit != null) ...[
                 const SizedBox(width: 5),
                 Padding(

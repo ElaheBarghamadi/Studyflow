@@ -8,6 +8,7 @@ import '../../core/design.dart';
 import '../../core/files.dart';
 import '../../core/format.dart';
 import '../../core/jalali.dart';
+import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/toast.dart';
@@ -445,11 +446,7 @@ class _FileChip extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: file.isImage && exists
-          ? Image.file(
-              File(file.path),
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => _broken(),
-            )
+          ? _FadeInImage(filePath: file.path, fallback: _broken)
           : _broken(),
     );
   }
@@ -953,10 +950,10 @@ class _FileTile extends StatelessWidget {
           border: Border.all(color: N.borderColor, width: N.borderThin),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Image.file(
-          File(file.path),
+        child: _FadeInImage(
+          filePath: file.path,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => _row(context, exists),
+          fallback: () => _row(context, exists),
         ),
       );
     }
@@ -989,6 +986,38 @@ class _FileTile extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Decoding a photo takes a frame or two; fading it in over the placeholder
+/// avoids the white flash (and the layout jolt) of `Image.file` alone.
+class _FadeInImage extends StatelessWidget {
+  const _FadeInImage({
+    required this.filePath,
+    this.fit = BoxFit.cover,
+    required this.fallback,
+  });
+
+  final String filePath;
+  final BoxFit fit;
+  final Widget Function() fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.file(
+      File(filePath),
+      fit: fit,
+      frameBuilder: (context, child, frame, wasSyncLoaded) {
+        if (wasSyncLoaded) return child;
+        return AnimatedOpacity(
+          opacity: frame == null ? 0 : 1,
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOut,
+          child: child,
+        );
+      },
+      errorBuilder: (_, __, ___) => fallback(),
     );
   }
 }

@@ -61,7 +61,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           for (final t in _tabs)
             GoRoute(
               path: t.$2,
-              pageBuilder: (c, s) => NoTransitionPage(child: t.$4),
+              // A short fade + tiny lift instead of a hard cut. Switching tabs
+              // used to feel like a page reload; 180ms of cross-fade makes the
+              // same screen feel like one continuous app.
+              pageBuilder: (c, s) => CustomTransitionPage(
+                key: ValueKey(t.$2),
+                transitionDuration: const Duration(milliseconds: 180),
+                reverseTransitionDuration: const Duration(milliseconds: 140),
+                child: t.$4,
+                transitionsBuilder: (c, animation, secondary, child) {
+                  final curved = CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                    reverseCurve: Curves.easeInCubic,
+                  );
+                  return FadeTransition(
+                    opacity: curved,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.02),
+                        end: Offset.zero,
+                      ).animate(curved),
+                      child: child,
+                    ),
+                  );
+                },
+              ),
             ),
         ],
       ),
@@ -257,10 +282,10 @@ class _GlassSurface extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: N.cream.withValues(alpha: 0.55),
+              color: N.cream.withValues(alpha: 0.82),
               borderRadius: BorderRadius.circular(radius),
               border: Border.all(color: N.borderColor, width: N.border),
             ),
@@ -287,12 +312,13 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink = active ? N.onAccent : N.ink;
+    final selected = active ? 1.0 : 0.0;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        curve: Curves.easeOut,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
         padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
         decoration: BoxDecoration(
           color: active ? N.lime : Colors.transparent,
@@ -306,13 +332,27 @@ class _NavItem extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 21, color: ink),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0.86, end: 1 - selected * 0.14),
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
+              builder: (_, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
+              child: Icon(icon, size: 21, color: ink),
+            ),
             const SizedBox(height: 3),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: N.label.copyWith(fontSize: 10.5, color: ink),
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 260),
+              style: N.label.copyWith(
+                fontSize: 10.5,
+                color: ink,
+                fontWeight: active ? FontWeight.w900 : FontWeight.w800,
+              ),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

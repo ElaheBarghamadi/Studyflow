@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design.dart';
 import '../../core/format.dart';
 import '../../core/jalali.dart';
+import '../../core/motion.dart';
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../core/toast.dart';
@@ -348,34 +349,52 @@ class _RingTimer extends StatelessWidget {
         final progress = state.targetMs == null
             ? 0.0
             : (1 - (remaining! / state.targetMs!)).clamp(0.0, 1.0);
-        return SizedBox(
-          height: 250,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              CustomPaint(
-                size: const Size(250, 250),
-                painter: _RingPainter(progress: progress),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    fmtHms(ms, fa: fa),
-                    style: N.display.copyWith(fontSize: 62),
+
+        // The ring breathes while the clock runs, so a glance tells you it is
+        // alive even before you read the numbers.
+        return PulseGlow(
+          active: state.isRunning,
+          color: N.glow,
+          child: SizedBox(
+            height: 256,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                RepaintBoundary(
+                  child: CustomPaint(
+                    size: const Size(256, 256),
+                    painter: _RingPainter(
+                      progress: progress,
+                      // The leading dot pulses with the seconds, not with the
+                      // frames: it reads as a heartbeat, not as a spinner.
+                      beat: (now % 1000) / 1000,
+                    ),
                   ),
-                  const SizedBox(height: 6),
-                  // Mode badge: Pomodoro / Countdown / Stopwatch.
-                  NBadge(
-                      switch (state.mode) {
-                        TimerMode.stopwatch => S.of(context).t('stopwatch'),
-                        TimerMode.countdown => S.of(context).t('countdown'),
-                        TimerMode.pomodoro => S.of(context).t('pomodoro'),
-                      },
-                      color: N.white),
-                ],
-              ),
-            ],
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      fmtHms(ms, fa: fa),
+                      style: N.display.copyWith(fontSize: 62),
+                    ),
+                    const SizedBox(height: 6),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: NBadge(
+                        switch (state.mode) {
+                          TimerMode.stopwatch => S.of(context).t('stopwatch'),
+                          TimerMode.countdown => S.of(context).t('countdown'),
+                          TimerMode.pomodoro => S.of(context).t('pomodoro'),
+                        },
+                        key: ValueKey(state.mode),
+                        color: N.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -383,48 +402,103 @@ class _RingTimer extends StatelessWidget {
   }
 }
 
+/// The dial: a cream track, a hairline edge and a gradient progress arc with a
+/// bright leading dot. In the classic theme it stays ink; in the glass themes
+/// the arc takes the palette's accent and glows.
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress});
+  _RingPainter({required this.progress, required this.beat});
   final double progress;
+  final double beat;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final radius = size.width / 2 - 10;
+    final radius = size.width / 2 - 12;
+    final glass = N.isGlass;
+    final width = glass ? 14.0 : 20.0;
 
-    // Track: white with an ink outline drawn as two strokes.
-    final track = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 20
-      ..color = N.white;
-    canvas.drawCircle(center, radius, track);
+    // Track.
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..color = N.white,
+    );
 
-    final outline = Paint()
+    // Edge: thick ink in classic, a hairline of light in glass.
+    final edge = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = N.border
-      ..color = N.ink;
-    canvas.drawCircle(center, radius + 10, outline);
-    canvas.drawCircle(center, radius - 10, outline);
+      ..color = N.borderColor.withValues(alpha: glass ? 0.55 : 1);
+    canvas.drawCircle(center, radius + width / 2 + 1, edge);
+    canvas.drawCircle(center, radius - width / 2 - 1, edge);
 
     if (progress <= 0) return;
 
-    // Progress: thick ink arc with a hard square cap.
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    final start = -math.pi / 2;
+    final sweep = 2 * math.pi * progress;
+
     final arc = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 20
-      ..strokeCap = StrokeCap.butt
-      ..color = N.ink;
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -math.pi / 2,
-      2 * math.pi * progress,
-      false,
-      arc,
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round
+      ..color = glass ? N.glow : N.ink;
+    if (glass) {
+      // A gradient along the arc so it looks lit from one end, plus a soft
+      // outer glow. Both are cheap: one shader, one extra stroke.
+      arc.shader = SweepGradient(
+        startAngle: start,
+        endAngle: start + 2 * math.pi,
+        colors: [
+          N.glow.withValues(alpha: 0.25),
+          N.glow,
+          N.pink.withValues(alpha: 0.9),
+        ],
+        stops: const [0, 0.6, 1],
+        transform: GradientRotation(start),
+      ).createShader(rect);
+      canvas.drawArc(
+        rect,
+        start,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width + 8
+          ..strokeCap = StrokeCap.round
+          ..color = N.glow.withValues(alpha: 0.16)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+      );
+    }
+    canvas.drawArc(rect, start, sweep, false, arc);
+
+    // Leading dot: the end of the arc, gently pulsing.
+    final angle = start + sweep;
+    final dot = center +
+        Offset(math.cos(angle) * radius, math.sin(angle) * radius);
+    final dotRadius = (glass ? 7.0 : 5.0) + (glass ? beat * 2.2 : 0);
+    canvas.drawCircle(
+      dot,
+      dotRadius + 3,
+      Paint()..color = (glass ? N.glow : N.ink).withValues(alpha: 0.22),
+    );
+    canvas.drawCircle(dot, dotRadius, Paint()..color = glass ? N.glow : N.ink);
+    canvas.drawCircle(
+      dot,
+      dotRadius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = N.borderColor.withValues(alpha: glass ? 0.7 : 1),
     );
   }
 
   @override
-  bool shouldRepaint(_RingPainter old) => old.progress != progress;
+  bool shouldRepaint(_RingPainter old) =>
+      old.progress != progress || old.beat != beat;
 }
 
 /// Repaints the clock ~4x/second while running and stays idle otherwise.
