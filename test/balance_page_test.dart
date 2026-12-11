@@ -124,9 +124,8 @@ void main() {
     final repo = containerOf(tester).read(repoProvider);
     await repo.addSubject('A', 0xFFD9F94A.toInt(), 0, importance: 5);
     await repo.addSubject('B', 0xFFFF8FBD.toInt(), 0, importance: 1);
-    final a = (await repo.watchSubjectsFirst())
-        .firstWhere((s) => s.name == 'A')
-        .id;
+    final a =
+        (await repo.watchSubjectsFirst()).firstWhere((s) => s.name == 'A').id;
     await repo.addSession(
       subjectId: a,
       start: DateTime.now(),
