@@ -17,7 +17,7 @@ class Repo {
         ..where((s) => s.archived.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.name)]))
       .watch();
-  Future<void> addSubject(
+  Future<int> addSubject(
     String name,
     int color,
     int weeklyGoal, {

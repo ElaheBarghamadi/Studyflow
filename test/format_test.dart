@@ -177,7 +177,7 @@ void main() {
   });
 
   group('durations are spoken, not dumped', () {
-    const s = S(Locale('fa'));
+    final s = S(const Locale('fa'));
     test('over an hour it says hours and minutes', () {
       expect(durLabel(60, s), '۱ ساعت');
       expect(durLabel(80, s), '۱ ساعت و ۲۰ دقیقه');
@@ -197,7 +197,7 @@ void main() {
     });
 
     test('English says the same thing without the digits swap', () {
-      const en = S(Locale('en'));
+      final en = S(const Locale('en'));
       expect(durLabel(80, en), '1 h and 20 min');
       expect(durLabel(0, en, seconds: 40), '40 s');
     });

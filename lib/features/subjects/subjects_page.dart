@@ -197,7 +197,7 @@ class SubjectsPage extends ConsumerWidget {
                                     ),
                                   ),
                                   IconButton(
-                                    icon: const Icon(
+                                    icon: Icon(
                                       Icons.history,
                                       color: N.ink,
                                     ),
