@@ -233,6 +233,16 @@ def patch_gradle() -> None:
     )
 
     if kotlin_dsl:
+        # Release lint crashes inside one of the plugin's Java files (a newer
+        # JDK API in the lint detector), failing the whole APK build. Lint is
+        # not part of this project's gate -- analyze/test are -- so release
+        # builds skip it.
+        text = text.replace(
+            "android {",
+            "android {\n    lint {\n        checkReleaseBuilds = false\n"
+            "        abortOnError = false\n    }",
+            1,
+        )
         text = text.replace(
             "    compileOptions {\n        sourceCompatibility",
             "    compileOptions {\n"
@@ -259,6 +269,12 @@ def patch_gradle() -> None:
                 "}\n"
             )
     else:
+        text = text.replace(
+            "android {",
+            "android {\n    lint {\n        checkReleaseBuilds false\n"
+            "        abortOnError false\n    }",
+            1,
+        )
         text = text.replace(
             "compileOptions {",
             "compileOptions {\n        coreLibraryDesugaringEnabled true",
