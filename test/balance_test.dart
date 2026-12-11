@@ -47,7 +47,8 @@ void main() {
       expect(r.totalSeconds, 180 * 60);
       final shares = r.subjects.fold<double>(0, (a, s) => a + s.actualShare);
       expect(shares, closeTo(1.0, 1e-9));
-      final expected = r.subjects.fold<double>(0, (a, s) => a + s.expectedShare);
+      final expected =
+          r.subjects.fold<double>(0, (a, s) => a + s.expectedShare);
       expect(expected, closeTo(1.0, 1e-9));
       // Math is the most important, so it expects the biggest share.
       final math = r.subjects.firstWhere((s) => s.name == 'Math');
@@ -70,7 +71,8 @@ void main() {
       expect(r.mostStudied!.name, 'B');
     });
 
-    test('needsMost prefers a never-studied subject over one merely behind', () {
+    test('needsMost prefers a never-studied subject over one merely behind',
+        () {
       final r = buildBalance(rows: [
         row(1, 'Heavy', importance: 5, minutes: 200),
         row(2, 'Behind', importance: 5, minutes: 10),
@@ -105,8 +107,10 @@ void main() {
     test('neglect is measured in days since the last session', () {
       final now = DateTime(2026, 6, 20);
       final r = buildBalance(rows: [
-        row(1, 'Fresh', minutes: 30, last: now.subtract(const Duration(days: 2))),
-        row(2, 'Stale', minutes: 30, last: now.subtract(const Duration(days: 30))),
+        row(1, 'Fresh',
+            minutes: 30, last: now.subtract(const Duration(days: 2))),
+        row(2, 'Stale',
+            minutes: 30, last: now.subtract(const Duration(days: 30))),
         row(3, 'Never', minutes: 0),
       ]);
       final neglected = r.neglected(now).map((s) => s.name).toSet();

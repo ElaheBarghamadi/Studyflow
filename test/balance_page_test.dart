@@ -42,8 +42,10 @@ void main() {
 
     // Math gets real time, Physics has never been touched, Art is important
     // but neglected: exactly the three cases the screen exists for.
-    final math = await repo.addSubject('Math', 0xFFD9F94A.toInt(), 0, importance: 5);
-    final art = await repo.addSubject('Art', 0xFFFF8FBD.toInt(), 0, importance: 4);
+    final math =
+        await repo.addSubject('Math', 0xFFD9F94A.toInt(), 0, importance: 5);
+    final art =
+        await repo.addSubject('Art', 0xFFFF8FBD.toInt(), 0, importance: 4);
     await repo.addSubject('Physics', 0xFF7FD3FF.toInt(), 0, importance: 5);
     expect(math, isNotNull);
     expect(art, isNotNull);
@@ -89,7 +91,8 @@ void main() {
 
     await pumpApp(tester);
     final repo = containerOf(tester).read(repoProvider);
-    final id = await repo.addSubject('Chem', 0xFF7EE0C1.toInt(), 0, importance: 2);
+    final id =
+        await repo.addSubject('Chem', 0xFF7EE0C1.toInt(), 0, importance: 2);
 
     containerOf(tester).read(routerProvider).go('/balance');
     await tester.pumpAndSettle();

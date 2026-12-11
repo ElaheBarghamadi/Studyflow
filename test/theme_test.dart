@@ -77,7 +77,13 @@ void main() {
 
   widgetTest('the app renders in the dark theme', (tester) async {
     await pumpApp(tester, themeMode: ThemeMode.dark);
-    for (final key in ['settings', 'calendar', 'dashboard', 'timer', 'balance']) {
+    for (final key in [
+      'settings',
+      'calendar',
+      'dashboard',
+      'timer',
+      'balance'
+    ]) {
       await tester.tap(find.text(t(key)).first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: '$key broke in dark');
