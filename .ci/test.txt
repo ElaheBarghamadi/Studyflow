@@ -192,35 +192,35 @@ This warning will only appear on debug builds.
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: the app renders in the dark theme
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding an exam opens the Jalali date picker
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: choosing a theme repaints and is remembered
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: reminders are on by default and can be turned off
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: every look has a distinct palette and geometry
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: cancelling the exam date picker saves nothing but keeps the form clean
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: picking a glass look repaints the app with its palette
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the planner date is optional
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassLime lays out on a phone without overflow
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: picking a glass look repaints the app with its palette
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout all nine tabs are reachable from the scrolling bar
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassLime lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassPeach lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: phone layout no screen overflows at phone width
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassIce lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: adding a subject shows up in the list
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassIce lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: an empty subject name is rejected
-✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassEmerald lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: a non-numeric weekly goal is rejected
+✅ /home/runner/work/Studyflow/Studyflow/test/theme_test.dart: glassEmerald lays out on a phone without overflow
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: timer starts, runs and can be stopped
 ✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: the mode picker is disabled while the timer runs
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is stored while idle
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: configuration is locked while the timer runs
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: starting twice does not reset the elapsed time
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: pause freezes the elapsed time, resume continues it
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: stop returns to idle and keeps the configuration
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: English locale renders the English copy in LTR
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: discard returns to idle without recording anything
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a stop under 5 seconds does not record a session
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: the snapshot is persisted while running and removed when idle
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a note typed during a session is saved with the session
+✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: the note survives pause and resume
 ✅ /home/runner/work/Studyflow/Studyflow/test/timer_controller_test.dart: a forgotten session can be written with an explicit time window
-✅ /home/runner/work/Studyflow/Studyflow/test/app_test.dart: choosing English persists the choice
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms drops the hour part below one hour
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms shows hours with two digits each
 ✅ /home/runner/work/Studyflow/Studyflow/test/format_test.dart: fmtHms floors partial seconds
