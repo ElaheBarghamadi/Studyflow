@@ -107,7 +107,7 @@ class _TimerPageState extends ConsumerState<TimerPage>
                       children: [
                         NBadge(
                           st.mode == TimerMode.pomodoro
-                              ? '$phaseLabel · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
+                              ? '${s.t('pomodoro')} · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
                               : switch (st.mode) {
                                   TimerMode.stopwatch => s.t('stopwatch'),
                                   TimerMode.countdown => s.t('countdown'),
@@ -117,9 +117,12 @@ class _TimerPageState extends ConsumerState<TimerPage>
                           icon: Icons.circle,
                         ),
                         const Spacer(),
-                        if (st.mode != TimerMode.stopwatch)
+                        // The phase is the honest part: an idle card reads
+                        // "start", a focus block reads "focus" and a break
+                        // reads as a break — never a focus block.
+                        if (st.mode == TimerMode.pomodoro)
                           NBadge(
-                            st.isIdle ? s.t('start') : s.t('focus'),
+                            st.isIdle ? s.t('start') : phaseLabel,
                             color: N.pink,
                           ),
                       ],
@@ -667,7 +670,7 @@ class _TodaySessions extends ConsumerWidget {
                       ),
                       NBadge(
                         durLabel(x.durationSeconds ~/ 60, s,
-                            seconds: x.durationSeconds),
+                            seconds: x.durationSeconds % 60),
                         color: N.lime,
                       ),
                     ],

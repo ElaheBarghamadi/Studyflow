@@ -312,27 +312,48 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                         await setStyle(picked);
                       },
                     ),
-                    stackedRow(
-                      icon: Icons.dark_mode_outlined,
-                      title: s.t('theme'),
-                      options: [
-                        segment(
-                          s.t('themeLight'),
-                          themeMode == ThemeMode.light,
-                          () => setTheme(ThemeMode.light),
+                    // The light/dark switch is only meaningful for the
+                    // classic look; a glass or minimal look is a fixed
+                    // look of its own, so the row says so instead of lying
+                    // by offering a control that does nothing.
+                    Opacity(
+                      opacity: style == NStyle.classic ? 1.0 : 0.45,
+                      child: IgnorePointer(
+                        ignoring: style != NStyle.classic,
+                        child: stackedRow(
+                          icon: Icons.dark_mode_outlined,
+                          title: s.t('theme'),
+                          options: [
+                            segment(
+                              s.t('themeLight'),
+                              themeMode == ThemeMode.light,
+                              () => setTheme(ThemeMode.light),
+                            ),
+                            segment(
+                              s.t('themeDark'),
+                              themeMode == ThemeMode.dark,
+                              () => setTheme(ThemeMode.dark),
+                            ),
+                            segment(
+                              s.t('themeSystem'),
+                              themeMode == ThemeMode.system,
+                              () => setTheme(ThemeMode.system),
+                            ),
+                          ],
                         ),
-                        segment(
-                          s.t('themeDark'),
-                          themeMode == ThemeMode.dark,
-                          () => setTheme(ThemeMode.dark),
-                        ),
-                        segment(
-                          s.t('themeSystem'),
-                          themeMode == ThemeMode.system,
-                          () => setTheme(ThemeMode.system),
-                        ),
-                      ],
+                      ),
                     ),
+                    if (style != NStyle.classic)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          s.t('themeNotClassic'),
+                          style: N.body.copyWith(
+                            fontSize: 11.5,
+                            color: N.muted,
+                          ),
+                        ),
+                      ),
                     stackedRow(
                       icon: Icons.translate,
                       title: s.t('language'),

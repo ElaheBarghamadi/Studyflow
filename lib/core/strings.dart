@@ -138,6 +138,8 @@ class S {
     'settings': 'تنظیمات',
     'language': 'زبان',
     'theme': 'پوسته تیره',
+    'themeNotClassic':
+        'این پوسته‌ها روشن یا تیره ثابت‌اند؛ سوییچ روشن/تیره فقط برای تم کلاسیک است.',
     'today': 'امروز',
     'thisWeek': 'این هفته',
     'min': 'دقیقه',
@@ -470,6 +472,8 @@ class S {
     'settings': 'Settings',
     'language': 'Language',
     'theme': 'Dark theme',
+    'themeNotClassic':
+        'This look is a fixed light or dark look; the light/dark switch is only for the classic theme.',
     'today': 'Today',
     'thisWeek': 'This week',
     'min': 'min',

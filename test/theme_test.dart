@@ -230,6 +230,18 @@ void main() {
 
     expect(N.isGlass, isTrue);
     expect(N.paper, NPalette.forStyle(NStyle.glassIce).paper);
+    // The re-render path is what actually paints: every page rebuilds through
+    // the shell, and the app is still on screen with its shell scaffold.
+    expect(find.byType(Scaffold), findsWidgets);
+
+    // The quiet look is a light look: switching to it must re-apply the light
+    // paper scaffold, not leave the broken dark/mixed palette of the switch.
+    container.read(styleProvider.notifier).state = NStyle.minimal;
+    await tester.pumpAndSettle();
+
+    expect(N.isMinimal, isTrue);
+    expect(N.paper, NPalette.forStyle(NStyle.minimal).paper);
+    expect(find.byType(Scaffold), findsWidgets);
     await tearDownApp(tester);
   });
 

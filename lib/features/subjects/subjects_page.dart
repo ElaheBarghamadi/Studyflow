@@ -133,8 +133,8 @@ class SubjectsPage extends ConsumerWidget {
                                       color: Color(list[i].colorValue),
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
-                                        color: N.ink,
-                                        width: 3,
+                                        color: N.borderColor,
+                                        width: N.border,
                                       ),
                                     ),
                                   ),

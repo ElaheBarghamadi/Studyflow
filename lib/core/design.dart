@@ -479,7 +479,9 @@ class _ActivePalette {
 /// rebuilt anyway when the locale, router or any provider changes, but a
 /// theme switch only changes the enclosing [Theme], so this inherited widget
 /// is what makes those getters repaint. It is installed once, high in the
-/// tree, and rebuilds its descendants when the brightness flips.
+/// tree, and rebuilds its descendants on ANY palette change (including a
+/// same-brightness switch between two glass looks, or between the classic
+/// light look and a minimal look).
 class PaletteScope extends InheritedWidget {
   const PaletteScope({
     super.key,
@@ -496,7 +498,7 @@ class PaletteScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(PaletteScope oldWidget) =>
-      oldWidget.palette.brightness != palette.brightness;
+      oldWidget.palette != palette;
 }
 
 /// Neo-brutalist design tokens for StudyFlow.
@@ -682,10 +684,11 @@ class N {
     final p = NPalette.forStyle(style, brightness: brightness);
     activate(p, style: style);
     final glass = style.isGlass;
-    // In glass styles the "page" is a gradient painted behind a transparent
-    // scaffold, so the Material theme itself stays transparent and the text
-    // colour comes from the palette.
-    brightness = glass ? Brightness.dark : brightness;
+    // Glass styles are dark by design and the minimal look is light by design;
+    // the Material theme follows that, not the light/dark switch.
+    brightness = glass ? Brightness.dark : style.isMinimal
+        ? Brightness.light
+        : brightness;
 
     final base = ThemeData(
       useMaterial3: true,

@@ -197,8 +197,17 @@ void main() {
     test('under a minute it switches to seconds instead of saying zero', () {
       expect(durLabel(0, s, seconds: 35), '۳۵ ثانیه');
       expect(durLabel(0, s, seconds: 5), '۵ ثانیه');
-      // Seconds win when both are given: they are the more precise number.
-      expect(durLabel(2, s, seconds: 45), '۴۵ ثانیه');
+      // Minutes and seconds are combined, never one replacing the other.
+      expect(durLabel(1, s, seconds: 45), '۱ دقیقه');
+      expect(durLabel(2, s, seconds: 45), '۲ دقیقه');
+      expect(durLabel(0, s, seconds: 45), '۴۵ ثانیه');
+    });
+
+    test('minutes and seconds passed together add up, not win over each other', () {
+      // A 75-second session reads as one whole minute, not 75 seconds.
+      expect(durationParts(1, seconds: 15), (75, 0, 1, 15));
+      expect(durLabel(90, s), '۱ ساعت و ۳۰ دقیقه');
+      expect(durLabel(90, s, seconds: 30), '۱ ساعت و ۳۰ دقیقه');
     });
 
     test('English says the same thing without the digits swap', () {

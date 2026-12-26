@@ -238,7 +238,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                           ),
                           Text(
                             durLabel(x.durationSeconds ~/ 60, s,
-                                seconds: x.durationSeconds),
+                                seconds: x.durationSeconds % 60),
                             style: N.label.copyWith(fontSize: 11),
                           ),
                         ],

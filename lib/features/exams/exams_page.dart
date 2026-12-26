@@ -110,8 +110,8 @@ class ExamsPage extends ConsumerWidget {
                                           : N.paperAlt,
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
-                                        color: N.ink,
-                                        width: 3,
+                                        color: N.borderColor,
+                                        width: N.border,
                                       ),
                                     ),
                                     child: Icon(
