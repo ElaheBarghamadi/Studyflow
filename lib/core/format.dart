@@ -172,12 +172,17 @@ int daysBetween(DateTime from, DateTime to) {
 /// "۳۵ ثانیه". One helper so the timer, the log and the charts never disagree.
 ///
 /// Minutes are the unit the app stores, so anything at or above a minute is
-/// spoken in minutes and hours; a shorter block is spoken in seconds instead
-/// of rounding down to a bare "۰ دقیقه".
+/// spoken in minutes and hours. A sub-minute duration is spoken in seconds
+/// (only ever asked for once the caller passes [seconds]); a zero total is
+/// "۰ دقیقه", never "۰ ثانیه".
 String durLabel(int minutes, S s, {int seconds = 0}) {
   String n(int v) => digitsOf('$v', fa: s.isFa);
   final (totalSeconds, h, m, sec) = durationParts(minutes, seconds: seconds);
-  if (totalSeconds < 60) return '${n(totalSeconds)} ${s.t('secondsShort')}';
+  // A sub-minute remainder (only ever asked for via [seconds]) is spoken in
+  // seconds; a zero total is "۰ دقیقه", never "۰ ثانیه".
+  if (seconds > 0 && totalSeconds < 60) {
+    return '${n(totalSeconds)} ${s.t('secondsShort')}';
+  }
   if (h == 0) return '${n(m)} ${s.t('min')}';
   final hours = '${n(h)} ${s.t('hoursShort')}';
   if (m == 0) return hours;

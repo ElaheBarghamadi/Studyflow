@@ -189,6 +189,11 @@ void main() {
       expect(durLabel(59, s), '۵۹ دقیقه');
     });
 
+    test('zero stays zero, in minutes', () {
+      expect(durLabel(0, s), '۰ دقیقه');
+      expect(durLabel(0, S(const Locale('en'))), '0 min');
+    });
+
     test('under a minute it switches to seconds instead of saying zero', () {
       expect(durLabel(0, s, seconds: 35), '۳۵ ثانیه');
       expect(durLabel(0, s, seconds: 5), '۵ ثانیه');

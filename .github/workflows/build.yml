@@ -215,8 +215,8 @@ jobs:
           cp studyflow-release.apk "$ASSET"
           NOTES="Android APK ($SVG، فقط arm64-v8a) ساخته‌شده در CI از $GITHUB_SHA."
           NOTES="$NOTES"$'\n\n'"**نصب روی نسخهٔ قبلی:** همین فایل برنامه را به‌روزرسانی می‌کند و همهٔ پارت‌ها، درس‌ها، یادداشت‌ها و فایل‌ها سر جایشان می‌مانند. اگر گوشی یک‌بار اجازهٔ «نصب از منبع ناشناس» خواست، همان‌جا تأیید کنید؛ در بعضی نصب‌کننده‌ها دکمهٔ «Update anyway» را بزنید."
-          NOTES="$NOTES"$'\n\n'"**در این نسخه:** صفحهٔ «تعادل دروس» با ضریب اهمیت هر درس، ویرایش نام و هدف هفتگی درس‌ها، تاریخچهٔ روزهایی که هر درس پارت داشته، ثبت خودکار پارت‌های تایمر در دفترچهٔ لاگ (با زمان قفل‌شده اما عنوان و یادداشت و پیوست آزاد)، نوشتن مدت مطالعه به‌صورت «یک ساعت و بیست دقیقه» و «۴۵ ثانیه» برای پارت‌های کوتاه، و ظاهر تازهٔ «مینیمال» در کنار پنج ظاهر قبلی."
-          NOTES="$NOTES"$'\n\n'"همهٔ داده‌ها در همان‌جا ارتقا داده می‌شوند (نسخهٔ ۴ پایگاه‌داده فقط پیوند پارت‌ها به دفترچه را اضافه می‌کند)؛ با این حال یک فایل پشتیبان گرفتن همیشه مطمئن‌ترین کار است."
+          NOTES="$NOTES"$'\n\n'"**در این نسخه:** هر مدت مطالعه‌ای که از ۶۰ دقیقه گذشته باشد در کل برنامه — صفحه اصلی، دفترچه لاگ، تقویم و تحلیل — به‌صورت «۱ ساعت و n دقیقه» (مثلاً «۱ ساعت و ۱۵ دقیقه») نوشته می‌شود و دیگر به‌صورت «۹۰ دقیقه» نمایش داده نمی‌شود؛ و نسخهٔ دسکتاپ Windows نیز همراه همین نسخه منتشر می‌شود."
+          NOTES="$NOTES"$'\n\n'"همهٔ داده‌ها بدون تغییر در همان محل نگه‌داری می‌شوند؛ با این حال یک فایل پشتیبان گرفتن همیشه مطمئن‌ترین کار است."
           NOTES="$NOTES"$'\n\n'"اثر انگشت گواهی امضا (SHA-256): ${APK_CERT_SHA256:-در گزارش ساخت} — APK با همان کلید نسخه‌های قبلی امضا می‌شود، پس مستقیم روی برنامهٔ نصب‌شده می‌نشیند."
           ok=1
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -250,7 +250,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-symbols, path: build/symbols, retention-days: 30}
   windows:
-    needs: test
+    # Runs after the Android publish: the release notes live in exactly one
+    # document, and this job appends its desktop block to the Android section
+    # that the Android job wrote - two publishers racing over `--notes` is
+    # exactly the bug the Android-only publisher was created to avoid.
+    needs: [test, android]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -269,5 +273,29 @@ jobs:
           if ($dll) { Copy-Item $dll.FullName build/windows/x64/runner/Release/ } else { Write-Host 'helper dll not found' }
           Copy-Item assets/app_icon.png build/windows/x64/runner/Release/ -ErrorAction SilentlyContinue
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath studyflow-windows.zip
+      # Same contract as the Android job: size, fingerprint and install notes
+      # for the download, in the same language and structure - the desktop
+      # asset joins the release instead of living only as a build artifact.
+      - name: Publish the desktop build
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $LINE = (Select-String -Path pubspec.yaml -Pattern '^version:').Line
+          $VERSION_RAW = ($LINE -split ':', 2)[1].Trim()
+          $VERSION = $VERSION_RAW.Substring(0, $VERSION_RAW.IndexOf('+'))
+          $TAG = "v$VERSION"
+          $ASSET = "studyflow-$VERSION-windows.zip"
+          Copy-Item studyflow-windows.zip $ASSET
+          $HASH = (Get-FileHash $ASSET -Algorithm SHA256).Hash.ToLower()
+          $BYTES = (Get-Item $ASSET).Length
+          $SVG = '{0:N0}M' -f ($BYTES / 1MB)
+          $body = gh release view $TAG --json body -q '.body'
+          $block = "**نسخهٔ دسکتاپ (Windows ×64) ($SVG) ساخته‌شده در CI از $env:GITHUB_SHA.**"
+          $block = $block + "`n`n**نصب روی ویندوز:** فایل را از همین نسخه جدا کنید و برنامه را با STUDYFLOW.EXE باز کنید؛ روی همان کامپیوتر اجرا می‌شود و به اینترنت نیازی ندارد. اگر دیوار آتش/آنتی‌ویروس اجرای آن را پرسید، تأیید نمایید."
+          $block = $block + "`n`n**بررسی فایل:** اثر انگشت SHA-256 فایل zip: `$HASH"
+          gh release upload $TAG $ASSET --clobber
+          gh release edit $TAG --notes "$body`n`n$block"
+          gh release view $TAG --json assets -q '.assets[] | "\(.name) \(.size)"'
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-windows.zip, path: studyflow-windows.zip}

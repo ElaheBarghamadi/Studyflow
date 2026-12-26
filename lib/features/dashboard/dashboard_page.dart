@@ -90,8 +90,8 @@ class DashboardPage extends ConsumerWidget {
               NReveal(
                 delay: enterDelay(0),
                 child: _FocusCard(
-                  minutes: num(todayMin),
-                  unit: s.t('min'),
+                  minutes: todayMin,
+                  s: s,
                   label: s.t('todayFocus'),
                   goalLabel: dailyGoal > 0
                       ? '${num((goalProgress * 100).round())}٪ ${s.t('goal')}'
@@ -109,8 +109,7 @@ class DashboardPage extends ConsumerWidget {
                 delay: enterDelay(1),
                 child: _TodayLogCard(
                   entries: todayLogs,
-                  minutes: num(todayLogs.fold<int>(0, (a, b) => a + b.minutes)),
-                  minuteUnit: s.t('min'),
+                  minutes: todayLogs.fold<int>(0, (a, b) => a + b.minutes),
                   s: s,
                   onOpen: () {
                     final nowDay = DateTime(now.year, now.month, now.day);
@@ -130,8 +129,9 @@ class DashboardPage extends ConsumerWidget {
                     Expanded(
                       child: _StatCard(
                         label: s.t('thisWeek'),
-                        value: num(weekMin),
-                        unit: s.t('min'),
+                        value: weekMin < 60 ? num(weekMin) : durLabel(weekMin, s),
+                        plainValue: weekMin >= 60,
+                        unit: weekMin < 60 ? s.t('min') : null,
                         color: N.pink,
                         icon: Icons.insights,
                         footer: sessions.isEmpty
@@ -210,7 +210,7 @@ class DashboardPage extends ConsumerWidget {
                             Expanded(child: NSectionTitle(s.t('goal'))),
                             const SizedBox(width: 10),
                             Text(
-                              '${num(todayMin)} / ${num(dailyGoal)} ${s.t('min')}',
+                              '${durLabel(todayMin, s)} / ${durLabel(dailyGoal, s)}',
                               style: N.label.copyWith(fontSize: 12.5),
                             ),
                           ],
@@ -391,13 +391,11 @@ class _TodayLogCard extends StatelessWidget {
   const _TodayLogCard({
     required this.entries,
     required this.minutes,
-    required this.minuteUnit,
     required this.s,
     required this.onOpen,
   });
   final List<StudyLog> entries;
-  final String minutes;
-  final String minuteUnit;
+  final int minutes;
   final S s;
   final VoidCallback onOpen;
 
@@ -410,7 +408,7 @@ class _TodayLogCard extends StatelessWidget {
         : [
             latest.body.replaceAll('\n', ' '),
             '${digitsOf('${entries.length}', fa: s.isFa)} ${s.t('entries')}',
-            '$minutes $minuteUnit',
+            durLabel(minutes, s),
           ].where((x) => x.trim().isNotEmpty).join('  ·  ');
     return NBox(
       color: N.white,
@@ -462,7 +460,7 @@ class _TodayLogCard extends StatelessWidget {
 class _FocusCard extends StatelessWidget {
   const _FocusCard({
     required this.minutes,
-    required this.unit,
+    required this.s,
     required this.label,
     required this.startLabel,
     required this.onStart,
@@ -470,8 +468,9 @@ class _FocusCard extends StatelessWidget {
     this.goalLabel,
   });
 
-  final String minutes;
-  final String unit;
+  /// Minutes of study today, spoken: hours and minutes once an hour passes.
+  final int minutes;
+  final S s;
   final String label;
   final String startLabel;
   final VoidCallback onStart;
@@ -518,18 +517,41 @@ class _FocusCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                minutes,
-                style: N.display.copyWith(fontSize: 46, color: N.onSpotlight),
-              ),
-              const SizedBox(width: 6),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  unit,
-                  style: N.label.copyWith(fontSize: 12, color: N.onSpotlight),
+              if (minutes < 60) ...[
+                Text(
+                  digitsOf('$minutes', fa: s.isFa),
+                  style: N.display.copyWith(
+                    fontSize: 46,
+                    color: N.onSpotlight,
+                  ),
                 ),
-              ),
+                const SizedBox(width: 6),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    s.t('min'),
+                    style: N.label.copyWith(
+                      fontSize: 12,
+                      color: N.onSpotlight,
+                    ),
+                  ),
+                ),
+              ] else
+                // An hour or more is spoken the way a person says it
+                // ("۱ ساعت و ۱۵ دقیقه"), not as a raw minute count.
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      durLabel(minutes, s),
+                      style: N.display.copyWith(
+                        fontSize: 30,
+                        color: N.onSpotlight,
+                      ),
+                    ),
+                  ),
+                ),
               const Spacer(),
               NButton(
                 label: startLabel,
@@ -584,6 +606,7 @@ class _StatCard extends StatelessWidget {
     required this.color,
     required this.icon,
     this.unit,
+    this.plainValue = false,
     this.footer,
     this.textColor,
   });
@@ -593,6 +616,10 @@ class _StatCard extends StatelessWidget {
   final Color color;
   final IconData icon;
   final String? unit;
+
+  /// True when [value] is already a fully-formed phrase (e.g. a spoken
+  /// duration) instead of a bare number worth counting up.
+  final bool plainValue;
   final String? footer;
   final Color? textColor;
 
@@ -629,9 +656,15 @@ class _StatCard extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: _AnimatedValueText(
-                      value: value,
-                      style: N.hero.copyWith(fontSize: 32, color: fg)),
+                  child: plainValue
+                      ? Text(
+                          value,
+                          style: N.hero.copyWith(fontSize: 32, color: fg),
+                        )
+                      : _AnimatedValueText(
+                          value: value,
+                          style: N.hero.copyWith(fontSize: 32, color: fg),
+                        ),
                 ),
               ),
               if (unit != null) ...[

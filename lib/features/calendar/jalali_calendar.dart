@@ -404,7 +404,7 @@ class _MonthProgress extends StatelessWidget {
         Row(
           children: [
             Text(
-              '${digitsOf('$total', fa: s.isFa)} / ${digitsOf('$goal', fa: s.isFa)} ${s.t('min')}',
+              '${durLabel(total, s)} / ${durLabel(goal, s)}',
               style: N.label.copyWith(fontSize: 11),
             ),
             const Spacer(),

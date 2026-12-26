@@ -830,8 +830,7 @@ class _PlanCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      '${p.subject.name} · '
-                      '${digitsOf('${p.minutes}', fa: s.isFa)} ${s.t('min')}',
+                      '${p.subject.name} · ${durLabel(p.minutes, s)}',
                       style: N.label.copyWith(fontSize: 11),
                     ),
                   ],

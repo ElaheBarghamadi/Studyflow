@@ -149,12 +149,13 @@ void main() {
 
     // Dashboard: today's focus headline is there.
     expect(find.text(t('todayFocus')), findsOneWidget);
-    // Calendar: the selected day lists the session and its length.
+    // Calendar: the selected day lists the session and its length, spoken as
+    // hours once it passes the hour mark.
     await open(tester, 'calendar');
-    expect(find.text('۶۰ ${t('min')}'), findsWidgets);
+    expect(find.text('۱ ساعت'), findsWidgets);
     // Analytics: the headline adds it up too.
     await open(tester, 'analytics');
-    expect(find.textContaining('۶۰'), findsWidgets);
+    expect(find.textContaining('ساعت'), findsWidgets);
   });
 
   test('adding an exam opens the Jalali date picker', (tester) async {

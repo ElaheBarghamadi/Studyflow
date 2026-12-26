@@ -281,7 +281,7 @@ class _TimerPageState extends ConsumerState<TimerPage>
                                 : null,
                           ),
                           child: Text(
-                            '${digitsOf('$m', fa: s.isFa)} ${s.t('min')}',
+                            durLabel(m, s),
                             style: N.label.copyWith(fontSize: 13),
                           ),
                         ),
@@ -666,8 +666,8 @@ class _TodaySessions extends ConsumerWidget {
                         ),
                       ),
                       NBadge(
-                        '${digitsOf('${x.durationSeconds ~/ 60}', fa: s.isFa)} '
-                        '${s.t('min')}',
+                        durLabel(x.durationSeconds ~/ 60, s,
+                            seconds: x.durationSeconds),
                         color: N.lime,
                       ),
                     ],
@@ -727,7 +727,7 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
   bool _open = false;
   bool _busy = false;
 
-  static const _presets = [(30, '30'), (60, '60'), (90, '90'), (120, '120')];
+  static const _presets = [30, 60, 90, 120];
 
   /// Real clock time for `h:m` on the chosen day, clamped to that day.
   DateTime _startOf(int h, int m) =>
@@ -936,10 +936,9 @@ class _ManualEntryState extends ConsumerState<_ManualEntry> {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          for (final (mins, label) in _presets)
+                          for (final mins in _presets)
                             _Chip(
-                              label: '${digitsOf(label, fa: s.isFa)} '
-                                  '${s.t('min')}',
+                              label: durLabel(mins, s),
                               active: minutes == mins,
                               onTap: () => _setLength(mins),
                             ),

@@ -28,9 +28,10 @@ splash screen and notification wiring. The source of truth is `lib/`, `test/`,
 وزیرمتن. ویجت‌های مشترک (`NBox`, `NButton`, `NBadge`, `NSectionTitle`) در
 `lib/core/widgets.dart` هستند.
 
-## Download the APK
+## Download
 
-Every successful build publishes a GitHub Release with the installable APK:
+Every successful build publishes a GitHub Release with the installable APK
+**and the Windows desktop build**:
 
 **https://github.com/ElaheBarghamadi/Studyflow/releases/latest**
 
@@ -40,6 +41,11 @@ Every successful build publishes a GitHub Release with the installable APK:
 
 Scan the code with the phone's camera to open the release page and download
 `studyflow-<version>-android.apk` directly on the device.
+
+The same release carries `studyflow-<version>-windows.zip`: unzip it and open
+`STUDYFLOW.EXE` — no installer, no internet, no account. It is built by the
+same CI pipeline from the same commit as the APK, and the release notes give
+every asset's size and fingerprint.
 
 The release APK is signed with the debug key, so Android asks you to allow
 "install from unknown sources". For a Play Store upload, add a keystore and
@@ -149,8 +155,11 @@ and every animation is either a transform, an opacity or a paint-only repaint.
 
 ## Updating an installed build
 
-The current release is **v0.2.2** - the first build signed with the committed
-release key, so it installs cleanly and every later build updates in place.
+The current release is the newest tagged GitHub Release (**v0.3.1** and
+later) — every later build updates in place. The Windows zip in the same
+release is the same code, same database format and same backup layout —
+switching from phone to desktop (or back) is a backup-then-restore, not a
+migration.
 
 
 The APK is signed with a keystore that the Android job keeps in the Actions

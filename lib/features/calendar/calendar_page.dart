@@ -101,7 +101,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                     ),
                     const SizedBox(width: 8),
                     NBadge(
-                      '${num(dayMinutes)} ${s.t('min')}',
+                      durLabel(dayMinutes, s),
                       color: dayMinutes > 0 ? N.lime : N.paperAlt,
                     ),
                   ],
@@ -237,7 +237,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                             ),
                           ),
                           Text(
-                            '${num(x.durationSeconds ~/ 60)} ${s.t('min')}',
+                            durLabel(x.durationSeconds ~/ 60, s,
+                                seconds: x.durationSeconds),
                             style: N.label.copyWith(fontSize: 11),
                           ),
                         ],

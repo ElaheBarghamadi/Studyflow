@@ -399,8 +399,9 @@ class _Headline extends StatelessWidget {
         ? digitsOf('$hours', fa: s.isFa)
         : digitsOf('$mins', fa: s.isFa);
     final unit = hours > 0 ? s.t('hoursShort') : s.t('min');
-    final rest =
-        hours > 0 ? '${digitsOf('$mins', fa: s.isFa)} ${s.t('min')}' : null;
+    final rest = hours > 0 && mins > 0
+        ? '${digitsOf('$mins', fa: s.isFa)} ${s.t('min')}'
+        : null;
     final perDay = stats.activeDays == 0
         ? 0
         : (stats.totalMinutes / stats.activeDays).round();
@@ -1019,10 +1020,14 @@ class _SubjectShare extends StatelessWidget {
                             style: N.label.copyWith(fontSize: 11),
                           ),
                         ),
-                        Text(
-                          '${digitsOf('${entries[i].value ~/ 60}', fa: s.isFa)} ${s.t('min')} · '
-                          '${digitsOf('${(entries[i].value * 100 / total).round()}', fa: s.isFa)}٪',
-                          style: N.label.copyWith(fontSize: 9.5),
+                        Flexible(
+                          child: Text(
+                            '${durLabel(entries[i].value ~/ 60, s)} · '
+                            '${digitsOf('${(entries[i].value * 100 / total).round()}', fa: s.isFa)}٪',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: N.label.copyWith(fontSize: 9.5),
+                          ),
                         ),
                       ],
                     ),
