@@ -79,7 +79,7 @@ final bootProvider = FutureProvider<void>((ref) async {
   }
 });
 
-/// Re-evaluates every minute so "today"/"last 7 days" roll over correctly if
+/// Re-evaluates every minute so "today"/"this week" roll over correctly if
 /// the app stays open across midnight (or through a long study session).
 final clockProvider = StreamProvider.autoDispose<DateTime>((ref) async* {
   yield DateTime.now();
@@ -99,16 +99,17 @@ final examsProvider = StreamProvider<List<Exam>>(
   (ref) => ref.watch(repoProvider).watchExams(),
 );
 
-/// Sessions from the start of the day 6 days ago (covers "last 7 days").
+/// Sessions from the start of the current Iranian week (Saturday 00:00).
+/// The app's week runs Saturday → Friday, so this is not a trailing 7-day
+/// window: on a Saturday the week starts today.
 final weekSessionsProvider = StreamProvider.autoDispose<List<StudySession>>((
   ref,
 ) {
   final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-  final since = DateTime(
-    now.year,
-    now.month,
-    now.day,
-  ).subtract(const Duration(days: 6));
+  final today = DateTime(now.year, now.month, now.day);
+  final since = today.subtract(
+    Duration(days: JDate.fromGregorian(now).weekday),
+  );
   return ref.watch(repoProvider).watchSessionsSince(since);
 });
 
@@ -134,8 +135,8 @@ final calendarMonthProvider = StateProvider<JDate>((_) {
   return JDate.fromGregorian(DateTime.now()).monthStart;
 });
 
-/// Analytics range: 0 = 7 days, 1 = 30 days, 2 = the current Jalali month,
-/// 3 = everything.
+/// Analytics range: 0 = the current Iranian week, 1 = last 30 days,
+/// 2 = the current Jalali month, 3 = everything.
 final analyticsRangeProvider = StateProvider<int>((_) => 0);
 
 /// The day the study-log page is showing (always start-of-day).

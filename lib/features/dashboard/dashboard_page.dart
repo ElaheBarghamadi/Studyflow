@@ -23,6 +23,8 @@ class DashboardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
     final sessions = ref.watch(weekSessionsProvider).valueOrNull ?? const [];
+    final allSessions =
+        ref.watch(allSessionsProvider).valueOrNull ?? const [];
     final tasks = ref.watch(tasksProvider).valueOrNull ?? const [];
     final exams = ref.watch(examsProvider).valueOrNull ?? const [];
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
@@ -36,6 +38,8 @@ class DashboardPage extends ConsumerWidget {
 
     final todaySeconds = sessions.where((x) => !x.startedAt.isBefore(today));
     final todayMin = minutes(todaySeconds.map((x) => x.durationSeconds));
+    // `sessions` is already scoped to the current Iranian week (Saturday →
+    // Friday) by weekSessionsProvider.
     final weekMin = minutes(sessions.map((x) => x.durationSeconds));
     final goalProgress =
         dailyGoal > 0 ? (todayMin / dailyGoal).clamp(0.0, 1.0) : 0.0;
@@ -46,8 +50,9 @@ class DashboardPage extends ConsumerWidget {
       ..sort((a, b) => a.examDate.compareTo(b.examDate));
 
     // Consecutive days with at least one session (today counts if it has one).
+    // Over the full history so the streak keeps crossing the week boundary.
     final daysWithStudy = <String>{
-      for (final x in sessions) dateKey(x.startedAt),
+      for (final x in allSessions) dateKey(x.startedAt),
     };
     var streak = 0;
     for (var i = 0; i < 7; i++) {

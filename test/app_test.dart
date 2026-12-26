@@ -120,7 +120,7 @@ void main() {
     await pumpApp(tester);
     await open(tester, 'analytics');
 
-    for (final key in ['range7', 'range30', 'rangeMonth', 'rangeAll']) {
+    for (final key in ['thisWeek', 'range30', 'rangeMonth', 'rangeAll']) {
       // The ranges are chips in a bar; the header repeats the active label, so
       // tap the last match (the chip renders after the header in the tree).
       await tester.tap(find.text(t(key)).last);

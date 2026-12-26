@@ -110,7 +110,7 @@ symbols into a build artifact instead of the download.
 
 ## Looks (themes)
 
-Five looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
+Six looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
 choice is stored in `app_settings` (`style`) and therefore survives a restart,
 an update and a backup restore.
 
@@ -120,6 +120,7 @@ an update and a backup restore.
 | `glassLime` | شیشه‌ای لیمویی | charcoal ground, acid-lime aurora |
 | `glassPeach` | شیشه‌ای هلویی | plum ground, coral and apricot light |
 | `glassIce` | شیشه‌ای یخی | slate navy, cyan light |
+| `glassDarkBlue` | شیشه‌ای دارک آبی | deep royal-blue ground, periwinkle and lavender light |
 | `glassEmerald` | شیشه‌ای زمردی | forest ground, mint and gold |
 
 A glass look is not a colour swap: [N] resolves a different palette *and*
@@ -128,7 +129,7 @@ blurred shadows instead of hard offset blocks), neutral cards become
 translucent panes over a living backdrop, and every screen gets an aurora
 painted behind it (`_GlassBackdrop`): four drifting light sources on an 18s
 orbit with a sub-1% dither layer on top so dark gradients never band. Screens keep their accent cards, so the hierarchy of
-each page survives the switch. The mockups behind the four tints are in
+each page survives the switch. The mockups behind the tints are in
 `design/glass-*.jpg`.
 
 ## Motion

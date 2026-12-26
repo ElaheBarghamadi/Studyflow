@@ -155,7 +155,11 @@ class AnalyticsPage extends ConsumerWidget {
     final List<StudySession> sessions;
     switch (range) {
       case _Range.week:
-        days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
+        // The Iranian week runs Saturday → Friday; count from Saturday.
+        final weekday = JDate.fromGregorian(today).weekday;
+        days = [
+          for (var i = weekday; i >= 0; i--) today.subtract(Duration(days: i)),
+        ];
         sessions = weekSessions;
       case _Range.month:
         days = [
@@ -328,7 +332,7 @@ class AnalyticsPage extends ConsumerWidget {
   }
 
   String _rangeKey(_Range r) => switch (r) {
-        _Range.week => 'range7',
+        _Range.week => 'thisWeek',
         _Range.month => 'range30',
         _Range.thisMonth => 'rangeMonth',
         _Range.all => 'rangeAll',
@@ -345,7 +349,7 @@ class _RangeBar extends StatelessWidget {
   final void Function(int) onChanged;
   final S s;
 
-  static const _keys = ['range7', 'range30', 'rangeMonth', 'rangeAll'];
+  static const _keys = ['thisWeek', 'range30', 'rangeMonth', 'rangeAll'];
 
   /// Four labels in one row get truncated on a phone in Persian ("۳۰ روز
   /// گذش…"). They wrap onto a second line instead, each pill as wide as its

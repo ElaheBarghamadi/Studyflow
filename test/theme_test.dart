@@ -152,7 +152,7 @@ void main() {
   });
 
   test('every look has a distinct palette and geometry', () {
-    // Classic keeps the brutalist geometry; all four glass looks relax it.
+    // Classic keeps the brutalist geometry; all five glass looks relax it.
     final classic = NPalette.forStyle(NStyle.classic);
     expect(classic.brightness, Brightness.light);
 
@@ -160,6 +160,7 @@ void main() {
       NStyle.glassLime,
       NStyle.glassPeach,
       NStyle.glassIce,
+      NStyle.glassDarkBlue,
       NStyle.glassEmerald,
     ];
     final papers = <int>{};
@@ -169,9 +170,25 @@ void main() {
       // A translucent edge is what makes a card read as glass.
       expect(p.border.a, lessThan(0.5), reason: st.id);
       papers.add(p.paper.toARGB32());
+      // Text and tones must survive on every glass ground: ink on the page,
+      // secondary copy, and the inverted "today focus" card.
+      expect(_contrast(p.ink, p.paper), greaterThan(7), reason: st.id);
+      expect(_contrast(p.muted, p.paper), greaterThan(4.5), reason: st.id);
+      expect(_contrast(p.onSpotlight, p.spotlight), greaterThan(7),
+          reason: st.id);
+      expect(_contrast(p.spotlightMuted, p.spotlight), greaterThan(4.5),
+          reason: st.id);
+      expect(_contrast(p.danger, p.paper), greaterThan(3), reason: st.id);
+      // Accents stay readable as fill colours for the same reason as the
+      // classic dark theme: ink on the accent, whatever the accent is.
+      expect(_contrast(p.onAccent, p.lime), greaterThan(7), reason: st.id);
+      expect(_contrast(p.onAccent, p.pink), greaterThan(7), reason: st.id);
+      expect(_contrast(p.onAccent, p.blue), greaterThan(3), reason: st.id);
+      // The card edge must keep text legible against the raised surface.
+      expect(_contrast(p.ink, p.raised), greaterThan(7), reason: st.id);
     }
-    // Four colour temperatures, not four names for the same thing.
-    expect(papers, hasLength(4));
+    // Five colour temperatures, not five names for the same thing.
+    expect(papers, hasLength(5));
 
     // The sixth look is the quiet one: light paper, no decoration, and it is
     // deliberately outside the glass family.
@@ -199,8 +216,9 @@ void main() {
 
     await openTab(tester, 'settings');
 
-    // The picker previews every look by name.
+    // The picker previews every look by name, including the dark-blue glass.
     expect(find.text(t('styleGlassPeach')), findsOneWidget);
+    expect(find.text(t('styleGlassDarkBlue')), findsOneWidget);
 
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
@@ -222,6 +240,7 @@ void main() {
     NStyle.glassLime,
     NStyle.glassPeach,
     NStyle.glassIce,
+    NStyle.glassDarkBlue,
     NStyle.glassEmerald,
     NStyle.minimal,
   ]) {

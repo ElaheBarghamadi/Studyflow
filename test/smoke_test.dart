@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studyflow/core/jalali.dart';
 import 'package:studyflow/core/providers.dart';
 import 'package:studyflow/data/database.dart';
 import 'package:studyflow/data/repository.dart';
@@ -64,21 +65,25 @@ void main() {
     sub.close();
   });
 
-  test('week sessions only include the last 7 days', () async {
+  test('week sessions only include the current Iranian week', () async {
     final repo = container.read(repoProvider);
     final sub = container.listen(weekSessionsProvider, (_, __) {});
     final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    // Iranian week starts Saturday; 0 = Saturday, 6 = Friday.
+    final weekStart =
+        today.subtract(Duration(days: JDate.fromGregorian(today).weekday));
     await repo.addSession(
       subjectId: null,
-      start: now.subtract(const Duration(days: 8)),
-      end: now.subtract(const Duration(days: 8)),
+      start: weekStart.subtract(const Duration(days: 1)),
+      end: weekStart.subtract(const Duration(days: 1)),
       seconds: 600,
       mode: 'stopwatch',
     );
     await repo.addSession(
       subjectId: null,
-      start: now.subtract(const Duration(days: 1)),
-      end: now.subtract(const Duration(days: 1)),
+      start: today,
+      end: today,
       seconds: 300,
       mode: 'stopwatch',
     );

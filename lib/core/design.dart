@@ -197,7 +197,7 @@ class NPalette {
   static NPalette of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 
-  /// The palette of a given style. The four glass styles are dark by design;
+  /// The palette of a given style. The five glass styles are dark by design;
   /// `classic` follows the light/dark switch.
   static NPalette forStyle(NStyle style,
           {Brightness brightness = Brightness.light}) =>
@@ -206,19 +206,21 @@ class NPalette {
         NStyle.glassLime => _glassLime,
         NStyle.glassPeach => _glassPeach,
         NStyle.glassIce => _glassIce,
+        NStyle.glassDarkBlue => _glassDarkBlue,
         NStyle.glassEmerald => _glassEmerald,
         NStyle.minimal => _minimal,
       };
 }
 
-/// The five looks the app ships with. `classic` is the original neo-brutalist
-/// theme; the four glass ones share a layout and differ only in their colour
+/// The six looks the app ships with. `classic` is the original neo-brutalist
+/// theme; the five glass ones share a layout and differ only in their colour
 /// temperature, exactly like the mockups in `design/`.
 enum NStyle {
   classic,
   glassLime,
   glassPeach,
   glassIce,
+  glassDarkBlue,
   glassEmerald,
   minimal;
 
@@ -234,6 +236,7 @@ enum NStyle {
         NStyle.glassLime => 'glassLime',
         NStyle.glassPeach => 'glassPeach',
         NStyle.glassIce => 'glassIce',
+        NStyle.glassDarkBlue => 'glassDarkBlue',
         NStyle.glassEmerald => 'glassEmerald',
         NStyle.minimal => 'minimal',
       };
@@ -249,6 +252,7 @@ enum NStyle {
         NStyle.glassLime => 'styleGlassLime',
         NStyle.glassPeach => 'styleGlassPeach',
         NStyle.glassIce => 'styleGlassIce',
+        NStyle.glassDarkBlue => 'styleGlassDarkBlue',
         NStyle.glassEmerald => 'styleGlassEmerald',
         NStyle.minimal => 'styleMinimal',
       };
@@ -274,6 +278,11 @@ enum NStyle {
             Color(0xFF0E1726),
             Color(0xFF17446B),
             Color(0xFF7FD3FF)
+          ],
+        NStyle.glassDarkBlue => const [
+            Color(0xFF070D22),
+            Color(0xFF17244C),
+            Color(0xFF7C9CFF)
           ],
         NStyle.glassEmerald => const [
             Color(0xFF0C1A16),
@@ -364,6 +373,34 @@ const _glassIce = NPalette(
   glow: Color(0xFF7FD3FF),
   auroraA: Color(0xFF1F324A),
   auroraB: Color(0xFF246295),
+);
+
+/// Deep royal-blue glass with indigo light. Distinct from the icy ice look:
+/// the ground is more indigo, the accents lean periwinkle/lavender, and the
+/// aurora blobs stay in deep blue-indigo rather than slate.
+const _glassDarkBlue = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFE9EEFB),
+  paper: Color(0xFF070D22),
+  paperAlt: Color(0xFF0E1A38),
+  cream: Color(0xFF0C1530),
+  raised: Color(0xFF17244C),
+  lime: Color(0xFF7C9CFF),
+  pink: Color(0xFFC4B5FD),
+  blue: Color(0xFF64B5FF),
+  onAccent: Color(0xFF050B1F),
+  spotlight: Color(0xFF14224A),
+  onSpotlight: Color(0xFFE9EFFF),
+  spotlightMuted: Color(0xFFA3B7E6),
+  muted: Color(0xFF8A97BC),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF7B8A),
+  weekend: Color(0xFF7C9CFF),
+  hairline: Color(0x22BFD0FF),
+  border: Color(0x2E6F93FF),
+  glow: Color(0xFF7C9CFF),
+  auroraA: Color(0xFF1B2452),
+  auroraB: Color(0xFF2A4D8F),
 );
 
 /// Forest green with mint and gold.
