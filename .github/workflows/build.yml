@@ -278,24 +278,28 @@ jobs:
       # asset joins the release instead of living only as a build artifact.
       - name: Publish the desktop build
         if: github.event_name == 'push'
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $LINE = (Select-String -Path pubspec.yaml -Pattern '^version:').Line
-          $VERSION_RAW = ($LINE -split ':', 2)[1].Trim()
-          $VERSION = $VERSION_RAW.Substring(0, $VERSION_RAW.IndexOf('+'))
-          $TAG = "v$VERSION"
-          $ASSET = "studyflow-$VERSION-windows.zip"
-          Copy-Item studyflow-windows.zip $ASSET
-          $HASH = (Get-FileHash $ASSET -Algorithm SHA256).Hash.ToLower()
-          $BYTES = (Get-Item $ASSET).Length
-          $SVG = '{0:N0}M' -f ($BYTES / 1MB)
-          $body = gh release view $TAG --json body -q '.body'
-          $block = "**نسخهٔ دسکتاپ (Windows ×64) ($SVG) ساخته‌شده در CI از $env:GITHUB_SHA.**"
-          $block = $block + "`n`n**نصب روی ویندوز:** فایل را از همین نسخه جدا کنید و برنامه را با STUDYFLOW.EXE باز کنید؛ روی همان کامپیوتر اجرا می‌شود و به اینترنت نیازی ندارد. اگر دیوار آتش/آنتی‌ویروس اجرای آن را پرسید، تأیید نمایید."
-          $block = $block + "`n`n**بررسی فایل:** اثر انگشت SHA-256 فایل zip: `$HASH"
-          gh release upload $TAG $ASSET --clobber
-          gh release edit $TAG --notes "$body`n`n$block"
-          gh release view $TAG --json assets -q '.assets[] | "\(.name) \(.size)"'
+          set -euo pipefail
+          VERSION=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
+          TAG="v$VERSION"
+          ASSET="studyflow-$VERSION-windows.zip"
+          cp studyflow-windows.zip "$ASSET"
+          HASH=$(sha256sum "$ASSET" | cut -d' ' -f1)
+          SVG=$(du -h "$ASSET" | cut -f1)
+          # The Android job wrote the release notes; the desktop section is the
+          # only thing that is appended here, and it is read back in bash so the
+          # blank lines survive intact (pwsh captures multiline stdout into an
+          # array and flattening the notes is exactly the bug this step causes).
+          BODY=$(gh release view "$TAG" --json body -q '.body')
+          BLOCK="**نسخهٔ دسکتاپ (Windows ×64) ($SVG) ساخته‌شده در CI از $GITHUB_SHA.**"
+          BLOCK="$BLOCK"$'\n\n'"**نصب روی ویندوز:** فایل را از همین نسخه جدا کنید و برنامه را با STUDYFLOW.EXE باز کنید؛ روی همان کامپیوتر اجرا می‌شود و به اینترنت نیازی ندارد. اگر دیوار آتش/آنتی‌ویروس اجرای آن را پرسید، تأیید نمایید."
+          BLOCK="$BLOCK"$'\n\n'"**بررسی فایل:** اثر انگشت SHA-256 فایل zip: $HASH"
+          NEWW="$BODY"$'\n\n'"$BLOCK"
+          gh release upload "$TAG" "$ASSET" --clobber
+          gh release edit "$TAG" --notes "$NEWW"
+          gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.size)"'
       - uses: actions/upload-artifact@v4
         with: {name: studyflow-windows.zip, path: studyflow-windows.zip}
