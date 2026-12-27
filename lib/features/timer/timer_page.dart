@@ -259,7 +259,7 @@ class _HeroTimer extends StatelessWidget {
     // pane (the accent lives in the ring and the glow); minimal stays white
     // and hairline-thin.
     final fillA = glass
-        ? N.raised
+        ? N.white
         : minimal
             ? N.white
             : Color.lerp(N.lime, Colors.white, 0.12)!;
@@ -267,8 +267,8 @@ class _HeroTimer extends StatelessWidget {
     final onCard = N.ink;
     final badgeFill = glass ? N.lime : N.white;
     final badgeFg = minimal ? N.ink : N.onAccent;
-    final pauseFill = glass ? N.raised : N.white;
-    final pauseFg = N.ink;
+    final pauseFill = glass ? N.ink : N.white;
+    final pauseFg = glass ? N.paper : N.ink;
     final startFg = classic ? N.white : N.onAccent;
     final stopFg = N.onAccent;
     return Container(

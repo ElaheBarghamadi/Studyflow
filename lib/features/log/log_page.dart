@@ -114,6 +114,22 @@ class _LogPageState extends ConsumerState<LogPage> {
       return true;
     }
 
+    /// Opens the entry's detail sheet. Defined inside build so it can reach
+    /// the local `deleteEntry` closure (which is what keeps the delete flow
+    /// identical on the card and the sheet).
+    void openDetail(StudyLog entry) {
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        barrierColor: N.ink.withValues(alpha: 0.5),
+        builder: (_) => _LogDetailSheet(
+          entry: entry,
+          onDelete: () => deleteEntry(entry),
+        ),
+      );
+    }
+
     Future<void> addEntry({StudyLog? edit}) async {
       final result = await showModalBottomSheet<bool>(
         context: context,
@@ -224,7 +240,7 @@ class _LogPageState extends ConsumerState<LogPage> {
                           subjectName: subjectName(e.subjectId),
                           subjectColor: subjectColor(e.subjectId),
                           s: s,
-                          onTap: () => _openDetail(context, e),
+                          onTap: () => openDetail(e),
                           onEdit: () => addEntry(edit: e),
                           onDelete: () => deleteEntry(e),
                         ),
@@ -242,19 +258,6 @@ class _LogPageState extends ConsumerState<LogPage> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  void _openDetail(BuildContext context, StudyLog entry) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      barrierColor: N.ink.withValues(alpha: 0.5),
-      builder: (_) => _LogDetailSheet(
-        entry: entry,
-        onDelete: () => deleteEntry(entry),
       ),
     );
   }
