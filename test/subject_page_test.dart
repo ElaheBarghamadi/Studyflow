@@ -194,8 +194,11 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(t('durationLocked')), findsOneWidget);
+    // The locked minutes field is the only disabled TextField in the sheet,
+    // so find it by its state, not by a fragile index (the log page also
+    // owns a search field now).
     final field = tester.widget<TextField>(
-      find.byType(TextField).at(2),
+      find.byWidgetPredicate((w) => w is TextField && w.enabled == false),
     );
     expect(field.enabled, isFalse);
     expect(tester.takeException(), isNull);
