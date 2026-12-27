@@ -102,15 +102,15 @@ symbols into a build artifact instead of the download.
 ## آیکون و اسپلش
 
 آیکون برنامه در `assets/app_icon.png` (۱۰۲۴×۱۰۲۴) و لایهٔ شفاف آیکون تطبیقی
-اندروید در `assets/app_icon_foreground.png` است — هر دو با پایتون و از توکن‌های
-خودِ برنامه کشیده شده‌اند (`design/05-app-icon.jpg` پیش‌نمایش است). چون پوشهٔ
+اندروید در `assets/app_icon_foreground.png` است — هر دو از لوگؤ مشکیِ یک‌رنگ
+(مربع گرد، کلاه‌دانش‌شناسی روی کتاب باز با برق) تولید شده‌اند. چون پوشهٔ
 `android/` در مخزن نیست و در CI با `flutter create` ساخته می‌شود،
 `tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
 بیلد تولید می‌کند.
 
 ## Looks (themes)
 
-Six looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
+Ten looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
 choice is stored in `app_settings` (`style`) and therefore survives a restart,
 an update and a backup restore.
 
@@ -122,6 +122,10 @@ an update and a backup restore.
 | `glassIce` | شیشه‌ای یخی | slate navy, cyan light |
 | `glassDarkBlue` | شیشه‌ای دارک آبی | deep royal-blue ground, periwinkle and lavender light |
 | `glassEmerald` | شیشه‌ای زمردی | forest ground, mint and gold |
+| `glassRose` | شیشه‌ای گل‌رز | deep plum ground, rose-gold light |
+| `glassAmber` | شیشه‌ای کهربایی | deep bronze ground, amber and coral light |
+| `minimal` | مینیمال روشن | light paper, no decoration |
+| `onyx` | شیشه‌ای مشکی | true black ground, pastel green/red/blue accents |
 
 A glass look is not a colour swap: [N] resolves a different palette *and*
 different geometry (1px hairline edges instead of 3px ink strokes, 24px radii,

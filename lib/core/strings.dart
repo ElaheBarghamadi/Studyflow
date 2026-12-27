@@ -78,6 +78,7 @@ class S {
     'styleGlassEmerald': 'شیشه‌ای زمردی',
     'styleGlassRose': 'شیشه‌ای گل‌رز',
     'styleGlassAmber': 'شیشه‌ای کهربایی',
+    'styleOnyx': 'شیشه‌ای مشکی',
     'manualEntry': 'ثبت دستی مطالعه',
     'addManual': 'افزودن مطالعهٔ فراموش‌شده',
     'manualHint':
@@ -421,6 +422,7 @@ class S {
     'styleGlassEmerald': 'Glass emerald',
     'styleGlassRose': 'Rose glass',
     'styleGlassAmber': 'Amber glass',
+    'styleOnyx': 'Onyx glass',
     'manualEntry': 'Add study manually',
     'addManual': 'Add a forgotten session',
     'manualHint':

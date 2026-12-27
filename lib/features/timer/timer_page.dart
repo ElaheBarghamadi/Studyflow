@@ -68,13 +68,22 @@ class _TimerPageState extends ConsumerState<TimerPage>
               N.listBottom,
             ),
             children: [
-              // ---- mode picker: chunky segmented stickers ----
-              Row(
-                children: [
-                  for (final m in TimerMode.values)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
+              // ---- mode picker: a slim pill bar, not three chunky cards ----
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: N.white,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: N.borderColor,
+                    width: N.border,
+                  ),
+                  boxShadow: N.shadow(const Offset(3, 3)),
+                ),
+                child: Row(
+                  children: [
+                    for (final m in TimerMode.values)
+                      Expanded(
                         child: _ModeSticker(
                           label: switch (m) {
                             TimerMode.stopwatch => s.t('stopwatch'),
@@ -90,8 +99,8 @@ class _TimerPageState extends ConsumerState<TimerPage>
                           onTap: st.isIdle ? () => c.setMode(m) : null,
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: N.gapL),
 
@@ -481,31 +490,31 @@ class _ModeSticker extends StatelessWidget {
         opacity: onTap == null && !active ? 0.45 : 1,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: active ? N.ink : N.white,
-            borderRadius: BorderRadius.circular(N.radiusSmall),
-            border: Border.all(color: N.borderColor, width: N.border),
-            boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
+            color: active ? N.ink : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
           ),
-          child: Column(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null)
                 Icon(
                   icon,
-                  size: 20,
+                  size: 17,
                   color: active ? activeFg : N.ink,
                 ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: N.label.copyWith(
-                  fontSize: 12.5,
-                  color: active ? activeFg : N.ink,
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: N.label.copyWith(
+                    fontSize: 11.5,
+                    color: active ? activeFg : N.ink,
+                  ),
                 ),
               ),
             ],

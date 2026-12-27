@@ -6,7 +6,7 @@ the splash screen have to be patched into the freshly generated project before
 the APK is built. This script is idempotent and only uses assets committed in
 this repository:
 
-    assets/app_icon.png             1024x1024 opaque, full-bleed lime
+    assets/app_icon.png             1024x1024 opaque, full-bleed black
     assets/app_icon_foreground.png  1024x1024 transparent, art at 66%
     assets/fonts/Vazirmatn-*.ttf
 
@@ -31,9 +31,8 @@ DENSITIES = {
     "xxhdpi": 3.0,
     "xxxhdpi": 4.0,
 }
-LIME = "#D9F94A"
-INK = "#111111"
-CREAM = "#FFFDF6"
+BLACK = "#0A0A0C"
+SILVER = "#F2F0EC"
 NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
 
 
@@ -59,7 +58,7 @@ def make_legacy_icons(full: Image.Image) -> None:
 
 
 def make_adaptive_icons(fg: Image.Image) -> None:
-    """Adaptive icon: lime background + transparent foreground layer (108dp)."""
+    """Adaptive icon: black background + transparent foreground layer (108dp)."""
     for name, factor in DENSITIES.items():
         folder = RES / f"drawable-{name}"
         folder.mkdir(parents=True, exist_ok=True)
@@ -82,16 +81,16 @@ def make_adaptive_icons(fg: Image.Image) -> None:
     (values / "ic_launcher_background.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n'
         "<resources>\n"
-        f'    <color name="ic_launcher_background">{LIME}</color>\n'
+        f'    <color name="ic_launcher_background">{BLACK}</color>\n'
         "</resources>\n"
     )
 
 
 def make_splash() -> None:
-    """Splash art: lime field with the wordmark card, drawn at each density."""
+    """Splash art: black field with the silver wordmark card, drawn at each density."""
     for name, factor in DENSITIES.items():
         w, h = int(360 * factor), int(640 * factor)
-        img = Image.new("RGB", (w, h), LIME)
+        img = Image.new("RGB", (w, h), BLACK)
         d = ImageDraw.Draw(img)
         side = int(min(w * 0.54, h * 0.30))
         cx, cy = w // 2, int(h * 0.44)
@@ -101,17 +100,17 @@ def make_splash() -> None:
         d.rounded_rectangle(
             [left + off, top + off, left + side + off, top + side + off],
             radius=radius,
-            fill=INK,
+            fill="#3A3A44",
         )
         d.rounded_rectangle(
             [left, top, left + side, top + side],
             radius=radius,
-            fill=INK,
+            fill=SILVER,
         )
         font = ImageFont.truetype(
             str(ROOT / "assets/fonts/Vazirmatn-Black.ttf"), int(side * 0.5)
         )
-        d.text((cx, cy), "SF", font=font, fill=LIME, anchor="mm")
+        d.text((cx, cy), "SF", font=font, fill=BLACK, anchor="mm")
         word = ImageFont.truetype(
             str(ROOT / "assets/fonts/Vazirmatn-Bold.ttf"), max(10, int(24 * factor))
         )
@@ -120,7 +119,7 @@ def make_splash() -> None:
             (w // 2 - (lb[2] - lb[0]) // 2, cy + side // 2 + int(22 * factor)),
             "StudyFlow",
             font=word,
-            fill=INK,
+            fill=SILVER,
         )
         img.save(RES / f"drawable-{name}" / "splash_art.png")
 
@@ -130,10 +129,10 @@ def patch_launch_background() -> None:
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         f"<layer-list {NS}>\n"
-        "    <!-- Solid lime first, so odd aspect ratios never show a black band. -->\n"
+        "    <!-- Solid black first, so odd aspect ratios never show a band. -->\n"
         "    <item>\n"
         "        <shape android:shape=\"rectangle\">\n"
-        f'            <solid android:color="{LIME}"/>\n'
+        f'            <solid android:color="{BLACK}"/>\n'
         "        </shape>\n"
         "    </item>\n"
         "    <item>\n"

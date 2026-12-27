@@ -152,7 +152,7 @@ void main() {
   });
 
   test('every look has a distinct palette and geometry', () {
-    // Classic keeps the brutalist geometry; all seven glass looks relax it.
+    // Classic keeps the brutalist geometry; all eight glass looks relax it.
     final classic = NPalette.forStyle(NStyle.classic);
     expect(classic.brightness, Brightness.light);
 
@@ -164,6 +164,7 @@ void main() {
       NStyle.glassEmerald,
       NStyle.glassRose,
       NStyle.glassAmber,
+      NStyle.onyx,
     ];
     final papers = <int>{};
     for (final st in glass) {
@@ -189,8 +190,18 @@ void main() {
       // The card edge must keep text legible against the raised surface.
       expect(_contrast(p.ink, p.raised), greaterThan(7), reason: st.id);
     }
-    // Seven colour temperatures, not seven names for the same thing.
-    expect(papers, hasLength(7));
+    // Eight distinct grounds, not eight names for the same thing.
+    expect(papers, hasLength(8));
+
+    // The tenth look is the true black one: a near-black ground, a glass
+    // geometry family and no colored aurora blobs — the pastel accents carry
+    // all the colour. It is glass-family, so it passes the whole glass gate.
+    expect(NStyle.onyx.isGlass, isTrue);
+    expect(NStyle.onyx.isMinimal, isFalse);
+    final onyx = NPalette.forStyle(NStyle.onyx);
+    expect(onyx.brightness, Brightness.dark);
+    expect(onyx.paper.r, lessThan(0.06));
+    expect(NStyle.fromId('onyx'), NStyle.onyx);
 
     // The ninth look is the quiet one: light paper, no decoration, and it is
     // deliberately outside the glass family.
@@ -260,6 +271,7 @@ void main() {
     NStyle.glassRose,
     NStyle.glassAmber,
     NStyle.minimal,
+    NStyle.onyx,
   ]) {
     testWidgets('${st.id} lays out on a phone without overflow',
         (tester) async {

@@ -197,7 +197,7 @@ class NPalette {
   static NPalette of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 
-  /// The palette of a given style. The seven glass styles are dark by design;
+  /// The palette of a given style. The eight glass styles are dark by design;
   /// `classic` follows the light/dark switch.
   static NPalette forStyle(NStyle style,
           {Brightness brightness = Brightness.light}) =>
@@ -211,12 +211,14 @@ class NPalette {
         NStyle.glassRose => _glassRose,
         NStyle.glassAmber => _glassAmber,
         NStyle.minimal => _minimal,
+        NStyle.onyx => _onyx,
       };
 }
 
-/// The nine looks the app ships with. `classic` is the original neo-brutalist
+/// The ten looks the app ships with. `classic` is the original neo-brutalist
 /// theme; the glass ones share a layout and differ only in their colour
-/// temperature, exactly like the mockups in `design/`.
+/// temperature, exactly like the mockups in `design/`. `onyx` is the pure
+/// black look: a black ground with pastel red/blue/green accents.
 enum NStyle {
   classic,
   glassLime,
@@ -226,7 +228,8 @@ enum NStyle {
   glassEmerald,
   glassRose,
   glassAmber,
-  minimal;
+  minimal,
+  onyx;
 
   bool get isGlass =>
       this != NStyle.classic && this != NStyle.minimal;
@@ -245,6 +248,7 @@ enum NStyle {
         NStyle.glassRose => 'glassRose',
         NStyle.glassAmber => 'glassAmber',
         NStyle.minimal => 'minimal',
+        NStyle.onyx => 'onyx',
       };
 
   static NStyle fromId(String? id) => NStyle.values.firstWhere(
@@ -263,6 +267,7 @@ enum NStyle {
         NStyle.glassRose => 'styleGlassRose',
         NStyle.glassAmber => 'styleGlassAmber',
         NStyle.minimal => 'styleMinimal',
+        NStyle.onyx => 'styleOnyx',
       };
 
   /// Swatches for the picker: background, card, accent.
@@ -311,6 +316,11 @@ enum NStyle {
             Color(0xFFFCFCFA),
             Color(0xFFFFFFFF),
             Color(0xFF14140F)
+          ],
+        NStyle.onyx => const [
+            Color(0xFF0A0A0C),
+            Color(0xFF1B1B22),
+            Color(0xFFA9E5B2)
           ],
       };
 }
@@ -528,6 +538,36 @@ const _minimal = NPalette(
   glow: Color(0xFFF2F2EE),
   auroraA: Color(0xFFFCFCFA),
   auroraB: Color(0xFFF2F2EE),
+);
+
+/// The black look: a true near-black ground, frosted-black cards and four
+/// drifting light sources in dark slate/plum, with pastel red/blue/green
+/// accents for the important things (the primary accent is the pastel green).
+/// Neutral text stays warm near-white; every accent is low-chroma so the
+/// surfaces never glow like the other glass looks.
+const _onyx = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFF2F0EC),
+  paper: Color(0xFF0A0A0C),
+  paperAlt: Color(0xFF15151B),
+  cream: Color(0xFF1B1B22),
+  raised: Color(0xFF232330),
+  lime: Color(0xFFA9E5B2),
+  pink: Color(0xFFF4A19A),
+  blue: Color(0xFFA9C6EF),
+  onAccent: Color(0xFF101014),
+  spotlight: Color(0xFF1E1E27),
+  onSpotlight: Color(0xFFF2F0EC),
+  spotlightMuted: Color(0xFFA3A3AC),
+  muted: Color(0xFF9FA0AA),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF8B6E),
+  weekend: Color(0xFFF4A19A),
+  hairline: Color(0x1AFFFFFF),
+  border: Color(0x29FFFFFF),
+  glow: Color(0xFFA9E5B2),
+  auroraA: Color(0xFF20212C),
+  auroraB: Color(0xFF1B1A24),
 );
 
 /// The palette currently in scope.

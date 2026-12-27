@@ -42,8 +42,8 @@ class DayMarkers {
 }
 
 /// A full Jalali calendar month, drawn by hand with the app's tokens: ink
-/// outlines, a lime "today" pill, a heat tint on study days and dots for tasks
-/// and exams.
+/// outlines, a lime "today" pill, a heat tint on study days, an accent-fill
+/// exam day (the whole cell, not a dot) and dots for tasks.
 ///
 /// [compact] draws the small, non-interactive version used on the dashboard.
 class JalaliMonthView extends ConsumerWidget {
@@ -311,18 +311,26 @@ class _Grid extends StatelessWidget {
     final isToday = date == today;
     final isSelected =
         selected != null && JDate.fromGregorian(selected!) == date;
+    final hasExam = m?.exam ?? false;
     final intensity = maxMinutes <= 0 || studied == 0
         ? 0
         : ((studied / maxMinutes) * 4).ceil().clamp(1, 4);
 
     final size = compact ? 30.0 : 46.0;
+    // Exam days are the loud signal on the grid: a full danger fill, not a
+    // dot. Today keeps its lime fill (today always wins), everything else
+    // with an exam takes the danger fill; the selected-day accent only
+    // shows when the day has no exam.
     final base = isToday
         ? N.lime
-        : isSelected
-            ? N.pink
-            : (intensity == 0
-                ? Colors.transparent
-                : N.lime.withValues(alpha: 0.18 * intensity));
+        : (hasExam
+            ? N.danger
+            : (isSelected
+                ? N.pink
+                : (intensity == 0
+                    ? Colors.transparent
+                    : N.lime.withValues(alpha: 0.18 * intensity))));
+    final examText = hasExam && !isToday;
 
     final cell = Container(
       height: size,
@@ -331,10 +339,12 @@ class _Grid extends StatelessWidget {
       decoration: BoxDecoration(
         color: base,
         borderRadius: BorderRadius.circular(compact ? 8 : 10),
-        border: isToday || isSelected
+        border: isToday || isSelected || hasExam
             ? Border.all(
                 color: N.borderColor,
-                width: N.isGlass ? 1 : (compact ? 2 : 2.5),
+                width: isSelected
+                    ? (compact ? 2.5 : 3.5)
+                    : (N.isGlass ? 1 : (compact ? 2 : 2.5)),
               )
             : null,
         boxShadow: isToday ? N.shadow(const Offset(2, 2)) : null,
@@ -346,7 +356,10 @@ class _Grid extends StatelessWidget {
             digitsOf('$dayNumber', fa: S.of(context).isFa),
             style: (compact ? N.label : N.body).copyWith(
               fontSize: compact ? 11 : 14,
-              fontWeight: isToday ? FontWeight.w900 : FontWeight.w600,
+              fontWeight: (isToday || hasExam)
+                  ? FontWeight.w900
+                  : FontWeight.w600,
+              color: examText ? N.onAccent : null,
             ),
           ),
           if (!compact) ...[
@@ -358,7 +371,6 @@ class _Grid extends StatelessWidget {
                 children: [
                   if (studied > 0) _dot(N.ink),
                   if (m?.task ?? false) _dot(N.blue),
-                  if (m?.exam ?? false) _dot(N.pink),
                 ],
               ),
             ),
