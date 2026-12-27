@@ -304,7 +304,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
                 group(
                   title: s.t('appearance'),
                   children: [
-                    // ---- look picker: five live previews ----
+                    // ---- look picker: nine live previews ----
                     _StylePicker(
                       current: style,
                       s: s,
@@ -550,7 +550,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
   }
 }
 
-/// Five little "phone screens" that preview each look. Each card is painted
+/// Nine little "phone screens" that preview each look. Each card is painted
 /// with that style's own palette (not the current one), so the choice is made
 /// by looking, not by reading.
 class _StylePicker extends StatelessWidget {

@@ -23,11 +23,26 @@ import '../calendar/jalali_date_picker.dart';
 /// wrote and the files attached to it (a photo of a page, a scanned handout,
 /// a screenshot of a quiz). Files are copied into the app folder and travel
 /// with the backup, so nothing points at a temporary path that later vanishes.
-class LogPage extends ConsumerWidget {
+class LogPage extends ConsumerStatefulWidget {
   const LogPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LogPage> createState() => _LogPageState();
+}
+
+class _LogPageState extends ConsumerState<LogPage> {
+  final _searchCtrl = TextEditingController();
+  String _query = '';
+  int? _subjectFilter; // null = all subjects
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final s = S.of(context);
     final day = ref.watch(logDayProvider);
     final entries = ref.watch(logEntriesProvider).valueOrNull ?? const [];
@@ -43,12 +58,6 @@ class LogPage extends ConsumerWidget {
       perEntry.putIfAbsent(a.logId, () => []).add(a);
     }
 
-    final totalMinutes = entries.fold<int>(0, (a, b) => a + b.minutes);
-    final fileCount = entries.fold<int>(
-      0,
-      (a, e) => a + (perEntry[e.id]?.length ?? 0),
-    );
-
     String subjectName(int? id) {
       for (final x in subjects) {
         if (x.id == id) return x.name;
@@ -61,6 +70,48 @@ class LogPage extends ConsumerWidget {
         if (x.id == id) return Color(x.colorValue);
       }
       return N.paperAlt;
+    }
+
+    // Entries the filter is meant to show. Filtering happens after loading,
+    // so the day, the totals and the files all stay consistent.
+    final q = _query.trim().toLowerCase();
+    final visible = <StudyLog>[
+      for (final e in entries)
+        if (_subjectFilter == null || e.subjectId == _subjectFilter)
+          if (q.isEmpty ||
+              e.title.toLowerCase().contains(q) ||
+              e.body.toLowerCase().contains(q) ||
+              subjectName(e.subjectId).toLowerCase().contains(q))
+            e,
+    ];
+
+    final totalMinutes = visible.fold<int>(0, (a, b) => a + b.minutes);
+    final fileCount = visible.fold<int>(
+      0,
+      (a, e) => a + (perEntry[e.id]?.length ?? 0),
+    );
+
+    /// Deletes an entry (and the linked timer session, when the entry was
+    /// written for one), then cleans up the files from disk. Shared by the
+    /// card delete button and the detail sheet so the two paths never drift.
+    Future<bool> deleteEntry(StudyLog entry) async {
+      final hasSession = entry.sessionId != null;
+      final ok = await confirm(
+        context,
+        title: s.t('deleteLog'),
+        message: hasSession
+            ? s.t('confirmDeleteLogSession')
+            : s.t('confirmDeleteLog'),
+        okLabel: s.t('delete'),
+      );
+      if (!ok || !context.mounted) return false;
+      final files = await ref.read(repoProvider).deleteLogEntry(entry.id);
+      for (final f in files) {
+        await deleteFileQuietly(f.path);
+      }
+      if (!context.mounted) return true;
+      showToast(context, s.t('logDeleted'));
+      return true;
     }
 
     Future<void> addEntry({StudyLog? edit}) async {
@@ -119,10 +170,20 @@ class LogPage extends ConsumerWidget {
                   },
                 ),
                 const SizedBox(height: N.gap),
-                if (entries.isNotEmpty) ...[
+                _SearchAndFilter(
+                  controller: _searchCtrl,
+                  s: s,
+                  subjects: subjects,
+                  selected: _subjectFilter,
+                  onQuery: (q) => setState(() => _query = q),
+                  onSelectSubject: (id) =>
+                      setState(() => _subjectFilter = id),
+                ),
+                const SizedBox(height: N.gap),
+                if (visible.isNotEmpty) ...[
                   _Totals(
                     minutes: totalMinutes,
-                    entryCount: entries.length,
+                    entryCount: visible.length,
                     fileCount: fileCount,
                     s: s,
                   ),
@@ -139,8 +200,20 @@ class LogPage extends ConsumerWidget {
                       onPressed: () => addEntry(),
                     ),
                   )
+                else if (visible.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Text(
+                      s.t('noMatch'),
+                      textAlign: TextAlign.center,
+                      style: N.body.copyWith(
+                        fontSize: 13.5,
+                        color: N.muted,
+                      ),
+                    ),
+                  )
                 else
-                  for (final (i, e) in entries.indexed)
+                  for (final (i, e) in visible.indexed)
                     NReveal(
                       delay: enterDelay(i),
                       child: Padding(
@@ -151,8 +224,9 @@ class LogPage extends ConsumerWidget {
                           subjectName: subjectName(e.subjectId),
                           subjectColor: subjectColor(e.subjectId),
                           s: s,
-                          onTap: () => _openDetail(context, ref, e),
+                          onTap: () => _openDetail(context, e),
                           onEdit: () => addEntry(edit: e),
+                          onDelete: () => deleteEntry(e),
                         ),
                       ),
                     ),
@@ -172,13 +246,16 @@ class LogPage extends ConsumerWidget {
     );
   }
 
-  void _openDetail(BuildContext context, WidgetRef ref, StudyLog entry) {
+  void _openDetail(BuildContext context, StudyLog entry) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: N.ink.withValues(alpha: 0.5),
-      builder: (_) => _LogDetailSheet(entry: entry),
+      builder: (_) => _LogDetailSheet(
+        entry: entry,
+        onDelete: () => deleteEntry(entry),
+      ),
     );
   }
 }
@@ -307,6 +384,149 @@ class _Totals extends StatelessWidget {
   }
 }
 
+/// Search field + subject filter chips. Searching looks through the title,
+/// the body and the subject name; the filter narrows it to one subject.
+class _SearchAndFilter extends StatelessWidget {
+  const _SearchAndFilter({
+    required this.controller,
+    required this.s,
+    required this.subjects,
+    required this.selected,
+    required this.onQuery,
+    required this.onSelectSubject,
+  });
+
+  final TextEditingController controller;
+  final S s;
+  final List<Subject> subjects;
+  final int? selected;
+  final ValueChanged<String> onQuery;
+  final ValueChanged<int?> onSelectSubject;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: controller,
+          onChanged: onQuery,
+          textInputAction: TextInputAction.search,
+          style: N.body.copyWith(fontSize: 13.5),
+          decoration: InputDecoration(
+            hintText: s.t('searchLog'),
+            prefixIcon: Icon(Icons.search, size: 20, color: N.muted),
+            suffixIcon: controller.text.isNotEmpty
+                ? IconButton(
+                    icon: Icon(Icons.close, size: 18, color: N.muted),
+                    onPressed: () {
+                      controller.clear();
+                      onQuery('');
+                    },
+                  )
+                : null,
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 38,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.only(bottom: 2),
+            children: [
+              _FilterChip(
+                label: s.t('allSubjects'),
+                active: selected == null,
+                onTap: () => onSelectSubject(null),
+              ),
+              const SizedBox(width: 6),
+              for (final x in subjects) ...[
+                _FilterChip(
+                  label: x.name,
+                  swatch: Color(x.colorValue),
+                  active: selected == x.id,
+                  onTap: () => onSelectSubject(selected == x.id ? null : x.id),
+                ),
+                const SizedBox(width: 6),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A chip in the subject filter row. The selected one is filled with the app's
+/// accent — never the subject's own colour, which can be any value — and the
+/// subject dot stays as a small marker next to the label.
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.active,
+    required this.onTap,
+    this.swatch,
+  });
+
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+  final Color? swatch;
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      pressedScale: 0.96,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: active ? N.lime : N.cream,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: N.borderColor,
+            width: N.borderThin,
+          ),
+          boxShadow: active ? N.shadow(const Offset(2, 2)) : null,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (swatch != null) ...[
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: swatch,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: active ? N.ink : N.borderColor,
+                    width: 1.2,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: N.label.copyWith(
+                  fontSize: 11.5,
+                  color: active ? N.onAccent : N.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// One entry as it appears in the list: time, subject stripe, text preview and
 /// the first attachment (a picture shows as a thumbnail).
 class _LogCard extends StatelessWidget {
@@ -318,6 +538,7 @@ class _LogCard extends StatelessWidget {
     required this.s,
     required this.onTap,
     required this.onEdit,
+    required this.onDelete,
   });
 
   final StudyLog entry;
@@ -327,6 +548,7 @@ class _LogCard extends StatelessWidget {
   final S s;
   final VoidCallback onTap;
   final VoidCallback onEdit;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -420,6 +642,15 @@ class _LogCard extends StatelessWidget {
                 small: true,
                 color: N.cream,
                 onPressed: onEdit,
+              ),
+              const SizedBox(width: 8),
+              IconButton(
+                tooltip: s.t('deleteLog'),
+                icon: Icon(Icons.delete_outline, size: 20, color: N.danger),
+                onPressed: onDelete,
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.all(8),
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
               ),
             ],
           ),
@@ -861,8 +1092,9 @@ class _AttachmentTile extends StatelessWidget {
 /// Full view of one entry: the text, then every file (pictures at full width,
 /// documents as rows with their name).
 class _LogDetailSheet extends ConsumerWidget {
-  const _LogDetailSheet({required this.entry});
+  const _LogDetailSheet({required this.entry, required this.onDelete});
   final StudyLog entry;
+  final Future<bool> Function() onDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -959,22 +1191,10 @@ class _LogDetailSheet extends ConsumerWidget {
                           color: N.pink,
                           expanded: true,
                           onPressed: () async {
-                            final ok = await confirm(
-                              context,
-                              title: s.t('deleteLog'),
-                              message: s.t('confirmDeleteLog'),
-                              okLabel: s.t('delete'),
-                            );
-                            if (!ok || !context.mounted) return;
-                            final removed = await ref
-                                .read(repoProvider)
-                                .deleteLog(entry.id);
-                            for (final f in removed) {
-                              await deleteFileQuietly(f.path);
+                            final deleted = await onDelete();
+                            if (deleted && context.mounted) {
+                              Navigator.pop(context);
                             }
-                            if (!context.mounted) return;
-                            Navigator.pop(context);
-                            showToast(context, s.t('logDeleted'));
                           },
                         ),
                       ),

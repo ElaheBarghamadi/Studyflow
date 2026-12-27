@@ -152,7 +152,7 @@ void main() {
   });
 
   test('every look has a distinct palette and geometry', () {
-    // Classic keeps the brutalist geometry; all five glass looks relax it.
+    // Classic keeps the brutalist geometry; all seven glass looks relax it.
     final classic = NPalette.forStyle(NStyle.classic);
     expect(classic.brightness, Brightness.light);
 
@@ -162,6 +162,8 @@ void main() {
       NStyle.glassIce,
       NStyle.glassDarkBlue,
       NStyle.glassEmerald,
+      NStyle.glassRose,
+      NStyle.glassAmber,
     ];
     final papers = <int>{};
     for (final st in glass) {
@@ -187,10 +189,10 @@ void main() {
       // The card edge must keep text legible against the raised surface.
       expect(_contrast(p.ink, p.raised), greaterThan(7), reason: st.id);
     }
-    // Five colour temperatures, not five names for the same thing.
-    expect(papers, hasLength(5));
+    // Seven colour temperatures, not seven names for the same thing.
+    expect(papers, hasLength(7));
 
-    // The sixth look is the quiet one: light paper, no decoration, and it is
+    // The ninth look is the quiet one: light paper, no decoration, and it is
     // deliberately outside the glass family.
     final minimal = NPalette.forStyle(NStyle.minimal);
     expect(minimal.brightness, Brightness.light);
@@ -249,11 +251,14 @@ void main() {
   // bigger radii, blurred shadows) and a mismatch there shows up as an
   // overflow long before it shows up as an ugly screenshot.
   for (final st in [
+    NStyle.classic,
     NStyle.glassLime,
     NStyle.glassPeach,
     NStyle.glassIce,
     NStyle.glassDarkBlue,
     NStyle.glassEmerald,
+    NStyle.glassRose,
+    NStyle.glassAmber,
     NStyle.minimal,
   ]) {
     testWidgets('${st.id} lays out on a phone without overflow',

@@ -39,8 +39,18 @@ class DashboardPage extends ConsumerWidget {
     final todaySeconds = sessions.where((x) => !x.startedAt.isBefore(today));
     final todayMin = minutes(todaySeconds.map((x) => x.durationSeconds));
     // `sessions` is already scoped to the current Iranian week (Saturday →
-    // Friday) by weekSessionsProvider.
-    final weekMin = minutes(sessions.map((x) => x.durationSeconds));
+    // Friday) by weekSessionsProvider. Hand-written log minutes that week
+    // (entries the timer never created) are added on top of the sessions.
+    final weekLogs =
+        ref.watch(weekLogsProvider).valueOrNull ?? const [];
+    final weekLogMin = weekLogs
+        .where((l) => l.sessionId == null)
+        .fold<int>(0, (a, b) => a + b.minutes);
+    final weekMin = minutes(sessions.map((x) => x.durationSeconds)) + weekLogMin;
+    final weeklyGoal =
+        subjects.fold<int>(0, (a, x) => a + x.weeklyGoalMinutes);
+    final weeklyProgress =
+        weeklyGoal > 0 ? (weekMin / weeklyGoal).clamp(0.0, 1.0) : 0.0;
     final goalProgress =
         dailyGoal > 0 ? (todayMin / dailyGoal).clamp(0.0, 1.0) : 0.0;
 
@@ -158,6 +168,51 @@ class DashboardPage extends ConsumerWidget {
                   ],
                 ),
               ),
+
+              if (weeklyGoal > 0) ...[
+                const SizedBox(height: 12),
+                NReveal(
+                  delay: enterDelay(3),
+                  child: NBox(
+                    color: N.cream,
+                    padding: N.cardPad,
+                    shadowOffset: const Offset(4, 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(child: NSectionTitle(s.t('weeklyGoalProgress'))),
+                            const SizedBox(width: 10),
+                            Text(
+                              '${durLabel(weekMin, s)} / ${durLabel(weeklyGoal, s)}',
+                              style: N.label.copyWith(fontSize: 12.5),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        NProgressBar(
+                          value: weeklyProgress,
+                          color: weeklyProgress >= 1 ? N.lime : N.blue,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          weeklyProgress >= 1
+                              ? s.isFa
+                                  ? 'هدف هفته محقق شد!'
+                                  : 'Week goal complete!'
+                              : '${num((weeklyProgress * 100).round())}٪ ${s.t('ofWeekGoal')}',
+                          style: N.body.copyWith(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: weeklyProgress >= 1 ? N.ink : N.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
 
               const SizedBox(height: 12),
 

@@ -416,7 +416,11 @@ class _SideRail extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(_tabs[i].$3, size: 20, color: N.ink),
+                        Icon(
+                          _tabs[i].$3,
+                          size: 20,
+                          color: i == index ? N.onAccent : N.ink,
+                        ),
                         const SizedBox(width: 12),
                         // A long label in English must shorten, never push the
                         // rail item past its own border.
@@ -425,7 +429,10 @@ class _SideRail extends StatelessWidget {
                             s.t(_tabs[i].$1),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: N.title.copyWith(fontSize: 15),
+                            style: N.title.copyWith(
+                              fontSize: 15,
+                              color: i == index ? N.onAccent : N.ink,
+                            ),
                           ),
                         ),
                       ],

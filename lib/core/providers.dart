@@ -113,6 +113,19 @@ final weekSessionsProvider = StreamProvider.autoDispose<List<StudySession>>((
   return ref.watch(repoProvider).watchSessionsSince(since);
 });
 
+/// Log entries from the start of the current Iranian week (Saturday → Friday).
+/// Hand-written entries (no linked session) are the only additions to the
+/// weekly sessions in the dashboard; timer-linked entries duplicate their
+/// session's minutes and are left out, exactly like the balance screen.
+final weekLogsProvider = StreamProvider.autoDispose<List<StudyLog>>((ref) {
+  final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final since = today.subtract(
+    Duration(days: JDate.fromGregorian(now).weekday),
+  );
+  return ref.watch(repoProvider).watchLogsSince(since);
+});
+
 /// Every session ever recorded, oldest first. Used by the calendar (which can
 /// be moved back months/years) and by the "everything" range in analytics.
 /// Drift re-runs the query on every write, so the heatmap updates live.

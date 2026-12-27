@@ -197,7 +197,7 @@ class NPalette {
   static NPalette of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 
-  /// The palette of a given style. The five glass styles are dark by design;
+  /// The palette of a given style. The seven glass styles are dark by design;
   /// `classic` follows the light/dark switch.
   static NPalette forStyle(NStyle style,
           {Brightness brightness = Brightness.light}) =>
@@ -208,12 +208,14 @@ class NPalette {
         NStyle.glassIce => _glassIce,
         NStyle.glassDarkBlue => _glassDarkBlue,
         NStyle.glassEmerald => _glassEmerald,
+        NStyle.glassRose => _glassRose,
+        NStyle.glassAmber => _glassAmber,
         NStyle.minimal => _minimal,
       };
 }
 
-/// The six looks the app ships with. `classic` is the original neo-brutalist
-/// theme; the five glass ones share a layout and differ only in their colour
+/// The nine looks the app ships with. `classic` is the original neo-brutalist
+/// theme; the glass ones share a layout and differ only in their colour
 /// temperature, exactly like the mockups in `design/`.
 enum NStyle {
   classic,
@@ -222,6 +224,8 @@ enum NStyle {
   glassIce,
   glassDarkBlue,
   glassEmerald,
+  glassRose,
+  glassAmber,
   minimal;
 
   bool get isGlass =>
@@ -238,6 +242,8 @@ enum NStyle {
         NStyle.glassIce => 'glassIce',
         NStyle.glassDarkBlue => 'glassDarkBlue',
         NStyle.glassEmerald => 'glassEmerald',
+        NStyle.glassRose => 'glassRose',
+        NStyle.glassAmber => 'glassAmber',
         NStyle.minimal => 'minimal',
       };
 
@@ -254,6 +260,8 @@ enum NStyle {
         NStyle.glassIce => 'styleGlassIce',
         NStyle.glassDarkBlue => 'styleGlassDarkBlue',
         NStyle.glassEmerald => 'styleGlassEmerald',
+        NStyle.glassRose => 'styleGlassRose',
+        NStyle.glassAmber => 'styleGlassAmber',
         NStyle.minimal => 'styleMinimal',
       };
 
@@ -288,6 +296,16 @@ enum NStyle {
             Color(0xFF0C1A16),
             Color(0xFF0A332A),
             Color(0xFFE8C56A)
+          ],
+        NStyle.glassRose => const [
+            Color(0xFF1D0F1E),
+            Color(0xFF33202C),
+            Color(0xFFFF8FA3)
+          ],
+        NStyle.glassAmber => const [
+            Color(0xFF1B120A),
+            Color(0xFF2F2113),
+            Color(0xFFFFB454)
           ],
         NStyle.minimal => const [
             Color(0xFFFCFCFA),
@@ -427,6 +445,60 @@ const _glassEmerald = NPalette(
   glow: Color(0xFFE8C56A),
   auroraA: Color(0xFF184231),
   auroraB: Color(0xFF2C6B44),
+);
+
+/// Deep plum with rose-gold light: a romantic counterpoint to the lime and peach
+/// looks — the same glass grammar, a warm pink-plum temperature.
+const _glassRose = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFFCE8F0),
+  paper: Color(0xFF1D0F1E),
+  paperAlt: Color(0xFF2B1729),
+  cream: Color(0xFF261520),
+  raised: Color(0xFF33202C),
+  lime: Color(0xFFFF8FA3),
+  pink: Color(0xFFFFC2A8),
+  blue: Color(0xFFC3A6FF),
+  onAccent: Color(0xFF2B0F1E),
+  spotlight: Color(0xFF3A1E33),
+  onSpotlight: Color(0xFFFCE8F0),
+  spotlightMuted: Color(0xFFE0B0C4),
+  muted: Color(0xFFC89BB4),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF7B8A),
+  weekend: Color(0xFFFF8FA3),
+  hairline: Color(0x22FFB4C8),
+  border: Color(0x30FFD0D9),
+  glow: Color(0xFFFF8FA3),
+  auroraA: Color(0xFF6E2A55),
+  auroraB: Color(0xFF3B1F3F),
+);
+
+/// Deep bronze with amber light: the warm counterpoint to the emerald look —
+/// worn-bronze ground, gold accents, a coral secondary accent.
+const _glassAmber = NPalette(
+  brightness: Brightness.dark,
+  ink: Color(0xFFFDF0DC),
+  paper: Color(0xFF1B120A),
+  paperAlt: Color(0xFF2B1D0F),
+  cream: Color(0xFF231710),
+  raised: Color(0xFF2F2113),
+  lime: Color(0xFFFFB454),
+  pink: Color(0xFFFF7A5C),
+  blue: Color(0xFFF5E0B0),
+  onAccent: Color(0xFF231005),
+  spotlight: Color(0xFF3A2410),
+  onSpotlight: Color(0xFFFDF0DC),
+  spotlightMuted: Color(0xFFE8CFA3),
+  muted: Color(0xFFC9A87E),
+  shadow: Color(0xFF000000),
+  danger: Color(0xFFFF6B5B),
+  weekend: Color(0xFFFFB454),
+  hairline: Color(0x24FFBE78),
+  border: Color(0x33FFBE78),
+  glow: Color(0xFFFFB454),
+  auroraA: Color(0xFF6E3E12),
+  auroraB: Color(0xFF69282F),
 );
 
 /// Plain white paper, one grey, one ink. Deliberately *not* glass: the minimal

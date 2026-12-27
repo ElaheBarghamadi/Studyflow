@@ -56,12 +56,6 @@ class _TimerPageState extends ConsumerState<TimerPage>
     final selected =
         subjects.any((x) => x.id == st.subjectId) ? st.subjectId : null;
 
-    final phaseLabel = switch (st.phase) {
-      PomodoroPhase.focus => s.t('focus'),
-      PomodoroPhase.shortBreak => s.t('shortBreak'),
-      PomodoroPhase.longBreak => s.t('longBreak'),
-    };
-
     return Column(
       children: [
         NPageHeader(title: s.t('timer'), subtitle: s.t('pomodoro')),
@@ -87,6 +81,11 @@ class _TimerPageState extends ConsumerState<TimerPage>
                             TimerMode.countdown => s.t('countdown'),
                             TimerMode.pomodoro => s.t('pomodoro'),
                           },
+                          icon: switch (m) {
+                            TimerMode.stopwatch => Icons.timer_outlined,
+                            TimerMode.countdown => Icons.hourglass_empty,
+                            TimerMode.pomodoro => Icons.autorenew,
+                          },
                           active: st.mode == m,
                           onTap: st.isIdle ? () => c.setMode(m) : null,
                         ),
@@ -97,99 +96,21 @@ class _TimerPageState extends ConsumerState<TimerPage>
               const SizedBox(height: N.gapL),
 
               // ---- hero timer card ----
-              NBox(
-                color: N.lime,
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                shadowOffset: const Offset(8, 8),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        NBadge(
-                          st.mode == TimerMode.pomodoro
-                              ? '${s.t('pomodoro')} · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
-                              : switch (st.mode) {
-                                  TimerMode.stopwatch => s.t('stopwatch'),
-                                  TimerMode.countdown => s.t('countdown'),
-                                  TimerMode.pomodoro => s.t('pomodoro'),
-                                },
-                          color: N.white,
-                          icon: Icons.circle,
-                        ),
-                        const Spacer(),
-                        // The phase is the honest part: an idle card reads
-                        // "start", a focus block reads "focus" and a break
-                        // reads as a break — never a focus block.
-                        if (st.mode == TimerMode.pomodoro)
-                          NBadge(
-                            st.isIdle ? s.t('start') : phaseLabel,
-                            color: N.pink,
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    _RingTimer(state: st, fa: s.isFa),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        if (st.isRunning)
-                          Expanded(
-                            child: NButton(
-                              label: s.t('pause'),
-                              icon: Icons.pause,
-                              expanded: true,
-                              color: N.white,
-                              onPressed: c.pause,
-                            ),
-                          )
-                        else
-                          Expanded(
-                            child: NButton(
-                              label: st.isPaused ? s.t('resume') : s.t('start'),
-                              icon: Icons.play_arrow,
-                              expanded: true,
-                              color: N.blue,
-                              foreground: N.white,
-                              onPressed: c.start,
-                            ),
-                          ),
-                        if (!st.isIdle) ...[
-                          const SizedBox(width: 10),
-                          NButton(
-                            label: s.t('stop'),
-                            icon: Icons.stop,
-                            color: N.pink,
-                            onPressed: c.stop,
-                          ),
-                        ],
-                      ],
-                    ),
-                    if (!st.isIdle) ...[
-                      const SizedBox(height: 8),
-                      GestureDetector(
-                        onTap: () async {
-                          final ok = await confirm(
-                            context,
-                            title: s.t('cancelTimer'),
-                            message: s.t('discardTimer'),
-                            okLabel: s.t('cancelTimer'),
-                          );
-                          if (ok) await c.discard();
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          child: Text(
-                            s.t('cancelTimer'),
-                            style: N.label.copyWith(
-                              decoration: TextDecoration.underline,
-                              decorationThickness: 2,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
+              _HeroTimer(
+                state: st,
+                s: s,
+                onStart: c.start,
+                onPause: c.pause,
+                onStop: c.stop,
+                onDiscard: () async {
+                  final ok = await confirm(
+                    context,
+                    title: s.t('cancelTimer'),
+                    message: s.t('discardTimer'),
+                    okLabel: s.t('cancelTimer'),
+                  );
+                  if (ok) await c.discard();
+                },
               ),
               const SizedBox(height: N.gap),
 
@@ -300,20 +221,267 @@ class _TimerPageState extends ConsumerState<TimerPage>
   }
 }
 
-class _ModeSticker extends StatelessWidget {
-  const _ModeSticker({required this.label, required this.active, this.onTap});
-  final String label;
-  final bool active;
-  final VoidCallback? onTap;
+/// The loud card at the top of the timer page: the ring, the mode badge and
+/// the start/pause/stop controls. The classic look gets a warm lime gradient
+/// with a hard ink border; glass and minimal looks keep the same structure
+/// with their own fill and no heavy shadows.
+class _HeroTimer extends StatelessWidget {
+  const _HeroTimer({
+    required this.state,
+    required this.s,
+    required this.onStart,
+    required this.onPause,
+    required this.onStop,
+    required this.onDiscard,
+  });
+
+  final TimerState state;
+  final S s;
+  final VoidCallback onStart;
+  final VoidCallback onPause;
+  final VoidCallback onStop;
+  final VoidCallback onDiscard;
+
+  String get _phaseLabel => switch (state.phase) {
+        PomodoroPhase.focus => s.t('focus'),
+        PomodoroPhase.shortBreak => s.t('shortBreak'),
+        PomodoroPhase.longBreak => s.t('longBreak'),
+      };
 
   @override
   Widget build(BuildContext context) {
+    final glass = N.isGlass;
+    final minimal = N.isMinimal;
+    final classic = !glass && !minimal;
+    final st = state;
+    // The hero is the app's one loud surface. Classic keeps the warm lime
+    // gradient with the hard ink border; the glass looks use a deep tinted
+    // pane (the accent lives in the ring and the glow); minimal stays white
+    // and hairline-thin.
+    final fillA = glass
+        ? N.raised
+        : minimal
+            ? N.white
+            : Color.lerp(N.lime, Colors.white, 0.12)!;
+    final fillB = glass ? N.cream : (minimal ? N.white : N.lime);
+    final onCard = N.ink;
+    final badgeFill = glass ? N.lime : N.white;
+    final badgeFg = minimal ? N.ink : N.onAccent;
+    final pauseFill = glass ? N.raised : N.white;
+    final pauseFg = N.ink;
+    final startFg = classic ? N.white : N.onAccent;
+    final stopFg = N.onAccent;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [fillA, fillB],
+        ),
+        borderRadius: BorderRadius.circular(N.radius),
+        border: Border.all(
+          color: glass ? N.glow.withValues(alpha: 0.5) : N.borderColor,
+          width: glass ? 1.5 : N.border,
+        ),
+        boxShadow: minimal
+            ? const []
+            : classic
+                ? N.shadow(const Offset(8, 8))
+                : [
+                    BoxShadow(
+                      color: N.glow.withValues(alpha: 0.26),
+                      blurRadius: 44,
+                      spreadRadius: -8,
+                    ),
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.35),
+                      offset: const Offset(0, 18),
+                      blurRadius: 40,
+                    ),
+                  ],
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              NBadge(
+                st.mode == TimerMode.pomodoro
+                    ? '${s.t('pomodoro')} · ${s.t('cycle')} ${digitsOf('${st.cycle + 1}', fa: s.isFa)}'
+                    : switch (st.mode) {
+                        TimerMode.stopwatch => s.t('stopwatch'),
+                        TimerMode.countdown => s.t('countdown'),
+                        TimerMode.pomodoro => s.t('pomodoro'),
+                      },
+                color: badgeFill,
+                foreground: badgeFg,
+                icon: Icons.circle,
+              ),
+              const Spacer(),
+              // The phase is the honest part: an idle card reads "start", a
+              // focus block reads "focus" and a break reads as a break.
+              if (st.mode == TimerMode.pomodoro)
+                NBadge(
+                  st.isIdle ? s.t('start') : _phaseLabel,
+                  color: N.pink,
+                  foreground: N.onAccent,
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          _RingTimer(
+            state: st,
+            fa: s.isFa,
+            onCard: onCard,
+            badgeColor: badgeFill,
+            badgeFg: badgeFg,
+          ),
+          const SizedBox(height: 16),
+          // Pomodoro: 4 dots show where in the long-break window the cycle
+          // stands; breaks light the dot they just happened away from.
+          if (st.mode == TimerMode.pomodoro)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: _CycleDots(
+              cycle: st.cycle,
+              isIdle: st.isIdle,
+              phase: st.phase,
+            ),
+            ),
+          Row(
+            children: [
+              if (st.isRunning)
+                Expanded(
+                  child: NButton(
+                    label: s.t('pause'),
+                    icon: Icons.pause,
+                    expanded: true,
+                    color: pauseFill,
+                    foreground: pauseFg,
+                    onPressed: onPause,
+                  ),
+                )
+              else
+                Expanded(
+                  child: NButton(
+                    label: st.isPaused ? s.t('resume') : s.t('start'),
+                    icon: Icons.play_arrow,
+                    expanded: true,
+                    color: N.blue,
+                    foreground: startFg,
+                    onPressed: onStart,
+                  ),
+                ),
+              if (!st.isIdle) ...[
+                const SizedBox(width: 10),
+                NButton(
+                  label: s.t('stop'),
+                  icon: Icons.stop,
+                  color: N.pink,
+                  foreground: stopFg,
+                  onPressed: onStop,
+                ),
+              ],
+            ],
+          ),
+          if (!st.isIdle) ...[
+            const SizedBox(height: 8),
+            GestureDetector(
+              onTap: onDiscard,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  s.t('cancelTimer'),
+                  style: N.label.copyWith(
+                    decoration: TextDecoration.underline,
+                    decorationThickness: 2,
+                    color: onCard,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Four small dots, one per focus block in the long-break window. Filled dots
+/// are completed focus blocks; the open dot marks the one coming up. An idle
+/// pomodoro card shows all four empty.
+class _CycleDots extends StatelessWidget {
+  const _CycleDots({
+    required this.cycle,
+    required this.isIdle,
+    required this.phase,
+  });
+  final int cycle;
+  final bool isIdle;
+  final PomodoroPhase phase;
+
+  @override
+  Widget build(BuildContext context) {
+    // A filled dot is a focus block completed in the current window. The
+    // long break is the marker of a completed window — it shows all four;
+    // the next window starts from zero.
+    final windowsDone = isIdle || cycle == 0
+        ? 0
+        : phase == PomodoroPhase.longBreak &&
+                cycle % PomodoroConfig.cyclesBeforeLong == 0
+            ? PomodoroConfig.cyclesBeforeLong
+            : cycle % PomodoroConfig.cyclesBeforeLong;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < PomodoroConfig.cyclesBeforeLong; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: i < windowsDone
+                    ? N.ink
+                    : N.isMinimal
+                        ? N.paperAlt
+                        : N.white.withValues(alpha: 0.55),
+                shape: BoxShape.circle,
+                border: Border.all(color: N.ink, width: 1.6),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ModeSticker extends StatelessWidget {
+  const _ModeSticker({
+    required this.label,
+    required this.active,
+    this.onTap,
+    this.icon,
+  });
+  final String label;
+  final bool active;
+  final VoidCallback? onTap;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    // Classic keeps the ink pill + lime text; glass and minimal use the
+    // accent button style (ink fill + its own accent-contrast text).
+    final activeFg = N.isGlass || N.isMinimal ? N.onAccent : N.lime;
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Opacity(
         opacity: onTap == null && !active ? 0.45 : 1,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: active ? N.ink : N.white,
@@ -321,14 +489,26 @@ class _ModeSticker extends StatelessWidget {
             border: Border.all(color: N.borderColor, width: N.border),
             boxShadow: active ? N.shadow(const Offset(3, 3)) : null,
           ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: N.label.copyWith(
-              fontSize: 12.5,
-              color: active ? N.lime : N.ink,
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null)
+                Icon(
+                  icon,
+                  size: 20,
+                  color: active ? activeFg : N.ink,
+                ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: N.label.copyWith(
+                  fontSize: 12.5,
+                  color: active ? activeFg : N.ink,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -338,9 +518,20 @@ class _ModeSticker extends StatelessWidget {
 
 /// Big timer: a thick ring around chunky numerals.
 class _RingTimer extends StatelessWidget {
-  const _RingTimer({required this.state, required this.fa});
+  const _RingTimer({
+    required this.state,
+    required this.fa,
+    required this.onCard,
+    this.badgeColor,
+    this.badgeFg,
+  });
   final TimerState state;
   final bool fa;
+
+  /// Comfortable text colour on the hero card (see _HeroTimer).
+  final Color onCard;
+  final Color? badgeColor;
+  final Color? badgeFg;
 
   @override
   Widget build(BuildContext context) {
@@ -359,13 +550,13 @@ class _RingTimer extends StatelessWidget {
           active: state.isRunning,
           color: N.glow,
           child: SizedBox(
-            height: 256,
+            height: 264,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 RepaintBoundary(
                   child: CustomPaint(
-                    size: const Size(256, 256),
+                    size: const Size(264, 264),
                     painter: _RingPainter(
                       progress: progress,
                       // The leading dot pulses with the seconds, not with the
@@ -379,9 +570,29 @@ class _RingTimer extends StatelessWidget {
                   children: [
                     Text(
                       fmtHms(ms, fa: fa),
-                      style: N.display.copyWith(fontSize: 62),
+                      style: N.display.copyWith(
+                        fontSize: 64,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1.5,
+                        color: onCard,
+                      ),
                     ),
-                    const SizedBox(height: 6),
+                    // A small honest caption under the time: what is left of
+                    // the block (countdown), or the phase (pomodoro).
+                    if (state.mode == TimerMode.countdown &&
+                        state.targetMs != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '/ ${fmtHms(state.targetMs!, fa: fa)}',
+                          style: N.mono.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: onCard.withValues(alpha: 0.55),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 220),
                       child: NBadge(
@@ -391,7 +602,8 @@ class _RingTimer extends StatelessWidget {
                           TimerMode.pomodoro => S.of(context).t('pomodoro'),
                         },
                         key: ValueKey(state.mode),
-                        color: N.white,
+                        color: badgeColor ?? N.white,
+                        foreground: badgeFg,
                       ),
                     ),
                   ],
@@ -418,16 +630,23 @@ class _RingPainter extends CustomPainter {
     final center = size.center(Offset.zero);
     final radius = size.width / 2 - 12;
     final glass = N.isGlass;
+    final minimal = N.isMinimal;
     final width = glass ? 14.0 : 20.0;
 
-    // Track.
+    // Track: paper-tinted in minimal and glass (a white track would vanish
+    // on a white hero), plain cream in classic.
+    final trackColor = minimal
+        ? N.paperAlt
+        : glass
+            ? N.ink.withValues(alpha: 0.13)
+            : N.white;
     canvas.drawCircle(
       center,
       radius,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = width
-        ..color = N.white,
+        ..color = trackColor,
     );
 
     // Edge: thick ink in classic, a hairline of light in glass.
@@ -1137,10 +1356,16 @@ class _Chip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 14, color: N.ink),
+              Icon(icon, size: 14, color: active ? N.onAccent : N.ink),
               const SizedBox(width: 4),
             ],
-            Text(label, style: N.label.copyWith(fontSize: 11, color: N.ink)),
+            Text(
+              label,
+              style: N.label.copyWith(
+                fontSize: 11,
+                color: active ? N.onAccent : N.ink,
+              ),
+            ),
           ],
         ),
       ),

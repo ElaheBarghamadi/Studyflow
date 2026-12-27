@@ -190,14 +190,19 @@ class NButton extends StatelessWidget {
 
 /// Small sticker-style tag (e.g. "پومودورو", "۳ از ۴").
 class NBadge extends StatelessWidget {
-  const NBadge(this.text, {super.key, this.color, this.icon});
+  const NBadge(this.text, {super.key, this.color, this.icon, this.foreground});
 
   final String text;
   final Color? color;
   final IconData? icon;
 
+  /// Text colour. Accent fills read on [N.onAccent]; a light fill (badges on
+  /// the dark hero card) passes its own.
+  final Color? foreground;
+
   @override
   Widget build(BuildContext context) {
+    final fg = foreground ?? N.onAccent;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
@@ -209,7 +214,7 @@ class NBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 13, color: N.onAccent),
+            Icon(icon, size: 13, color: fg),
             const SizedBox(width: 4),
           ],
           // Badges also sit inside shrink-wrapped rows on narrow phones; a
@@ -219,7 +224,7 @@ class NBadge extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: N.label.copyWith(fontSize: 12, color: N.onAccent),
+              style: N.label.copyWith(fontSize: 12, color: fg),
             ),
           ),
         ],

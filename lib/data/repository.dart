@@ -99,6 +99,16 @@ class Repo {
         .watch();
   }
 
+  /// Entries whose day is on or after [since], oldest first (the weekly goal
+  /// tracker on the dashboard reads one window of this).
+  Stream<List<StudyLog>> watchLogsSince(DateTime since) {
+    final start = DateTime(since.year, since.month, since.day);
+    return (db.select(db.studyLogs)
+          ..where((l) => l.date.isBiggerOrEqualValue(start))
+          ..orderBy([(l) => OrderingTerm.asc(l.date)]))
+        .watch();
+  }
+
   /// Every entry ever written (the log page derives thumbnails from it).
   Stream<List<StudyLog>> watchAllLogs() => db.select(db.studyLogs).watch();
 
@@ -214,6 +224,29 @@ class Repo {
         await (db.delete(db.logAttachments)..where((a) => a.logId.equals(id)))
             .go();
         await (db.delete(db.studyLogs)..where((l) => l.id.equals(id))).go();
+        return files;
+      });
+
+  /// Removes a log entry and — when the entry was written for a timer session —
+  /// the timer session itself: the block is gone entirely, from the calendar,
+  /// the analytics and the balance screen, not just from the log. Hand-written
+  /// entries keep their timer sessions (deleting a log cannot reach into a
+  /// session it never created).
+  Future<List<LogAttachment>> deleteLogEntry(int id) => db.transaction(() async {
+        final entry = await (db.select(db.studyLogs)
+              ..where((l) => l.id.equals(id)))
+            .getSingleOrNull();
+        if (entry == null) return const [];
+        final files = await (db.select(db.logAttachments)
+              ..where((a) => a.logId.equals(id)))
+            .get();
+        await (db.delete(db.logAttachments)..where((a) => a.logId.equals(id)))
+            .go();
+        await (db.delete(db.studyLogs)..where((l) => l.id.equals(id))).go();
+        final sid = entry.sessionId;
+        if (sid != null) {
+          await (db.delete(db.studySessions)..where((s) => s.id.equals(sid))).go();
+        }
         return files;
       });
 

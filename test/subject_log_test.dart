@@ -146,6 +146,63 @@ void main() {
     await r.db.close();
   });
 
+  test('deleting a timer-linked log entry also removes the session', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    final subject = await r.addSubject('Math', 1, 0);
+    final start = DateTime(2026, 6, 5, 17);
+    final session = await r.addSession(
+      subjectId: subject,
+      start: start,
+      end: start.add(const Duration(minutes: 25)),
+      seconds: 25 * 60,
+      mode: 'pomodoro',
+    );
+    await r.logSession(
+      sessionId: session,
+      subjectId: subject,
+      start: start,
+      seconds: 25 * 60,
+    );
+    final entry = (await r.watchLogsOn(start).first).single;
+    expect(entry.sessionId, session);
+
+    await r.deleteLogEntry(entry.id);
+
+    final logs = await r.watchLogsOn(start).first;
+    expect(logs, isEmpty);
+    // The timer's own record is gone too — the block vanishes from the
+    // calendar, the charts and the balance screen.
+    final sessions = await r.allSessionsOnce();
+    expect(sessions.where((s) => s.id == session), isEmpty);
+    await r.db.close();
+  });
+
+  test('deleting a hand-written log entry leaves its timer alone', () async {
+    final r = Repo(AppDatabase(NativeDatabase.memory()));
+    final start = DateTime(2026, 6, 6, 12);
+    // A timer session that is NOT linked to this log entry: it must survive.
+    await r.addSession(
+      subjectId: null,
+      start: start,
+      end: start.add(const Duration(minutes: 30)),
+      seconds: 30 * 60,
+      mode: 'stopwatch',
+    );
+    final entry = await r.addLog(
+      date: start,
+      title: 'reading',
+      minutes: 40,
+    );
+
+    await r.deleteLogEntry(entry);
+
+    final logs = await r.watchLogsOn(start).first;
+    expect(logs, isEmpty);
+    final sessions = await r.allSessionsOnce();
+    expect(sessions, hasLength(1));
+    await r.db.close();
+  });
+
   test('a block studied without a subject still reaches the log', () async {
     final r = Repo(AppDatabase(NativeDatabase.memory()));
     final start = DateTime(2026, 6, 3, 9);
