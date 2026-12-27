@@ -216,6 +216,7 @@ class _LogPageState extends ConsumerState<LogPage> {
                       onPressed: () => addEntry(),
                     ),
                   )
+                // Entries exist but none match — the filter, not the day.
                 else if (visible.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
