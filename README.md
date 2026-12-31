@@ -221,7 +221,19 @@ flutter test
   validated before a single row is written, inside one transaction.
 * Notifications ask Android 13+ for `POST_NOTIFICATIONS` the first time the app
   opens (and again from Settings if it was refused), then report the real OS
-  state instead of a guessed one. Windows toasts work without a prompt.
+  state instead of a guessed one. Windows has no prompt: the plugin is
+  initialized with `WindowsInitializationSettings` (`appName`, `appUserModelId`,
+  `guid`, `groupName`) — without it the plugin throws at startup and no toast
+  ever shows, which is how notifications "looked" broken on Windows.
+* The running timer is visible everywhere it isn't already on screen: as a
+  compact pill in the app shell on every tab except the timer's own (where the
+  hero card carries the clock), and as an ongoing notification on the lock
+  screen — a quiet ongoing toast on Android (`service` category +
+  `FLAG_ONGOING_EVENT`, so it sticks on Android 14+, shown in public so it
+  appears on the lock screen) and a sticky "reminder" toast with a
+  re-open action on Windows. Both are one fixed id, so updates replace the
+  toast in place. Swipe-dismiss can't be blocked from the app everywhere, so
+  the strip is the always-visible fallback.
 * The timer has a note box that is editable before, during and after a session;
   the text is saved with the session row.
 * **Forgot the timer?** The timer page has an "add study manually" card: pick the
