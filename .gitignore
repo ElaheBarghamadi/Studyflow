@@ -22,3 +22,7 @@ key.properties
 # One-shot CI helpers
 .ci/
 .ci/*.png
+
+# Python caches (tool scripts)
+__pycache__/
+*.pyc

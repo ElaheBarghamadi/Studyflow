@@ -556,7 +556,7 @@ class _DailyBars extends StatelessWidget {
                 return BarTooltipItem(
                   '${digitsOf('${j.day}', fa: s.isFa)} ${s.monthName(j.month)}\n'
                   '${durLabel(minutes[group.x], s)}',
-                  N.label.copyWith(color: N.lime, fontSize: 11),
+                  N.label.copyWith(color: N.paper, fontSize: 11),
                 );
               },
             ),

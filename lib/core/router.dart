@@ -12,6 +12,9 @@ import '../features/exams/exams_page.dart';
 import '../features/log/log_page.dart';
 import '../features/notes/notes_page.dart';
 import '../features/planner/planner_page.dart';
+import '../features/timer/active_timer_pill.dart';
+import '../features/timer/timer_controller.dart';
+import '../features/timer/timer_notifications.dart';
 import '../features/settings/settings_page.dart';
 import '../features/subjects/subjects_page.dart';
 import '../features/timer/timer_page.dart';
@@ -115,26 +118,51 @@ class AppShell extends ConsumerWidget {
 
   void _go(BuildContext context, String path) => context.go(path);
 
+  /// Shows the running timer as a compact strip above the page, on every tab
+  /// except the timer's own (where the hero card carries the clock).
+  Widget _activeTimerStrip(Widget child, bool show) {
+    if (!show) return child;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+          child: Align(alignment: Alignment.centerRight, child: ActiveTimerPill()),
+        ),
+        Expanded(child: child),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
     // Keeps the scheduled reminders in step with the plan (cheap, idempotent).
     ref.watch(remindersSyncProvider);
+    // Keeps the ongoing lock-screen timer notification in step with the timer.
+    ref.watch(activeTimerNotificationProvider);
+
+    // The timer page carries its own clock; the strip would only duplicate it.
+    final timerState = ref.watch(timerProvider);
+    final showStrip =
+        !timerState.isIdle && !location.startsWith('/timer');
 
     if (wide) {
       return Scaffold(
         body: Row(
           children: [
             _SideRail(index: _index, onSelect: (p) => _go(context, p), s: s),
-            Expanded(child: child),
+            Expanded(child: _activeTimerStrip(child, showStrip)),
           ],
         ),
       );
     }
 
     return Scaffold(
-      body: SafeArea(bottom: false, child: child),
+      body: SafeArea(
+        bottom: false,
+        child: _activeTimerStrip(child, showStrip),
+      ),
       bottomNavigationBar: _BottomBar(
         index: _index,
         onSelect: (p) => _go(context, p),
@@ -416,7 +444,11 @@ class _SideRail extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(_tabs[i].$3, size: 20, color: N.ink),
+                        Icon(
+                          _tabs[i].$3,
+                          size: 20,
+                          color: i == index ? N.onAccent : N.ink,
+                        ),
                         const SizedBox(width: 12),
                         // A long label in English must shorten, never push the
                         // rail item past its own border.
@@ -425,7 +457,10 @@ class _SideRail extends StatelessWidget {
                             s.t(_tabs[i].$1),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: N.title.copyWith(fontSize: 15),
+                            style: N.title.copyWith(
+                              fontSize: 15,
+                              color: i == index ? N.onAccent : N.ink,
+                            ),
                           ),
                         ),
                       ],

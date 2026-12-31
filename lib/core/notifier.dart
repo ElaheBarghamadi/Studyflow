@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import 'dart:typed_data' show Int32List;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -42,10 +43,15 @@ class NotifierService {
   static const _phaseId = 1000;
   static const _examBase = 2000;
   static const _taskBase = 3000;
+  /// Persistent ("lock screen") active-timer notification.
+  static const _activeTimerId = 4000;
 
   static const _phaseChannel = 'studyflow_timer';
   static const _planChannel = 'studyflow_plans';
   static const _taskChannel = 'studyflow_tasks';
+  /// Low-importance channel: the running timer needs to sit on the lock screen
+  /// without interrupting the user, so no sound, vibration or heads-up.
+  static const _activeTimerChannel = 'studyflow_active_timer';
 
   /// Android and Windows (toasts). iOS is not built, but the plugin supports
   /// it if it ever is.
@@ -131,6 +137,19 @@ class NotifierService {
         importance: Importance.defaultImportance,
       );
 
+  /// Ongoing timer badge: quiet, but visible on the lock screen (visibility
+  /// is set on the notification itself, not here).
+  AndroidNotificationChannel get _activeTimerChannelDetails =>
+      const AndroidNotificationChannel(
+        _activeTimerChannel,
+        'StudyFlow · active timer',
+        description: 'The running timer, on the lock screen',
+        importance: Importance.low,
+        playSound: false,
+        enableVibration: false,
+        showBadge: false,
+      );
+
   Future<void> init() async {
     if (_inited || !isSupported) return;
     try {
@@ -145,8 +164,23 @@ class NotifierService {
         requestBadgePermission: false,
         requestSoundPermission: false,
       );
+      // The plugin throws an ArgumentError on Windows unless this is set, and
+      // without it no notification shows at all on that platform. The guid and
+      // app user model id are stable per-project identifiers, as the plugin's
+      // docs require; groupName lets cancel() remove shown toasts in a non-MSIX
+      // build (ours: a portable zip, not a packaged app).
+      const windows = WindowsInitializationSettings(
+        appName: 'StudyFlow',
+        appUserModelId: 'com.studyflow.app',
+        guid: '1d9c3f2a-0c2b-4e6b-9a5f-3c21d5be74e8',
+        groupName: 'StudyFlow',
+      );
       final ok = await _plugin.initialize(
-        settings: const InitializationSettings(android: android, iOS: darwin),
+        settings: const InitializationSettings(
+          android: android,
+          iOS: darwin,
+          windows: windows,
+        ),
       );
       _inited = ok ?? false;
       if (!_inited) return;
@@ -157,6 +191,7 @@ class NotifierService {
         await androidImpl?.createNotificationChannel(_phaseChannelDetails);
         await androidImpl?.createNotificationChannel(_planChannelDetails);
         await androidImpl?.createNotificationChannel(_taskChannelDetails);
+        await androidImpl?.createNotificationChannel(_activeTimerChannelDetails);
       }
       await refreshStatus();
     } catch (_) {
@@ -193,10 +228,14 @@ class NotifierService {
         // anything; either way the authoritative state is the system one.
         final allowed = await refreshStatus();
         return allowed || (asked ?? false);
-      } else {
+      } else if (Platform.isIOS) {
         final mac = _plugin.resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin>();
         await mac?.requestPermissions(alert: true, badge: true, sound: true);
+        await refreshStatus();
+        return _granted ?? false;
+      } else {
+        // Windows delivers through the toast service with no per-app prompt.
         await refreshStatus();
         return _granted ?? false;
       }
@@ -232,6 +271,7 @@ class NotifierService {
               : Importance.defaultImportance,
         ),
         iOS: const DarwinNotificationDetails(),
+        windows: const WindowsNotificationDetails(),
       );
 
   /// Shows a reminder right away.
@@ -288,6 +328,65 @@ class NotifierService {
     if (!_inited) return;
     try {
       await _plugin.cancelAll();
+    } catch (_) {}
+  }
+
+  /// Shows the active-timer toast: Android gets a quiet ongoing notification
+  /// that stays on the lock screen, Windows gets a sticky "reminder" toast so
+  /// the running timer is visible there too. Both are shown under one fixed
+  /// id, so updates go in place and never stack.
+  Future<void> showActiveTimerNotification(String title, String body) async {
+    if (!_enabled || !_inited) return;
+    try {
+      if (Platform.isAndroid) {
+        await _plugin.show(
+          id: _activeTimerId,
+          title: title,
+          body: body,
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _activeTimerChannel,
+              'StudyFlow',
+              channelDescription: 'The running timer, on the lock screen',
+              importance: Importance.low,
+              priority: Priority.low,
+              ongoing: true,
+              autoCancel: false,
+              visibility: NotificationVisibility.public,
+              // A service-style category + FLAG_ONGOING_EVENT is what makes the
+              // notification stick on Android 14 (plugin issue #2232).
+              category: AndroidNotificationCategory.service,
+              additionalFlags: Int32List.fromList([2]),
+            ),
+          ),
+        );
+      } else if (Platform.isWindows) {
+        // A reminder-scenario toast stays until manually dismissed, but only
+        // when it carries at least one action (it is otherwise silently
+        // downgraded to a normal toast). The action just reopens the app.
+        await _plugin.show(
+          id: _activeTimerId,
+          title: title,
+          body: body,
+          notificationDetails: NotificationDetails(
+            windows: WindowsNotificationDetails(
+              actions: [
+                WindowsAction(content: 'StudyFlow', arguments: 'open'),
+              ],
+              scenario: WindowsNotificationScenario.reminder,
+            ),
+          ),
+        );
+      }
+    } catch (_) {}
+  }
+
+  /// Removes the active-timer notification (timer stopped, or notifications
+  /// turned off).
+  Future<void> cancelActiveTimerNotification() async {
+    if (!_inited) return;
+    try {
+      await _plugin.cancel(id: _activeTimerId);
     } catch (_) {}
   }
 

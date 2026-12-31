@@ -265,13 +265,18 @@ jobs:
       - run: Remove-Item test/widget_test.dart -ErrorAction SilentlyContinue
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
+      # Windows exe icon: the template ships a generic Flutter icon; the
+      # repo's own .ico is built from assets/app_icon.png (1024x1024), the
+      # same source as the Android icons, so every platform carries the same
+      # black rounded-square + silver art.
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 tool/apply_windows_icon.py
       - run: flutter build windows --release
       # Windows notifications: flutter_local_notifications ships a native
       # helper next to the plugin; it must sit beside the .exe.
       - run: |
           $dll = Get-ChildItem -Recurse -Filter 'flutter_local_notifications_windows.dll' -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($dll) { Copy-Item $dll.FullName build/windows/x64/runner/Release/ } else { Write-Host 'helper dll not found' }
-          Copy-Item assets/app_icon.png build/windows/x64/runner/Release/ -ErrorAction SilentlyContinue
       - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath studyflow-windows.zip
       # Same contract as the Android job: size, fingerprint and install notes
       # for the download, in the same language and structure - the desktop

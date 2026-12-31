@@ -27,7 +27,11 @@
 | `glassIce` | شیشه‌ای یخی | `glass-c-ice-blue.jpg` |
 | `glassDarkBlue` | شیشه‌ای دارک آبی | (no mockup — defined in `lib/core/design.dart`) |
 | `glassEmerald` | شیشه‌ای زمردی | `glass-d-emerald-gold.jpg` |
+| `glassRose` | شیشه‌ای گل‌رز | (no mockup — defined in `lib/core/design.dart`) |
+| `glassAmber` | شیشه‌ای کهربایی | (no mockup — defined in `lib/core/design.dart`) |
+| `minimal` | مینیمال روشن | (no mockup — defined in `lib/core/design.dart`) |
+| `onyx` | شیشه‌ای مشکی | (no mockup — defined in `lib/core/design.dart`) |
 
 `theme-01-glass.jpg` (بنفش/فیروزه‌ای) و `theme-03-modern.jpg` فقط مرجع طراحی‌اند؛
 تراش شیشه‌ای با همان چیدمان ولی پنج تن رنگی متفاوت پیاده شد.
-آیکون اپ هم از `icon-b-flow-book.jpg` (کتاب + فلش رشد) ساخته شده است.
+آیکون اپ اکنون لوگؤ مشکی یک‌رنگِ مربعِ گرد با کلاه‌دانش‌شناسی روی کتاب باز و برق است (`assets/app_icon.png`). لایهٔ شفاف تطبیقی اندروید هم در `assets/app_icon_foreground.png` همان لوگو را با حاشیه‌ای ثابت نگه می‌دارد؛ نسخهٔ ویندوز از همان PNG در CI یک فایل `.ico` چنداندازه تولید می‌کند و جای آیکون قالب می‌نشاند (`tool/apply_windows_icon.py`).

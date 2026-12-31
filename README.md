@@ -102,15 +102,17 @@ symbols into a build artifact instead of the download.
 ## آیکون و اسپلش
 
 آیکون برنامه در `assets/app_icon.png` (۱۰۲۴×۱۰۲۴) و لایهٔ شفاف آیکون تطبیقی
-اندروید در `assets/app_icon_foreground.png` است — هر دو با پایتون و از توکن‌های
-خودِ برنامه کشیده شده‌اند (`design/05-app-icon.jpg` پیش‌نمایش است). چون پوشهٔ
+اندروید در `assets/app_icon_foreground.png` است — هر دو از لوگؤ مشکیِ یک‌رنگ
+(مربع گرد، کلاه‌دانش‌شناسی روی کتاب باز با برق) تولید شده‌اند. چون پوشهٔ
 `android/` در مخزن نیست و در CI با `flutter create` ساخته می‌شود،
 `tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
-بیلد تولید می‌کند.
+بیلد تولید می‌کند. همان لوگو در نسخهٔ ویندوز هم جاری می‌شود: در CI،
+`tool/apply_windows_icon.py` فایل `.ico` با اندازه‌هایِ مختلف را از همان تصویر ایجاد می‌کند
+و به `windows/runner/resources/app_icon.ico` جایگزین می‌کند.
 
 ## Looks (themes)
 
-Six looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
+Ten looks ship in the app and are switched from **Settings → ظاهر برنامه**; the
 choice is stored in `app_settings` (`style`) and therefore survives a restart,
 an update and a backup restore.
 
@@ -122,6 +124,10 @@ an update and a backup restore.
 | `glassIce` | شیشه‌ای یخی | slate navy, cyan light |
 | `glassDarkBlue` | شیشه‌ای دارک آبی | deep royal-blue ground, periwinkle and lavender light |
 | `glassEmerald` | شیشه‌ای زمردی | forest ground, mint and gold |
+| `glassRose` | شیشه‌ای گل‌رز | deep plum ground, rose-gold light |
+| `glassAmber` | شیشه‌ای کهربایی | deep bronze ground, amber and coral light |
+| `minimal` | مینیمال روشن | light paper, no decoration |
+| `onyx` | شیشه‌ای مشکی | true black ground, pastel green/red/blue accents |
 
 A glass look is not a colour swap: [N] resolves a different palette *and*
 different geometry (1px hairline edges instead of 3px ink strokes, 24px radii,
@@ -215,7 +221,19 @@ flutter test
   validated before a single row is written, inside one transaction.
 * Notifications ask Android 13+ for `POST_NOTIFICATIONS` the first time the app
   opens (and again from Settings if it was refused), then report the real OS
-  state instead of a guessed one. Windows toasts work without a prompt.
+  state instead of a guessed one. Windows has no prompt: the plugin is
+  initialized with `WindowsInitializationSettings` (`appName`, `appUserModelId`,
+  `guid`, `groupName`) — without it the plugin throws at startup and no toast
+  ever shows, which is how notifications "looked" broken on Windows.
+* The running timer is visible everywhere it isn't already on screen: as a
+  compact pill in the app shell on every tab except the timer's own (where the
+  hero card carries the clock), and as an ongoing notification on the lock
+  screen — a quiet ongoing toast on Android (`service` category +
+  `FLAG_ONGOING_EVENT`, so it sticks on Android 14+, shown in public so it
+  appears on the lock screen) and a sticky "reminder" toast with a
+  re-open action on Windows. Both are one fixed id, so updates replace the
+  toast in place. Swipe-dismiss can't be blocked from the app everywhere, so
+  the strip is the always-visible fallback.
 * The timer has a note box that is editable before, during and after a session;
   the text is saved with the session row.
 * **Forgot the timer?** The timer page has an "add study manually" card: pick the
