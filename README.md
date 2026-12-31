@@ -106,7 +106,9 @@ symbols into a build artifact instead of the download.
 (مربع گرد، کلاه‌دانش‌شناسی روی کتاب باز با برق) تولید شده‌اند. چون پوشهٔ
 `android/` در مخزن نیست و در CI با `flutter create` ساخته می‌شود،
 `tool/apply_branding.py` آیکون‌های mipmap/adaptive و تصویر اسپلش را در زمان
-بیلد تولید می‌کند.
+بیلد تولید می‌کند. همان لوگو در نسخهٔ ویندوز هم جاری می‌شود: در CI،
+`tool/apply_windows_icon.py` فایل `.ico` با اندازه‌هایِ مختلف را از همان تصویر ایجاد می‌کند
+و به `windows/runner/resources/app_icon.ico` جایگزین می‌کند.
 
 ## Looks (themes)
 

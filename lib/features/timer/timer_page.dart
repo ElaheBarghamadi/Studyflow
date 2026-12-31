@@ -553,19 +553,31 @@ class _RingTimer extends StatelessWidget {
             ? 0.0
             : (1 - (remaining! / state.targetMs!)).clamp(0.0, 1.0);
 
+        // The ring is sized to the card, not to a fixed 264px: on a small
+        // phone the ring and its numerals shrink until they fit, so the card
+        // never pushes past the sides.
+        final screenW = MediaQuery.of(context).size.width;
+        final available = screenW - N.pagePad * 2 - 40;
+        final size = available.clamp(176.0, 264.0);
+        // The numerals track the ring size; FittedBox additionally shrinks
+        // them if a pass of digits grows past the ring (e.g. the hour moves
+        // from 59:59 to 01:00:00).
+        final fontSize = 64 * (size / 264);
+
         // The ring breathes while the clock runs, so a glance tells you it is
         // alive even before you read the numbers.
         return PulseGlow(
           active: state.isRunning,
           color: N.glow,
           child: SizedBox(
-            height: 264,
+            width: size,
+            height: size,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 RepaintBoundary(
                   child: CustomPaint(
-                    size: const Size(264, 264),
+                    size: Size(size, size),
                     painter: _RingPainter(
                       progress: progress,
                       // The leading dot pulses with the seconds, not with the
@@ -577,13 +589,21 @@ class _RingTimer extends StatelessWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      fmtHms(ms, fa: fa),
-                      style: N.display.copyWith(
-                        fontSize: 64,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.5,
-                        color: onCard,
+                    SizedBox(
+                      width: size * 0.78,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          fmtHms(ms, fa: fa),
+                          maxLines: 1,
+                          textAlign: TextAlign.center,
+                          style: N.display.copyWith(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -1.5,
+                            color: onCard,
+                          ),
+                        ),
                       ),
                     ),
                     // A small honest caption under the time: what is left of
@@ -592,12 +612,20 @@ class _RingTimer extends StatelessWidget {
                         state.targetMs != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          '/ ${fmtHms(state.targetMs!, fa: fa)}',
-                          style: N.mono.copyWith(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: onCard.withValues(alpha: 0.55),
+                        child: SizedBox(
+                          width: size * 0.78,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '/ ${fmtHms(state.targetMs!, fa: fa)}',
+                              maxLines: 1,
+                              textAlign: TextAlign.center,
+                              style: N.mono.copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: onCard.withValues(alpha: 0.55),
+                              ),
+                            ),
                           ),
                         ),
                       ),

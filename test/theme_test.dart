@@ -308,4 +308,27 @@ void main() {
       await tearDownApp(tester);
     });
   }
+
+  // A small phone must not push the timer hero past its sides: the ring used
+  // to be a fixed 264px, which overflows anything narrower than ~366px. The
+  // ring now scales to the card, so this test is the guard against a regression.
+  testWidgets('the timer hero fits on a small phone without overflow',
+      (tester) async {
+    tester.view.physicalSize = const Size(320 * 3, 640 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+    );
+    await pumpApp(tester);
+    final item = find.text(t('timer')).first;
+    await tester.ensureVisible(item);
+    await tester.pumpAndSettle();
+    await tester.tap(item, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tearDownApp(tester);
+  });
 }
