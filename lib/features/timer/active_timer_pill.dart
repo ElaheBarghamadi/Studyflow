@@ -105,7 +105,7 @@ class _ActiveTimerPillState extends ConsumerState<ActiveTimerPill> {
               ],
               if (paused) ...[
                 const SizedBox(width: 8),
-                const Icon(
+                Icon(
                   Icons.pause_circle_outline,
                   size: 15,
                   color: N.muted,

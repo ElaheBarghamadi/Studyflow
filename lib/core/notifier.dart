@@ -353,7 +353,6 @@ class NotifierService {
               ongoing: true,
               autoCancel: false,
               visibility: NotificationVisibility.public,
-              showBadge: false,
               // A service-style category + FLAG_ONGOING_EVENT is what makes the
               // notification stick on Android 14 (plugin issue #2232).
               category: AndroidNotificationCategory.service,
@@ -369,11 +368,13 @@ class NotifierService {
           id: _activeTimerId,
           title: title,
           body: body,
-          notificationDetails: WindowsNotificationDetails(
-            actions: [
-              WindowsAction(content: 'StudyFlow', arguments: 'open'),
-            ],
-            scenario: WindowsNotificationScenario.reminder,
+          notificationDetails: NotificationDetails(
+            windows: WindowsNotificationDetails(
+              actions: [
+                WindowsAction(content: 'StudyFlow', arguments: 'open'),
+              ],
+              scenario: WindowsNotificationScenario.reminder,
+            ),
           ),
         );
       }
